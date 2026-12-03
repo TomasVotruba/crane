@@ -1,0 +1,211 @@
+{
+    "name": "thelia/thelia",
+    "description": "Thelia is an ecommerce CMS.",
+    "license": "GPL-3.0-or-later",
+    "homepage": "http://thelia.net/",
+    "keywords": [
+        "ecommerce",
+        "cms",
+        "cms ecommerce",
+        "ecommerce cms"
+    ],
+    "support": {
+        "issues": "https://github.com/thelia/thelia/issues",
+        "forum": "https://forum.thelia.net/",
+        "docs": "https://doc.thelia.net",
+        "source": "https://github.com/thelia/thelia",
+        "chat": "https://discord.gg/YgwpYEE3y3"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "core/",
+            "options": {
+                "versions": {
+                    "thelia/core": "3.5.0"
+                }
+            }
+        }
+    ],
+    "require": {
+        "php": ">=8.3 <9.0",
+        "thelia/core": "^3.4",
+        "thelia/backoffice-default-twig-template": "^1.4",
+        "thelia/hook-admin-home-module": "^3.0",
+        "thelia/email-default-template": "^1.4",
+        "thelia/pdf-default-template": "^1.5",
+        "symfony/flex": "^2.4",
+        "thelia/flexy": "^1.4",
+        "ext-simplexml": "*",
+        "ext-dom": "*",
+        "thelia/cheque-module": "^3.0",
+        "thelia/custom-delivery-module": "^4.0",
+        "thelia/free-order-module": "^3.0",
+        "thelia/virtual-product-delivery-module": "^3.0",
+        "thelia/header-highlights-module": "^2.0",
+        "thelia/recently-viewed-module": "^2.1"
+    },
+    "replace": {
+        "thelia/config": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "3.95.32",
+        "infection/infection": "^0.35",
+        "openstudio/ux-showcase-bundle": "^0.4.0",
+        "phpstan/phpstan": "2.3.7",
+        "phpstan/extension-installer": "1.*",
+        "phpunit/phpunit": "11.5.*",
+        "rector/rector": "^2.0",
+        "symfony/browser-kit": "7.4.*",
+        "symfony/phpunit-bridge": "7.4.*",
+        "symfony/css-selector": "7.4.*",
+        "symfony/debug-bundle": "7.4.*",
+        "thelia/cms-module": "^2.6"
+    },
+    "scripts": {
+        "phpc": [
+            "env -u DATABASE_HOST -u DATABASE_PORT -u DATABASE_NAME -u DATABASE_USER -u DATABASE_PASSWORD -u MESSENGER_TRANSPORT_DSN -u MESSENGER_FAILURE_TRANSPORT_DSN APP_ENV=test php -d post_max_size=20M"
+        ],
+        "thelia-install": [
+            "rm -f .env.test.local",
+            "@phpc bin/install --frontoffice_theme=flexy --backoffice_theme=default-twig --pdf_theme=default --email_theme=default"
+        ],
+        "demo-database": [
+            "rm -f .env.test.local",
+            "@phpc bin/install --frontoffice_theme=flexy --backoffice_theme=default-twig --pdf_theme=default --email_theme=default --with-demo --with-admin --admin_login=thelia --admin_password=thelia --admin_first_name=thelia --admin_last_name=thelia --admin_email=thelia@example.com"
+        ],
+        "cs-diff": [
+            "@phpc ./vendor/bin/php-cs-fixer fix --dry-run --stop-on-violation --diff"
+        ],
+        "cs": [
+            "@phpc ./vendor/bin/php-cs-fixer fix --config=./.php-cs-fixer.dist.php"
+        ],
+        "phpstan": [
+            "@phpc ./vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=-1"
+        ],
+        "phpstan-fresh": [
+            "@phpc ./vendor/bin/phpstan clear-result-cache -q",
+            "@phpc ./vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=-1"
+        ],
+        "test:prepare": [
+            "@phpc bin/test-prepare",
+            "@phpc bin/console cache:warmup --env=test --no-debug"
+        ],
+        "test:unit": [
+            "@phpc ./vendor/bin/phpunit --testsuite unit"
+        ],
+        "test:integration": [
+            "@phpc ./vendor/bin/phpunit --testsuite integration"
+        ],
+        "test:api": [
+            "@phpc ./vendor/bin/phpunit --testsuite api"
+        ],
+        "test:http-flexy": [
+            "@phpc ./vendor/bin/phpunit --testsuite http-flexy"
+        ],
+        "test:http-backoffice": [
+            "@phpc ./vendor/bin/phpunit --testsuite http-backoffice"
+        ],
+        "test:mutation": [
+            "@phpc ./vendor/bin/infection --git-diff-lines --git-diff-base=origin/main --with-uncovered"
+        ],
+        "test": [
+            "@test:prepare",
+            "@test:unit",
+            "@test:integration",
+            "@test:api",
+            "@test:http-flexy",
+            "@test:http-backoffice"
+        ],
+        "ci": [
+            "@cs-diff",
+            "@phpstan",
+            "@test"
+        ],
+        "cache-clear": [
+            "rm -Rf var/cache/*"
+        ],
+        "assets-install": [
+            "php Thelia assets:install web"
+        ],
+        "post-install-cmd": [
+            "@cache-clear",
+            "php bin/console lexik:jwt:generate-key --skip-if-exists"
+        ],
+        "post-update-cmd": [
+            "@cache-clear"
+        ],
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        }
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "": [
+                "local/modules/",
+                "vendor/thelia/modules"
+            ],
+            "App\\": "src/",
+            "Thelia\\": "core/lib/Thelia"
+        },
+        "files": [
+            "core/bootstrap.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Thelia\\Tests\\Unit\\": "tests/Unit",
+            "Thelia\\Tests\\Integration\\": "tests/Integration",
+            "Thelia\\Tests\\Api\\": "tests/Api",
+            "Thelia\\Tests\\Http\\": "tests/Http",
+            "Thelia\\Tests\\Support\\": "tests/Support",
+            "Thelia\\Tests\\": "tests/Legacy"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "3.5.x-dev"
+        },
+        "symfony": {
+            "allow-contrib": true,
+            "require": "7.4.*",
+            "endpoint": [
+                "https://api.github.com/repos/thelia/thelia-recipes/contents/index.json?ref=main",
+                "flex://defaults"
+            ]
+        },
+        "installer-paths": {
+            "vendor/{$vendor}/modules/{$name}": [
+                "type:thelia-module"
+            ],
+            "templates/backOffice/{$name}": [
+                "type:thelia-backoffice-template"
+            ],
+            "templates/email/{$name}": [
+                "type:thelia-email-template"
+            ],
+            "templates/pdf/{$name}": [
+                "type:thelia-pdf-template"
+            ],
+            "local/": [
+                "type:thelia-local"
+            ],
+            "templates/frontOffice/{$name}": [
+                "type:thelia-frontoffice-template"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "thelia/installer": true,
+            "phpstan/extension-installer": true,
+            "symfony/flex": true,
+            "symfony/runtime": true,
+            "composer/installers": true,
+            "infection/extension-installer": false
+        }
+    }
+}

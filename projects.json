@@ -1,16 +1,53 @@
 [
     {
+        "repo": "coollabsio/coolify",
+        "url": "https://github.com/coollabsio/coolify",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "7c6767c37129fdf9acb28dac3132f4f30fdd3a91",
+            "commit_date": "2026-12-03T20:08:03Z",
+            "files": "snapshots/coollabsio/coolify"
+        },
+        "stars": 67631,
+        "merged_prs_30d": 159,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.8.5",
+            "locked": "2.8.5",
+            "rector_laravel": true
+        },
+        "usage_score": 8,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "naming",
+                "privatization",
+                "earlyReturn"
+            ],
+            "levels": {},
+            "other_sets": 6,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 1,
+            "skipped_rules": 0
+        }
+    },
+    {
         "repo": "laravel/framework",
         "url": "https://github.com/laravel/framework",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "13.x",
             "commit": "1b57d01aa866b042a75683bd9ef3517008c632fc",
             "commit_date": "2026-12-02T15:38:19Z",
             "files": "snapshots/laravel/framework"
         },
-        "stars": 35357,
-        "merged_prs_30d": 226,
+        "stars": 35375,
+        "merged_prs_30d": 219,
         "min_php": "8.3",
         "rector": {
             "constraint": "2.6.3",
@@ -31,17 +68,73 @@
         }
     },
     {
+        "repo": "filamentphp/filament",
+        "url": "https://github.com/filamentphp/filament",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "4.x",
+            "commit": "2c85628033f21d1a1b25fe11004642de4994ffb8",
+            "commit_date": "2026-12-03T23:18:16Z",
+            "files": "snapshots/filamentphp/filament"
+        },
+        "stars": 32638,
+        "merged_prs_30d": 226,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": "2.6.1",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {
+                "type": 0,
+                "dead": 0,
+                "cq": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 3,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "firefly-iii/firefly-iii",
+        "url": "https://github.com/firefly-iii/firefly-iii",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "18542db456d7324d2572e9e8d6f5974f463d1960",
+            "commit_date": "2026-12-01T20:01:16Z",
+            "files": "snapshots/firefly-iii/firefly-iii"
+        },
+        "stars": 25397,
+        "merged_prs_30d": 91,
+        "min_php": "8.5",
+        "rector": {
+            "constraint": "^2.5",
+            "locked": "2.9.2",
+            "rector_laravel": true
+        },
+        "usage_score": 0,
+        "config": null
+    },
+    {
         "repo": "pestphp/pest",
         "url": "https://github.com/pestphp/pest",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "5.x",
-            "commit": "8c635c5ba0acb2edab7c730fea3187b3de729ad0",
-            "commit_date": "2026-11-30T13:08:29Z",
+            "commit": "12bddc01370a3e0126827b697369fdc9be431525",
+            "commit_date": "2026-12-03T20:18:02Z",
             "files": "snapshots/pestphp/pest"
         },
         "stars": 11802,
-        "merged_prs_30d": 70,
+        "merged_prs_30d": 65,
         "min_php": "8.4",
         "rector": {
             "constraint": null,
@@ -68,81 +161,83 @@
         }
     },
     {
-        "repo": "laravel/ai",
-        "url": "https://github.com/laravel/ai",
+        "repo": "mautic/mautic",
+        "url": "https://github.com/mautic/mautic",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "1.x",
-            "commit": "aaf12499d0bccd626a52cd5f276532432321dd28",
-            "commit_date": "2026-12-02T17:10:37Z",
-            "files": "snapshots/laravel/ai"
+            "measured_at": "2026-12-04",
+            "branch": "7.x",
+            "commit": "33e60e97526ccefa5dd880377dbfc05341512002",
+            "commit_date": "2026-12-03T12:19:08Z",
+            "files": "snapshots/mautic/mautic"
         },
-        "stars": 1293,
-        "merged_prs_30d": 39,
-        "min_php": "8.3",
+        "stars": 11165,
+        "merged_prs_30d": 288,
+        "min_php": null,
         "rector": {
-            "constraint": "^2.5",
-            "locked": null,
-            "rector_laravel": true
+            "constraint": "dev-main",
+            "locked": "dev-main",
+            "rector_laravel": false
         },
-        "usage_score": 6,
+        "usage_score": 10,
         "config": {
-            "php_sets": "php81",
+            "php_sets": "auto",
             "prepared_sets": [
                 "deadCode",
-                "codeQuality",
-                "codingStyle",
                 "typeDeclarations",
-                "earlyReturn"
+                "phpunitCodeQuality",
+                "phpunitMockToStub",
+                "phpunitNarrowAsserts",
+                "privatization",
+                "codeQuality"
             ],
             "levels": {},
             "other_sets": 0,
             "composer_based": true,
             "attributes_sets": false,
             "import_names": false,
-            "rules": 0,
-            "skipped_rules": 12
+            "rules": 7,
+            "skipped_rules": 18
         }
     },
     {
-        "repo": "shopware/shopware",
-        "url": "https://github.com/shopware/shopware",
+        "repo": "unopim/unopim",
+        "url": "https://github.com/unopim/unopim",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "trunk",
-            "commit": "780be8c68811af7f8e976d30e16a797096c66d11",
-            "commit_date": "2026-12-03T09:43:23Z",
-            "files": "snapshots/shopware/shopware"
+            "measured_at": "2026-12-04",
+            "branch": "3.x",
+            "commit": "c6a9a53876142ce8721670e1112456ac9c1098f6",
+            "commit_date": "2026-12-03T16:06:59Z",
+            "files": "snapshots/unopim/unopim"
         },
-        "stars": 3486,
-        "merged_prs_30d": 666,
-        "min_php": "8.2",
+        "stars": 11147,
+        "merged_prs_30d": 117,
+        "min_php": "8.4",
         "rector": {
-            "constraint": null,
-            "locked": null,
-            "rector_laravel": false
+            "constraint": "^2.5",
+            "locked": "2.8.5",
+            "rector_laravel": true
         },
-        "usage_score": 1,
+        "usage_score": 4,
         "config": {
-            "php_sets": null,
+            "php_sets": "php84",
             "prepared_sets": [],
             "levels": {},
-            "other_sets": 0,
+            "other_sets": 9,
             "composer_based": false,
             "attributes_sets": false,
             "import_names": false,
-            "rules": 6,
-            "skipped_rules": 1
+            "rules": 0,
+            "skipped_rules": 4
         }
     },
     {
         "repo": "PrestaShop/PrestaShop",
         "url": "https://github.com/PrestaShop/PrestaShop",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "develop",
-            "commit": "883a8a879c0597da8349f8f97bb137e6159031c0",
-            "commit_date": "2026-12-02T16:24:31Z",
+            "commit": "cf3ce4099fe9ef9361694f32aafaff39833e492a",
+            "commit_date": "2026-12-03T15:05:47Z",
             "files": "snapshots/PrestaShop/PrestaShop"
         },
         "stars": 9272,
@@ -167,48 +262,253 @@
         }
     },
     {
-        "repo": "Sylius/Sylius",
-        "url": "https://github.com/Sylius/Sylius",
+        "repo": "cakephp/cakephp",
+        "url": "https://github.com/cakephp/cakephp",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "2.3",
-            "commit": "7a0a593e8da4bc0877b5c846b6e8b3ad51dd7623",
-            "commit_date": "2026-11-23T14:26:54Z",
-            "files": "snapshots/Sylius/Sylius"
+            "measured_at": "2026-12-04",
+            "branch": "5.x",
+            "commit": "a4ac9ba30c972315e64edf07ddab277f8a9a3b18",
+            "commit_date": "2026-12-03T16:54:06Z",
+            "files": "snapshots/cakephp/cakephp"
         },
-        "stars": 8578,
-        "merged_prs_30d": 35,
-        "min_php": "8.3",
+        "stars": 8800,
+        "merged_prs_30d": 72,
+        "min_php": "8.2",
         "rector": {
-            "constraint": "^2.5",
+            "constraint": null,
             "locked": null,
             "rector_laravel": false
         },
-        "usage_score": 2,
+        "usage_score": 4,
         "config": {
-            "php_sets": "php82",
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 6,
+            "composer_based": false,
+            "attributes_sets": true,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 86
+        }
+    },
+    {
+        "repo": "pixelfed/pixelfed",
+        "url": "https://github.com/pixelfed/pixelfed",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "dev",
+            "commit": "665d9f9cc4fc63c842f7c89aa938befe212581ee",
+            "commit_date": "2026-11-30T12:20:36Z",
+            "files": "snapshots/pixelfed/pixelfed"
+        },
+        "stars": 7161,
+        "merged_prs_30d": 89,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 1,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "humhub/humhub",
+        "url": "https://github.com/humhub/humhub",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "d6bd6afdd0152f8c821699e4006fe2550cd8faf7",
+            "commit_date": "2026-12-03T17:31:19Z",
+            "files": "snapshots/humhub/humhub"
+        },
+        "stars": 6797,
+        "merged_prs_30d": 149,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.1",
+            "locked": "2.5.7",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 0,
+                "dead": 0,
+                "cq": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 2,
+            "skipped_rules": 4
+        }
+    },
+    {
+        "repo": "glpi-project/glpi",
+        "url": "https://github.com/glpi-project/glpi",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "12.0/bugfixes",
+            "commit": "d8865c45048e47ea4a9f042aeb90ecfc1eb880f3",
+            "commit_date": "2026-12-03T07:47:55Z",
+            "files": "snapshots/glpi-project/glpi"
+        },
+        "stars": 6708,
+        "merged_prs_30d": 214,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.8",
+            "locked": "2.8.5",
+            "rector_laravel": false
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "php74",
             "prepared_sets": [],
             "levels": {},
             "other_sets": 1,
             "composer_based": false,
-            "attributes_sets": true,
+            "attributes_sets": false,
             "import_names": true,
+            "rules": 27,
+            "skipped_rules": 2
+        }
+    },
+    {
+        "repo": "codeigniter4/CodeIgniter4",
+        "url": "https://github.com/codeigniter4/CodeIgniter4",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "4569f55e609227e74c0d4e0b7e0295ff5527e107",
+            "commit_date": "2026-12-02T07:03:32Z",
+            "files": "snapshots/codeigniter4/CodeIgniter4"
+        },
+        "stars": 6025,
+        "merged_prs_30d": 94,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "2.9.2",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 8,
+        "config": {
+            "php_sets": "php82",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "instanceOf",
+                "phpunitCodeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 14,
+            "skipped_rules": 17
+        }
+    },
+    {
+        "repo": "openemr/openemr",
+        "url": "https://github.com/openemr/openemr",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "cea33fc0e16d54560660b87c1b87f4e464eb3541",
+            "commit_date": "2026-12-03T21:53:38Z",
+            "files": "snapshots/openemr/openemr"
+        },
+        "stars": 5652,
+        "merged_prs_30d": 512,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.7",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 5,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 19,
+                "dead": 5,
+                "cq": 5
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 6,
+            "skipped_rules": 2
+        }
+    },
+    {
+        "repo": "zircote/swagger-php",
+        "url": "https://github.com/zircote/swagger-php",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "29102d4e00bdb7fd4607004cb48072f2da5f5cd2",
+            "commit_date": "2026-12-03T22:31:44Z",
+            "files": "snapshots/zircote/swagger-php"
+        },
+        "stars": 5302,
+        "merged_prs_30d": 120,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "2.9.2",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 6,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "codingStyle",
+                "typeDeclarations",
+                "phpunitCodeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": true,
+            "import_names": false,
             "rules": 0,
-            "skipped_rules": 0
+            "skipped_rules": 7
         }
     },
     {
         "repo": "librenms/librenms",
         "url": "https://github.com/librenms/librenms",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "master",
-            "commit": "c843d9ba5f664c6e3cfb2bfbdf3f5934f4ff0107",
-            "commit_date": "2026-12-03T09:48:04Z",
+            "commit": "10a0d511fadce89722c9b317dbb3450d289059b1",
+            "commit_date": "2026-12-03T22:39:45Z",
             "files": "snapshots/librenms/librenms"
         },
         "stars": 5052,
-        "merged_prs_30d": 301,
+        "merged_prs_30d": 295,
         "min_php": "8.4",
         "rector": {
             "constraint": "^2.6",
@@ -233,24 +533,24 @@
         }
     },
     {
-        "repo": "filamentphp/filament",
-        "url": "https://github.com/filamentphp/filament",
+        "repo": "LycheeOrg/Lychee",
+        "url": "https://github.com/LycheeOrg/Lychee",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "4.x",
-            "commit": "7e6266ca71596036e520fa9c06e14549938eda7b",
-            "commit_date": "2026-12-03T10:04:24Z",
-            "files": "snapshots/filamentphp/filament"
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "b066b6469ad465ce29cf2896c4957779dafa23fd",
+            "commit_date": "2026-12-03T22:56:09Z",
+            "files": "snapshots/LycheeOrg/Lychee"
         },
-        "stars": 32633,
-        "merged_prs_30d": 222,
-        "min_php": "8.2",
+        "stars": 4342,
+        "merged_prs_30d": 84,
+        "min_php": "8.4",
         "rector": {
             "constraint": "^2.0",
-            "locked": "2.6.1",
+            "locked": "2.9.2",
             "rector_laravel": false
         },
-        "usage_score": 1,
+        "usage_score": 0,
         "config": {
             "php_sets": null,
             "prepared_sets": [],
@@ -263,84 +563,22 @@
             "composer_based": false,
             "attributes_sets": false,
             "import_names": false,
-            "rules": 3,
-            "skipped_rules": 0
-        }
-    },
-    {
-        "repo": "glpi-project/glpi",
-        "url": "https://github.com/glpi-project/glpi",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "12.0/bugfixes",
-            "commit": "d8865c45048e47ea4a9f042aeb90ecfc1eb880f3",
-            "commit_date": "2026-12-03T07:47:55Z",
-            "files": "snapshots/glpi-project/glpi"
-        },
-        "stars": 6705,
-        "merged_prs_30d": 219,
-        "min_php": "8.3",
-        "rector": {
-            "constraint": "^2.8",
-            "locked": "2.8.5",
-            "rector_laravel": false
-        },
-        "usage_score": 4,
-        "config": {
-            "php_sets": "php74",
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 1,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": true,
-            "rules": 27,
-            "skipped_rules": 2
-        }
-    },
-    {
-        "repo": "cakephp/cakephp",
-        "url": "https://github.com/cakephp/cakephp",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "5.x",
-            "commit": "27bea835eed2685e8b6a0fafd494db3fad6b8caa",
-            "commit_date": "2026-12-02T18:28:30Z",
-            "files": "snapshots/cakephp/cakephp"
-        },
-        "stars": 8800,
-        "merged_prs_30d": 73,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": null,
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 4,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 6,
-            "composer_based": false,
-            "attributes_sets": true,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 86
+            "rules": 1,
+            "skipped_rules": 1
         }
     },
     {
         "repo": "craftcms/cms",
         "url": "https://github.com/craftcms/cms",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "5.x",
-            "commit": "5feb446eaa141acd6626ce9182a206f8b04495a8",
-            "commit_date": "2026-12-03T00:59:36Z",
+            "commit": "1dcf8cd267075926c7345a6b0819ac441bb7295e",
+            "commit_date": "2026-12-03T22:00:40Z",
             "files": "snapshots/craftcms/cms"
         },
         "stars": 3634,
-        "merged_prs_30d": 718,
+        "merged_prs_30d": 700,
         "min_php": "8.2",
         "rector": {
             "constraint": "^2.0",
@@ -361,10 +599,41 @@
         }
     },
     {
+        "repo": "shopware/shopware",
+        "url": "https://github.com/shopware/shopware",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "trunk",
+            "commit": "d2b49ddc53e63796f50da4134b976c19d17ca258",
+            "commit_date": "2026-12-03T19:05:23Z",
+            "files": "snapshots/shopware/shopware"
+        },
+        "stars": 3487,
+        "merged_prs_30d": 657,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 6,
+            "skipped_rules": 1
+        }
+    },
+    {
         "repo": "drush-ops/drush",
         "url": "https://github.com/drush-ops/drush",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "15.x",
             "commit": "4805bf71e3a2f1d48851c5a215285fdc366329ce",
             "commit_date": "2026-11-30T14:52:54Z",
@@ -396,198 +665,16 @@
         }
     },
     {
-        "repo": "openemr/openemr",
-        "url": "https://github.com/openemr/openemr",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "master",
-            "commit": "990aa2870f3530df8d86207551d3e1ad852cedc7",
-            "commit_date": "2026-12-03T09:05:58Z",
-            "files": "snapshots/openemr/openemr"
-        },
-        "stars": 5651,
-        "merged_prs_30d": 525,
-        "min_php": "8.4",
-        "rector": {
-            "constraint": "^2.7",
-            "locked": "2.9.2",
-            "rector_laravel": false
-        },
-        "usage_score": 5,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [],
-            "levels": {
-                "type": 19,
-                "dead": 5,
-                "cq": 5
-            },
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 6,
-            "skipped_rules": 2
-        }
-    },
-    {
-        "repo": "coollabsio/coolify",
-        "url": "https://github.com/coollabsio/coolify",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "main",
-            "commit": "a1e8f0ec785395f5a29daf0cfd21a917cbf1c283",
-            "commit_date": "2026-12-03T07:05:55Z",
-            "files": "snapshots/coollabsio/coolify"
-        },
-        "stars": 67569,
-        "merged_prs_30d": 157,
-        "min_php": "8.4",
-        "rector": {
-            "constraint": "^2.8.5",
-            "locked": "2.8.5",
-            "rector_laravel": true
-        },
-        "usage_score": 8,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "naming",
-                "privatization",
-                "earlyReturn"
-            ],
-            "levels": {},
-            "other_sets": 6,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 1,
-            "skipped_rules": 0
-        }
-    },
-    {
-        "repo": "mautic/mautic",
-        "url": "https://github.com/mautic/mautic",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "7.x",
-            "commit": "99abe480ec9be52ab3268742d192fa7a3a6500cc",
-            "commit_date": "2026-12-03T09:33:48Z",
-            "files": "snapshots/mautic/mautic"
-        },
-        "stars": 11161,
-        "merged_prs_30d": 295,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": "dev-main",
-            "locked": "dev-main",
-            "rector_laravel": false
-        },
-        "usage_score": 10,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [
-                "deadCode",
-                "typeDeclarations",
-                "phpunitCodeQuality",
-                "phpunitMockToStub",
-                "phpunitNarrowAsserts",
-                "privatization",
-                "codeQuality"
-            ],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": true,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 7,
-            "skipped_rules": 18
-        }
-    },
-    {
-        "repo": "ampache/ampache",
-        "url": "https://github.com/ampache/ampache",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "develop",
-            "commit": "7637fecc17a681710f6f4b01c87989609649d0bf",
-            "commit_date": "2026-12-03T08:39:48Z",
-            "files": "snapshots/ampache/ampache"
-        },
-        "stars": 3846,
-        "merged_prs_30d": 39,
-        "min_php": "8.5",
-        "rector": {
-            "constraint": "^2",
-            "locked": "2.8.5",
-            "rector_laravel": false
-        },
-        "usage_score": 4,
-        "config": {
-            "php_sets": "php85",
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "codingStyle"
-            ],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": true,
-            "rules": 0,
-            "skipped_rules": 2
-        }
-    },
-    {
-        "repo": "codeigniter4/CodeIgniter4",
-        "url": "https://github.com/codeigniter4/CodeIgniter4",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "develop",
-            "commit": "4569f55e609227e74c0d4e0b7e0295ff5527e107",
-            "commit_date": "2026-12-02T07:03:32Z",
-            "files": "snapshots/codeigniter4/CodeIgniter4"
-        },
-        "stars": 6025,
-        "merged_prs_30d": 107,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": "2.9.2",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 8,
-        "config": {
-            "php_sets": "php82",
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "instanceOf",
-                "phpunitCodeQuality"
-            ],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": true,
-            "attributes_sets": false,
-            "import_names": true,
-            "rules": 14,
-            "skipped_rules": 17
-        }
-    },
-    {
         "repo": "infection/infection",
         "url": "https://github.com/infection/infection",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "master",
             "commit": "4fbaca9abcf3ed284b7d48aed2f10988fdd78b48",
             "commit_date": "2026-12-03T09:03:34Z",
             "files": "snapshots/infection/infection"
         },
-        "stars": 2280,
+        "stars": 2279,
         "merged_prs_30d": 75,
         "min_php": "8.3",
         "rector": {
@@ -614,52 +701,17 @@
         }
     },
     {
-        "repo": "LycheeOrg/Lychee",
-        "url": "https://github.com/LycheeOrg/Lychee",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "master",
-            "commit": "a76010d913bb26bcc11940affab717bcc100e7e6",
-            "commit_date": "2026-12-01T22:39:27Z",
-            "files": "snapshots/LycheeOrg/Lychee"
-        },
-        "stars": 4342,
-        "merged_prs_30d": 83,
-        "min_php": "8.4",
-        "rector": {
-            "constraint": "^2.0",
-            "locked": "2.9.2",
-            "rector_laravel": false
-        },
-        "usage_score": 0,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [],
-            "levels": {
-                "type": 0,
-                "dead": 0,
-                "cq": 0
-            },
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 1,
-            "skipped_rules": 1
-        }
-    },
-    {
         "repo": "dreeveapp/dreeve",
         "url": "https://github.com/dreeveapp/dreeve",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "master",
             "commit": "17ed93dc2361bf852d2754ad13184debbf471f90",
             "commit_date": "2026-12-03T08:59:05Z",
             "files": "snapshots/dreeveapp/dreeve"
         },
         "stars": 2234,
-        "merged_prs_30d": 101,
+        "merged_prs_30d": 95,
         "min_php": "8.6",
         "rector": {
             "constraint": "^2.6",
@@ -684,21 +736,58 @@
         }
     },
     {
-        "repo": "humhub/humhub",
-        "url": "https://github.com/humhub/humhub",
+        "repo": "relaticle/relaticle",
+        "url": "https://github.com/relaticle/relaticle",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "master",
-            "commit": "0ac90f3b264a0daf46db510daa07428adbab901b",
-            "commit_date": "2026-12-02T23:02:19Z",
-            "files": "snapshots/humhub/humhub"
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "c84f7e0143a2fd286e91ce45f2c24d53436f53fc",
+            "commit_date": "2026-12-03T22:56:58Z",
+            "files": "snapshots/relaticle/relaticle"
         },
-        "stars": 6797,
-        "merged_prs_30d": 139,
-        "min_php": "8.2",
+        "stars": 1954,
+        "merged_prs_30d": 205,
+        "min_php": "8.5",
         "rector": {
-            "constraint": "^2.1",
-            "locked": "2.5.7",
+            "constraint": "^2.0",
+            "locked": "2.9.2",
+            "rector_laravel": true
+        },
+        "usage_score": 10,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "typeDeclarations",
+                "privatization",
+                "earlyReturn"
+            ],
+            "levels": {},
+            "other_sets": 11,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 3,
+            "skipped_rules": 9
+        }
+    },
+    {
+        "repo": "Cacti/cacti",
+        "url": "https://github.com/Cacti/cacti",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "c37dd69e201b9ae5348b003545863bdefc25410a",
+            "commit_date": "2026-12-03T21:28:59Z",
+            "files": "snapshots/Cacti/cacti"
+        },
+        "stars": 1900,
+        "merged_prs_30d": 340,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.1.2",
+            "locked": "2.9.2",
             "rector_laravel": false
         },
         "usage_score": 1,
@@ -714,62 +803,566 @@
             "composer_based": false,
             "attributes_sets": false,
             "import_names": false,
-            "rules": 2,
-            "skipped_rules": 4
+            "rules": 0,
+            "skipped_rules": 1
         }
     },
     {
-        "repo": "unopim/unopim",
-        "url": "https://github.com/unopim/unopim",
+        "repo": "MyIntervals/PHP-CSS-Parser",
+        "url": "https://github.com/MyIntervals/PHP-CSS-Parser",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "3.x",
-            "commit": "80e06ba9afd9b9f995a9cd5df2ddab80d0bf2acb",
-            "commit_date": "2026-12-03T08:14:46Z",
-            "files": "snapshots/unopim/unopim"
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "dc0f9f4d38ff84baae7c06188f74f4c22feb3417",
+            "commit_date": "2026-12-02T21:53:32Z",
+            "files": "snapshots/MyIntervals/PHP-CSS-Parser"
         },
-        "stars": 11144,
-        "merged_prs_30d": 127,
+        "stars": 1825,
+        "merged_prs_30d": 65,
+        "min_php": "7.2",
+        "rector": {
+            "constraint": "1.2.10 || 2.6.7",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "composer/packagist",
+        "url": "https://github.com/composer/packagist",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "27f694320097047b2f46187aaf734b642eff78c2",
+            "commit_date": "2026-12-03T19:22:05Z",
+            "files": "snapshots/composer/packagist"
+        },
+        "stars": 1823,
+        "merged_prs_30d": 65,
         "min_php": "8.4",
         "rector": {
-            "constraint": "^2.5",
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 2,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [
+                "symfonyCodeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 2,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "FOSSBilling/FOSSBilling",
+        "url": "https://github.com/FOSSBilling/FOSSBilling",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "e487aea9d7fdab52088a8a888886754a00a68ef6",
+            "commit_date": "2026-12-02T22:53:07Z",
+            "files": "snapshots/FOSSBilling/FOSSBilling"
+        },
+        "stars": 1764,
+        "merged_prs_30d": 102,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.3",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 30,
+                "dead": 30
+            },
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": true,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 1
+        }
+    },
+    {
+        "repo": "sulu/sulu",
+        "url": "https://github.com/sulu/sulu",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "3.0",
+            "commit": "8addf4f267d86c97c597f908a82fcbb29949409f",
+            "commit_date": "2026-12-03T15:49:40Z",
+            "files": "snapshots/sulu/sulu"
+        },
+        "stars": 1360,
+        "merged_prs_30d": 53,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 1,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 2,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "shopperlabs/shopper",
+        "url": "https://github.com/shopperlabs/shopper",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "2.x",
+            "commit": "745ec77f96886852c93a5cc6a114e236bd92571c",
+            "commit_date": "2026-11-19T20:28:33Z",
+            "files": "snapshots/shopperlabs/shopper"
+        },
+        "stars": 1282,
+        "merged_prs_30d": 62,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.3",
+            "locked": "2.6.1",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {
+                "type": 8,
+                "dead": 0,
+                "cq": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "chamilo/chamilo-lms",
+        "url": "https://github.com/chamilo/chamilo-lms",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "6edef8139d9180de11946ff75d4c7d784df54a59",
+            "commit_date": "2026-12-03T23:21:52Z",
+            "files": "snapshots/chamilo/chamilo-lms"
+        },
+        "stars": 1034,
+        "merged_prs_30d": 243,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 2,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 4,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "OpenMage/magento-lts",
+        "url": "https://github.com/OpenMage/magento-lts",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "07165f9a36320a31c9c321df8899f4cf76994f2b",
+            "commit_date": "2026-12-03T21:39:54Z",
+            "files": "snapshots/OpenMage/magento-lts"
+        },
+        "stars": 939,
+        "merged_prs_30d": 71,
+        "min_php": "8.1",
+        "rector": {
+            "constraint": "^2.8.3",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "thelia/thelia",
+        "url": "https://github.com/thelia/thelia",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "aea0ef0364514cafbe4ca6ba4a6cf12ef7e36f68",
+            "commit_date": "2026-12-03T17:40:25Z",
+            "files": "snapshots/thelia/thelia"
+        },
+        "stars": 885,
+        "merged_prs_30d": 100,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 10,
+        "config": {
+            "php_sets": "php83",
+            "prepared_sets": [
+                "codeQuality",
+                "codingStyle",
+                "typeDeclarations",
+                "privatization",
+                "rectorPreset",
+                "symfonyCodeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": true,
+            "import_names": true,
+            "rules": 52,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "LibreSign/libresign",
+        "url": "https://github.com/LibreSign/libresign",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "07d377813f4ab796c3e0fc8958aea5e6d3ef2ad6",
+            "commit_date": "2026-12-03T21:13:49Z",
+            "files": "snapshots/LibreSign/libresign"
+        },
+        "stars": 851,
+        "merged_prs_30d": 367,
+        "min_php": null,
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "php83",
+            "prepared_sets": [],
+            "levels": {
+                "type": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 1
+        }
+    },
+    {
+        "repo": "dev-null-sh/dev-null.sh",
+        "url": "https://github.com/dev-null-sh/dev-null.sh",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "production",
+            "commit": "baa02bbf990bbfc108072db9459e32718f151fb5",
+            "commit_date": "2026-11-25T15:19:56Z",
+            "files": "snapshots/dev-null-sh/dev-null.sh"
+        },
+        "stars": 702,
+        "merged_prs_30d": 128,
+        "min_php": "8.5",
+        "rector": {
+            "constraint": "^2.8.5",
             "locked": "2.8.5",
             "rector_laravel": true
+        },
+        "usage_score": 10,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "typeDeclarations",
+                "privatization",
+                "earlyReturn",
+                "codingStyle"
+            ],
+            "levels": {},
+            "other_sets": 10,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 0,
+            "skipped_rules": 5
+        }
+    },
+    {
+        "repo": "thorsten/phpMyFAQ",
+        "url": "https://github.com/thorsten/phpMyFAQ",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "4dac1a3a01781039ff7af2bfa5991403c276bf57",
+            "commit_date": "2026-12-02T05:45:35Z",
+            "files": "snapshots/thorsten/phpMyFAQ"
+        },
+        "stars": 624,
+        "merged_prs_30d": 108,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "~2.9.2",
+            "locked": "2.9.2",
+            "rector_laravel": false
         },
         "usage_score": 4,
         "config": {
             "php_sets": "php84",
             "prepared_sets": [],
             "levels": {},
+            "other_sets": 11,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 1,
+            "skipped_rules": 1
+        }
+    },
+    {
+        "repo": "phel-lang/phel-lang",
+        "url": "https://github.com/phel-lang/phel-lang",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "aa0cedd97c6609c0ea3bc7cbacb3c148c1eb5329",
+            "commit_date": "2026-12-03T23:16:51Z",
+            "files": "snapshots/phel-lang/phel-lang"
+        },
+        "stars": 538,
+        "merged_prs_30d": 121,
+        "min_php": "8.6",
+        "rector": {
+            "constraint": "^2.6.7",
+            "locked": "2.6.7",
+            "rector_laravel": false
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "php85",
+            "prepared_sets": [],
+            "levels": {},
             "other_sets": 9,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 0,
+            "skipped_rules": 12
+        }
+    },
+    {
+        "repo": "DamienHarper/auditor-bundle",
+        "url": "https://github.com/DamienHarper/auditor-bundle",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "75d8e240594b6fc9f640298a1c21b70e02d5101f",
+            "commit_date": "2026-12-01T13:11:34Z",
+            "files": "snapshots/DamienHarper/auditor-bundle"
+        },
+        "stars": 478,
+        "merged_prs_30d": 97,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 10,
+        "config": {
+            "php_sets": "php84",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "codingStyle",
+                "typeDeclarations",
+                "privatization",
+                "instanceOf",
+                "earlyReturn",
+                "phpunitCodeQuality",
+                "doctrineCodeQuality",
+                "symfonyCodeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 1
+        }
+    },
+    {
+        "repo": "nextcloud/richdocuments",
+        "url": "https://github.com/nextcloud/richdocuments",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "d794b68b497f11d822f4c689db678169f78b4fb3",
+            "commit_date": "2026-12-03T21:30:04Z",
+            "files": "snapshots/nextcloud/richdocuments"
+        },
+        "stars": 460,
+        "merged_prs_30d": 116,
+        "min_php": null,
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "php81",
+            "prepared_sets": [],
+            "levels": {
+                "type": 0
+            },
+            "other_sets": 0,
             "composer_based": false,
             "attributes_sets": false,
             "import_names": false,
             "rules": 0,
-            "skipped_rules": 4
+            "skipped_rules": 0
         }
     },
     {
-        "repo": "zircote/swagger-php",
-        "url": "https://github.com/zircote/swagger-php",
+        "repo": "contao/contao",
+        "url": "https://github.com/contao/contao",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "master",
-            "commit": "a6fb6bddfa3aa60847cd1d28b1af3be63118a8f0",
-            "commit_date": "2026-12-03T00:46:24Z",
-            "files": "snapshots/zircote/swagger-php"
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "7ed95589faf7c945e9100bdcf305fece95a791a3",
+            "commit_date": "2026-12-02T16:22:55Z",
+            "files": "snapshots/contao/contao"
         },
-        "stars": 5302,
-        "merged_prs_30d": 124,
-        "min_php": "8.2",
+        "stars": 453,
+        "merged_prs_30d": 86,
+        "min_php": "8.4",
         "rector": {
-            "constraint": "2.9.2",
+            "constraint": null,
             "locked": null,
             "rector_laravel": false
         },
-        "usage_score": 6,
+        "usage_score": 2,
         "config": {
-            "php_sets": "auto",
+            "php_sets": "php84",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 1,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 7
+        }
+    },
+    {
+        "repo": "kbsali/php-redmine-api",
+        "url": "https://github.com/kbsali/php-redmine-api",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "v3.x",
+            "commit": "cda70d95e75b1740cdf4ced927813279e2c0d97d",
+            "commit_date": "2026-12-03T21:50:24Z",
+            "files": "snapshots/kbsali/php-redmine-api"
+        },
+        "stars": 423,
+        "merged_prs_30d": 67,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.8",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "marko-php/marko",
+        "url": "https://github.com/marko-php/marko",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "7132918a7398f82f2493698a3113584e5ef67fc7",
+            "commit_date": "2026-12-01T14:19:09Z",
+            "files": "snapshots/marko-php/marko"
+        },
+        "stars": 416,
+        "merged_prs_30d": 82,
+        "min_php": "8.5",
+        "rector": {
+            "constraint": "^2.3",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 4,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "psalm/psalm-plugin-laravel",
+        "url": "https://github.com/psalm/psalm-plugin-laravel",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "4.x",
+            "commit": "b846a42fdf8c883f8a237195759d9d6c8b9e5622",
+            "commit_date": "2026-12-01T22:12:23Z",
+            "files": "snapshots/psalm/psalm-plugin-laravel"
+        },
+        "stars": 352,
+        "merged_prs_30d": 124,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.8.3",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 5,
+        "config": {
+            "php_sets": null,
             "prepared_sets": [
                 "deadCode",
                 "codeQuality",
@@ -780,36 +1373,57 @@
             "levels": {},
             "other_sets": 0,
             "composer_based": false,
-            "attributes_sets": true,
+            "attributes_sets": false,
             "import_names": false,
             "rules": 0,
             "skipped_rules": 7
         }
     },
     {
-        "repo": "pixelfed/pixelfed",
-        "url": "https://github.com/pixelfed/pixelfed",
+        "repo": "sunchayn/nimbus",
+        "url": "https://github.com/sunchayn/nimbus",
         "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "dev",
-            "commit": "665d9f9cc4fc63c842f7c89aa938befe212581ee",
-            "commit_date": "2026-11-30T12:20:36Z",
-            "files": "snapshots/pixelfed/pixelfed"
+            "measured_at": "2026-12-04",
+            "branch": "base",
+            "commit": "f602697fd974775310f5fe659435e5b1b7286073",
+            "commit_date": "2026-12-01T23:13:54Z",
+            "files": "snapshots/sunchayn/nimbus"
         },
-        "stars": 7160,
-        "merged_prs_30d": 88,
-        "min_php": "8.4",
+        "stars": 346,
+        "merged_prs_30d": 93,
+        "min_php": "8.2",
         "rector": {
-            "constraint": null,
-            "locked": null,
+            "constraint": "^1.2 || ^2.2",
+            "locked": "2.8.5",
             "rector_laravel": false
         },
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "canyongbs/advisingapp",
+        "url": "https://github.com/canyongbs/advisingapp",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "1a4183e09f5ac85802938784e73834bb26457cd0",
+            "commit_date": "2026-12-03T18:54:23Z",
+            "files": "snapshots/canyongbs/advisingapp"
+        },
+        "stars": 337,
+        "merged_prs_30d": 132,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": "2.8.5",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
         "config": {
             "php_sets": null,
             "prepared_sets": [],
             "levels": {},
-            "other_sets": 0,
+            "other_sets": 1,
             "composer_based": false,
             "attributes_sets": false,
             "import_names": false,
@@ -818,16 +1432,1839 @@
         }
     },
     {
+        "repo": "vufind-org/vufind",
+        "url": "https://github.com/vufind-org/vufind",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "dev",
+            "commit": "3cc60b3709ff49633143942f879a6bd1b348fcbe",
+            "commit_date": "2026-12-03T21:08:59Z",
+            "files": "snapshots/vufind-org/vufind"
+        },
+        "stars": 310,
+        "merged_prs_30d": 133,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "2.9.2",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "nextcloud/server",
+        "url": "https://github.com/nextcloud/server",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "ca0ddb9eae126ed84d7afd233676d947d98f29cb",
+            "commit_date": "2026-12-03T22:00:31Z",
+            "files": "snapshots/nextcloud/server"
+        },
+        "stars": 37719,
+        "merged_prs_30d": 832,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "symfony/symfony",
+        "url": "https://github.com/symfony/symfony",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "8.3",
+            "commit": "253d8abaf9134ebd700cd43fa076db50fcdf17df",
+            "commit_date": "2026-11-30T21:09:34Z",
+            "files": "snapshots/symfony/symfony"
+        },
+        "stars": 31526,
+        "merged_prs_30d": 589,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "monicahq/monica",
+        "url": "https://github.com/monicahq/monica",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "782ec61bfea054841dd035868b876c9765946b64",
+            "commit_date": "2026-12-03T23:20:48Z",
+            "files": "snapshots/monicahq/monica"
+        },
+        "stars": 25881,
+        "merged_prs_30d": 82,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "guzzle/guzzle",
+        "url": "https://github.com/guzzle/guzzle",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "8.6",
+            "commit": "d55f64afcb060d98a911f6c078e87059092f2aea",
+            "commit_date": "2026-12-01T23:28:28Z",
+            "files": "snapshots/guzzle/guzzle"
+        },
+        "stars": 23450,
+        "merged_prs_30d": 96,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "matomo-org/matomo",
+        "url": "https://github.com/matomo-org/matomo",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "6.x-dev",
+            "commit": "78d4fbcf28730fbd98038733d2a51d97b852c2bc",
+            "commit_date": "2026-12-03T21:46:07Z",
+            "files": "snapshots/matomo-org/matomo"
+        },
+        "stars": 22088,
+        "merged_prs_30d": 171,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "sebastianbergmann/phpunit",
+        "url": "https://github.com/sebastianbergmann/phpunit",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "eccb0ec1aecf2cf16ee791def3dfd441c221cb1b",
+            "commit_date": "2026-12-03T17:04:37Z",
+            "files": "snapshots/sebastianbergmann/phpunit"
+        },
+        "stars": 20080,
+        "merged_prs_30d": 87,
+        "min_php": "8.5",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "FreshRSS/FreshRSS",
+        "url": "https://github.com/FreshRSS/FreshRSS",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "edge",
+            "commit": "cc352133f5c7280e1f2a1ddb363546387a3c1fd7",
+            "commit_date": "2026-12-03T21:27:15Z",
+            "files": "snapshots/FreshRSS/FreshRSS"
+        },
+        "stars": 16730,
+        "merged_prs_30d": 91,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "grokability/snipe-it",
+        "url": "https://github.com/grokability/snipe-it",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "f0a82bcf44a22947dcd187da9dfb99a1988b856f",
+            "commit_date": "2026-12-03T20:53:19Z",
+            "files": "snapshots/grokability/snipe-it"
+        },
+        "stars": 15326,
+        "merged_prs_30d": 118,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "phpstan/phpstan",
+        "url": "https://github.com/phpstan/phpstan",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "2.4.x",
+            "commit": "a0e0fabc939287d77acf90b445f8c984787d3a95",
+            "commit_date": "2026-12-03T18:21:02Z",
+            "files": "snapshots/phpstan/phpstan"
+        },
+        "stars": 14180,
+        "merged_prs_30d": 90,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "mailcow/mailcow-dockerized",
+        "url": "https://github.com/mailcow/mailcow-dockerized",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "4721f2e7060e2bec35f1d8c2d32683d49ea78760",
+            "commit_date": "2026-11-19T16:45:48Z",
+            "files": null
+        },
+        "stars": 13914,
+        "merged_prs_30d": 62,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Leantime/leantime",
+        "url": "https://github.com/Leantime/leantime",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "2b749836c96bed82f0ed8fedabb7291e97a685f3",
+            "commit_date": "2026-11-24T03:32:49Z",
+            "files": "snapshots/Leantime/leantime"
+        },
+        "stars": 12193,
+        "merged_prs_30d": 73,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "nextcloud/all-in-one",
+        "url": "https://github.com/nextcloud/all-in-one",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "fc8e2047cd32452811edcfc8dcc04b8e0607dce3",
+            "commit_date": "2026-12-02T13:45:47Z",
+            "files": null
+        },
+        "stars": 10931,
+        "merged_prs_30d": 127,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "woocommerce/woocommerce",
+        "url": "https://github.com/woocommerce/woocommerce",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "trunk",
+            "commit": "55dc0b787d80d87e4e09b8b6c2b6232c32529a4a",
+            "commit_date": "2026-12-03T20:39:08Z",
+            "files": null
+        },
+        "stars": 10620,
+        "merged_prs_30d": 792,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "doctrine/orm",
+        "url": "https://github.com/doctrine/orm",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "3.8.x",
+            "commit": "f7e7c1ac93984404b5875472c1e21724c802be37",
+            "commit_date": "2026-11-25T16:51:37Z",
+            "files": "snapshots/doctrine/orm"
+        },
+        "stars": 10170,
+        "merged_prs_30d": 57,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "doctrine/dbal",
+        "url": "https://github.com/doctrine/dbal",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "4.6.x",
+            "commit": "4d4b832fb6ce8afb18c90dc83aa36072e5570611",
+            "commit_date": "2026-11-28T21:04:23Z",
+            "files": "snapshots/doctrine/dbal"
+        },
+        "stars": 9704,
+        "merged_prs_30d": 61,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Dolibarr/dolibarr",
+        "url": "https://github.com/Dolibarr/dolibarr",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "4a14edff5d83b36188510df7f7678b5543000a69",
+            "commit_date": "2026-12-03T21:08:47Z",
+            "files": null
+        },
+        "stars": 7923,
+        "merged_prs_30d": 836,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "elementor/elementor",
+        "url": "https://github.com/elementor/elementor",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "ed4c2cc0a919ec1c4799b62cfb8cce851f8d80e0",
+            "commit_date": "2026-12-03T19:11:52Z",
+            "files": "snapshots/elementor/elementor"
+        },
+        "stars": 7105,
+        "merged_prs_30d": 382,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "the-benchmarker/web-frameworks",
+        "url": "https://github.com/the-benchmarker/web-frameworks",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "ba1f3e2deb88e9cf810a162caa8305d0c3895a93",
+            "commit_date": "2026-12-03T10:40:42Z",
+            "files": null
+        },
+        "stars": 7099,
+        "merged_prs_30d": 277,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "flarum/framework",
+        "url": "https://github.com/flarum/framework",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "2.x",
+            "commit": "f1a41285a6c83b29adffa6551f594c802d08b81e",
+            "commit_date": "2026-12-03T16:36:36Z",
+            "files": "snapshots/flarum/framework"
+        },
+        "stars": 6775,
+        "merged_prs_30d": 199,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "thedevdojo/wave",
+        "url": "https://github.com/thedevdojo/wave",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "97dffccba25ca88113674e39de8b0ffa37fbabca",
+            "commit_date": "2026-12-02T16:02:51Z",
+            "files": "snapshots/thedevdojo/wave"
+        },
+        "stars": 6546,
+        "merged_prs_30d": 99,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "nWidart/laravel-modules",
+        "url": "https://github.com/nWidart/laravel-modules",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "58b125df24e2e9ce4dbf3be1b617e805e2a7fae9",
+            "commit_date": "2026-11-27T16:49:12Z",
+            "files": "snapshots/nWidart/laravel-modules"
+        },
+        "stars": 6244,
+        "merged_prs_30d": 60,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "aws/aws-sdk-php",
+        "url": "https://github.com/aws/aws-sdk-php",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "625b59dd8953d877be25cf47df195a155824755f",
+            "commit_date": "2026-12-02T20:35:42Z",
+            "files": "snapshots/aws/aws-sdk-php"
+        },
+        "stars": 6208,
+        "merged_prs_30d": 86,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "ZoneMinder/zoneminder",
+        "url": "https://github.com/ZoneMinder/zoneminder",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "0e2b84d9ac660f26077930b1767eb2ddfba1f92d",
+            "commit_date": "2026-12-03T13:51:51Z",
+            "files": null
+        },
+        "stars": 6007,
+        "merged_prs_30d": 1642,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "vimeo/psalm",
+        "url": "https://github.com/vimeo/psalm",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "cdb652bc2cb7564503a2bf7bb5c6b7a61c627e6d",
+            "commit_date": "2026-12-03T23:25:17Z",
+            "files": "snapshots/vimeo/psalm"
+        },
+        "stars": 5941,
+        "merged_prs_30d": 1626,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "phan/phan",
+        "url": "https://github.com/phan/phan",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "v6",
+            "commit": "43b9ec7c55d06684723ac6f482bf5c4acdb5f5c9",
+            "commit_date": "2026-12-03T23:19:51Z",
+            "files": "snapshots/phan/phan"
+        },
+        "stars": 5618,
+        "merged_prs_30d": 157,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "phpseclib/phpseclib",
+        "url": "https://github.com/phpseclib/phpseclib",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "0270623e3a527384d9ef027334739550ddbcc1b3",
+            "commit_date": "2026-12-03T16:02:24Z",
+            "files": "snapshots/phpseclib/phpseclib"
+        },
+        "stars": 5611,
+        "merged_prs_30d": 64,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "joomla/joomla-cms",
+        "url": "https://github.com/joomla/joomla-cms",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "6.2-dev",
+            "commit": "04c5ef66d0a90ad3948ec9628f9b6aae097c7a43",
+            "commit_date": "2026-12-01T16:04:50Z",
+            "files": "snapshots/joomla/joomla-cms"
+        },
+        "stars": 5172,
+        "merged_prs_30d": 79,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "statamic/cms",
+        "url": "https://github.com/statamic/cms",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "6.x",
+            "commit": "c2b853a7ca9aac8524c8a2c46c664212bd802264",
+            "commit_date": "2026-12-03T22:53:36Z",
+            "files": "snapshots/statamic/cms"
+        },
+        "stars": 4924,
+        "merged_prs_30d": 238,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "opnsense/core",
+        "url": "https://github.com/opnsense/core",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "96524ee684c7e07552b065518f8e11f810acc366",
+            "commit_date": "2026-12-03T20:16:58Z",
+            "files": null
+        },
+        "stars": 4858,
+        "merged_prs_30d": 90,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "EasyCorp/EasyAdminBundle",
+        "url": "https://github.com/EasyCorp/EasyAdminBundle",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "5.x",
+            "commit": "33161799e15074c91986079e6caee0d9bd7e7067",
+            "commit_date": "2026-11-28T09:51:47Z",
+            "files": "snapshots/EasyCorp/EasyAdminBundle"
+        },
+        "stars": 4307,
+        "merged_prs_30d": 64,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "HiEventsDev/Hi.Events",
+        "url": "https://github.com/HiEventsDev/Hi.Events",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "2acdc4c39ff1cecff1ab4d4d5878ac11ddb23b5f",
+            "commit_date": "2026-12-02T08:25:20Z",
+            "files": null
+        },
+        "stars": 4215,
+        "merged_prs_30d": 56,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "pimcore/pimcore",
+        "url": "https://github.com/pimcore/pimcore",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "2026.x",
+            "commit": "7ae8c6ac01b7bec60dfce1c7c3d129a66e770701",
+            "commit_date": "2026-12-03T12:53:41Z",
+            "files": "snapshots/pimcore/pimcore"
+        },
+        "stars": 3893,
+        "merged_prs_30d": 146,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "wp-graphql/wp-graphql",
+        "url": "https://github.com/wp-graphql/wp-graphql",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "a4800c17127a62d1f1094a06e9a6cbc1f352f16e",
+            "commit_date": "2026-12-03T21:57:19Z",
+            "files": null
+        },
+        "stars": 3798,
+        "merged_prs_30d": 103,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "lunarphp/lunar",
+        "url": "https://github.com/lunarphp/lunar",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "1.x",
+            "commit": "a5d58a77727b7558fbf9163fbcfe25605319fa96",
+            "commit_date": "2026-11-23T13:20:05Z",
+            "files": "snapshots/lunarphp/lunar"
+        },
+        "stars": 3787,
+        "merged_prs_30d": 116,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "danog/MadelineProto",
+        "url": "https://github.com/danog/MadelineProto",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "v8",
+            "commit": "51a7e382100e8b9fe448cd2fee6602c7ec2532a5",
+            "commit_date": "2026-11-27T22:33:34Z",
+            "files": "snapshots/danog/MadelineProto"
+        },
+        "stars": 3571,
+        "merged_prs_30d": 72,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "brefphp/bref",
+        "url": "https://github.com/brefphp/bref",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "844e19358c9958fe3e76a906904bcb5eb1c45bed",
+            "commit_date": "2026-11-28T19:40:23Z",
+            "files": "snapshots/brefphp/bref"
+        },
+        "stars": 3414,
+        "merged_prs_30d": 106,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Open-Web-Analytics/Open-Web-Analytics",
+        "url": "https://github.com/Open-Web-Analytics/Open-Web-Analytics",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "32efee15253432756e1021fe0b6e2ddf447e49a0",
+            "commit_date": "2026-12-02T06:55:39Z",
+            "files": "snapshots/Open-Web-Analytics/Open-Web-Analytics"
+        },
+        "stars": 2695,
+        "merged_prs_30d": 417,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "api-platform/core",
+        "url": "https://github.com/api-platform/core",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "8775554d850fd80037025fab0a71f6f222a60f66",
+            "commit_date": "2026-12-03T14:59:18Z",
+            "files": "snapshots/api-platform/core"
+        },
+        "stars": 2583,
+        "merged_prs_30d": 130,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "pelican/panel",
+        "url": "https://github.com/pelican/panel",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "67653e0a05e6cd9f5a0fc052f46e98e3e800644f",
+            "commit_date": "2026-12-03T22:18:20Z",
+            "files": "snapshots/pelican/panel"
+        },
+        "stars": 2463,
+        "merged_prs_30d": 86,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "symfony/symfony-docs",
+        "url": "https://github.com/symfony/symfony-docs",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "8.3",
+            "commit": "72188d055407aaaea52fb5d6196ec6d9a8b97516",
+            "commit_date": "2026-12-03T07:45:25Z",
+            "files": null
+        },
+        "stars": 2321,
+        "merged_prs_30d": 69,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Novik/ruTorrent",
+        "url": "https://github.com/Novik/ruTorrent",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "2e1fd77a27c3a8957cb95dfd7a10f6ee4997c0ab",
+            "commit_date": "2026-12-03T17:55:07Z",
+            "files": null
+        },
+        "stars": 2199,
+        "merged_prs_30d": 108,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "FriendsOfPHP/security-advisories",
+        "url": "https://github.com/FriendsOfPHP/security-advisories",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "29a2253fa3a7e7421c32ff38a4f657ca7e38acdc",
+            "commit_date": "2026-12-03T14:57:51Z",
+            "files": "snapshots/FriendsOfPHP/security-advisories"
+        },
+        "stars": 2151,
+        "merged_prs_30d": 52,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "getsentry/sentry-php",
+        "url": "https://github.com/getsentry/sentry-php",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "2d0167a14bfd43490e728cfb7d3b1a5eb683710a",
+            "commit_date": "2026-12-03T10:29:29Z",
+            "files": "snapshots/getsentry/sentry-php"
+        },
+        "stars": 1916,
+        "merged_prs_30d": 131,
+        "min_php": "7.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Automattic/jetpack",
+        "url": "https://github.com/Automattic/jetpack",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "trunk",
+            "commit": "97edc41d9327079fd3a7e37370f487d53d9c6b57",
+            "commit_date": "2026-12-03T23:23:09Z",
+            "files": "snapshots/Automattic/jetpack"
+        },
+        "stars": 1860,
+        "merged_prs_30d": 1101,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Kunena/Kunena-Forum",
+        "url": "https://github.com/Kunena/Kunena-Forum",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "K7.1",
+            "commit": "a6cb29449c21b36dd7c314c552454c4943773d18",
+            "commit_date": "2026-12-03T17:17:10Z",
+            "files": "snapshots/Kunena/Kunena-Forum"
+        },
+        "stars": 1732,
+        "merged_prs_30d": 177,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "FOGProject/fogproject",
+        "url": "https://github.com/FOGProject/fogproject",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "stable",
+            "commit": "52351a6d3a7f88f6f92e2e910d534e3b6360ad68",
+            "commit_date": "2026-11-27T17:31:59Z",
+            "files": "snapshots/FOGProject/fogproject"
+        },
+        "stars": 1723,
+        "merged_prs_30d": 290,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "modelcontextprotocol/php-sdk",
+        "url": "https://github.com/modelcontextprotocol/php-sdk",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "1c7f8c4d78fcfe8d0056c82d9a80001c32d81338",
+            "commit_date": "2026-11-27T14:01:52Z",
+            "files": "snapshots/modelcontextprotocol/php-sdk"
+        },
+        "stars": 1694,
+        "merged_prs_30d": 81,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "trypostit/trypost",
+        "url": "https://github.com/trypostit/trypost",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "71af9ad7d2e6bf4fdefd49eef709056edcb70d1b",
+            "commit_date": "2026-12-03T19:46:35Z",
+            "files": "snapshots/trypostit/trypost"
+        },
+        "stars": 1615,
+        "merged_prs_30d": 59,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "getkirby/kirby",
+        "url": "https://github.com/getkirby/kirby",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "8ebc7024f847ab0358b376c2feadbb0bf973c9ad",
+            "commit_date": "2026-12-01T14:59:44Z",
+            "files": "snapshots/getkirby/kirby"
+        },
+        "stars": 1545,
+        "merged_prs_30d": 182,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "elabftw/elabftw",
+        "url": "https://github.com/elabftw/elabftw",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "db20c3ba764452c02b2f481442a5bd8ec9b21daf",
+            "commit_date": "2026-12-03T14:47:17Z",
+            "files": "snapshots/elabftw/elabftw"
+        },
+        "stars": 1506,
+        "merged_prs_30d": 78,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "metadist/synaplan",
+        "url": "https://github.com/metadist/synaplan",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "fd0ffd26c81a9c821318a1d7eafe7f217be06dc2",
+            "commit_date": "2026-12-03T19:45:06Z",
+            "files": null
+        },
+        "stars": 1487,
+        "merged_prs_30d": 436,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "bludit/bludit",
+        "url": "https://github.com/bludit/bludit",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "f9ecb8d810243cd029de12874cd66320fca5b8d9",
+            "commit_date": "2026-12-02T21:21:55Z",
+            "files": null
+        },
+        "stars": 1480,
+        "merged_prs_30d": 59,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "moode-player/moode",
+        "url": "https://github.com/moode-player/moode",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "d7d94782c6684987ac2257a2fbc494663dea0bac",
+            "commit_date": "2026-12-03T23:24:15Z",
+            "files": null
+        },
+        "stars": 1469,
+        "merged_prs_30d": 91,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "benjaminjonard/koillection",
+        "url": "https://github.com/benjaminjonard/koillection",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "1.9",
+            "commit": "b840e82b663682a6bdf26822bc3f5d5e05fe4b18",
+            "commit_date": "2026-12-02T10:19:20Z",
+            "files": "snapshots/benjaminjonard/koillection"
+        },
+        "stars": 1365,
+        "merged_prs_30d": 61,
+        "min_php": "8.6",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "getsentry/sentry-laravel",
+        "url": "https://github.com/getsentry/sentry-laravel",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "068435839e04311278b2e79ee45b0285e761ee9d",
+            "commit_date": "2026-12-03T10:12:25Z",
+            "files": "snapshots/getsentry/sentry-laravel"
+        },
+        "stars": 1346,
+        "merged_prs_30d": 67,
+        "min_php": "7.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "serveroshq/panel",
+        "url": "https://github.com/serveroshq/panel",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "5467d3b8095ebf800a278074a2920f2150d22baf",
+            "commit_date": "2026-12-03T18:20:00Z",
+            "files": "snapshots/serveroshq/panel"
+        },
+        "stars": 1332,
+        "merged_prs_30d": 91,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "durable-workflow/workflow",
+        "url": "https://github.com/durable-workflow/workflow",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "8aca5d97874f8ef79f6e2d096a7b8a04e96f83b8",
+            "commit_date": "2026-12-03T20:48:03Z",
+            "files": "snapshots/durable-workflow/workflow"
+        },
+        "stars": 1303,
+        "merged_prs_30d": 323,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "googleapis/google-api-php-client-services",
+        "url": "https://github.com/googleapis/google-api-php-client-services",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "211de4cce97d0a5930da1e1c2f37ec1f9e8005a6",
+            "commit_date": "2026-12-03T01:28:29Z",
+            "files": "snapshots/googleapis/google-api-php-client-services"
+        },
+        "stars": 1279,
+        "merged_prs_30d": 179,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "symfony/ai",
+        "url": "https://github.com/symfony/ai",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "1b191c188f749869adcc7f5cdd5ec23276b29ede",
+            "commit_date": "2026-12-03T18:30:57Z",
+            "files": "snapshots/symfony/ai"
+        },
+        "stars": 1254,
+        "merged_prs_30d": 98,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "ppy/osu-web",
+        "url": "https://github.com/ppy/osu-web",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "7cf346491f1e81b99a1e2017463599b15dcf9618",
+            "commit_date": "2026-12-03T12:05:39Z",
+            "files": "snapshots/ppy/osu-web"
+        },
+        "stars": 1173,
+        "merged_prs_30d": 79,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "whisper-money/whisper-money",
+        "url": "https://github.com/whisper-money/whisper-money",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "fa22cf5eb4c2f333b197fc94694d490bf29f90ae",
+            "commit_date": "2026-12-02T17:52:12Z",
+            "files": "snapshots/whisper-money/whisper-money"
+        },
+        "stars": 1161,
+        "merged_prs_30d": 235,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "idno/idno",
+        "url": "https://github.com/idno/idno",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "dev",
+            "commit": "8e554727ea1e08ad147844cfce4d7ac56a01a4d6",
+            "commit_date": "2026-11-29T08:21:36Z",
+            "files": "snapshots/idno/idno"
+        },
+        "stars": 1128,
+        "merged_prs_30d": 134,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "php/web-php",
+        "url": "https://github.com/php/web-php",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "b4f940e1a71169e9a7335ed8cef22aaf29dc0200",
+            "commit_date": "2026-12-03T20:50:51Z",
+            "files": "snapshots/php/web-php"
+        },
+        "stars": 1112,
+        "merged_prs_30d": 56,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "symfony/ux",
+        "url": "https://github.com/symfony/ux",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "3.x",
+            "commit": "f866b267272558a58c4c6618f2cc58ae999ccbc9",
+            "commit_date": "2026-12-02T21:46:37Z",
+            "files": "snapshots/symfony/ux"
+        },
+        "stars": 1087,
+        "merged_prs_30d": 183,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "pkp/ojs",
+        "url": "https://github.com/pkp/ojs",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "232dc475533c486878c5ee069c995f9bb569035f",
+            "commit_date": "2026-12-03T22:10:31Z",
+            "files": null
+        },
+        "stars": 1063,
+        "merged_prs_30d": 113,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "ChurchCRM/CRM",
+        "url": "https://github.com/ChurchCRM/CRM",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "296b2f99596ac1731eb6bbab3ac2ef16bb5fc6d2",
+            "commit_date": "2026-12-03T22:47:48Z",
+            "files": null
+        },
+        "stars": 1009,
+        "merged_prs_30d": 667,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "web-token/jwt-framework",
+        "url": "https://github.com/web-token/jwt-framework",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "4.4.x",
+            "commit": "fe4867b4c047f5157f4510c7c184bd184adebcd7",
+            "commit_date": "2026-11-29T19:08:38Z",
+            "files": "snapshots/web-token/jwt-framework"
+        },
+        "stars": 959,
+        "merged_prs_30d": 56,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "poweradmin/poweradmin",
+        "url": "https://github.com/poweradmin/poweradmin",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "04a643c7f68804b4345cd417659789c051512dbb",
+            "commit_date": "2026-12-03T23:23:43Z",
+            "files": "snapshots/poweradmin/poweradmin"
+        },
+        "stars": 941,
+        "merged_prs_30d": 57,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "DOMjudge/domjudge",
+        "url": "https://github.com/DOMjudge/domjudge",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "91d34227f8a44a0b62c39186e93285976e2ed10e",
+            "commit_date": "2026-11-30T17:30:47Z",
+            "files": null
+        },
+        "stars": 927,
+        "merged_prs_30d": 99,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "mongodb/mongo-php-driver",
+        "url": "https://github.com/mongodb/mongo-php-driver",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "v2.x",
+            "commit": "6cb80e7101303b80e543fa6dceee3c9c3d7957ee",
+            "commit_date": "2026-12-03T18:28:13Z",
+            "files": "snapshots/mongodb/mongo-php-driver"
+        },
+        "stars": 925,
+        "merged_prs_30d": 74,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "ClassicPress/ClassicPress",
+        "url": "https://github.com/ClassicPress/ClassicPress",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "6cf7495769e31571a53297a2e809963b91d001ac",
+            "commit_date": "2026-12-03T16:14:15Z",
+            "files": "snapshots/ClassicPress/ClassicPress"
+        },
+        "stars": 865,
+        "merged_prs_30d": 58,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "LibreBooking/librebooking",
+        "url": "https://github.com/LibreBooking/librebooking",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "938ef28edb08becdb9e9bd191fc0d2e90c92d370",
+            "commit_date": "2026-12-03T20:17:40Z",
+            "files": "snapshots/LibreBooking/librebooking"
+        },
+        "stars": 858,
+        "merged_prs_30d": 222,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Submitty/Submitty",
+        "url": "https://github.com/Submitty/Submitty",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "2d01d507dce470f7db010f50db896b16758bbebf",
+            "commit_date": "2026-12-03T23:21:11Z",
+            "files": null
+        },
+        "stars": 810,
+        "merged_prs_30d": 82,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "civicrm/civicrm-core",
+        "url": "https://github.com/civicrm/civicrm-core",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "5e8b9e629041e9ae8cff7dfcaeab7797e7e7b4b6",
+            "commit_date": "2026-12-03T23:22:05Z",
+            "files": "snapshots/civicrm/civicrm-core"
+        },
+        "stars": 800,
+        "merged_prs_30d": 491,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "wp-media/wp-rocket",
+        "url": "https://github.com/wp-media/wp-rocket",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "d3dda57e8bbfb7f1e3eed6a6c569e9c2c6ae41ab",
+            "commit_date": "2026-12-02T21:07:59Z",
+            "files": "snapshots/wp-media/wp-rocket"
+        },
+        "stars": 771,
+        "merged_prs_30d": 82,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "SimpleMachines/SMF",
+        "url": "https://github.com/SimpleMachines/SMF",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "release-3.0",
+            "commit": "76047f61e8387463842cc3c09a128e9d9751e2c4",
+            "commit_date": "2026-12-02T05:47:48Z",
+            "files": "snapshots/SimpleMachines/SMF"
+        },
+        "stars": 763,
+        "merged_prs_30d": 63,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "getsentry/sentry-symfony",
+        "url": "https://github.com/getsentry/sentry-symfony",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "e7644207891ba9f3859fa562b923ff5d1832ee95",
+            "commit_date": "2026-12-03T10:12:53Z",
+            "files": "snapshots/getsentry/sentry-symfony"
+        },
+        "stars": 736,
+        "merged_prs_30d": 73,
+        "min_php": "7.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "karatektus/pl_mail",
+        "url": "https://github.com/karatektus/pl_mail",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "5b26db003664ec8367413241b7960c87e67eea31",
+            "commit_date": "2026-11-30T17:22:31Z",
+            "files": "snapshots/karatektus/pl_mail"
+        },
+        "stars": 718,
+        "merged_prs_30d": 209,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Lomkit/laravel-rest-api",
+        "url": "https://github.com/Lomkit/laravel-rest-api",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "3.x",
+            "commit": "fa0f769b5ad774b42b6900e37deee964f9d847e2",
+            "commit_date": "2026-11-21T12:06:53Z",
+            "files": "snapshots/Lomkit/laravel-rest-api"
+        },
+        "stars": 654,
+        "merged_prs_30d": 186,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "xunholy/k8s-gitops",
+        "url": "https://github.com/xunholy/k8s-gitops",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "f3fb3937dd018a5911c40bf7ebd8dab3366fed42",
+            "commit_date": "2026-12-01T00:18:49Z",
+            "files": null
+        },
+        "stars": 642,
+        "merged_prs_30d": 113,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "shish/shimmie2",
+        "url": "https://github.com/shish/shimmie2",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "73da83daac042d33ed4a8693f9e286c59fafb0c4",
+            "commit_date": "2026-12-03T01:31:47Z",
+            "files": "snapshots/shish/shimmie2"
+        },
+        "stars": 635,
+        "merged_prs_30d": 75,
+        "min_php": "8.5",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Automattic/sensei",
+        "url": "https://github.com/Automattic/sensei",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "trunk",
+            "commit": "fd6e7911d1ca07d7b807fe2f0d0c8f322a396e21",
+            "commit_date": "2026-12-03T21:04:06Z",
+            "files": "snapshots/Automattic/sensei"
+        },
+        "stars": 601,
+        "merged_prs_30d": 102,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "wavelog/wavelog",
+        "url": "https://github.com/wavelog/wavelog",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "ca2ed3d4fdf2420a05fe2a0cb8b701e896669f71",
+            "commit_date": "2026-11-07T08:24:34Z",
+            "files": null
+        },
+        "stars": 601,
+        "merged_prs_30d": 94,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "php-amqp/php-amqp",
+        "url": "https://github.com/php-amqp/php-amqp",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "latest",
+            "commit": "eb06eb6331ed19aa803c987695a2938be4a2ca25",
+            "commit_date": "2026-12-02T14:59:09Z",
+            "files": "snapshots/php-amqp/php-amqp"
+        },
+        "stars": 585,
+        "merged_prs_30d": 55,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Automattic/wordpress-activitypub",
+        "url": "https://github.com/Automattic/wordpress-activitypub",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "trunk",
+            "commit": "056e5b75164d83e1b736a7957bb837e0d789379a",
+            "commit_date": "2026-12-03T14:24:05Z",
+            "files": "snapshots/Automattic/wordpress-activitypub"
+        },
+        "stars": 583,
+        "merged_prs_30d": 141,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "DataDog/dd-trace-php",
+        "url": "https://github.com/DataDog/dd-trace-php",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "8ba1741518da0224b72f57fd8939f369f45ba85f",
+            "commit_date": "2026-12-03T14:19:11Z",
+            "files": "snapshots/DataDog/dd-trace-php"
+        },
+        "stars": 560,
+        "merged_prs_30d": 113,
+        "min_php": "7.0",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "ProcessMaker/processmaker",
+        "url": "https://github.com/ProcessMaker/processmaker",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "1fb4b90c10d750aecabce510bc4e7ed4d4fc3b69",
+            "commit_date": "2026-12-03T15:11:04Z",
+            "files": "snapshots/ProcessMaker/processmaker"
+        },
+        "stars": 539,
+        "merged_prs_30d": 61,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "ConvoyPanel/panel",
+        "url": "https://github.com/ConvoyPanel/panel",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "b9221ca89d65cc30cfc9e583c3c3638690b3e0ee",
+            "commit_date": "2026-11-22T04:49:53Z",
+            "files": "snapshots/ConvoyPanel/panel"
+        },
+        "stars": 531,
+        "merged_prs_30d": 63,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "matecat/MateCat",
+        "url": "https://github.com/matecat/MateCat",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "552f260051500b318401d067fc28491c31076426",
+            "commit_date": "2026-12-03T19:56:29Z",
+            "files": "snapshots/matecat/MateCat"
+        },
+        "stars": 520,
+        "merged_prs_30d": 126,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "ILIAS-eLearning/ILIAS",
+        "url": "https://github.com/ILIAS-eLearning/ILIAS",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "release_11",
+            "commit": "4f6aa4042b9ef5513f5accee107e87b69609ecde",
+            "commit_date": "2026-12-03T15:40:57Z",
+            "files": "snapshots/ILIAS-eLearning/ILIAS"
+        },
+        "stars": 513,
+        "merged_prs_30d": 158,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "RetroAchievements/RAWeb",
+        "url": "https://github.com/RetroAchievements/RAWeb",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "c0fc8a5fd8365d8d8a0e92c7aa41f42066fb6f52",
+            "commit_date": "2026-12-03T18:15:49Z",
+            "files": "snapshots/RetroAchievements/RAWeb"
+        },
+        "stars": 439,
+        "merged_prs_30d": 54,
+        "min_php": "8.5",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "jeedom/core",
+        "url": "https://github.com/jeedom/core",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "9acc984cb80da1029df30696616e957cb56bd539",
+            "commit_date": "2026-11-24T18:30:15Z",
+            "files": "snapshots/jeedom/core"
+        },
+        "stars": 413,
+        "merged_prs_30d": 131,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "robrichards/xmlseclibs",
+        "url": "https://github.com/robrichards/xmlseclibs",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "67e191c1484a58dbc780fadacdb70f05e90ebac2",
+            "commit_date": "2026-12-02T15:01:10Z",
+            "files": "snapshots/robrichards/xmlseclibs"
+        },
+        "stars": 413,
+        "merged_prs_30d": 51,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "sergejey/majordomo",
+        "url": "https://github.com/sergejey/majordomo",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "14a9dd30851cd3f36e3e9c68368f091e383f4069",
+            "commit_date": "2026-11-22T20:17:07Z",
+            "files": null
+        },
+        "stars": 408,
+        "merged_prs_30d": 245,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "GlotPress/GlotPress",
+        "url": "https://github.com/GlotPress/GlotPress",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "56950cab0fd37da3b84455090fe24d3a9fbff7ea",
+            "commit_date": "2026-12-01T13:41:19Z",
+            "files": "snapshots/GlotPress/GlotPress"
+        },
+        "stars": 407,
+        "merged_prs_30d": 52,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "WordPress/ai",
+        "url": "https://github.com/WordPress/ai",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "99b1d9a10bb8ce29b437dced0b5a7b295b266069",
+            "commit_date": "2026-12-03T17:48:09Z",
+            "files": "snapshots/WordPress/ai"
+        },
+        "stars": 405,
+        "merged_prs_30d": 146,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "phpstan/phpstan-src",
+        "url": "https://github.com/phpstan/phpstan-src",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "2.4.x",
+            "commit": "f93cdc6ecb78b52047548c071e0e6ee621a7a7e1",
+            "commit_date": "2026-12-03T18:06:50Z",
+            "files": "snapshots/phpstan/phpstan-src"
+        },
+        "stars": 404,
+        "merged_prs_30d": 310,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "azerioid/azerioid-stack-manager",
+        "url": "https://github.com/azerioid/azerioid-stack-manager",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "525e5d20559db178f2e4bb4874ed89d6b8bf9a4b",
+            "commit_date": "2026-11-24T15:27:09Z",
+            "files": null
+        },
+        "stars": 388,
+        "merged_prs_30d": 50,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "omegaup/omegaup",
+        "url": "https://github.com/omegaup/omegaup",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "8436e60c597693b7262d13519c7152ad3c4baef2",
+            "commit_date": "2026-12-03T22:45:43Z",
+            "files": "snapshots/omegaup/omegaup"
+        },
+        "stars": 385,
+        "merged_prs_30d": 97,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "tsugiproject/tsugi",
+        "url": "https://github.com/tsugiproject/tsugi",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "346ee4e5d22e18a25ffe2a23c70d66031357e06f",
+            "commit_date": "2026-12-03T17:37:11Z",
+            "files": "snapshots/tsugiproject/tsugi"
+        },
+        "stars": 377,
+        "merged_prs_30d": 92,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "impress-org/givewp",
+        "url": "https://github.com/impress-org/givewp",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "c1c318c48248dda425c4a7376c0da2dc5c5d9729",
+            "commit_date": "2026-12-03T21:04:43Z",
+            "files": "snapshots/impress-org/givewp"
+        },
+        "stars": 367,
+        "merged_prs_30d": 90,
+        "min_php": null,
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "Automattic/edit-flow",
+        "url": "https://github.com/Automattic/edit-flow",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "develop",
+            "commit": "3930092ab0772f4cbd365b4468e70c85bf06ce4e",
+            "commit_date": "2026-12-03T21:06:18Z",
+            "files": "snapshots/Automattic/edit-flow"
+        },
+        "stars": 366,
+        "merged_prs_30d": 67,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "pkp/pkp-lib",
+        "url": "https://github.com/pkp/pkp-lib",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "main",
+            "commit": "89c99bbec5ceb35b6416bff36460cc822b62292c",
+            "commit_date": "2026-12-03T19:20:03Z",
+            "files": "snapshots/pkp/pkp-lib"
+        },
+        "stars": 354,
+        "merged_prs_30d": 108,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "shopsys/shopsys",
+        "url": "https://github.com/shopsys/shopsys",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "21.0",
+            "commit": "1f3feb959f5d7899b501b718b51b779cefc5c4f4",
+            "commit_date": "2026-12-03T15:15:51Z",
+            "files": "snapshots/shopsys/shopsys"
+        },
+        "stars": 349,
+        "merged_prs_30d": 72,
+        "min_php": "8.5",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "e107inc/e107",
+        "url": "https://github.com/e107inc/e107",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "917397200095fd477a4f2a0f30f622e659645c3f",
+            "commit_date": "2026-11-28T14:08:23Z",
+            "files": "snapshots/e107inc/e107"
+        },
+        "stars": 333,
+        "merged_prs_30d": 103,
+        "min_php": "5.6",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "unacms/UNA",
+        "url": "https://github.com/unacms/UNA",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "master",
+            "commit": "30127cb0bd09bdef4cadc804d000ecf65c62c34d",
+            "commit_date": "2026-12-03T20:12:25Z",
+            "files": "snapshots/unacms/UNA"
+        },
+        "stars": 330,
+        "merged_prs_30d": 536,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
         "repo": "wallabag/wallabag",
         "url": "https://github.com/wallabag/wallabag",
         "snapshot": {
-            "measured_at": "2026-12-03",
+            "measured_at": "2026-12-04",
             "branch": "master",
             "commit": "eb3da89aa2aac6931dd07c4e8a99e67c15d18b0a",
             "commit_date": "2026-12-02T06:44:52Z",
             "files": "snapshots/wallabag/wallabag"
         },
-        "stars": 13086,
+        "stars": 13085,
         "merged_prs_30d": 129,
         "min_php": "8.2",
         "rector": {

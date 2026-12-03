@@ -1,0 +1,184 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "monicahq/monica",
+    "type": "project",
+    "description": "Monica is a personal relationship manager.",
+    "keywords": [
+        "laravel",
+        "crm",
+        "prm",
+        "social"
+    ],
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Regis Freyd",
+            "homepage": "https://github.com/djaiss"
+        },
+        {
+            "name": "Alexis Saettler",
+            "homepage": "https://github.com/asbiin"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-intl": "*",
+        "aws/aws-sdk-php": "^3.399",
+        "bacon/bacon-qr-code": "^3.1",
+        "commerceguys/addressing": "^2.3",
+        "erag/laravel-disposable-email": "^5.2",
+        "giggsey/libphonenumber-for-php-lite": "^9.0",
+        "halaxa/json-machine": "^1.2",
+        "intervention/image": "^4.0",
+        "laravel/cashier": "^16.8",
+        "laravel/framework": "^13.8",
+        "laravel/head": "^0.3.0",
+        "laravel/mcp": "^1.0",
+        "laravel/nightwatch": "^1.30",
+        "laravel/passkeys": "^0",
+        "laravel/passport": "^13.8",
+        "laravel/pennant": "^1.26",
+        "laravel/sanctum": "^4.3",
+        "laravel/scout": "^11.8",
+        "laravel/socialite": "^5.31",
+        "laravel/telescope": "^5.25",
+        "laravel/tinker": "^3.0",
+        "league/flysystem-aws-s3-v3": "^3.35",
+        "monicahq/laravel-cloudflare": "^4.1",
+        "monicahq/laravel-sabre": "^2.0",
+        "php-http/discovery": "^1.20",
+        "pragmarx/google2fa-laravel": "^3.0",
+        "resend/resend-laravel": "^1.4",
+        "sentry/sentry-laravel": "^4.27",
+        "socialiteproviders/openidconnect": "^1.0",
+        "spatie/laravel-login-link": "^1.6",
+        "stevebauman/purify": "^6.3"
+    },
+    "require-dev": {
+        "barryvdh/laravel-debugbar": "^4.4",
+        "brianium/paratest": "^7.26",
+        "fakerphp/faker": "^1.23",
+        "http-interop/http-factory-guzzle": "^1.2",
+        "larastan/larastan": "^3.9.2",
+        "laravel-lang/common": "^6.8",
+        "laravel-notification-channels/telegram": "^8.0",
+        "laravel/boost": "^2.5",
+        "laravel/pail": "^1.2.5",
+        "laravel/pao": "^1.0.6",
+        "laravel/pint": "^1.27",
+        "laravel/sail": "^1.68",
+        "laravel/vonage-notification-channel": "^3.3",
+        "meilisearch/meilisearch-php": "^1.17",
+        "mockery/mockery": "^1.6",
+        "monicahq/laradb": "^1.1",
+        "nunomaduro/collision": "^8.6",
+        "phpunit/phpunit": "^13.4.3",
+        "socialiteproviders/apple": "^6.1",
+        "typesense/typesense-php": "^6.0"
+    },
+    "suggest": {
+        "socialiteproviders/apple": "Required to sign in with Apple. Without it Apple is not offered.",
+        "laravel-notification-channels/telegram": "Required to send notifications over Telegram. Without it the channel is listed and reports itself unavailable.",
+        "algolia/algoliasearch-client-php": "Required to search with Algolia. Search needs one typo tolerant engine: Algolia, Meilisearch or Typesense.",
+        "laravel/vonage-notification-channel": "Required to send notifications by text message. Without it the channel is listed and reports itself unavailable.",
+        "meilisearch/meilisearch-php": "Required to search with Meilisearch, together with http-interop/http-factory-guzzle. Search needs one typo tolerant engine: Algolia, Meilisearch or Typesense.",
+        "typesense/typesense-php": "Required to search with Typesense. Search needs one typo tolerant engine: Algolia, Meilisearch or Typesense."
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "bun install",
+            "bun run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan dev"
+        ],
+        "lint": [
+            "pint --parallel"
+        ],
+        "lint:check": [
+            "pint --parallel --test"
+        ],
+        "ci:check": [
+            "Composer\\Config::disableProcessTimeout",
+            "@test"
+        ],
+        "types:check": [
+            "phpstan analyse"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi @no_additional_args",
+            "@lint:check",
+            "@types:check",
+            "@php artisan test --parallel"
+        ],
+        "test:parallel": [
+            "Composer\\Config::disableProcessTimeout",
+            "env -u AI_AGENT -u CLAUDECODE -u CLAUDE_CODE php artisan test --parallel"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "@php -r \"symlink('.claude/CLAUDE.md', './CLAUDE.md');\" || true",
+            "@php artisan boost:update --ansi --no-interaction --no-discover || true",
+            "@php -r \"unlink('./CLAUDE.md');\" || true"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --graceful --ansi"
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "specify-upgrade": [
+            "specify integration upgrade --force",
+            "specify extension add companion --from https://github.com/alfredoperez/speckit-companion/releases/download/speckit-ext-v0.29.0/companion-0.29.0.zip --force",
+            "specify extension add bug --force",
+            "specify extension add assess --force",
+            "specify extension add archive --from https://github.com/stn1slv/spec-kit-archive/archive/refs/tags/v1.4.0.zip --force"
+        ],
+        "docker-build": [
+            "for flavor in apache fpm fpm-alpine; do docker buildx build --file resources/docker/$flavor/Dockerfile --tag monica:$flavor .; done",
+            "docker image ls monica"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

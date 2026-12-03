@@ -1,0 +1,237 @@
+{
+    "name": "relaticle/relaticle",
+    "type": "project",
+    "description": "The Next-Generation Open-Source CRM Platform",
+    "keywords": [
+        "crm",
+        "laravel",
+        "filament",
+        "saas",
+        "customer-relationship-management",
+        "sales-pipeline",
+        "workspace-collaboration"
+    ],
+    "license": "AGPL-3.0-only",
+    "require": {
+        "php": "^8.5",
+        "ext-intl": "*",
+        "andreiio/blade-remix-icon": "^3.9",
+        "blade-ui-kit/blade-heroicons": "^2.6",
+        "blade-ui-kit/blade-icons": "^1.8",
+        "doctrine/dbal": "^4.4",
+        "filament/filament": "^5.0",
+        "filament/spatie-laravel-media-library-plugin": "^5.7",
+        "google/apiclient": "^2.19",
+        "knuckleswtf/scribe": "^5.8",
+        "laravel/ai": "^1.0",
+        "laravel/cashier": "^16.5",
+        "laravel/fortify": "^1.37",
+        "laravel/framework": "^13.0",
+        "laravel/horizon": "^5.29",
+        "laravel/jetstream": "^5.2",
+        "laravel/mcp": "^1.0",
+        "laravel/passkeys": "^0.3",
+        "laravel/passport": "^13",
+        "laravel/pennant": "^1.23",
+        "laravel/reverb": "^1.10",
+        "laravel/sanctum": "^4.0",
+        "laravel/socialite": "^5.16",
+        "laravel/tinker": "^3.0",
+        "league/flysystem-aws-s3-v3": "^3.0",
+        "league/html-to-markdown": "^5.2",
+        "livewire/livewire": "^4.0",
+        "mallardduck/blade-lucide-icons": "^2.0",
+        "manukminasyan/blade-mdi": "^1.0",
+        "propaganistas/laravel-disposable-email": "^3.0",
+        "ralphjsmit/laravel-filament-seo": "^2.2",
+        "ralphjsmit/laravel-seo": "^1.8",
+        "relaticle/activity-log": "^1.2",
+        "relaticle/custom-fields": "^3.18.5",
+        "relaticle/flowforge": "^4.4.0",
+        "relaticle/ink": "^2.7.3",
+        "sentry/sentry-laravel": "^4.13",
+        "socialiteproviders/microsoft": "^4.10",
+        "socialiteproviders/microsoft-azure": "^5.2",
+        "spatie/cpu-load-health-check": "^1.0",
+        "spatie/eloquent-sortable": "^5.0",
+        "spatie/laravel-activitylog": "^5.0",
+        "spatie/laravel-data": "^4.15",
+        "spatie/laravel-health": "^1.37",
+        "spatie/laravel-honeypot": "^4.7",
+        "spatie/laravel-mailcoach-mailer": "^1.5",
+        "spatie/laravel-mailcoach-sdk": "^1.4",
+        "spatie/laravel-markdown": "^2.7",
+        "spatie/laravel-markdown-response": "^1.1",
+        "spatie/laravel-medialibrary": "^11.12",
+        "spatie/laravel-onboard": "^2.6",
+        "spatie/laravel-prefixed-ids": "^1.4",
+        "spatie/laravel-query-builder": "^7.0",
+        "spatie/laravel-settings": "^3.3",
+        "spatie/laravel-sitemap": "^8.2",
+        "spatie/laravel-sluggable": "^6.0",
+        "spatie/schema-org": "^5.0",
+        "spatie/security-advisories-health-check": "^1.3",
+        "spatie/simple-excel": "^3.8",
+        "symfony/html-sanitizer": "^7.2|^8.0",
+        "symfony/http-client": "^8.1",
+        "symfony/postmark-mailer": "^8.1",
+        "symfony/yaml": "^8.1"
+    },
+    "require-dev": {
+        "driftingly/rector-laravel": "^2.0",
+        "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.0",
+        "laravel/boost": "^2.0",
+        "laravel/pail": "^1.2.2",
+        "laravel/pao": "^1.0",
+        "laravel/pint": "^1.21",
+        "laravel/sail": "^1.26",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.0",
+        "pestphp/pest": "dev-tia-warmup-worktrees-5x-2 as 5.3.7",
+        "pestphp/pest-plugin-browser": "^5.0",
+        "pestphp/pest-plugin-evals": "^5.1",
+        "pestphp/pest-plugin-laravel": "^5.0",
+        "pestphp/pest-plugin-rector": "^5.0",
+        "pestphp/pest-plugin-type-coverage": "^5.0",
+        "rector/rector": "^2.0",
+        "spatie/guidelines-skills": "dev-main",
+        "spatie/laravel-login-link": "^1.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Relaticle\\Chat\\": "packages/Chat/src",
+            "Relaticle\\SystemAdmin\\": "packages/SystemAdmin/src",
+            "Relaticle\\Documentation\\": "packages/Documentation/src",
+            "Relaticle\\OnboardSeed\\": "packages/OnboardSeed/src",
+            "Relaticle\\ImportWizard\\": "packages/ImportWizard/src",
+            "Relaticle\\EmailIntegration\\": "packages/EmailIntegration/src",
+            "Relaticle\\Cloud\\": "packages/Cloud/src",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        },
+        "exclude-from-classmap": [
+            "tests/PHPStan/Rules/data/"
+        ]
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan event:clear --ansi",
+            "@php artisan package:discover --ansi",
+            "@php artisan filament:upgrade",
+            "@php artisan icons:cache --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --graceful --ansi"
+        ],
+        "app-install": [
+            "@composer install",
+            "@php artisan relaticle:install"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "pnpm dlx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"bash bin/workspace-queue.sh\" \"php artisan pail --timeout=0\" \"pnpm run dev\" --names=server,queue,logs,vite --kill-others"
+        ],
+        "lint": [
+            "rector",
+            "rector process --config=rector-tests.php",
+            "pint --parallel"
+        ],
+        "test:lint": "pint --test --parallel",
+        "test:refactor": [
+            "rector --dry-run",
+            "rector process --config=rector-tests.php --dry-run"
+        ],
+        "test:types": "phpstan analyse",
+        "test:arch": "pest tests/Arch/ --no-tia",
+        "test:evals": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest tests/Evals --evals --no-tia"
+        ],
+        "test:type-coverage": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --type-coverage --min=100 --no-tia"
+        ],
+        "test:pest": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv XDEBUG_MODE=coverage",
+            "pest --parallel"
+        ],
+        "test:pest:full": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --parallel --no-tia"
+        ],
+        "test:pest:shard": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --parallel --shard=${SHARD} --no-tia"
+        ],
+        "test:pest:ci": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --compact --parallel --configuration phpunit.ci.xml --shard=${SHARD} --ci --no-tia"
+        ],
+        "test:affected": [
+            "Composer\\Config::disableProcessTimeout",
+            "bash bin/test-affected.sh"
+        ],
+        "test:update-shards": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --parallel --update-shards --no-tia"
+        ],
+        "test:browser": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest tests/Browser/ --no-tia"
+        ],
+        "test": [
+            "@test:lint",
+            "@test:refactor",
+            "@test:type-coverage",
+            "@test:types",
+            "@test:pest"
+        ],
+        "test:ci": [
+            "@test:lint",
+            "@test:refactor",
+            "@test:type-coverage",
+            "@test:types",
+            "@test:pest:ci"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "name": "pest",
+            "type": "vcs",
+            "url": "https://github.com/ManukMinasyan/pest"
+        }
+    ]
+}

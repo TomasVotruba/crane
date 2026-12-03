@@ -10,21 +10,23 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 
 ## Data
 
-`projects.json` - 25 projects, snapshot from 2026-12-03.
+`projects.json` - 152 projects, snapshot from 2026-12-04.
 
 | Key | Meaning |
 |---|---|
 | `repo`, `url` | GitHub repository |
 | `snapshot.measured_at` | date of the measurement |
 | `snapshot.branch`, `snapshot.commit`, `snapshot.commit_date` | default branch and its exact commit the values were read from |
-| `snapshot.files` | directory with the full copy of `composer.json` and `rector.php` at that commit |
+| `snapshot.files` | directory with the full copy of `composer.json` and `rector.php` at that commit, whichever exist; `null` if neither does |
 | `stars` | star count |
 | `merged_prs_30d` | all merged pull-requests in the last 30 days (bots and maintainers included) |
 | `min_php` | lowest PHP version from `require.php` in root `composer.json`; `null` if not defined there |
+| `rector` | `null` if the project has no root `rector.php` and no `rector/rector` in `composer.json` or `composer.lock` |
 | `rector.constraint` | `rector/rector` constraint in root `composer.json`; `null` if Rector is installed another way |
 | `rector.locked` | `rector/rector` version from `composer.lock`, if the lock file is committed |
 | `rector.rector_laravel` | `driftingly/rector-laravel` is required |
-| `usage_score` | 0-10, see "Usage score" below |
+| `usage_score` | 0-10, see "Usage score" below; 0 without root `rector.php` |
+| `config` | values parsed from root `rector.php`; `null` if there is none |
 | `config.php_sets` | `withPhpSets()` or `LevelSetList` target; `auto` = read from `composer.json` |
 | `config.prepared_sets` | enabled `withPreparedSets()` flags |
 | `config.levels` | `withTypeCoverageLevel()`, `withDeadCodeLevel()`, `withCodeQualityLevel()` values |
@@ -48,10 +50,10 @@ Rounded, capped at 10. Skipped rules do not lower the score.
 
 ## Selection rules
 
-1. PHP repositories with 1000+ stars, pushed since 2026-09
-2. kept those with `rector.php` in the repository root
-3. kept those with 30+ merged pull-requests in the last 30 days
-4. projects locked on Rector 1.x are listed last
+1. PHP repositories (main language) with 300+ stars, not forks, not archived, pushed in the last 30 days
+2. kept those with 50+ merged pull-requests in the last 30 days
+3. Rector is not required - projects without it have the most room to raise
+4. order: projects using Rector first, then projects without Rector, then projects locked on Rector 1.x; by stars within each group
 
 ## Snapshots
 
@@ -62,7 +64,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 ## Editing the data
 
 - Keep `projects.json` valid JSON, 4-space indent, one object per project.
-- Keep the order: projects on Rector 2.x first, projects locked on Rector 1.x last.
+- Keep the order from the selection rules: Rector users, then projects without Rector, then Rector 1.x; by stars within each group.
 - When a key is added, removed or its meaning changes, update the Data table above in the same commit.
 - When the selection rules or the score formula change, update the sections above and the short summary in `README.md`.
 - Never edit files in `snapshots/` by hand. They are exact copies from the project at `snapshot.commit`.

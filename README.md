@@ -6,7 +6,7 @@ The goal: send small, focused pull-requests that raise the Rector level in each 
 
 ## Data
 
-See [`projects.json`](projects.json) - 33 projects, snapshot from 2026-12-03.
+See [`projects.json`](projects.json) - 25 projects, snapshot from 2026-12-03.
 
 | Key | Meaning |
 |---|---|
@@ -46,7 +46,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
 
 1. PHP repositories with 1500+ stars, pushed since 2026-09
 2. kept those with `rector.php` in the repository root
-3. kept those with 1000+ stars and 20+ merged pull-requests in the last 30 days
+3. kept those with 1000+ stars and 30+ merged pull-requests in the last 30 days
 4. projects locked on Rector 1.x are listed last
 
 ## Snapshots

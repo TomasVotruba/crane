@@ -299,37 +299,6 @@
         }
     },
     {
-        "repo": "yiisoft/yii2",
-        "url": "https://github.com/yiisoft/yii2",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "master",
-            "commit": "079016959d5fe959cd98bade3aa70817bfa0fd58",
-            "commit_date": "2026-11-29T12:22:08Z",
-            "files": "snapshots/yiisoft/yii2"
-        },
-        "stars": 14279,
-        "merged_prs_30d": 20,
-        "min_php": "7.4",
-        "rector": {
-            "constraint": "2.8.3",
-            "locked": "2.8.3",
-            "rector_laravel": false
-        },
-        "usage_score": 0,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 2,
-            "skipped_rules": 0
-        }
-    },
-    {
         "repo": "cakephp/cakephp",
         "url": "https://github.com/cakephp/cakephp",
         "snapshot": {
@@ -389,37 +358,6 @@
             "import_names": false,
             "rules": 0,
             "skipped_rules": 2
-        }
-    },
-    {
-        "repo": "krayin/laravel-crm",
-        "url": "https://github.com/krayin/laravel-crm",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "2.2",
-            "commit": "d8f56150214ac5f89f3f6f5fc10e9254e84ec567",
-            "commit_date": "2026-11-27T06:20:58Z",
-            "files": "snapshots/krayin/laravel-crm"
-        },
-        "stars": 24252,
-        "merged_prs_30d": 20,
-        "min_php": "8.3",
-        "rector": {
-            "constraint": "^2.8",
-            "locked": "2.8.4",
-            "rector_laravel": false
-        },
-        "usage_score": 0,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 0
         }
     },
     {
@@ -569,37 +507,6 @@
         }
     },
     {
-        "repo": "webonyx/graphql-php",
-        "url": "https://github.com/webonyx/graphql-php",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "master",
-            "commit": "d69638c497564cc2aa108296cf7f49018fe2ea85",
-            "commit_date": "2026-12-03T10:15:04Z",
-            "files": "snapshots/webonyx/graphql-php"
-        },
-        "stars": 4703,
-        "merged_prs_30d": 20,
-        "min_php": "7.4",
-        "rector": {
-            "constraint": "^2.9",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 2,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 4,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 15
-        }
-    },
-    {
         "repo": "ampache/ampache",
         "url": "https://github.com/ampache/ampache",
         "snapshot": {
@@ -671,75 +578,6 @@
         }
     },
     {
-        "repo": "vitodeploy/vito",
-        "url": "https://github.com/vitodeploy/vito",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "4.x",
-            "commit": "c8de1e5a884f3b6c204f963e223d31e90bdc370f",
-            "commit_date": "2026-11-27T18:17:19Z",
-            "files": "snapshots/vitodeploy/vito"
-        },
-        "stars": 3284,
-        "merged_prs_30d": 20,
-        "min_php": "8.4",
-        "rector": {
-            "constraint": "^2.0",
-            "locked": "2.7.0",
-            "rector_laravel": false
-        },
-        "usage_score": 7,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "typeDeclarations",
-                "privatization",
-                "earlyReturn",
-                "strictBooleans"
-            ],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 0
-        }
-    },
-    {
-        "repo": "David-Crty/databasement",
-        "url": "https://github.com/David-Crty/databasement",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "main",
-            "commit": "02bce013bd1acab0ecf522e6ce554dd4b12fa6de",
-            "commit_date": "2026-11-29T23:34:37Z",
-            "files": "snapshots/David-Crty/databasement"
-        },
-        "stars": 2648,
-        "merged_prs_30d": 23,
-        "min_php": "8.5",
-        "rector": {
-            "constraint": "^2.2",
-            "locked": "2.4.4",
-            "rector_laravel": false
-        },
-        "usage_score": 1,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": true,
-            "rules": 4,
-            "skipped_rules": 0
-        }
-    },
-    {
         "repo": "infection/infection",
         "url": "https://github.com/infection/infection",
         "snapshot": {
@@ -776,39 +614,6 @@
         }
     },
     {
-        "repo": "mongodb/laravel-mongodb",
-        "url": "https://github.com/mongodb/laravel-mongodb",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "5.x",
-            "commit": "71d22cabecbd3fed337a161166ce528c0c04894c",
-            "commit_date": "2026-12-02T14:15:03Z",
-            "files": "snapshots/mongodb/laravel-mongodb"
-        },
-        "stars": 7057,
-        "merged_prs_30d": 23,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": "^1.2|^2.3",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 1,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [],
-            "levels": {
-                "type": 0
-            },
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 5
-        }
-    },
-    {
         "repo": "LycheeOrg/Lychee",
         "url": "https://github.com/LycheeOrg/Lychee",
         "snapshot": {
@@ -841,37 +646,6 @@
             "import_names": false,
             "rules": 1,
             "skipped_rules": 1
-        }
-    },
-    {
-        "repo": "sonata-project/SonataAdminBundle",
-        "url": "https://github.com/sonata-project/SonataAdminBundle",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "4.x",
-            "commit": "d06a15ee23345cee13706af44928ae14c09a61b0",
-            "commit_date": "2026-11-30T11:10:37Z",
-            "files": "snapshots/sonata-project/SonataAdminBundle"
-        },
-        "stars": 2121,
-        "merged_prs_30d": 24,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": "^1.1 || ^2.0",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 2,
-        "config": {
-            "php_sets": "php82",
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 1,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": true,
-            "rules": 0,
-            "skipped_rules": 6
         }
     },
     {
@@ -1010,37 +784,6 @@
             "import_names": false,
             "rules": 0,
             "skipped_rules": 7
-        }
-    },
-    {
-        "repo": "timber/timber",
-        "url": "https://github.com/timber/timber",
-        "snapshot": {
-            "measured_at": "2026-12-03",
-            "branch": "2.x",
-            "commit": "25decd5d9cffad8bad9bf96099fb7e17ffd7901e",
-            "commit_date": "2026-11-25T08:14:57Z",
-            "files": "snapshots/timber/timber"
-        },
-        "stars": 5654,
-        "merged_prs_30d": 25,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": "^2.0",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 2,
-        "config": {
-            "php_sets": "php82",
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 1,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 2
         }
     },
     {

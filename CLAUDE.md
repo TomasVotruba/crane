@@ -48,9 +48,9 @@ Rounded, capped at 10. Skipped rules do not lower the score.
 
 ## Selection rules
 
-1. PHP repositories with 1500+ stars, pushed since 2026-09
+1. PHP repositories with 1000+ stars, pushed since 2026-09
 2. kept those with `rector.php` in the repository root
-3. kept those with 1000+ stars and 30+ merged pull-requests in the last 30 days
+3. kept those with 30+ merged pull-requests in the last 30 days
 4. projects locked on Rector 1.x are listed last
 
 ## Snapshots

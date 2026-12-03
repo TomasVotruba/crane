@@ -1,4 +1,6 @@
-# Big Rector Raise
+# Crane
+
+Crane lifts heavy stuff to the sky. This one lifts PHP projects to a higher code quality standard.
 
 List of popular open-source PHP projects that already use [Rector](https://getrector.com), are active, and have room to raise their Rector usage.
 

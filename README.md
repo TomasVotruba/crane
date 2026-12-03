@@ -1,10 +1,19 @@
 # Crane
 
-Crane lifts heavy stuff to the sky. This one lifts PHP projects to a higher code quality standard.
+A crane lifts heavy loads to the sky - not in one jerk, but slowly, a few meters at a time, with the load safe at every height.
 
-List of popular open-source PHP projects that already use [Rector](https://getrector.com), are active, and have room to raise their Rector usage.
+Crane does the same for open-source PHP projects. Big, popular codebases are heavy loads. They already use [Rector](https://getrector.com), are active, and have room to rise to a higher code quality standard.
 
-The goal: send small, focused pull-requests that raise the Rector level in each project - one step at a time.
+Maintainers rarely have time to lift their code themselves - they are busy with issues, features and releases. Crane helps them: it does the lifting work and sends it as ready-to-merge pull-requests, so the whole open-source ecosystem rises with it.
+
+## How the lift works
+
+- **The load** - popular open-source PHP projects, listed in [`projects.json`](projects.json)
+- **The height** - how much of Rector each project already uses, measured as the usage score below
+- **The lift** - one small, focused pull-request at a time: one level raised by a few points, one prepared set added, or one skipped rule removed
+- **Safe at every height** - each step passes the project's own Rector, coding standard and tests, so maintainers can merge it without fear
+
+No big-bang upgrades. Small steps that keep the load steady, until the project reaches the top.
 
 ## Data
 

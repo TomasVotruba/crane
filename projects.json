@@ -1,0 +1,879 @@
+[
+    {
+        "repo": "laravel/framework",
+        "url": "https://github.com/laravel/framework",
+        "stars": 35357,
+        "merged_prs_30d": 226,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "2.6.3",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 3,
+        "config": {
+            "php_sets": "php83",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 3,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 3,
+            "skipped_rules": 22
+        }
+    },
+    {
+        "repo": "pestphp/pest",
+        "url": "https://github.com/pestphp/pest",
+        "stars": 11802,
+        "merged_prs_30d": 70,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 6,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "typeDeclarations",
+                "privatization",
+                "earlyReturn"
+            ],
+            "levels": {},
+            "other_sets": 1,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 11
+        }
+    },
+    {
+        "repo": "laravel/ai",
+        "url": "https://github.com/laravel/ai",
+        "stars": 1293,
+        "merged_prs_30d": 39,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.5",
+            "locked": null,
+            "rector_laravel": true
+        },
+        "usage_score": 6,
+        "config": {
+            "php_sets": "php81",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "codingStyle",
+                "typeDeclarations",
+                "earlyReturn"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 12
+        }
+    },
+    {
+        "repo": "shopware/shopware",
+        "url": "https://github.com/shopware/shopware",
+        "stars": 3486,
+        "merged_prs_30d": 666,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 6,
+            "skipped_rules": 1
+        }
+    },
+    {
+        "repo": "PrestaShop/PrestaShop",
+        "url": "https://github.com/PrestaShop/PrestaShop",
+        "stars": 9272,
+        "merged_prs_30d": 124,
+        "min_php": "8.1",
+        "rector": {
+            "constraint": "^2.5",
+            "locked": "2.6.1",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "php81",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 1,
+            "skipped_rules": 34
+        }
+    },
+    {
+        "repo": "Sylius/Sylius",
+        "url": "https://github.com/Sylius/Sylius",
+        "stars": 8578,
+        "merged_prs_30d": 35,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.5",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 2,
+        "config": {
+            "php_sets": "php82",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 1,
+            "composer_based": false,
+            "attributes_sets": true,
+            "import_names": true,
+            "rules": 0,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "librenms/librenms",
+        "url": "https://github.com/librenms/librenms",
+        "stars": 5052,
+        "merged_prs_30d": 301,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.6",
+            "locked": "2.8.5",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 0,
+                "dead": 0,
+                "cq": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 1
+        }
+    },
+    {
+        "repo": "filamentphp/filament",
+        "url": "https://github.com/filamentphp/filament",
+        "stars": 32633,
+        "merged_prs_30d": 222,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": "2.6.1",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {
+                "type": 0,
+                "dead": 0,
+                "cq": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 3,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "glpi-project/glpi",
+        "url": "https://github.com/glpi-project/glpi",
+        "stars": 6705,
+        "merged_prs_30d": 219,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.8",
+            "locked": "2.8.5",
+            "rector_laravel": false
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "php74",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 1,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 27,
+            "skipped_rules": 2
+        }
+    },
+    {
+        "repo": "yiisoft/yii2",
+        "url": "https://github.com/yiisoft/yii2",
+        "stars": 14279,
+        "merged_prs_30d": 20,
+        "min_php": "7.4",
+        "rector": {
+            "constraint": "2.8.3",
+            "locked": "2.8.3",
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 2,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "cakephp/cakephp",
+        "url": "https://github.com/cakephp/cakephp",
+        "stars": 8800,
+        "merged_prs_30d": 73,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 6,
+            "composer_based": false,
+            "attributes_sets": true,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 86
+        }
+    },
+    {
+        "repo": "craftcms/cms",
+        "url": "https://github.com/craftcms/cms",
+        "stars": 3634,
+        "merged_prs_30d": 718,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": "2.4.5",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "php74",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 2
+        }
+    },
+    {
+        "repo": "krayin/laravel-crm",
+        "url": "https://github.com/krayin/laravel-crm",
+        "stars": 24252,
+        "merged_prs_30d": 20,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.8",
+            "locked": "2.8.4",
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "drush-ops/drush",
+        "url": "https://github.com/drush-ops/drush",
+        "stars": 2375,
+        "merged_prs_30d": 53,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 5,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "typeDeclarations"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": true,
+            "import_names": true,
+            "rules": 0,
+            "skipped_rules": 15
+        }
+    },
+    {
+        "repo": "openemr/openemr",
+        "url": "https://github.com/openemr/openemr",
+        "stars": 5651,
+        "merged_prs_30d": 525,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.7",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 5,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 19,
+                "dead": 5,
+                "cq": 5
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 6,
+            "skipped_rules": 2
+        }
+    },
+    {
+        "repo": "coollabsio/coolify",
+        "url": "https://github.com/coollabsio/coolify",
+        "stars": 67569,
+        "merged_prs_30d": 157,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.8.5",
+            "locked": "2.8.5",
+            "rector_laravel": true
+        },
+        "usage_score": 8,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "naming",
+                "privatization",
+                "earlyReturn"
+            ],
+            "levels": {},
+            "other_sets": 6,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 1,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "mautic/mautic",
+        "url": "https://github.com/mautic/mautic",
+        "stars": 11161,
+        "merged_prs_30d": 295,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "dev-main",
+            "locked": "dev-main",
+            "rector_laravel": false
+        },
+        "usage_score": 10,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "typeDeclarations",
+                "phpunitCodeQuality",
+                "phpunitMockToStub",
+                "phpunitNarrowAsserts",
+                "privatization",
+                "codeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 7,
+            "skipped_rules": 18
+        }
+    },
+    {
+        "repo": "webonyx/graphql-php",
+        "url": "https://github.com/webonyx/graphql-php",
+        "stars": 4703,
+        "merged_prs_30d": 20,
+        "min_php": "7.4",
+        "rector": {
+            "constraint": "^2.9",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 2,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 4,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 15
+        }
+    },
+    {
+        "repo": "ampache/ampache",
+        "url": "https://github.com/ampache/ampache",
+        "stars": 3846,
+        "merged_prs_30d": 39,
+        "min_php": "8.5",
+        "rector": {
+            "constraint": "^2",
+            "locked": "2.8.5",
+            "rector_laravel": false
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "php85",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "codingStyle"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 0,
+            "skipped_rules": 2
+        }
+    },
+    {
+        "repo": "codeigniter4/CodeIgniter4",
+        "url": "https://github.com/codeigniter4/CodeIgniter4",
+        "stars": 6025,
+        "merged_prs_30d": 107,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "2.9.2",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 8,
+        "config": {
+            "php_sets": "php82",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "instanceOf",
+                "phpunitCodeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 14,
+            "skipped_rules": 17
+        }
+    },
+    {
+        "repo": "vitodeploy/vito",
+        "url": "https://github.com/vitodeploy/vito",
+        "stars": 3284,
+        "merged_prs_30d": 20,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": "2.7.0",
+            "rector_laravel": false
+        },
+        "usage_score": 7,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "typeDeclarations",
+                "privatization",
+                "earlyReturn",
+                "strictBooleans"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "David-Crty/databasement",
+        "url": "https://github.com/David-Crty/databasement",
+        "stars": 2648,
+        "merged_prs_30d": 23,
+        "min_php": "8.5",
+        "rector": {
+            "constraint": "^2.2",
+            "locked": "2.4.4",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 4,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "infection/infection",
+        "url": "https://github.com/infection/infection",
+        "stars": 2280,
+        "merged_prs_30d": 75,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.2.4",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 7,
+        "config": {
+            "php_sets": "php83",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "phpunitCodeQuality",
+                "typeDeclarations"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 16,
+            "skipped_rules": 29
+        }
+    },
+    {
+        "repo": "mongodb/laravel-mongodb",
+        "url": "https://github.com/mongodb/laravel-mongodb",
+        "stars": 7057,
+        "merged_prs_30d": 23,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^1.2|^2.3",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 5
+        }
+    },
+    {
+        "repo": "LycheeOrg/Lychee",
+        "url": "https://github.com/LycheeOrg/Lychee",
+        "stars": 4342,
+        "merged_prs_30d": 83,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {
+                "type": 0,
+                "dead": 0,
+                "cq": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 1,
+            "skipped_rules": 1
+        }
+    },
+    {
+        "repo": "sonata-project/SonataAdminBundle",
+        "url": "https://github.com/sonata-project/SonataAdminBundle",
+        "stars": 2121,
+        "merged_prs_30d": 24,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^1.1 || ^2.0",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 2,
+        "config": {
+            "php_sets": "php82",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 1,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": true,
+            "rules": 0,
+            "skipped_rules": 6
+        }
+    },
+    {
+        "repo": "dreeveapp/dreeve",
+        "url": "https://github.com/dreeveapp/dreeve",
+        "stars": 2234,
+        "merged_prs_30d": 101,
+        "min_php": "8.6",
+        "rector": {
+            "constraint": "^2.6",
+            "locked": "2.9.2",
+            "rector_laravel": false
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "php86",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "typeDeclarations"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": true,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 4
+        }
+    },
+    {
+        "repo": "humhub/humhub",
+        "url": "https://github.com/humhub/humhub",
+        "stars": 6797,
+        "merged_prs_30d": 139,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.1",
+            "locked": "2.5.7",
+            "rector_laravel": false
+        },
+        "usage_score": 1,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 0,
+                "dead": 0,
+                "cq": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 2,
+            "skipped_rules": 4
+        }
+    },
+    {
+        "repo": "unopim/unopim",
+        "url": "https://github.com/unopim/unopim",
+        "stars": 11144,
+        "merged_prs_30d": 127,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": "^2.5",
+            "locked": "2.8.5",
+            "rector_laravel": true
+        },
+        "usage_score": 4,
+        "config": {
+            "php_sets": "php84",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 9,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 4
+        }
+    },
+    {
+        "repo": "zircote/swagger-php",
+        "url": "https://github.com/zircote/swagger-php",
+        "stars": 5302,
+        "merged_prs_30d": 124,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "2.9.2",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 6,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [
+                "deadCode",
+                "codeQuality",
+                "codingStyle",
+                "typeDeclarations",
+                "phpunitCodeQuality"
+            ],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": true,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 7
+        }
+    },
+    {
+        "repo": "timber/timber",
+        "url": "https://github.com/timber/timber",
+        "stars": 5654,
+        "merged_prs_30d": 25,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 2,
+        "config": {
+            "php_sets": "php82",
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 1,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 0,
+            "skipped_rules": 2
+        }
+    },
+    {
+        "repo": "pixelfed/pixelfed",
+        "url": "https://github.com/pixelfed/pixelfed",
+        "stars": 7160,
+        "merged_prs_30d": 88,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": 0,
+        "config": {
+            "php_sets": null,
+            "prepared_sets": [],
+            "levels": {},
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": false,
+            "import_names": false,
+            "rules": 1,
+            "skipped_rules": 0
+        }
+    },
+    {
+        "repo": "wallabag/wallabag",
+        "url": "https://github.com/wallabag/wallabag",
+        "stars": 13086,
+        "merged_prs_30d": 129,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^1.2",
+            "locked": "1.2.10",
+            "rector_laravel": false
+        },
+        "usage_score": 2,
+        "config": {
+            "php_sets": "auto",
+            "prepared_sets": [],
+            "levels": {
+                "type": 0
+            },
+            "other_sets": 0,
+            "composer_based": false,
+            "attributes_sets": true,
+            "import_names": true,
+            "rules": 1,
+            "skipped_rules": 1
+        }
+    }
+]

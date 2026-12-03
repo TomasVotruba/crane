@@ -1,0 +1,98 @@
+{
+  "name": "convoypanel/panel",
+  "type": "project",
+  "description": "A beautifully designed KVM server management panel for Proxmox Virtual Environment.",
+  "keywords": [
+    "proxmox",
+    "kvm",
+    "virtualization",
+    "hosting",
+    "SaaS",
+    "server",
+    "panel"
+  ],
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "ext-gmp": "*",
+    "ext-pcntl": "*",
+    "dedoc/scramble": "^0.13.55",
+    "laravel/fortify": "^1.20",
+    "laravel/framework": "^12.0",
+    "laravel/helpers": "^1.7",
+    "laravel/horizon": "^5.22",
+    "laravel/sanctum": "^4.0",
+    "laravel/socialite": "^5.28",
+    "laravel/tinker": "^2.9",
+    "laravel/wayfinder": "^0.1.20",
+    "lcobucci/jwt": "^5.0",
+    "mlocati/ip-lib": "^1.20",
+    "phpseclib/phpseclib": "^3.0",
+    "spatie/eloquent-sortable": "^4.2",
+    "spatie/laravel-data": "^4.1",
+    "spatie/laravel-passkeys": "^1.8",
+    "spatie/laravel-query-builder": "^6.0",
+    "spatie/laravel-settings": "*",
+    "spatie/laravel-typescript-transformer": "^3.2",
+    "spatie/typescript-transformer": "^3.2",
+    "staudenmeir/eloquent-has-many-deep": "^1.20",
+    "web-auth/webauthn-lib": "^5.0",
+    "webmozart/assert": "^1.11"
+  },
+  "require-dev": {
+    "fakerphp/faker": "^1.23",
+    "larastan/larastan": "^3.2",
+    "laravel/pint": "^1.13",
+    "mockery/mockery": "^1.6",
+    "nunomaduro/collision": "^8.0",
+    "pestphp/pest-plugin-laravel": "^3.0",
+    "phpstan/phpstan": "^2.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Database\\Factories\\": "database/factories/",
+      "Database\\Seeders\\": "database/seeders/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+      "@php artisan package:discover --ansi"
+    ],
+    "post-update-cmd": [
+      "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+    ],
+    "post-root-package-install": [
+      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+    ],
+    "post-create-project-cmd": [
+      "@php artisan key:generate --ansi"
+    ],
+    "analyze": [
+      "./vendor/bin/phpstan analyse --memory-limit=4G"
+    ]
+  },
+  "extra": {
+    "laravel": {
+      "dont-discover": [
+        "laravel/telescope"
+      ]
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

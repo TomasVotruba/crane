@@ -1,0 +1,111 @@
+{
+    "name": "idno/idno",
+    "description": "A social publishing platform.",
+    "type": "project",
+    "homepage": "https://idno.co/",
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org",
+            "canonical": false
+        }
+    ],
+    "require": {
+        "php": ">=8.3.0",
+        "ext-curl": "*",
+        "ext-date": "*",
+        "ext-dom": "*",
+        "ext-gd": "*",
+        "ext-json": "*",
+        "ext-libxml": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-Reflection": "*",
+        "ext-session": "*",
+        "ext-SimpleXML": "*",
+        "ext-openssl": "*",
+        "ext-gettext": "*",
+        "mapkyca/php-ogp": "^1.0",
+        "psr/log": "~3.0",
+        "idno/torophp": "^3.0",
+        "mf2/mf2": "0.5.1",
+        "swiftmailer/swiftmailer": "6.3.0",
+        "forkawesome/fork-awesome": "1.2",
+        "twbs/bootstrap": "3.4.1",
+        "ezyang/htmlpurifier": "4.19.1",
+        "rmm5t/jquery-timeago": "1.6.7",
+        "tinymce/tinymce": "^8.9.3",
+        "symfony/event-dispatcher": "~7.0",
+        "symfony/console": "~7.1",
+        "symfony/http-foundation": "~7.0",
+        "symfony/cache": "~7.0",
+        "simplepie/simplepie": "1.9.0",
+        "mapkyca/mrclay_autop_known": "^1.0",
+        "npm-asset/underscore": "~1.13",
+        "npm-asset/bootstrap-accessibility-plugin": "^1.0",
+        "npm-asset/bootstrap-toggle": "2.2.2",
+        "npm-asset/exif-js": "2.3.0",
+        "npm-asset/jquery": "3.7.1",
+        "npm-asset/mediaelement": "7.1.0",
+        "npm-asset/tinymce--tinymce-jquery": "2.3.1",
+        "npm-asset/vanilla-fitvids": "^1.1",
+        "idno/mentionjs": "^1.0",
+        "indieweb/mention-client": "^1.2.1",
+        "twig/twig": "^3.23",
+        "masterminds/html5": "^2.7",
+        "ramsey/uuid": "^4.1",
+        "composer/installers": "^2",
+        "vlucas/phpdotenv": "^5.3",
+        "landrok/activitypub": "^0.8.1",
+        "npm-asset/hls.js": "1.7.4"
+    },
+    "license": "Apache-2.0",
+    "prefer-stable": true,
+    "minimum-stability": "dev",
+    "keywords": [
+        "blogging",
+        "publishing",
+        "social",
+        "indieweb",
+        "community"
+    ],
+    "support": {
+        "forum": "https://groups.google.com/forum/#!forum/known-dev",
+        "docs": "http://docs.idno.co",
+        "irc": "irc://irc.freenode.net/knownchat"
+    },
+    "autoload": {
+        "psr-4": {
+            "Idno\\": "Idno/",
+            "IdnoPlugins\\": "IdnoPlugins/",
+            "Themes\\": "Themes/",
+            "ConsolePlugins\\": "ConsolePlugins/",
+            "Tests\\": "Tests/"
+        }
+    },
+    "require-dev": {
+        "mapkyca/mapkyca-known-docker": "^1.0",
+        "codeception/aspect-mock": "*",
+        "squizlabs/php_codesniffer": "4.*"
+    },
+    "extra": {
+        "unused": [
+            "masterminds/html5"
+        ]
+    },
+    "suggest": {
+        "mongodb/mongodb": "Required for MongoDB storage support (^2.0)"
+    },
+    "funding": [
+        {
+            "type": "opencollective",
+            "url": "https://opencollective.com/known"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        }
+    }
+}

@@ -1,0 +1,727 @@
+{
+    "name": "marko/marko",
+    "description": "Marko Framework - Enterprise-grade extensibility with modern developer experience",
+    "type": "project",
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/admin"
+        },
+        {
+            "type": "path",
+            "url": "packages/admin-api"
+        },
+        {
+            "type": "path",
+            "url": "packages/admin-auth"
+        },
+        {
+            "type": "path",
+            "url": "packages/admin-panel"
+        },
+        {
+            "type": "path",
+            "url": "packages/admin-panel-latte"
+        },
+        {
+            "type": "path",
+            "url": "packages/admin-panel-twig"
+        },
+        {
+            "type": "path",
+            "url": "packages/amphp"
+        },
+        {
+            "type": "path",
+            "url": "packages/api"
+        },
+        {
+            "type": "path",
+            "url": "packages/authentication"
+        },
+        {
+            "type": "path",
+            "url": "packages/authentication-database"
+        },
+        {
+            "type": "path",
+            "url": "packages/authentication-passkey"
+        },
+        {
+            "type": "path",
+            "url": "packages/authentication-token"
+        },
+        {
+            "type": "path",
+            "url": "packages/authentication-two-factor"
+        },
+        {
+            "type": "path",
+            "url": "packages/authorization"
+        },
+        {
+            "type": "path",
+            "url": "packages/broadcasting"
+        },
+        {
+            "type": "path",
+            "url": "packages/broadcasting-amphp"
+        },
+        {
+            "type": "path",
+            "url": "packages/broadcasting-mercure"
+        },
+        {
+            "type": "path",
+            "url": "packages/broadcasting-pusher"
+        },
+        {
+            "type": "path",
+            "url": "packages/cache"
+        },
+        {
+            "type": "path",
+            "url": "packages/cache-array"
+        },
+        {
+            "type": "path",
+            "url": "packages/cache-file"
+        },
+        {
+            "type": "path",
+            "url": "packages/cache-redis"
+        },
+        {
+            "type": "path",
+            "url": "packages/claude-plugins"
+        },
+        {
+            "type": "path",
+            "url": "packages/cli"
+        },
+        {
+            "type": "path",
+            "url": "packages/clock"
+        },
+        {
+            "type": "path",
+            "url": "packages/codeindexer"
+        },
+        {
+            "type": "path",
+            "url": "packages/config"
+        },
+        {
+            "type": "path",
+            "url": "packages/core"
+        },
+        {
+            "type": "path",
+            "url": "packages/cors"
+        },
+        {
+            "type": "path",
+            "url": "packages/database"
+        },
+        {
+            "type": "path",
+            "url": "packages/database-mysql"
+        },
+        {
+            "type": "path",
+            "url": "packages/database-pgsql"
+        },
+        {
+            "type": "path",
+            "url": "packages/database-readwrite"
+        },
+        {
+            "type": "path",
+            "url": "packages/database-sqlite"
+        },
+        {
+            "type": "path",
+            "url": "packages/debugbar"
+        },
+        {
+            "type": "path",
+            "url": "packages/devai"
+        },
+        {
+            "type": "path",
+            "url": "packages/devserver"
+        },
+        {
+            "type": "path",
+            "url": "packages/docs"
+        },
+        {
+            "type": "path",
+            "url": "packages/docs-fts"
+        },
+        {
+            "type": "path",
+            "url": "packages/docs-markdown"
+        },
+        {
+            "type": "path",
+            "url": "packages/encryption"
+        },
+        {
+            "type": "path",
+            "url": "packages/encryption-openssl"
+        },
+        {
+            "type": "path",
+            "url": "packages/env"
+        },
+        {
+            "type": "path",
+            "url": "packages/errors"
+        },
+        {
+            "type": "path",
+            "url": "packages/errors-advanced"
+        },
+        {
+            "type": "path",
+            "url": "packages/errors-simple"
+        },
+        {
+            "type": "path",
+            "url": "packages/filesystem"
+        },
+        {
+            "type": "path",
+            "url": "packages/filesystem-local"
+        },
+        {
+            "type": "path",
+            "url": "packages/filesystem-s3"
+        },
+        {
+            "type": "path",
+            "url": "packages/forms"
+        },
+        {
+            "type": "path",
+            "url": "packages/framework"
+        },
+        {
+            "type": "path",
+            "url": "packages/hashing"
+        },
+        {
+            "type": "path",
+            "url": "packages/health"
+        },
+        {
+            "type": "path",
+            "url": "packages/inertia"
+        },
+        {
+            "type": "path",
+            "url": "packages/inertia-react"
+        },
+        {
+            "type": "path",
+            "url": "packages/inertia-svelte"
+        },
+        {
+            "type": "path",
+            "url": "packages/inertia-vue"
+        },
+        {
+            "type": "path",
+            "url": "packages/layout"
+        },
+        {
+            "type": "path",
+            "url": "packages/http"
+        },
+        {
+            "type": "path",
+            "url": "packages/http-guzzle"
+        },
+        {
+            "type": "path",
+            "url": "packages/log"
+        },
+        {
+            "type": "path",
+            "url": "packages/log-file"
+        },
+        {
+            "type": "path",
+            "url": "packages/log-stream"
+        },
+        {
+            "type": "path",
+            "url": "packages/lsp"
+        },
+        {
+            "type": "path",
+            "url": "packages/mail"
+        },
+        {
+            "type": "path",
+            "url": "packages/mail-log"
+        },
+        {
+            "type": "path",
+            "url": "packages/mail-smtp"
+        },
+        {
+            "type": "path",
+            "url": "packages/mcp"
+        },
+        {
+            "type": "path",
+            "url": "packages/media"
+        },
+        {
+            "type": "path",
+            "url": "packages/media-gd"
+        },
+        {
+            "type": "path",
+            "url": "packages/media-imagick"
+        },
+        {
+            "type": "path",
+            "url": "packages/notification"
+        },
+        {
+            "type": "path",
+            "url": "packages/notification-database"
+        },
+        {
+            "type": "path",
+            "url": "packages/page-cache"
+        },
+        {
+            "type": "path",
+            "url": "packages/page-cache-entity"
+        },
+        {
+            "type": "path",
+            "url": "packages/page-cache-file"
+        },
+        {
+            "type": "path",
+            "url": "packages/pagination"
+        },
+        {
+            "type": "path",
+            "url": "packages/pubsub"
+        },
+        {
+            "type": "path",
+            "url": "packages/pubsub-pgsql"
+        },
+        {
+            "type": "path",
+            "url": "packages/pubsub-redis"
+        },
+        {
+            "type": "path",
+            "url": "packages/queue"
+        },
+        {
+            "type": "path",
+            "url": "packages/queue-database"
+        },
+        {
+            "type": "path",
+            "url": "packages/queue-rabbitmq"
+        },
+        {
+            "type": "path",
+            "url": "packages/queue-redis"
+        },
+        {
+            "type": "path",
+            "url": "packages/queue-sync"
+        },
+        {
+            "type": "path",
+            "url": "packages/ratelimiter"
+        },
+        {
+            "type": "path",
+            "url": "packages/redis"
+        },
+        {
+            "type": "path",
+            "url": "packages/roadrunner"
+        },
+        {
+            "type": "path",
+            "url": "packages/routing"
+        },
+        {
+            "type": "path",
+            "url": "packages/scheduler"
+        },
+        {
+            "type": "path",
+            "url": "packages/search"
+        },
+        {
+            "type": "path",
+            "url": "packages/security"
+        },
+        {
+            "type": "path",
+            "url": "packages/session"
+        },
+        {
+            "type": "path",
+            "url": "packages/session-database"
+        },
+        {
+            "type": "path",
+            "url": "packages/session-file"
+        },
+        {
+            "type": "path",
+            "url": "packages/skeleton"
+        },
+        {
+            "type": "path",
+            "url": "packages/sse"
+        },
+        {
+            "type": "path",
+            "url": "packages/testing"
+        },
+        {
+            "type": "path",
+            "url": "packages/translation"
+        },
+        {
+            "type": "path",
+            "url": "packages/translation-file"
+        },
+        {
+            "type": "path",
+            "url": "packages/validation"
+        },
+        {
+            "type": "path",
+            "url": "packages/validation-database"
+        },
+        {
+            "type": "path",
+            "url": "packages/view"
+        },
+        {
+            "type": "path",
+            "url": "packages/view-latte"
+        },
+        {
+            "type": "path",
+            "url": "packages/view-twig"
+        },
+        {
+            "type": "path",
+            "url": "packages/vite"
+        },
+        {
+            "type": "path",
+            "url": "packages/webhook"
+        }
+    ],
+    "require": {
+        "php": "^8.5.13",
+        "ext-fileinfo": "*",
+        "ext-gd": "*",
+        "ext-imagick": "*",
+        "ext-pdo": "*",
+        "ext-sockets": "*",
+        "marko/admin": "self.version",
+        "marko/admin-api": "self.version",
+        "marko/admin-auth": "self.version",
+        "marko/admin-panel": "self.version",
+        "marko/admin-panel-latte": "self.version",
+        "marko/admin-panel-twig": "self.version",
+        "marko/amphp": "self.version",
+        "marko/api": "self.version",
+        "marko/authentication": "self.version",
+        "marko/authentication-database": "self.version",
+        "marko/authentication-passkey": "self.version",
+        "marko/authentication-token": "self.version",
+        "marko/authentication-two-factor": "self.version",
+        "marko/authorization": "self.version",
+        "marko/broadcasting": "self.version",
+        "marko/broadcasting-amphp": "self.version",
+        "marko/broadcasting-mercure": "self.version",
+        "marko/broadcasting-pusher": "self.version",
+        "marko/cache": "self.version",
+        "marko/cache-array": "self.version",
+        "marko/cache-file": "self.version",
+        "marko/cache-redis": "self.version",
+        "marko/claude-plugins": "self.version",
+        "marko/cli": "self.version",
+        "marko/clock": "self.version",
+        "marko/codeindexer": "self.version",
+        "marko/config": "self.version",
+        "marko/core": "self.version",
+        "marko/cors": "self.version",
+        "marko/database": "self.version",
+        "marko/database-mysql": "self.version",
+        "marko/database-pgsql": "self.version",
+        "marko/database-sqlite": "self.version",
+        "marko/database-readwrite": "self.version",
+        "marko/devai": "self.version",
+        "marko/devserver": "self.version",
+        "marko/docs": "self.version",
+        "marko/docs-fts": "self.version",
+        "marko/docs-markdown": "self.version",
+        "marko/encryption": "self.version",
+        "marko/encryption-openssl": "self.version",
+        "marko/env": "self.version",
+        "marko/errors": "self.version",
+        "marko/errors-advanced": "self.version",
+        "marko/errors-simple": "self.version",
+        "marko/filesystem": "self.version",
+        "marko/filesystem-local": "self.version",
+        "marko/filesystem-s3": "self.version",
+        "marko/forms": "self.version",
+        "marko/framework": "self.version",
+        "marko/hashing": "self.version",
+        "marko/health": "self.version",
+        "marko/http": "self.version",
+        "marko/http-guzzle": "self.version",
+        "marko/inertia": "self.version",
+        "marko/inertia-react": "self.version",
+        "marko/inertia-svelte": "self.version",
+        "marko/inertia-vue": "self.version",
+        "marko/layout": "self.version",
+        "marko/log": "self.version",
+        "marko/log-file": "self.version",
+        "marko/log-stream": "self.version",
+        "marko/lsp": "self.version",
+        "marko/mail": "self.version",
+        "marko/mail-log": "self.version",
+        "marko/mail-smtp": "self.version",
+        "marko/mcp": "self.version",
+        "marko/media": "self.version",
+        "marko/media-gd": "self.version",
+        "marko/media-imagick": "self.version",
+        "marko/notification": "self.version",
+        "marko/notification-database": "self.version",
+        "marko/page-cache": "self.version",
+        "marko/page-cache-entity": "self.version",
+        "marko/page-cache-file": "self.version",
+        "marko/pagination": "self.version",
+        "marko/pubsub": "self.version",
+        "marko/pubsub-pgsql": "self.version",
+        "marko/pubsub-redis": "self.version",
+        "marko/queue": "self.version",
+        "marko/queue-database": "self.version",
+        "marko/queue-rabbitmq": "self.version",
+        "marko/queue-redis": "self.version",
+        "marko/queue-sync": "self.version",
+        "marko/ratelimiter": "self.version",
+        "marko/redis": "self.version",
+        "marko/roadrunner": "self.version",
+        "marko/routing": "self.version",
+        "marko/scheduler": "self.version",
+        "marko/search": "self.version",
+        "marko/security": "self.version",
+        "marko/session": "self.version",
+        "marko/session-database": "self.version",
+        "marko/session-file": "self.version",
+        "marko/sse": "self.version",
+        "marko/testing": "self.version",
+        "marko/translation": "self.version",
+        "marko/translation-file": "self.version",
+        "marko/validation": "self.version",
+        "marko/validation-database": "self.version",
+        "marko/view": "self.version",
+        "marko/view-latte": "self.version",
+        "marko/view-twig": "self.version",
+        "marko/vite": "self.version",
+        "marko/webhook": "self.version"
+    },
+    "require-dev": {
+        "amphp/http-server": "^3.4.4",
+        "amphp/postgres": "^2",
+        "amphp/redis": "^2.0",
+        "aws/aws-sdk-php": "^3.371.4",
+        "friendsofphp/php-cs-fixer": "^3.92",
+        "guzzlehttp/guzzle": "^7.15.2",
+        "marko/debugbar": "self.version",
+        "nyholm/psr7": "^1.8",
+        "pestphp/pest": "^5.3",
+        "php-amqplib/php-amqplib": "^3.7",
+        "phpstan/phpstan": "^2.3.7",
+        "predis/predis": "^2.0",
+        "rector/rector": "^2.3",
+        "slevomat/coding-standard": "^8.26",
+        "spiral/roadrunner-cli": "^3.1",
+        "spiral/roadrunner-http": "^4.1",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "scripts": {
+        "test": "php -d memory_limit=2G vendor/bin/pest -c phpunit.xml --parallel --passthru-php=\"-d memory_limit=2G\" --exclude-group=integration-destructive",
+        "test:all": "php -d memory_limit=2G vendor/bin/pest -c phpunit.xml --parallel --passthru-php=\"-d memory_limit=2G\"",
+        "test:integration": "php -d memory_limit=2G vendor/bin/pest -c phpunit.xml --group=integration-services",
+        "cs:check": "phpcs --standard=phpcs.xml",
+        "cs:fix": [
+            "php-cs-fixer fix --config=.php-cs-fixer.php",
+            "phpcbf --standard=phpcs.xml || true",
+            "php-cs-fixer fix --config=.php-cs-fixer.php"
+        ],
+        "phpstan": "php -d memory_limit=2G vendor/bin/phpstan analyse",
+        "docs:lint": [
+            "php bin/docs-lint.php",
+            "php bin/docs-sidebar-lint.php"
+        ],
+        "ci": [
+            "@test",
+            "@cs:check",
+            "php-cs-fixer fix --config=.php-cs-fixer.php --dry-run --diff",
+            "@phpstan",
+            "@docs:lint"
+        ],
+        "rector": "rector process",
+        "post-install-cmd": "@php tools/install-git-hooks.php",
+        "post-update-cmd": "@php tools/install-git-hooks.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Marko\\Admin\\Tests\\": "packages/admin/tests/",
+            "Marko\\AdminApi\\Tests\\": "packages/admin-api/tests/",
+            "Marko\\AdminAuth\\Tests\\": "packages/admin-auth/tests/",
+            "Marko\\AdminPanel\\Tests\\": "packages/admin-panel/tests/",
+            "Marko\\AdminPanel\\Latte\\Tests\\": "packages/admin-panel-latte/tests/",
+            "Marko\\AdminPanel\\Twig\\Tests\\": "packages/admin-panel-twig/tests/",
+            "Marko\\Amphp\\Tests\\": "packages/amphp/tests/",
+            "Marko\\Api\\Tests\\": "packages/api/tests/",
+            "Marko\\Authentication\\Tests\\": "packages/authentication/tests/",
+            "Marko\\Authentication\\Database\\Tests\\": "packages/authentication-database/tests/",
+            "Marko\\AuthenticationPasskey\\Tests\\": "packages/authentication-passkey/tests/",
+            "Marko\\AuthenticationToken\\Tests\\": "packages/authentication-token/tests/",
+            "Marko\\AuthenticationTwoFactor\\Tests\\": "packages/authentication-two-factor/tests/",
+            "Marko\\Authorization\\Tests\\": "packages/authorization/tests/",
+            "Marko\\Broadcasting\\Tests\\": "packages/broadcasting/tests/",
+            "Marko\\Broadcasting\\Amphp\\Tests\\": "packages/broadcasting-amphp/tests/",
+            "Marko\\Broadcasting\\Mercure\\Tests\\": "packages/broadcasting-mercure/tests/",
+            "Marko\\Broadcasting\\Pusher\\Tests\\": "packages/broadcasting-pusher/tests/",
+            "Marko\\Cache\\Tests\\": "packages/cache/tests/",
+            "Marko\\Cache\\File\\Tests\\": "packages/cache-file/tests/",
+            "Marko\\Cache\\Memory\\Tests\\": "packages/cache-array/tests/",
+            "Marko\\Cache\\Redis\\Tests\\": "packages/cache-redis/tests/",
+            "Marko\\ClaudePlugins\\Tests\\": "packages/claude-plugins/tests/",
+            "Marko\\Cli\\Tests\\": "packages/cli/tests/",
+            "Marko\\Clock\\Tests\\": "packages/clock/tests/",
+            "Marko\\CodeIndexer\\Tests\\": "packages/codeindexer/tests/",
+            "Marko\\Config\\Tests\\": "packages/config/tests/",
+            "Marko\\Core\\Tests\\": "packages/core/tests/",
+            "Marko\\Cors\\Tests\\": "packages/cors/tests/",
+            "Marko\\Database\\Tests\\": "packages/database/tests/",
+            "Marko\\Database\\MySql\\Tests\\": "packages/database-mysql/tests/",
+            "Marko\\Database\\PgSql\\Tests\\": "packages/database-pgsql/tests/",
+            "Marko\\Database\\Sqlite\\Tests\\": "packages/database-sqlite/tests/",
+            "Marko\\Database\\ReadWrite\\Tests\\": "packages/database-readwrite/tests/",
+            "Marko\\Debugbar\\Tests\\": "packages/debugbar/tests/",
+            "Marko\\DevAi\\Tests\\": "packages/devai/tests/",
+            "Marko\\DevServer\\Tests\\": "packages/devserver/tests/",
+            "Marko\\Docs\\Tests\\": "packages/docs/tests/",
+            "Marko\\DocsFts\\Tests\\": "packages/docs-fts/tests/",
+            "Marko\\DocsMarkdown\\Tests\\": "packages/docs-markdown/tests/",
+            "Marko\\Encryption\\Tests\\": "packages/encryption/tests/",
+            "Marko\\Encryption\\OpenSsl\\Tests\\": "packages/encryption-openssl/tests/",
+            "Marko\\Env\\Tests\\": "packages/env/tests/",
+            "Marko\\Errors\\Tests\\": "packages/errors/tests/",
+            "Marko\\ErrorsAdvanced\\Tests\\": "packages/errors-advanced/tests/",
+            "Marko\\ErrorsSimple\\Tests\\": "packages/errors-simple/tests/",
+            "Marko\\Filesystem\\Tests\\": "packages/filesystem/tests/",
+            "Marko\\Filesystem\\Local\\Tests\\": "packages/filesystem-local/tests/",
+            "Marko\\Filesystem\\S3\\Tests\\": "packages/filesystem-s3/tests/",
+            "Marko\\Forms\\Tests\\": "packages/forms/tests/",
+            "Marko\\Framework\\Tests\\": "packages/framework/tests/",
+            "Marko\\Hashing\\Tests\\": "packages/hashing/tests/",
+            "Marko\\Health\\Tests\\": "packages/health/tests/",
+            "Marko\\Http\\Tests\\": "packages/http/tests/",
+            "Marko\\Http\\Guzzle\\Tests\\": "packages/http-guzzle/tests/",
+            "Marko\\Inertia\\Tests\\": "packages/inertia/tests/",
+            "Marko\\Inertia\\React\\Tests\\": "packages/inertia-react/tests/",
+            "Marko\\Inertia\\Svelte\\Tests\\": "packages/inertia-svelte/tests/",
+            "Marko\\Inertia\\Vue\\Tests\\": "packages/inertia-vue/tests/",
+            "Marko\\Layout\\Tests\\": "packages/layout/tests/",
+            "Marko\\Log\\Tests\\": "packages/log/tests/",
+            "Marko\\Log\\File\\Tests\\": "packages/log-file/tests/",
+            "Marko\\Log\\Stream\\Tests\\": "packages/log-stream/tests/",
+            "Marko\\Lsp\\Tests\\": "packages/lsp/tests/",
+            "Marko\\Mail\\Tests\\": "packages/mail/tests/",
+            "Marko\\Mail\\Log\\Tests\\": "packages/mail-log/tests/",
+            "Marko\\Mail\\Smtp\\Tests\\": "packages/mail-smtp/tests/",
+            "Marko\\Mcp\\Tests\\": "packages/mcp/tests/",
+            "Marko\\Media\\Tests\\": "packages/media/tests/",
+            "Marko\\MediaGd\\Tests\\": "packages/media-gd/tests/",
+            "Marko\\MediaImagick\\Tests\\": "packages/media-imagick/tests/",
+            "Marko\\Notification\\Tests\\": "packages/notification/tests/",
+            "Marko\\Notification\\Database\\Tests\\": "packages/notification-database/tests/",
+            "Marko\\PageCache\\Tests\\": "packages/page-cache/tests/",
+            "Marko\\PageCache\\Entity\\Tests\\": "packages/page-cache-entity/tests/",
+            "Marko\\PageCache\\File\\Tests\\": "packages/page-cache-file/tests/",
+            "Marko\\Pagination\\Tests\\": "packages/pagination/tests/",
+            "Marko\\PubSub\\Tests\\": "packages/pubsub/tests/",
+            "Marko\\PubSub\\PgSql\\Tests\\": "packages/pubsub-pgsql/tests/",
+            "Marko\\PubSub\\Redis\\Tests\\": "packages/pubsub-redis/tests/",
+            "Marko\\Queue\\Tests\\": "packages/queue/tests/",
+            "Marko\\Queue\\Database\\Tests\\": "packages/queue-database/tests/",
+            "Marko\\Queue\\Rabbitmq\\Tests\\": "packages/queue-rabbitmq/tests/",
+            "Marko\\Queue\\Redis\\Tests\\": "packages/queue-redis/tests/",
+            "Marko\\Queue\\Sync\\Tests\\": "packages/queue-sync/tests/",
+            "Marko\\RateLimiter\\Tests\\": "packages/ratelimiter/tests/",
+            "Marko\\Redis\\Tests\\": "packages/redis/tests/",
+            "Marko\\Roadrunner\\Tests\\": "packages/roadrunner/tests/",
+            "Marko\\Routing\\Tests\\": "packages/routing/tests/",
+            "Marko\\Scheduler\\Tests\\": "packages/scheduler/tests/",
+            "Marko\\Search\\Tests\\": "packages/search/tests/",
+            "Marko\\Security\\Tests\\": "packages/security/tests/",
+            "Marko\\Session\\Tests\\": "packages/session/tests/",
+            "Marko\\Session\\Database\\Tests\\": "packages/session-database/tests/",
+            "Marko\\Session\\File\\Tests\\": "packages/session-file/tests/",
+            "Marko\\Sse\\Tests\\": "packages/sse/tests/",
+            "Marko\\Testing\\Tests\\": "packages/testing/tests/",
+            "Marko\\Translation\\Tests\\": "packages/translation/tests/",
+            "Marko\\Translation\\File\\Tests\\": "packages/translation-file/tests/",
+            "Marko\\Validation\\Tests\\": "packages/validation/tests/",
+            "Marko\\Validation\\Database\\Tests\\": "packages/validation-database/tests/",
+            "Marko\\View\\Tests\\": "packages/view/tests/",
+            "Marko\\View\\Latte\\Tests\\": "packages/view-latte/tests/",
+            "Marko\\View\\Twig\\Tests\\": "packages/view-twig/tests/",
+            "Marko\\Vite\\Tests\\": "packages/vite/tests/",
+            "Marko\\Webhook\\Tests\\": "packages/webhook/tests/",
+            "Marko\\Skeleton\\Tests\\": "packages/skeleton/tests/"
+        },
+        "files": [
+            "packages/cors/tests/Helpers.php",
+            "packages/database-mysql/tests/Connection/Helpers.php",
+            "packages/devai/tests/Helpers.php",
+            "packages/devserver/tests/Helpers.php",
+            "packages/inertia/tests/Helpers.php",
+            "packages/ratelimiter/tests/Helpers.php",
+            "packages/roadrunner/tests/Helpers.php",
+            "packages/security/tests/Helpers.php",
+            "packages/session/tests/SessionFunctionShim.php",
+            "packages/testing/tests/Helpers.php",
+            "tests/Integration/App/Helpers.php"
+        ]
+    }
+}

@@ -2,6 +2,13 @@
     {
         "repo": "laravel/framework",
         "url": "https://github.com/laravel/framework",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "13.x",
+            "commit": "1b57d01aa866b042a75683bd9ef3517008c632fc",
+            "commit_date": "2026-12-02T15:38:19Z",
+            "files": "snapshots/laravel/framework"
+        },
         "stars": 35357,
         "merged_prs_30d": 226,
         "min_php": "8.3",
@@ -26,6 +33,13 @@
     {
         "repo": "pestphp/pest",
         "url": "https://github.com/pestphp/pest",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "5.x",
+            "commit": "8c635c5ba0acb2edab7c730fea3187b3de729ad0",
+            "commit_date": "2026-11-30T13:08:29Z",
+            "files": "snapshots/pestphp/pest"
+        },
         "stars": 11802,
         "merged_prs_30d": 70,
         "min_php": "8.4",
@@ -56,6 +70,13 @@
     {
         "repo": "laravel/ai",
         "url": "https://github.com/laravel/ai",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "1.x",
+            "commit": "aaf12499d0bccd626a52cd5f276532432321dd28",
+            "commit_date": "2026-12-02T17:10:37Z",
+            "files": "snapshots/laravel/ai"
+        },
         "stars": 1293,
         "merged_prs_30d": 39,
         "min_php": "8.3",
@@ -86,6 +107,13 @@
     {
         "repo": "shopware/shopware",
         "url": "https://github.com/shopware/shopware",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "trunk",
+            "commit": "780be8c68811af7f8e976d30e16a797096c66d11",
+            "commit_date": "2026-12-03T09:43:23Z",
+            "files": "snapshots/shopware/shopware"
+        },
         "stars": 3486,
         "merged_prs_30d": 666,
         "min_php": "8.2",
@@ -110,6 +138,13 @@
     {
         "repo": "PrestaShop/PrestaShop",
         "url": "https://github.com/PrestaShop/PrestaShop",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "develop",
+            "commit": "883a8a879c0597da8349f8f97bb137e6159031c0",
+            "commit_date": "2026-12-02T16:24:31Z",
+            "files": "snapshots/PrestaShop/PrestaShop"
+        },
         "stars": 9272,
         "merged_prs_30d": 124,
         "min_php": "8.1",
@@ -134,6 +169,13 @@
     {
         "repo": "Sylius/Sylius",
         "url": "https://github.com/Sylius/Sylius",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "2.3",
+            "commit": "7a0a593e8da4bc0877b5c846b6e8b3ad51dd7623",
+            "commit_date": "2026-11-23T14:26:54Z",
+            "files": "snapshots/Sylius/Sylius"
+        },
         "stars": 8578,
         "merged_prs_30d": 35,
         "min_php": "8.3",
@@ -158,6 +200,13 @@
     {
         "repo": "librenms/librenms",
         "url": "https://github.com/librenms/librenms",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "c843d9ba5f664c6e3cfb2bfbdf3f5934f4ff0107",
+            "commit_date": "2026-12-03T09:48:04Z",
+            "files": "snapshots/librenms/librenms"
+        },
         "stars": 5052,
         "merged_prs_30d": 301,
         "min_php": "8.4",
@@ -186,6 +235,13 @@
     {
         "repo": "filamentphp/filament",
         "url": "https://github.com/filamentphp/filament",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "4.x",
+            "commit": "7e6266ca71596036e520fa9c06e14549938eda7b",
+            "commit_date": "2026-12-03T10:04:24Z",
+            "files": "snapshots/filamentphp/filament"
+        },
         "stars": 32633,
         "merged_prs_30d": 222,
         "min_php": "8.2",
@@ -214,6 +270,13 @@
     {
         "repo": "glpi-project/glpi",
         "url": "https://github.com/glpi-project/glpi",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "12.0/bugfixes",
+            "commit": "d8865c45048e47ea4a9f042aeb90ecfc1eb880f3",
+            "commit_date": "2026-12-03T07:47:55Z",
+            "files": "snapshots/glpi-project/glpi"
+        },
         "stars": 6705,
         "merged_prs_30d": 219,
         "min_php": "8.3",
@@ -238,6 +301,13 @@
     {
         "repo": "yiisoft/yii2",
         "url": "https://github.com/yiisoft/yii2",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "079016959d5fe959cd98bade3aa70817bfa0fd58",
+            "commit_date": "2026-11-29T12:22:08Z",
+            "files": "snapshots/yiisoft/yii2"
+        },
         "stars": 14279,
         "merged_prs_30d": 20,
         "min_php": "7.4",
@@ -262,6 +332,13 @@
     {
         "repo": "cakephp/cakephp",
         "url": "https://github.com/cakephp/cakephp",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "5.x",
+            "commit": "27bea835eed2685e8b6a0fafd494db3fad6b8caa",
+            "commit_date": "2026-12-02T18:28:30Z",
+            "files": "snapshots/cakephp/cakephp"
+        },
         "stars": 8800,
         "merged_prs_30d": 73,
         "min_php": "8.2",
@@ -286,6 +363,13 @@
     {
         "repo": "craftcms/cms",
         "url": "https://github.com/craftcms/cms",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "5.x",
+            "commit": "5feb446eaa141acd6626ce9182a206f8b04495a8",
+            "commit_date": "2026-12-03T00:59:36Z",
+            "files": "snapshots/craftcms/cms"
+        },
         "stars": 3634,
         "merged_prs_30d": 718,
         "min_php": "8.2",
@@ -310,6 +394,13 @@
     {
         "repo": "krayin/laravel-crm",
         "url": "https://github.com/krayin/laravel-crm",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "2.2",
+            "commit": "d8f56150214ac5f89f3f6f5fc10e9254e84ec567",
+            "commit_date": "2026-11-27T06:20:58Z",
+            "files": "snapshots/krayin/laravel-crm"
+        },
         "stars": 24252,
         "merged_prs_30d": 20,
         "min_php": "8.3",
@@ -334,6 +425,13 @@
     {
         "repo": "drush-ops/drush",
         "url": "https://github.com/drush-ops/drush",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "15.x",
+            "commit": "4805bf71e3a2f1d48851c5a215285fdc366329ce",
+            "commit_date": "2026-11-30T14:52:54Z",
+            "files": "snapshots/drush-ops/drush"
+        },
         "stars": 2375,
         "merged_prs_30d": 53,
         "min_php": "8.3",
@@ -362,6 +460,13 @@
     {
         "repo": "openemr/openemr",
         "url": "https://github.com/openemr/openemr",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "990aa2870f3530df8d86207551d3e1ad852cedc7",
+            "commit_date": "2026-12-03T09:05:58Z",
+            "files": "snapshots/openemr/openemr"
+        },
         "stars": 5651,
         "merged_prs_30d": 525,
         "min_php": "8.4",
@@ -390,6 +495,13 @@
     {
         "repo": "coollabsio/coolify",
         "url": "https://github.com/coollabsio/coolify",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "main",
+            "commit": "a1e8f0ec785395f5a29daf0cfd21a917cbf1c283",
+            "commit_date": "2026-12-03T07:05:55Z",
+            "files": "snapshots/coollabsio/coolify"
+        },
         "stars": 67569,
         "merged_prs_30d": 157,
         "min_php": "8.4",
@@ -420,6 +532,13 @@
     {
         "repo": "mautic/mautic",
         "url": "https://github.com/mautic/mautic",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "7.x",
+            "commit": "99abe480ec9be52ab3268742d192fa7a3a6500cc",
+            "commit_date": "2026-12-03T09:33:48Z",
+            "files": "snapshots/mautic/mautic"
+        },
         "stars": 11161,
         "merged_prs_30d": 295,
         "min_php": "8.2",
@@ -452,6 +571,13 @@
     {
         "repo": "webonyx/graphql-php",
         "url": "https://github.com/webonyx/graphql-php",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "d69638c497564cc2aa108296cf7f49018fe2ea85",
+            "commit_date": "2026-12-03T10:15:04Z",
+            "files": "snapshots/webonyx/graphql-php"
+        },
         "stars": 4703,
         "merged_prs_30d": 20,
         "min_php": "7.4",
@@ -476,6 +602,13 @@
     {
         "repo": "ampache/ampache",
         "url": "https://github.com/ampache/ampache",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "develop",
+            "commit": "7637fecc17a681710f6f4b01c87989609649d0bf",
+            "commit_date": "2026-12-03T08:39:48Z",
+            "files": "snapshots/ampache/ampache"
+        },
         "stars": 3846,
         "merged_prs_30d": 39,
         "min_php": "8.5",
@@ -504,6 +637,13 @@
     {
         "repo": "codeigniter4/CodeIgniter4",
         "url": "https://github.com/codeigniter4/CodeIgniter4",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "develop",
+            "commit": "4569f55e609227e74c0d4e0b7e0295ff5527e107",
+            "commit_date": "2026-12-02T07:03:32Z",
+            "files": "snapshots/codeigniter4/CodeIgniter4"
+        },
         "stars": 6025,
         "merged_prs_30d": 107,
         "min_php": "8.2",
@@ -533,6 +673,13 @@
     {
         "repo": "vitodeploy/vito",
         "url": "https://github.com/vitodeploy/vito",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "4.x",
+            "commit": "c8de1e5a884f3b6c204f963e223d31e90bdc370f",
+            "commit_date": "2026-11-27T18:17:19Z",
+            "files": "snapshots/vitodeploy/vito"
+        },
         "stars": 3284,
         "merged_prs_30d": 20,
         "min_php": "8.4",
@@ -564,6 +711,13 @@
     {
         "repo": "David-Crty/databasement",
         "url": "https://github.com/David-Crty/databasement",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "main",
+            "commit": "02bce013bd1acab0ecf522e6ce554dd4b12fa6de",
+            "commit_date": "2026-11-29T23:34:37Z",
+            "files": "snapshots/David-Crty/databasement"
+        },
         "stars": 2648,
         "merged_prs_30d": 23,
         "min_php": "8.5",
@@ -588,6 +742,13 @@
     {
         "repo": "infection/infection",
         "url": "https://github.com/infection/infection",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "4fbaca9abcf3ed284b7d48aed2f10988fdd78b48",
+            "commit_date": "2026-12-03T09:03:34Z",
+            "files": "snapshots/infection/infection"
+        },
         "stars": 2280,
         "merged_prs_30d": 75,
         "min_php": "8.3",
@@ -617,6 +778,13 @@
     {
         "repo": "mongodb/laravel-mongodb",
         "url": "https://github.com/mongodb/laravel-mongodb",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "5.x",
+            "commit": "71d22cabecbd3fed337a161166ce528c0c04894c",
+            "commit_date": "2026-12-02T14:15:03Z",
+            "files": "snapshots/mongodb/laravel-mongodb"
+        },
         "stars": 7057,
         "merged_prs_30d": 23,
         "min_php": "8.2",
@@ -643,6 +811,13 @@
     {
         "repo": "LycheeOrg/Lychee",
         "url": "https://github.com/LycheeOrg/Lychee",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "a76010d913bb26bcc11940affab717bcc100e7e6",
+            "commit_date": "2026-12-01T22:39:27Z",
+            "files": "snapshots/LycheeOrg/Lychee"
+        },
         "stars": 4342,
         "merged_prs_30d": 83,
         "min_php": "8.4",
@@ -671,6 +846,13 @@
     {
         "repo": "sonata-project/SonataAdminBundle",
         "url": "https://github.com/sonata-project/SonataAdminBundle",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "4.x",
+            "commit": "d06a15ee23345cee13706af44928ae14c09a61b0",
+            "commit_date": "2026-11-30T11:10:37Z",
+            "files": "snapshots/sonata-project/SonataAdminBundle"
+        },
         "stars": 2121,
         "merged_prs_30d": 24,
         "min_php": "8.2",
@@ -695,6 +877,13 @@
     {
         "repo": "dreeveapp/dreeve",
         "url": "https://github.com/dreeveapp/dreeve",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "17ed93dc2361bf852d2754ad13184debbf471f90",
+            "commit_date": "2026-12-03T08:59:05Z",
+            "files": "snapshots/dreeveapp/dreeve"
+        },
         "stars": 2234,
         "merged_prs_30d": 101,
         "min_php": "8.6",
@@ -723,6 +912,13 @@
     {
         "repo": "humhub/humhub",
         "url": "https://github.com/humhub/humhub",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "0ac90f3b264a0daf46db510daa07428adbab901b",
+            "commit_date": "2026-12-02T23:02:19Z",
+            "files": "snapshots/humhub/humhub"
+        },
         "stars": 6797,
         "merged_prs_30d": 139,
         "min_php": "8.2",
@@ -751,6 +947,13 @@
     {
         "repo": "unopim/unopim",
         "url": "https://github.com/unopim/unopim",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "3.x",
+            "commit": "80e06ba9afd9b9f995a9cd5df2ddab80d0bf2acb",
+            "commit_date": "2026-12-03T08:14:46Z",
+            "files": "snapshots/unopim/unopim"
+        },
         "stars": 11144,
         "merged_prs_30d": 127,
         "min_php": "8.4",
@@ -775,6 +978,13 @@
     {
         "repo": "zircote/swagger-php",
         "url": "https://github.com/zircote/swagger-php",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "a6fb6bddfa3aa60847cd1d28b1af3be63118a8f0",
+            "commit_date": "2026-12-03T00:46:24Z",
+            "files": "snapshots/zircote/swagger-php"
+        },
         "stars": 5302,
         "merged_prs_30d": 124,
         "min_php": "8.2",
@@ -805,6 +1015,13 @@
     {
         "repo": "timber/timber",
         "url": "https://github.com/timber/timber",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "2.x",
+            "commit": "25decd5d9cffad8bad9bf96099fb7e17ffd7901e",
+            "commit_date": "2026-11-25T08:14:57Z",
+            "files": "snapshots/timber/timber"
+        },
         "stars": 5654,
         "merged_prs_30d": 25,
         "min_php": "8.2",
@@ -829,6 +1046,13 @@
     {
         "repo": "pixelfed/pixelfed",
         "url": "https://github.com/pixelfed/pixelfed",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "dev",
+            "commit": "665d9f9cc4fc63c842f7c89aa938befe212581ee",
+            "commit_date": "2026-11-30T12:20:36Z",
+            "files": "snapshots/pixelfed/pixelfed"
+        },
         "stars": 7160,
         "merged_prs_30d": 88,
         "min_php": "8.4",
@@ -853,6 +1077,13 @@
     {
         "repo": "wallabag/wallabag",
         "url": "https://github.com/wallabag/wallabag",
+        "snapshot": {
+            "measured_at": "2026-12-03",
+            "branch": "master",
+            "commit": "eb3da89aa2aac6931dd07c4e8a99e67c15d18b0a",
+            "commit_date": "2026-12-02T06:44:52Z",
+            "files": "snapshots/wallabag/wallabag"
+        },
         "stars": 13086,
         "merged_prs_30d": 129,
         "min_php": "8.2",

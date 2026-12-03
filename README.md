@@ -11,6 +11,9 @@ See [`projects.json`](projects.json) - 33 projects, snapshot from 2026-12-03.
 | Key | Meaning |
 |---|---|
 | `repo`, `url` | GitHub repository |
+| `snapshot.measured_at` | date of the measurement |
+| `snapshot.branch`, `snapshot.commit`, `snapshot.commit_date` | default branch and its exact commit the values were read from |
+| `snapshot.files` | directory with the full copy of `composer.json` and `rector.php` at that commit |
 | `stars` | star count |
 | `merged_prs_30d` | all merged pull-requests in the last 30 days (bots and maintainers included) |
 | `min_php` | lowest PHP version from `require.php` in root `composer.json`; `null` if not defined there |
@@ -45,5 +48,16 @@ Rounded, capped at 10. Skipped rules do not lower the score.
 2. kept those with `rector.php` in the repository root
 3. kept those with 1000+ stars and 20+ merged pull-requests in the last 30 days
 4. projects locked on Rector 1.x are listed last
+
+## Snapshots
+
+The [`snapshots`](snapshots) directory holds the full `composer.json` and `rector.php` of every project, as they were at `snapshot.commit`:
+
+```
+snapshots/<owner>/<repo>/composer.json
+snapshots/<owner>/<repo>/rector.php
+```
+
+These files are unmodified copies and belong to their projects. They are here only to keep the measurement reproducible.
 
 The config is parsed from root `rector.php` only. Sets loaded through custom set providers or included config files are not counted.

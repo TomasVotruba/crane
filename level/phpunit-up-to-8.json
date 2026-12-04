@@ -1,0 +1,345 @@
+[
+    {
+        "repo": "PrestaShop/PrestaShop",
+        "commit": "883a8a879c0597da8349f8f97bb137e6159031c0",
+        "phpunit": "10.5.63",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 12,
+        "test_files_scanned": 913,
+        "changed_files": 69,
+        "lines_added": 196,
+        "lines_removed": 497,
+        "rules": {
+            "get-mock-builder-to-create-mock": 69
+        },
+        "error": null
+    },
+    {
+        "repo": "wallabag/wallabag",
+        "commit": "eb3da89aa2aac6931dd07c4e8a99e67c15d18b0a",
+        "phpunit": "9.6.33",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 13,
+        "test_files_scanned": 150,
+        "changed_files": 29,
+        "lines_added": 215,
+        "lines_removed": 620,
+        "rules": {
+            "get-mock-builder-to-create-mock": 28,
+            "add-does-not-perform-assertion-to-non-asserting-test": 1
+        },
+        "error": null
+    },
+    {
+        "repo": "openemr/openemr",
+        "commit": "990aa2870f3530df8d86207551d3e1ad852cedc7",
+        "phpunit": "11.5.58",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 1187,
+        "changed_files": 8,
+        "lines_added": 31,
+        "lines_removed": 0,
+        "rules": {
+            "add-does-not-perform-assertion-to-non-asserting-test": 8
+        },
+        "error": null
+    },
+    {
+        "repo": "cakephp/cakephp",
+        "commit": "27bea835eed2685e8b6a0fafd494db3fad6b8caa",
+        "phpunit": "13.0",
+        "phpunit_source": "composer.json ^11.5.3 || ^12.1.3 || ^13.0",
+        "rules_enabled": 8,
+        "test_files_scanned": 406,
+        "changed_files": 5,
+        "lines_added": 20,
+        "lines_removed": 24,
+        "rules": {
+            "get-mock-builder-to-create-mock": 5
+        },
+        "error": null
+    },
+    {
+        "repo": "glpi-project/glpi",
+        "commit": "d8865c45048e47ea4a9f042aeb90ecfc1eb880f3",
+        "phpunit": "12.5.45",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 736,
+        "changed_files": 4,
+        "lines_added": 5,
+        "lines_removed": 15,
+        "rules": {
+            "get-mock-builder-to-create-mock": 4
+        },
+        "error": null
+    },
+    {
+        "repo": "Sylius/Sylius",
+        "commit": "7a0a593e8da4bc0877b5c846b6e8b3ad51dd7623",
+        "phpunit": "12.5",
+        "phpunit_source": "composer.json ^12.5",
+        "rules_enabled": 8,
+        "test_files_scanned": 1105,
+        "changed_files": 3,
+        "lines_added": 8,
+        "lines_removed": 11,
+        "rules": {
+            "get-mock-builder-to-create-mock": 3
+        },
+        "error": null
+    },
+    {
+        "repo": "laravel/framework",
+        "commit": "1b57d01aa866b042a75683bd9ef3517008c632fc",
+        "phpunit": "13.0.3",
+        "phpunit_source": "composer.json ^11.5.50 || ^12.5.8 || ^13.0.3",
+        "rules_enabled": 8,
+        "test_files_scanned": 1040,
+        "changed_files": 3,
+        "lines_added": 3,
+        "lines_removed": 4,
+        "rules": {
+            "add-does-not-perform-assertion-to-non-asserting-test": 3
+        },
+        "error": null
+    },
+    {
+        "repo": "craftcms/cms",
+        "commit": "5feb446eaa141acd6626ce9182a206f8b04495a8",
+        "phpunit": "10.5.63",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 12,
+        "test_files_scanned": 194,
+        "changed_files": 2,
+        "lines_added": 4,
+        "lines_removed": 4,
+        "rules": {
+            "remove-data-provider-test-prefix": 2
+        },
+        "error": null
+    },
+    {
+        "repo": "infection/infection",
+        "commit": "4fbaca9abcf3ed284b7d48aed2f10988fdd78b48",
+        "phpunit": "12.5.45",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 734,
+        "changed_files": 1,
+        "lines_added": 1,
+        "lines_removed": 0,
+        "rules": {
+            "add-does-not-perform-assertion-to-non-asserting-test": 1
+        },
+        "error": null
+    },
+    {
+        "repo": "LycheeOrg/Lychee",
+        "commit": "a76010d913bb26bcc11940affab717bcc100e7e6",
+        "phpunit": "13.4.8",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 730,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "ampache/ampache",
+        "commit": "7637fecc17a681710f6f4b01c87989609649d0bf",
+        "phpunit": "11.5.58",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 677,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "codeigniter4/CodeIgniter4",
+        "commit": "4569f55e609227e74c0d4e0b7e0295ff5527e107",
+        "phpunit": "11.2",
+        "phpunit_source": "composer.json ^10.5.16 || ^11.2",
+        "rules_enabled": 8,
+        "test_files_scanned": 383,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "coollabsio/coolify",
+        "commit": "a1e8f0ec785395f5a29daf0cfd21a917cbf1c283",
+        "phpunit": "12.5.33",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 1537,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "dreeveapp/dreeve",
+        "commit": "17ed93dc2361bf852d2754ad13184debbf471f90",
+        "phpunit": "13.4.8",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 675,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "drush-ops/drush",
+        "commit": "4805bf71e3a2f1d48851c5a215285fdc366329ce",
+        "phpunit": "12",
+        "phpunit_source": "composer.json ^11.5 || ^12",
+        "rules_enabled": 8,
+        "test_files_scanned": 30,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "filamentphp/filament",
+        "commit": "7e6266ca71596036e520fa9c06e14549938eda7b",
+        "phpunit": "12.5.33",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 398,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "humhub/humhub",
+        "commit": "0ac90f3b264a0daf46db510daa07428adbab901b",
+        "phpunit": "9.6.35",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 13,
+        "test_files_scanned": 217,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "laravel/ai",
+        "commit": "aaf12499d0bccd626a52cd5f276532432321dd28",
+        "phpunit": null,
+        "phpunit_source": null,
+        "test_files_scanned": 0,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": "phpunit/phpunit not required"
+    },
+    {
+        "repo": "librenms/librenms",
+        "commit": "c843d9ba5f664c6e3cfb2bfbdf3f5934f4ff0107",
+        "phpunit": "13.4.7",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 456,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "mautic/mautic",
+        "commit": "99abe480ec9be52ab3268742d192fa7a3a6500cc",
+        "phpunit": "11.5.57",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 1428,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "pestphp/pest",
+        "commit": "8c635c5ba0acb2edab7c730fea3187b3de729ad0",
+        "phpunit": "13.4.7",
+        "phpunit_source": "composer.json ^13.4.7",
+        "rules_enabled": 8,
+        "test_files_scanned": 12,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "pixelfed/pixelfed",
+        "commit": "665d9f9cc4fc63c842f7c89aa938befe212581ee",
+        "phpunit": "13.4.7",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 377,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "shopware/shopware",
+        "commit": "780be8c68811af7f8e976d30e16a797096c66d11",
+        "phpunit": "13.3",
+        "phpunit_source": "composer.json ^11.5.19 || ^13.3",
+        "rules_enabled": 8,
+        "test_files_scanned": 4641,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "unopim/unopim",
+        "commit": "80e06ba9afd9b9f995a9cd5df2ddab80d0bf2acb",
+        "phpunit": "13.3.2",
+        "phpunit_source": "composer.lock",
+        "rules_enabled": 8,
+        "test_files_scanned": 957,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    },
+    {
+        "repo": "zircote/swagger-php",
+        "commit": "a6fb6bddfa3aa60847cd1d28b1af3be63118a8f0",
+        "phpunit": "12.5.22",
+        "phpunit_source": "composer.json ^11.5 || >=12.5.22",
+        "rules_enabled": 8,
+        "test_files_scanned": 152,
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0,
+        "rules": {},
+        "error": null
+    }
+]

@@ -1,4 +1,4 @@
-// Command my-prs lists my pull-requests to projects in projects.json.
+// Command my-prs lists my pull-requests to projects in projects.json, created since 2026-12-03.
 // Usage: go run ./cmd/my-prs [extra search qualifiers, e.g. is:open]
 package main
 
@@ -24,6 +24,7 @@ const (
 	batchSize   = 10
 	parallel    = 4
 	searchLimit = 1000
+	since       = "2026-12-03"
 	cacheTTL    = 10 * time.Minute
 )
 
@@ -89,13 +90,17 @@ func run() error {
 	sem := make(chan struct{}, parallel)
 	var wg sync.WaitGroup
 	today := time.Now().UTC().Truncate(24 * time.Hour)
+	from, err := time.Parse(time.DateOnly, since)
+	if err != nil {
+		return err
+	}
 	for i, batch := range batches {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			results[i], errs[i] = c.searchRange(batch, time.Date(2008, 1, 1, 0, 0, 0, 0, time.UTC), today)
+			results[i], errs[i] = c.searchRange(batch, from, today)
 		}()
 	}
 	wg.Wait()

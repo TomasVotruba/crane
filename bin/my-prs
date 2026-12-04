@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# List my pull-requests to projects in projects.json.
+# Usage: bin/my-prs [extra search qualifiers, e.g. is:open]
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+export EXTRA="$*"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# GraphQL search, as REST search allows only 30 requests per minute
+query='query($q: String!, $endCursor: String) {
+    search(type: ISSUE, query: $q, first: 100, after: $endCursor) {
+        issueCount
+        pageInfo { hasNextPage endCursor }
+        nodes { ... on PullRequest { createdAt state url title repository { nameWithOwner } } }
+    }
+}'
+export QUERY="$query"
+
+# search returns max 1000 results per query, so split by created date when needed
+search() {
+    local repos="$1" from="$2" to="$3" out="$4"
+    local q="is:pr author:@me $EXTRA $repos created:$from..$to" total mid
+    total=$(gh api graphql -f query="$QUERY" -f q="$q" -q .data.search.issueCount < /dev/null)
+    if [ "$total" -le 1000 ]; then
+        gh api graphql --paginate -f query="$QUERY" -f q="$q" -q '.data.search.nodes[]' < /dev/null >> "$out"
+        return
+    fi
+    mid=$(date -d "@$(( ($(date -d "$from" +%s) + $(date -d "$to" +%s)) / 2 ))" +%F)
+    search "$repos" "$from" "$mid" "$out"
+    search "$repos" "$(date -d "$mid + 1 day" +%F)" "$to" "$out"
+}
+export -f search
+
+# 10 repos per query keeps the query short; run 4 batches at a time
+jq -r '.[].repo' projects.json | xargs -n10 | nl -nrz -w3 \
+    | xargs -P4 -L1 bash -c 'set -euo pipefail; n=$0; shift; search "$(printf "repo:%s " "$@")" 2008-01-01 "$(date +%F)" "'"$tmp"'/$n.json"'
+
+cat "$tmp"/*.json 2>/dev/null \
+    | jq -rs 'unique_by(.url) | sort_by(.createdAt) | reverse | .[]
+        | [.createdAt[:10], .state, .repository.nameWithOwner, .url, .title] | @tsv' \
+    | column -t -s $'\t'

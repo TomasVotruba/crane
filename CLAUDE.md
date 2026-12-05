@@ -74,6 +74,8 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 
 ## Pull-requests to listed projects
 
+- After a pull-request is created, merged or closed, update the log issue https://github.com/TomasVotruba/crane/issues/8 with `go run ./cmd/my-prs -issue 8`.
+
 - One small step per pull-request: one level raised by a few points, one prepared set, or one skipped rule removed.
 - Read the project's contributing guide and CI setup first. Run the project's own Rector, coding standard and tests before pushing.
 - Do not change the Rector version or unrelated code in the same pull-request.

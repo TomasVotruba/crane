@@ -1,5 +1,6 @@
 // Command my-prs lists my pull-requests to projects in projects.json, created since 2026-12-03.
-// Usage: go run ./cmd/my-prs [extra search qualifiers, e.g. is:open]
+// Usage: go run ./cmd/my-prs [-issue N] [extra search qualifiers, e.g. is:open]
+// With -issue, the list grouped by repository replaces the body of that crane issue.
 package main
 
 import (
@@ -7,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
@@ -26,6 +28,7 @@ const (
 	searchLimit = 1000
 	since       = "2026-12-03"
 	cacheTTL    = 10 * time.Minute
+	issueRepo   = "TomasVotruba/crane"
 )
 
 // GraphQL search, as REST search allows only 30 requests per minute
@@ -78,7 +81,9 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	c := client{token: token, extra: strings.Join(os.Args[1:], " ")}
+	issue := flag.Int("issue", 0, "crane issue number to replace with the list grouped by repository")
+	flag.Parse()
+	c := client{token: token, extra: strings.Join(flag.Args(), " ")}
 
 	var batches [][]string
 	for i := 0; i < len(repos); i += batchSize {
@@ -124,6 +129,10 @@ func run() error {
 		}
 		return all[a].URL < all[b].URL
 	})
+
+	if *issue > 0 {
+		return c.updateIssue(*issue, issueBody(all))
+	}
 
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
 	for _, pr := range all {
@@ -268,4 +277,58 @@ func (c client) fetch(body []byte) ([]byte, error) {
 		_ = os.WriteFile(cacheFile, data, 0o600)
 	}
 	return data, nil
+}
+
+// issueBody groups the pull-requests by repository, newest first, merged ones checked
+func issueBody(prs []pullRequest) string {
+	byRepo := map[string][]pullRequest{}
+	var repos []string
+	for _, pr := range prs {
+		name := pr.Repository.NameWithOwner
+		if _, ok := byRepo[name]; !ok {
+			repos = append(repos, name)
+		}
+		byRepo[name] = append(byRepo[name], pr)
+	}
+	sort.Slice(repos, func(a, b int) bool { return strings.ToLower(repos[a]) < strings.ToLower(repos[b]) })
+
+	var b strings.Builder
+	fmt.Fprintf(&b, "Pull-requests to listed projects since %s, grouped by repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
+	for _, repo := range repos {
+		fmt.Fprintf(&b, "\n## %s\n\n", repo)
+		for _, pr := range byRepo[repo] {
+			check := " "
+			if pr.State == "MERGED" {
+				check = "x"
+			}
+			fmt.Fprintf(&b, "- [%s] %s %s - %s (%s)\n", check, pr.CreatedAt[:10], pr.URL, pr.Title, strings.ToLower(pr.State))
+		}
+	}
+	return b.String()
+}
+
+func (c client) updateIssue(number int, body string) error {
+	payload, err := json.Marshal(map[string]string{"body": body})
+	if err != nil {
+		return err
+	}
+	url := fmt.Sprintf("https://api.github.com/repos/%s/issues/%d", issueRepo, number)
+	req, err := http.NewRequest(http.MethodPatch, url, bytes.NewReader(payload))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Authorization", "Bearer "+c.token)
+	req.Header.Set("Accept", "application/vnd.github+json")
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		data, _ := io.ReadAll(resp.Body)
+		return fmt.Errorf("updating issue #%d: github responded %s: %s", number, resp.Status, data)
+	}
+	fmt.Printf("Updated https://github.com/%s/issues/%d\n", issueRepo, number)
+	return nil
 }

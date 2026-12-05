@@ -36,18 +36,24 @@ const searchQuery = `query($q: String!, $after: String) {
 	search(type: ISSUE, query: $q, first: 100, after: $after) {
 		issueCount
 		pageInfo { hasNextPage endCursor }
-		nodes { ... on PullRequest { createdAt state url title repository { nameWithOwner } } }
+		nodes { ... on PullRequest { createdAt state mergeable url title repository { nameWithOwner } } }
 	}
 }`
 
 type pullRequest struct {
 	CreatedAt  string `json:"createdAt"`
 	State      string `json:"state"`
+	Mergeable  string `json:"mergeable"`
 	URL        string `json:"url"`
 	Title      string `json:"title"`
 	Repository struct {
 		NameWithOwner string `json:"nameWithOwner"`
 	} `json:"repository"`
+}
+
+// needsRebase is true for an open pull-request that conflicts with its base branch
+func (pr pullRequest) needsRebase() bool {
+	return pr.State == "OPEN" && pr.Mergeable == "CONFLICTING"
 }
 
 type searchResult struct {
@@ -136,7 +142,11 @@ func run() error {
 
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
 	for _, pr := range all {
-		fmt.Fprintf(w, "%s\t%s\t%s\t%s\t%s\n", pr.CreatedAt[:10], pr.State, pr.Repository.NameWithOwner, pr.URL, pr.Title)
+		state := pr.State
+		if pr.needsRebase() {
+			state = "\033[31mREBASE\033[0m"
+		}
+		fmt.Fprintf(w, "%s\t%s\t%s\t%s\t%s\n", pr.CreatedAt[:10], state, pr.Repository.NameWithOwner, pr.URL, pr.Title)
 	}
 	return w.Flush()
 }
@@ -301,7 +311,11 @@ func issueBody(prs []pullRequest) string {
 			if pr.State == "MERGED" {
 				check = "x"
 			}
-			fmt.Fprintf(&b, "- [%s] %s %s - %s (%s)\n", check, pr.CreatedAt[:10], pr.URL, pr.Title, strings.ToLower(pr.State))
+			warning := ""
+			if pr.needsRebase() {
+				warning = " 🔴 **needs rebase**"
+			}
+			fmt.Fprintf(&b, "- [%s] %s %s - %s (%s)%s\n", check, pr.CreatedAt[:10], pr.URL, pr.Title, strings.ToLower(pr.State), warning)
 		}
 	}
 	return b.String()

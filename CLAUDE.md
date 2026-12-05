@@ -7,7 +7,7 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 - `projects.json` - the data, one object per project. Keys are documented below.
 - `snapshots/<owner>/<repo>/` - full copy of `composer.json` and `rector.php` at the measured commit.
 - `README.md` - human-facing description and metaphor, kept short.
-- `cmd/my-prs` - lists my pull-requests to these projects, created since 2026-12-03: `go run ./cmd/my-prs`; extra search qualifiers pass through, e.g. `go run ./cmd/my-prs is:open`; `-issue 8` rewrites the pull-requests log issue, grouped by repository.
+- `cmd/my-prs` - lists my pull-requests to these projects, created since 2026-12-03: `go run ./cmd/my-prs`; extra search qualifiers pass through, e.g. `go run ./cmd/my-prs is:open`; `-issue 8` rewrites the pull-requests log issue, grouped by repository; open pull-requests with conflicts are marked to rebase.
 
 ## Data
 

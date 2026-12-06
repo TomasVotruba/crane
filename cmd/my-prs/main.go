@@ -315,7 +315,8 @@ func issueBody(prs []pullRequest) string {
 			if pr.needsRebase() {
 				warning = " 🔴 **needs rebase**"
 			}
-			fmt.Fprintf(&b, "- [%s] %s %s - %s (%s)%s\n", check, pr.CreatedAt[:10], pr.URL, pr.Title, strings.ToLower(pr.State), warning)
+			id := pr.URL[strings.LastIndex(pr.URL, "/")+1:]
+			fmt.Fprintf(&b, "- [%s] [#%s](%s) %s%s\n", check, id, pr.URL, pr.Title, warning)
 		}
 	}
 	return b.String()

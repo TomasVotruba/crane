@@ -1,4 +1,5 @@
-// Command my-prs lists my pull-requests to projects in projects.json, created since 2026-12-03.
+// Command my-prs lists my pull-requests to projects in projects.json, created since 2026-12-03,
+// plus those still open created in the last 3 weeks.
 // Usage: go run ./cmd/my-prs [-issue N] [extra search qualifiers, e.g. is:open]
 // With -issue, the list grouped by repository replaces the body of that crane issue.
 package main
@@ -28,6 +29,7 @@ const (
 	searchLimit = 1000
 	since       = "2026-12-03"
 	cacheTTL    = 10 * time.Minute
+	openWindow  = 21 // days back from today for still open pull-requests created before since
 	issueRepo   = "TomasVotruba/crane"
 )
 
@@ -112,6 +114,13 @@ func run() error {
 			sem <- struct{}{}
 			defer func() { <-sem }()
 			results[i], errs[i] = c.searchRange(batch, from, today)
+			openFrom := today.AddDate(0, 0, -openWindow)
+			if errs[i] != nil || !openFrom.Before(from) {
+				return
+			}
+			open := client{token: c.token, extra: c.extra + " is:open"}
+			older, err := open.searchRange(batch, openFrom, from.AddDate(0, 0, -1))
+			results[i], errs[i] = append(results[i], older...), err
 		}()
 	}
 	wg.Wait()
@@ -303,7 +312,7 @@ func issueBody(prs []pullRequest) string {
 	sort.Slice(repos, func(a, b int) bool { return strings.ToLower(repos[a]) < strings.ToLower(repos[b]) })
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "Pull-requests to listed projects since %s, grouped by repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
+	fmt.Fprintf(&b, "Pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
 	for _, repo := range repos {
 		fmt.Fprintf(&b, "\n## %s\n\n", repo)
 		for _, pr := range byRepo[repo] {

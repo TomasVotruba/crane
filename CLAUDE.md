@@ -7,6 +7,7 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 - `projects.json` - the data, one object per project. Keys are documented below.
 - `snapshots/<owner>/<repo>/` - full copy of `composer.json` and `rector.php` at the measured commit.
 - `README.md` - human-facing description and metaphor, kept short.
+- `preferences.json` - per-project preferences from maintainers, keyed by repository; `skip_rules` lists Rector rules not to apply in pull-requests to that project, with the reason and its source.
 - `cmd/my-prs` - lists my pull-requests to these projects, created since 2026-12-03: `go run ./cmd/my-prs`; extra search qualifiers pass through, e.g. `go run ./cmd/my-prs is:open`; `-issue 8` rewrites the pull-requests log issue, grouped by repository; open pull-requests with conflicts are marked to rebase.
 
 ## Data
@@ -74,6 +75,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 
 ## Pull-requests to listed projects
 
+- Read the project's entry in `preferences.json` first and never apply its skipped rules.
 - After a pull-request is created, merged or closed, update the log issue https://github.com/TomasVotruba/crane/issues/8 with `go run ./cmd/my-prs -issue 8`.
 
 - One small step per pull-request: one level raised by a few points, one prepared set, or one skipped rule removed.

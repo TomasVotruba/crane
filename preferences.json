@@ -1,0 +1,11 @@
+{
+    "wallabag/wallabag": {
+        "skip_rules": [
+            {
+                "rule": "AssertFuncCallToPHPUnitAssertRector",
+                "reason": "keep assert() for type narrowing, do not turn it into assertInstanceOf()",
+                "source": "https://github.com/wallabag/wallabag/pull/9316"
+            }
+        ]
+    }
+}

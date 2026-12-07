@@ -1,7 +1,7 @@
 // Command my-prs lists my pull-requests to projects in projects.json, created since 2026-12-03,
 // plus those still open created in the last 3 weeks.
 // Usage: go run ./cmd/my-prs [-issue N] [extra search qualifiers, e.g. is:open]
-// With -issue, the list grouped by repository replaces the body of that crane issue.
+// With -issue, the list grouped by repository replaces the body of that crane issue, read fresh without the cache.
 package main
 
 import (
@@ -70,6 +70,7 @@ type searchResult struct {
 type client struct {
 	token string
 	extra string
+	fresh bool // skip reading the cache, so just opened pull-requests show up
 }
 
 func main() {
@@ -91,7 +92,7 @@ func run() error {
 	}
 	issue := flag.Int("issue", 0, "crane issue number to replace with the list grouped by repository")
 	flag.Parse()
-	c := client{token: token, extra: strings.Join(flag.Args(), " ")}
+	c := client{token: token, extra: strings.Join(flag.Args(), " "), fresh: *issue > 0}
 
 	var batches [][]string
 	for i := 0; i < len(repos); i += batchSize {
@@ -118,7 +119,7 @@ func run() error {
 			if errs[i] != nil || !openFrom.Before(from) {
 				return
 			}
-			open := client{token: c.token, extra: c.extra + " is:open"}
+			open := client{token: c.token, extra: c.extra + " is:open", fresh: c.fresh}
 			older, err := open.searchRange(batch, openFrom, from.AddDate(0, 0, -1))
 			results[i], errs[i] = append(results[i], older...), err
 		}()
@@ -263,7 +264,7 @@ func (c client) search(q, after string) (searchResult, error) {
 func (c client) fetch(body []byte) ([]byte, error) {
 	sum := sha256.Sum256(body)
 	cacheFile := filepath.Join(os.TempDir(), "crane-my-prs", hex.EncodeToString(sum[:])+".json")
-	if info, err := os.Stat(cacheFile); err == nil && time.Since(info.ModTime()) < cacheTTL {
+	if info, err := os.Stat(cacheFile); err == nil && !c.fresh && time.Since(info.ModTime()) < cacheTTL {
 		if data, err := os.ReadFile(cacheFile); err == nil {
 			return data, nil
 		}

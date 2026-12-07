@@ -309,10 +309,29 @@ func issueBody(prs []pullRequest) string {
 		}
 		byRepo[name] = append(byRepo[name], pr)
 	}
-	sort.Slice(repos, func(a, b int) bool { return strings.ToLower(repos[a]) < strings.ToLower(repos[b]) })
+	merged, open := map[string]int{}, map[string]int{}
+	for _, pr := range prs {
+		switch pr.State {
+		case "MERGED":
+			merged[pr.Repository.NameWithOwner]++
+		case "OPEN":
+			open[pr.Repository.NameWithOwner]++
+		}
+	}
+	// most merged first, then fewest still open
+	sort.Slice(repos, func(a, b int) bool {
+		ra, rb := repos[a], repos[b]
+		if merged[ra] != merged[rb] {
+			return merged[ra] > merged[rb]
+		}
+		if open[ra] != open[rb] {
+			return open[ra] < open[rb]
+		}
+		return strings.ToLower(ra) < strings.ToLower(rb)
+	})
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "Pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
+	fmt.Fprintf(&b, "Pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository, most merged first, then fewest open. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
 	for _, repo := range repos {
 		fmt.Fprintf(&b, "\n## %s\n\n", repo)
 		for _, pr := range byRepo[repo] {

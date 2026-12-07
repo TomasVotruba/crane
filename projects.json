@@ -808,27 +808,6 @@
         }
     },
     {
-        "repo": "MyIntervals/PHP-CSS-Parser",
-        "url": "https://github.com/MyIntervals/PHP-CSS-Parser",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "dc0f9f4d38ff84baae7c06188f74f4c22feb3417",
-            "commit_date": "2026-12-02T21:53:32Z",
-            "files": "snapshots/MyIntervals/PHP-CSS-Parser"
-        },
-        "stars": 1825,
-        "merged_prs_30d": 65,
-        "min_php": "7.2",
-        "rector": {
-            "constraint": "1.2.10 || 2.6.7",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "composer/packagist",
         "url": "https://github.com/composer/packagist",
         "snapshot": {

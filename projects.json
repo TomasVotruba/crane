@@ -103,27 +103,6 @@
         }
     },
     {
-        "repo": "firefly-iii/firefly-iii",
-        "url": "https://github.com/firefly-iii/firefly-iii",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "18542db456d7324d2572e9e8d6f5974f463d1960",
-            "commit_date": "2026-12-01T20:01:16Z",
-            "files": "snapshots/firefly-iii/firefly-iii"
-        },
-        "stars": 25397,
-        "merged_prs_30d": 91,
-        "min_php": "8.5",
-        "rector": {
-            "constraint": "^2.5",
-            "locked": "2.9.2",
-            "rector_laravel": true
-        },
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "pestphp/pest",
         "url": "https://github.com/pestphp/pest",
         "snapshot": {

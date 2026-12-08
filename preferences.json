@@ -21,5 +21,12 @@
             "reason": "BC breaking changes, e.g. any method signature change, go to 6.x",
             "source": "https://github.com/cakephp/cakephp/pull/19909#issuecomment-7516097133"
         }
+    },
+    "craftcms/cms": {
+        "bc_break_branch": {
+            "branch": "6.x",
+            "reason": "BC breaking changes, e.g. return types added to public methods of non-final classes, go to 6.x",
+            "source": "https://github.com/craftcms/cms/pull/21577"
+        }
     }
 }

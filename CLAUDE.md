@@ -83,6 +83,6 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - When a pull-request applies several rules, make one commit per rule, so the review can go commit by commit.
 - Start the pull-request title with a `[category]`, e.g. `[php]`, `[tests]` or `[types]`.
 - Read the project's contributing guide and CI setup first. Run the project's own Rector, coding standard and tests before pushing.
-- Run Rector with the project's full `rector.php`, all rules together and in parallel, never `--only` one rule. Split the result into commits per rule afterwards.
+- Never run PHP Rector (`vendor/bin/rector`). Always run rustor (`/var/www/rustor`), the Rust port of Rector, with all wanted rules together. Split the result into commits per rule afterwards.
 - Do not change the Rector version or unrelated code in the same pull-request.
 - Use short dashes, never long ones.

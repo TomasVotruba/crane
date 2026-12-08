@@ -14,5 +14,12 @@
             "reason": "refactors go to main, not to the bugfix branch",
             "source": "https://github.com/glpi-project/glpi/pull/26612#pullrequestreview-6237044721"
         }
+    },
+    "cakephp/cakephp": {
+        "bc_break_branch": {
+            "branch": "6.x",
+            "reason": "BC breaking changes, e.g. any method signature change, go to 6.x",
+            "source": "https://github.com/cakephp/cakephp/pull/19909#issuecomment-7516097133"
+        }
     }
 }

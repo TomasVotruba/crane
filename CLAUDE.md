@@ -8,6 +8,7 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 - `snapshots/<owner>/<repo>/` - full copy of `composer.json` and `rector.php` at the measured commit.
 - `README.md` - human-facing description and metaphor, kept short.
 - `preferences.json` - per-project preferences from maintainers, keyed by repository; `skip_rules` lists Rector rules not to apply in pull-requests to that project, with the reason and its source; `base_branch` names the branch pull-requests must target; `bc_break_branch` names the branch for BC breaking pull-requests, e.g. method signature changes.
+- `cmd/crane` - CLI built with `urfave/cli/v3`, inspired by rectorphp/reco: `make build` then `./crane <command>`, or `go run ./cmd/crane <command>`; `make test` runs Go tests. `crane repos` lists local clones in `/var/www/crane-repositories` with their branch and count of my open pull-requests, marked `waiting` when any is open; worktrees are skipped.
 - `cmd/my-prs` - lists my pull-requests to these projects, created since 2026-12-03, plus open ones created in the last 3 weeks: `go run ./cmd/my-prs`; extra search qualifiers pass through, e.g. `go run ./cmd/my-prs is:open`; `-issue 8` rewrites the pull-requests log issue, grouped by repository; open pull-requests with conflicts are marked to rebase.
 
 ## Data

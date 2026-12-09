@@ -1,42 +1,5 @@
 [
     {
-        "repo": "coollabsio/coolify",
-        "url": "https://github.com/coollabsio/coolify",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "7c6767c37129fdf9acb28dac3132f4f30fdd3a91",
-            "commit_date": "2026-12-03T20:08:03Z",
-            "files": "snapshots/coollabsio/coolify"
-        },
-        "stars": 67631,
-        "merged_prs_30d": 159,
-        "min_php": "8.4",
-        "rector": {
-            "constraint": "^2.8.5",
-            "locked": "2.8.5",
-            "rector_laravel": true
-        },
-        "usage_score": 8,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "naming",
-                "privatization",
-                "earlyReturn"
-            ],
-            "levels": {},
-            "other_sets": 6,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 1,
-            "skipped_rules": 0
-        }
-    },
-    {
         "repo": "laravel/framework",
         "url": "https://github.com/laravel/framework",
         "snapshot": {

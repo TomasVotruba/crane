@@ -12,7 +12,7 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 
 ## Data
 
-`projects.json` - 150 projects, snapshot from 2026-12-04.
+`projects.json` - 149 projects, snapshot from 2026-12-04.
 
 | Key | Meaning |
 |---|---|
@@ -56,7 +56,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
 2. kept those with 50+ merged pull-requests in the last 30 days
 3. Rector is not required - projects without it have the most room to raise
 4. order: projects using Rector first, then projects without Rector, then projects locked on Rector 1.x; by stars within each group
-5. excluded by hand, never add back: `MyIntervals/PHP-CSS-Parser` - too legacy (PHP 7.2, PHPUnit 8.5); `firefly-iii/firefly-iii` - AI
+5. excluded by hand, never add back: `MyIntervals/PHP-CSS-Parser` - too legacy (PHP 7.2, PHPUnit 8.5); `firefly-iii/firefly-iii` - AI; `coollabsio/coolify` - only maintainers can open pull-requests since 2026-12-09
 
 ## Snapshots
 

@@ -175,19 +175,6 @@
         "error": null
     },
     {
-        "repo": "coollabsio/coolify",
-        "commit": "a1e8f0ec785395f5a29daf0cfd21a917cbf1c283",
-        "phpunit": "12.5.33",
-        "phpunit_source": "composer.lock",
-        "rules_enabled": 8,
-        "test_files_scanned": 1537,
-        "changed_files": 0,
-        "lines_added": 0,
-        "lines_removed": 0,
-        "rules": {},
-        "error": null
-    },
-    {
         "repo": "dreeveapp/dreeve",
         "commit": "17ed93dc2361bf852d2754ad13184debbf471f90",
         "phpunit": "13.4.8",

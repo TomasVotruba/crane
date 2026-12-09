@@ -85,4 +85,5 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - Read the project's contributing guide and CI setup first. Run the project's own Rector, coding standard and tests before pushing.
 - Never run PHP Rector (`vendor/bin/rector`). Always run rustor (`/var/www/rustor`), the Rust port of Rector, with all wanted rules together. Split the result into commits per rule afterwards.
 - Do not change the Rector version or unrelated code in the same pull-request.
+- shopware: after each push, read the report the GitHub Actions bot (Danger) posts on the pull-request and fix every fail and warning: ignored PHPStan errors in touched files - fix them and remove their entries from `phpstan-baseline.php`; missing release info - add an entry to `RELEASE_INFO-6.<minor>.md`.
 - Use short dashes, never long ones.

@@ -20,3 +20,20 @@ No big-bang upgrades. Small steps that keep the load steady, until the project r
 Popular PHP projects (300+ stars) with active development (50+ merged pull-requests a month), with or without Rector, minus a few excluded by hand - too legacy, not accepting AI-assisted pull-requests, or closed to outside pull-requests. Each gets a 0-10 Rector usage score - lower score, more room to lift.
 
 Data in [`projects.json`](projects.json), source files in [`snapshots`](snapshots).
+
+## Commands
+
+```bash
+make build
+
+# local clones and how many of my pull-requests to each are still open
+./crane repos
+
+# my pull-requests to listed projects, extra search qualifiers pass through
+go run ./cmd/my-prs is:open
+
+# rewrite the pull-requests log issue #8, grouped by repository
+go run ./cmd/my-prs -issue 8
+```
+
+Both read from the GitHub GraphQL search, with `GITHUB_TOKEN` or the `gh` login.

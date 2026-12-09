@@ -299,8 +299,14 @@ func (c client) fetch(body []byte) ([]byte, error) {
 	return data, nil
 }
 
-// issueBody groups the pull-requests by repository, newest first, merged ones checked
-func issueBody(prs []pullRequest) string {
+// issueBody groups the pull-requests by repository, newest first, merged ones checked, closed ones left out
+func issueBody(all []pullRequest) string {
+	var prs []pullRequest
+	for _, pr := range all {
+		if pr.State != "CLOSED" {
+			prs = append(prs, pr)
+		}
+	}
 	byRepo := map[string][]pullRequest{}
 	var repos []string
 	for _, pr := range prs {
@@ -332,7 +338,7 @@ func issueBody(prs []pullRequest) string {
 	})
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "Pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository, most merged first, then fewest open. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
+	fmt.Fprintf(&b, "Merged and open pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository, most merged first, then fewest open. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
 	for _, repo := range repos {
 		fmt.Fprintf(&b, "\n## %s\n\n", repo)
 		for _, pr := range byRepo[repo] {

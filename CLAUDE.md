@@ -97,5 +97,6 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - Keep project clones in `/var/www/crane-repositories/<owner>/<repo>/`, one clone per project, reused across runs to save time. Never clone into a scratchpad or temp directory. Always clone with `--depth 5`. Before running rustor, update the clone to the latest base branch.
 - Do not change the Rector version or unrelated code in the same pull-request.
 - craftcms: never rebase open pull-requests onto `5.x` or force-push them - CI never goes green; maintainers resolve minor conflicts in the final merge. This overrides the global rebase rule.
+- codeigniter4: every commit must be signed, maintainers require verified signatures. The clone has SSH signing set (`gpg.format ssh`, `user.signingkey ~/.ssh/id_ed25519.pub`, `commit.gpgsign true`); re-sign older commits with `git rebase --exec "git commit --amend --no-edit -S" <base>` before pushing.
 - shopware: after each push, read the report the GitHub Actions bot (Danger) posts on the pull-request and fix every fail and warning: ignored PHPStan errors in touched files - fix them and remove their entries from `phpstan-baseline.php`; missing release info - add an entry to `RELEASE_INFO-6.<minor>.md`.
 - Use short dashes, never long ones.

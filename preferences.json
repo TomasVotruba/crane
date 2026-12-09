@@ -27,6 +27,10 @@
             "branch": "6.x",
             "reason": "BC breaking changes, e.g. return types added to public methods of non-final classes, go to 6.x",
             "source": "https://github.com/craftcms/cms/pull/21577"
+        },
+        "no_rebase": {
+            "reason": "Do not keep rebasing onto 5.x or force-pushing - CI never goes green; maintainers resolve minor conflicts in the final merge. Rebase only when asked.",
+            "source": "https://github.com/craftcms/cms/pull/21588#issuecomment-7565602950"
         }
     }
 }

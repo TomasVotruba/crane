@@ -7,7 +7,7 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 - `projects.json` - the data, one object per project. Keys are documented below.
 - `snapshots/<owner>/<repo>/` - full copy of `composer.json` and `rector.php` at the measured commit.
 - `README.md` - human-facing description and metaphor, kept short.
-- `preferences.json` - per-project preferences from maintainers, keyed by repository; `skip_rules` lists Rector rules not to apply in pull-requests to that project, with the reason and its source; `base_branch` names the branch pull-requests must target; `bc_break_branch` names the branch for BC breaking pull-requests, e.g. method signature changes.
+- `preferences.json` - per-project preferences from maintainers, keyed by repository; `skip_rules` lists Rector rules not to apply in pull-requests to that project, with the reason and its source; `base_branch` names the branch pull-requests must target; `bc_break_branch` names the branch for BC breaking pull-requests, e.g. method signature changes; `no_rebase` - do not rebase or force-push open pull-requests, maintainers resolve conflicts on merge.
 - `cmd/crane`, `cmd/my-prs` - Go commands, see "Commands" below.
 
 ## Commands
@@ -96,5 +96,6 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - Never run PHP Rector (`vendor/bin/rector`). Always run rustor (`/var/www/rustor`), the Rust port of Rector, with all wanted rules together. Split the result into commits per rule afterwards.
 - Keep project clones in `/var/www/crane-repositories/<owner>/<repo>/`, one clone per project, reused across runs to save time. Never clone into a scratchpad or temp directory. Always clone with `--depth 5`. Before running rustor, update the clone to the latest base branch.
 - Do not change the Rector version or unrelated code in the same pull-request.
+- craftcms: never rebase open pull-requests onto `5.x` or force-push them - CI never goes green; maintainers resolve minor conflicts in the final merge. This overrides the global rebase rule.
 - shopware: after each push, read the report the GitHub Actions bot (Danger) posts on the pull-request and fix every fail and warning: ignored PHPStan errors in touched files - fix them and remove their entries from `phpstan-baseline.php`; missing release info - add an entry to `RELEASE_INFO-6.<minor>.md`.
 - Use short dashes, never long ones.

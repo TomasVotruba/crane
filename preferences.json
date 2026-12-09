@@ -32,5 +32,14 @@
             "reason": "Do not keep rebasing onto 5.x or force-pushing - CI never goes green; maintainers resolve minor conflicts in the final merge. Rebase only when asked.",
             "source": "https://github.com/craftcms/cms/pull/21588#issuecomment-7565602950"
         }
+    },
+    "infection/infection": {
+        "skip_rules": [
+            {
+                "rule": "LocallyCalledStaticMethodToNonStaticRector",
+                "reason": "keep private static methods static - they do not capture $this, maintainers made them static on purpose",
+                "source": "https://github.com/infection/infection/pull/3907#pullrequestreview-6271076140"
+            }
+        ]
     }
 }

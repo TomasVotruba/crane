@@ -43,7 +43,7 @@ func discoverCommand() *cli.Command {
 		Usage: "list active PHP repositories not yet in projects.json",
 		Flags: []cli.Flag{
 			&cli.IntFlag{Name: "stars", Value: 500, Usage: "minimum stars"},
-			&cli.IntFlag{Name: "merged", Value: 15, Usage: "minimum merged pull-requests in the last 30 days"},
+			&cli.IntFlag{Name: "merged", Value: 30, Usage: "minimum merged pull-requests in the last 30 days"},
 			&cli.StringFlag{Name: "projects", Value: "projects.json", Usage: "projects already listed"},
 		},
 		Action: func(ctx context.Context, cmd *cli.Command) error {

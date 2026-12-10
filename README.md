@@ -29,6 +29,9 @@ make build
 # local clones and how many of my pull-requests to each are still open
 ./crane repos
 
+# active PHP repositories not yet listed: 500+ stars, 15+ merged pull-requests in 30 days
+./crane discover --stars 500 --merged 15
+
 # my pull-requests to listed projects, extra search qualifiers pass through
 go run ./cmd/my-prs is:open
 
@@ -36,4 +39,4 @@ go run ./cmd/my-prs is:open
 go run ./cmd/my-prs -issue 8
 ```
 
-Both read from the GitHub GraphQL search, with `GITHUB_TOKEN` or the `gh` login.
+All read from the GitHub GraphQL search, with `GITHUB_TOKEN` or the `gh` login.

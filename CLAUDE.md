@@ -15,6 +15,7 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 Both use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth token`, in batches of 10 repositories, 4 batches in parallel.
 
 - `crane repos` - lists local clones in `/var/www/crane-repositories/<owner>/<repo>` with their current branch and count of my open pull-requests; marked `waiting` when any is open. Worktrees are skipped. `--dir` points to another clones directory.
+- `crane discover` - lists PHP repositories (main language) not in `projects.json` and not excluded by hand, not forks, not archived, pushed in the last 30 days, with `--stars` (default 500) and `--merged` merged pull-requests in the last 30 days (default 15); most stars first. Searched by star ranges, as one search returns at most 1000 repositories.
 - `go run ./cmd/my-prs` - lists my pull-requests to repositories in `projects.json`, created since 2026-12-03, plus open ones created in the last 3 weeks. Extra search qualifiers pass through, e.g. `go run ./cmd/my-prs is:open`. Responses are cached on disk for 10 minutes.
 - `go run ./cmd/my-prs -issue 8` - replaces the body of the log issue https://github.com/TomasVotruba/crane/issues/8 with the list grouped by repository, read fresh without the cache; open pull-requests with conflicts are marked to rebase. A crontab runs it every 3 minutes.
 

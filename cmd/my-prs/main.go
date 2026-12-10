@@ -299,7 +299,7 @@ func (c client) fetch(body []byte) ([]byte, error) {
 	return data, nil
 }
 
-// issueBody groups the pull-requests by repository, open first, then newest first, merged ones checked, closed ones left out
+// issueBody groups the pull-requests by repository, all merged marked and on top, open first, then newest first, merged ones checked, closed ones left out
 func issueBody(all []pullRequest) string {
 	var prs []pullRequest
 	for _, pr := range all {
@@ -325,9 +325,12 @@ func issueBody(all []pullRequest) string {
 			open[pr.Repository.NameWithOwner]++
 		}
 	}
-	// most merged first, then fewest still open
+	// all merged first, then most merged, then fewest still open
 	sort.Slice(repos, func(a, b int) bool {
 		ra, rb := repos[a], repos[b]
+		if (open[ra] == 0) != (open[rb] == 0) {
+			return open[ra] == 0
+		}
 		if merged[ra] != merged[rb] {
 			return merged[ra] > merged[rb]
 		}
@@ -345,9 +348,13 @@ func issueBody(all []pullRequest) string {
 	}
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "Merged and open pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository, most merged first, then fewest open; open ones on top in each repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
+	fmt.Fprintf(&b, "Merged and open pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository; ⚠️ all merged, needs more pull-requests, on top, then most merged first, then fewest open; open ones on top in each repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
 	for _, repo := range repos {
-		fmt.Fprintf(&b, "\n## %s\n\n", repo)
+		heading := repo
+		if open[repo] == 0 {
+			heading += " ⚠️ needs more PRs"
+		}
+		fmt.Fprintf(&b, "\n## %s\n\n", heading)
 		for _, pr := range byRepo[repo] {
 			check := " "
 			if pr.State == "MERGED" {

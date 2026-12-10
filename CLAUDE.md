@@ -23,11 +23,12 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 149 projects, snapshot from 2026-12-04.
+`projects.json` - 169 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|
 | `repo`, `url` | GitHub repository |
+| `snapshot` | `null` when the project is not measured yet |
 | `snapshot.measured_at` | date of the measurement |
 | `snapshot.branch`, `snapshot.commit`, `snapshot.commit_date` | default branch and its exact commit the values were read from |
 | `snapshot.files` | directory with the full copy of `composer.json` and `rector.php` at that commit, whichever exist; `null` if neither does |
@@ -38,7 +39,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 | `rector.constraint` | `rector/rector` constraint in root `composer.json`; `null` if Rector is installed another way |
 | `rector.locked` | `rector/rector` version from `composer.lock`, if the lock file is committed |
 | `rector.rector_laravel` | `driftingly/rector-laravel` is required |
-| `usage_score` | 0-10, see "Usage score" below; 0 without root `rector.php` |
+| `usage_score` | 0-10, see "Usage score" below; 0 without root `rector.php`; `null` when not measured yet |
 | `config` | values parsed from root `rector.php`; `null` if there is none |
 | `config.php_sets` | `withPhpSets()` or `LevelSetList` target; `auto` = read from `composer.json` |
 | `config.prepared_sets` | enabled `withPreparedSets()` flags |

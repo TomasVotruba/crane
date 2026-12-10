@@ -235,6 +235,21 @@
         }
     },
     {
+        "repo": "Sylius/Sylius",
+        "url": "https://github.com/Sylius/Sylius",
+        "snapshot": null,
+        "stars": 8579,
+        "merged_prs_30d": 49,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.5",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "pixelfed/pixelfed",
         "url": "https://github.com/pixelfed/pixelfed",
         "snapshot": {
@@ -473,6 +488,36 @@
             "rules": 0,
             "skipped_rules": 1
         }
+    },
+    {
+        "repo": "orchidsoftware/platform",
+        "url": "https://github.com/orchidsoftware/platform",
+        "snapshot": null,
+        "stars": 4795,
+        "merged_prs_30d": 40,
+        "min_php": null,
+        "rector": {
+            "constraint": "^2.9",
+            "locked": null,
+            "rector_laravel": true
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "webonyx/graphql-php",
+        "url": "https://github.com/webonyx/graphql-php",
+        "snapshot": null,
+        "stars": 4704,
+        "merged_prs_30d": 41,
+        "min_php": "7.4",
+        "rector": {
+            "constraint": "^2.9",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
     },
     {
         "repo": "LycheeOrg/Lychee",
@@ -1408,6 +1453,28 @@
         "config": null
     },
     {
+        "repo": "composer/composer",
+        "url": "https://github.com/composer/composer",
+        "snapshot": null,
+        "stars": 29597,
+        "merged_prs_30d": 74,
+        "min_php": "7.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "bagisto/bagisto",
+        "url": "https://github.com/bagisto/bagisto",
+        "snapshot": null,
+        "stars": 28515,
+        "merged_prs_30d": 31,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "monicahq/monica",
         "url": "https://github.com/monicahq/monica",
         "snapshot": {
@@ -1422,6 +1489,17 @@
         "min_php": "8.4",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "livewire/livewire",
+        "url": "https://github.com/livewire/livewire",
+        "snapshot": null,
+        "stars": 23589,
+        "merged_prs_30d": 15,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1442,6 +1520,17 @@
         "config": null
     },
     {
+        "repo": "PHPMailer/PHPMailer",
+        "url": "https://github.com/PHPMailer/PHPMailer",
+        "snapshot": null,
+        "stars": 22361,
+        "merged_prs_30d": 40,
+        "min_php": "5.5",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "matomo-org/matomo",
         "url": "https://github.com/matomo-org/matomo",
         "snapshot": {
@@ -1459,6 +1548,17 @@
         "config": null
     },
     {
+        "repo": "Seldaek/monolog",
+        "url": "https://github.com/Seldaek/monolog",
+        "snapshot": null,
+        "stars": 21394,
+        "merged_prs_30d": 30,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "sebastianbergmann/phpunit",
         "url": "https://github.com/sebastianbergmann/phpunit",
         "snapshot": {
@@ -1473,6 +1573,17 @@
         "min_php": "8.5",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "koel/koel",
+        "url": "https://github.com/koel/koel",
+        "snapshot": null,
+        "stars": 17365,
+        "merged_prs_30d": 32,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1527,6 +1638,17 @@
         "config": null
     },
     {
+        "repo": "PHPOffice/PhpSpreadsheet",
+        "url": "https://github.com/PHPOffice/PhpSpreadsheet",
+        "snapshot": null,
+        "stars": 14012,
+        "merged_prs_30d": 48,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "mailcow/mailcow-dockerized",
         "url": "https://github.com/mailcow/mailcow-dockerized",
         "snapshot": {
@@ -1541,6 +1663,17 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "PHP-CS-Fixer/PHP-CS-Fixer",
+        "url": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer",
+        "snapshot": null,
+        "stars": 13582,
+        "merged_prs_30d": 49,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1578,6 +1711,17 @@
         "config": null
     },
     {
+        "repo": "invoiceninja/invoiceninja",
+        "url": "https://github.com/invoiceninja/invoiceninja",
+        "snapshot": null,
+        "stars": 10659,
+        "merged_prs_30d": 53,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "woocommerce/woocommerce",
         "url": "https://github.com/woocommerce/woocommerce",
         "snapshot": {
@@ -1612,6 +1756,17 @@
         "config": null
     },
     {
+        "repo": "kanboard/kanboard",
+        "url": "https://github.com/kanboard/kanboard",
+        "snapshot": null,
+        "stars": 10000,
+        "merged_prs_30d": 66,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "doctrine/dbal",
         "url": "https://github.com/doctrine/dbal",
         "snapshot": {
@@ -1626,6 +1781,28 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "RSS-Bridge/rss-bridge",
+        "url": "https://github.com/RSS-Bridge/rss-bridge",
+        "snapshot": null,
+        "stars": 9396,
+        "merged_prs_30d": 42,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "twigphp/Twig",
+        "url": "https://github.com/twigphp/Twig",
+        "snapshot": null,
+        "stars": 8385,
+        "merged_prs_30d": 35,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1694,6 +1871,17 @@
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "MISP/MISP",
+        "url": "https://github.com/MISP/MISP",
+        "snapshot": null,
+        "stars": 6762,
+        "merged_prs_30d": 44,
+        "min_php": null,
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1782,6 +1970,17 @@
         "config": null
     },
     {
+        "repo": "openai-php/client",
+        "url": "https://github.com/openai-php/client",
+        "snapshot": null,
+        "stars": 5833,
+        "merged_prs_30d": 31,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "phan/phan",
         "url": "https://github.com/phan/phan",
         "snapshot": {
@@ -1813,6 +2012,17 @@
         "min_php": "8.1",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "wp-cli/wp-cli",
+        "url": "https://github.com/wp-cli/wp-cli",
+        "snapshot": null,
+        "stars": 5185,
+        "merged_prs_30d": 48,
+        "min_php": "7.2",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1867,6 +2077,17 @@
         "config": null
     },
     {
+        "repo": "opensourcepos/opensourcepos",
+        "url": "https://github.com/opensourcepos/opensourcepos",
+        "snapshot": null,
+        "stars": 4549,
+        "merged_prs_30d": 33,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "EasyCorp/EasyAdminBundle",
         "url": "https://github.com/EasyCorp/EasyAdminBundle",
         "snapshot": {
@@ -1898,6 +2119,17 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "OpnForm/OpnForm",
+        "url": "https://github.com/OpnForm/OpnForm",
+        "snapshot": null,
+        "stars": 4058,
+        "merged_prs_30d": 40,
+        "min_php": null,
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {

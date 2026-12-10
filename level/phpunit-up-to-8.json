@@ -160,19 +160,6 @@
         "error": null
     },
     {
-        "repo": "dreeveapp/dreeve",
-        "commit": "17ed93dc2361bf852d2754ad13184debbf471f90",
-        "phpunit": "13.4.8",
-        "phpunit_source": "composer.lock",
-        "rules_enabled": 8,
-        "test_files_scanned": 675,
-        "changed_files": 0,
-        "lines_added": 0,
-        "lines_removed": 0,
-        "rules": {},
-        "error": null
-    },
-    {
         "repo": "drush-ops/drush",
         "commit": "4805bf71e3a2f1d48851c5a215285fdc366329ce",
         "phpunit": "12",

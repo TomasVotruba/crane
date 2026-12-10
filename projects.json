@@ -657,41 +657,6 @@
         }
     },
     {
-        "repo": "dreeveapp/dreeve",
-        "url": "https://github.com/dreeveapp/dreeve",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "master",
-            "commit": "17ed93dc2361bf852d2754ad13184debbf471f90",
-            "commit_date": "2026-12-03T08:59:05Z",
-            "files": "snapshots/dreeveapp/dreeve"
-        },
-        "stars": 2234,
-        "merged_prs_30d": 95,
-        "min_php": "8.6",
-        "rector": {
-            "constraint": "^2.6",
-            "locked": "2.9.2",
-            "rector_laravel": false
-        },
-        "usage_score": 4,
-        "config": {
-            "php_sets": "php86",
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "typeDeclarations"
-            ],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": true,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 4
-        }
-    },
-    {
         "repo": "relaticle/relaticle",
         "url": "https://github.com/relaticle/relaticle",
         "snapshot": {

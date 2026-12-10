@@ -299,7 +299,7 @@ func (c client) fetch(body []byte) ([]byte, error) {
 	return data, nil
 }
 
-// issueBody groups the pull-requests by repository, newest first, merged ones checked, closed ones left out
+// issueBody groups the pull-requests by repository, open first, then newest first, merged ones checked, closed ones left out
 func issueBody(all []pullRequest) string {
 	var prs []pullRequest
 	for _, pr := range all {
@@ -337,8 +337,15 @@ func issueBody(all []pullRequest) string {
 		return strings.ToLower(ra) < strings.ToLower(rb)
 	})
 
+	// open first within each repository, newest first otherwise
+	for _, repo := range repos {
+		sort.SliceStable(byRepo[repo], func(a, b int) bool {
+			return byRepo[repo][a].State == "OPEN" && byRepo[repo][b].State != "OPEN"
+		})
+	}
+
 	var b strings.Builder
-	fmt.Fprintf(&b, "Merged and open pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository, most merged first, then fewest open. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
+	fmt.Fprintf(&b, "Merged and open pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository, most merged first, then fewest open; open ones on top in each repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
 	for _, repo := range repos {
 		fmt.Fprintf(&b, "\n## %s\n\n", repo)
 		for _, pr := range byRepo[repo] {

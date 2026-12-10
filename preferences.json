@@ -8,13 +8,6 @@
             }
         ]
     },
-    "glpi-project/glpi": {
-        "base_branch": {
-            "branch": "main",
-            "reason": "refactors go to main, not to the bugfix branch",
-            "source": "https://github.com/glpi-project/glpi/pull/26612#pullrequestreview-6237044721"
-        }
-    },
     "cakephp/cakephp": {
         "bc_break_branch": {
             "branch": "6.x",

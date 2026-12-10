@@ -116,22 +116,6 @@
         "error": null
     },
     {
-        "repo": "glpi-project/glpi",
-        "commit": "d8865c45048e47ea4a9f042aeb90ecfc1eb880f3",
-        "test_files_scanned": 736,
-        "changed_files": 21,
-        "lines_added": 48,
-        "lines_removed": 43,
-        "rules": {
-            "allow-mock-objects-for-data-provider": 15,
-            "explicit-mock-expects-call": 6,
-            "get-mock-builder-to-create-mock": 4,
-            "assert-regexp": 2,
-            "create-stub-over-create-mock-arg": 1
-        },
-        "error": null
-    },
-    {
         "repo": "infection/infection",
         "commit": "4fbaca9abcf3ed284b7d48aed2f10988fdd78b48",
         "test_files_scanned": 734,

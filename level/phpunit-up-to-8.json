@@ -61,21 +61,6 @@
         "error": null
     },
     {
-        "repo": "glpi-project/glpi",
-        "commit": "d8865c45048e47ea4a9f042aeb90ecfc1eb880f3",
-        "phpunit": "12.5.45",
-        "phpunit_source": "composer.lock",
-        "rules_enabled": 8,
-        "test_files_scanned": 736,
-        "changed_files": 4,
-        "lines_added": 5,
-        "lines_removed": 15,
-        "rules": {
-            "get-mock-builder-to-create-mock": 4
-        },
-        "error": null
-    },
-    {
         "repo": "Sylius/Sylius",
         "commit": "7a0a593e8da4bc0877b5c846b6e8b3ad51dd7623",
         "phpunit": "12.5",

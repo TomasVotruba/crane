@@ -316,37 +316,6 @@
         }
     },
     {
-        "repo": "glpi-project/glpi",
-        "url": "https://github.com/glpi-project/glpi",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "12.0/bugfixes",
-            "commit": "d8865c45048e47ea4a9f042aeb90ecfc1eb880f3",
-            "commit_date": "2026-12-03T07:47:55Z",
-            "files": "snapshots/glpi-project/glpi"
-        },
-        "stars": 6708,
-        "merged_prs_30d": 214,
-        "min_php": "8.3",
-        "rector": {
-            "constraint": "^2.8",
-            "locked": "2.8.5",
-            "rector_laravel": false
-        },
-        "usage_score": 4,
-        "config": {
-            "php_sets": "php74",
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 1,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": true,
-            "rules": 27,
-            "skipped_rules": 2
-        }
-    },
-    {
         "repo": "codeigniter4/CodeIgniter4",
         "url": "https://github.com/codeigniter4/CodeIgniter4",
         "snapshot": {

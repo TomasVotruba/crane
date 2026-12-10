@@ -17,7 +17,7 @@ No big-bang upgrades. Small steps that keep the load steady, until the project r
 
 ## Which projects
 
-Popular PHP projects (300+ stars) with active development (50+ merged pull-requests a month), with or without Rector, minus a few excluded by hand - too legacy, not accepting AI-assisted pull-requests, or closed to outside pull-requests. Each gets a 0-10 Rector usage score - lower score, more room to lift.
+Popular PHP projects (300+ stars) with active development (50+ merged pull-requests a month), with or without Rector, minus a few excluded by hand - too legacy, not accepting AI-assisted pull-requests, closed to outside pull-requests, or not accepting such changes. Each gets a 0-10 Rector usage score - lower score, more room to lift.
 
 Data in [`projects.json`](projects.json), source files in [`snapshots`](snapshots).
 

@@ -41,5 +41,12 @@
                 "source": "https://github.com/infection/infection/pull/3907#pullrequestreview-6271076140"
             }
         ]
+    },
+    "humhub/humhub": {
+        "base_branch": {
+            "branch": "develop",
+            "reason": "pull-requests template requires develop, master only for hotfixes; each pull-request adds a CHANGELOG.md entry",
+            "source": "https://github.com/humhub/humhub/blob/develop/.github/PULL_REQUEST_TEMPLATE.md"
+        }
     }
 }

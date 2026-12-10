@@ -862,37 +862,6 @@
         }
     },
     {
-        "repo": "chamilo/chamilo-lms",
-        "url": "https://github.com/chamilo/chamilo-lms",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "master",
-            "commit": "6edef8139d9180de11946ff75d4c7d784df54a59",
-            "commit_date": "2026-12-03T23:21:52Z",
-            "files": "snapshots/chamilo/chamilo-lms"
-        },
-        "stars": 1034,
-        "merged_prs_30d": 243,
-        "min_php": "8.3",
-        "rector": {
-            "constraint": null,
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 2,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 4,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 0
-        }
-    },
-    {
         "repo": "OpenMage/magento-lts",
         "url": "https://github.com/OpenMage/magento-lts",
         "snapshot": {

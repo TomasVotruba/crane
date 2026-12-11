@@ -694,41 +694,6 @@
         }
     },
     {
-        "repo": "Cacti/cacti",
-        "url": "https://github.com/Cacti/cacti",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "develop",
-            "commit": "c37dd69e201b9ae5348b003545863bdefc25410a",
-            "commit_date": "2026-12-03T21:28:59Z",
-            "files": "snapshots/Cacti/cacti"
-        },
-        "stars": 1900,
-        "merged_prs_30d": 340,
-        "min_php": "8.3",
-        "rector": {
-            "constraint": "^2.1.2",
-            "locked": "2.9.2",
-            "rector_laravel": false
-        },
-        "usage_score": 1,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [],
-            "levels": {
-                "type": 0,
-                "dead": 0,
-                "cq": 0
-            },
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 1
-        }
-    },
-    {
         "repo": "composer/packagist",
         "url": "https://github.com/composer/packagist",
         "snapshot": {

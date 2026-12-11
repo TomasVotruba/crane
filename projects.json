@@ -1266,27 +1266,6 @@
         }
     },
     {
-        "repo": "vufind-org/vufind",
-        "url": "https://github.com/vufind-org/vufind",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "dev",
-            "commit": "3cc60b3709ff49633143942f879a6bd1b348fcbe",
-            "commit_date": "2026-12-03T21:08:59Z",
-            "files": "snapshots/vufind-org/vufind"
-        },
-        "stars": 310,
-        "merged_prs_30d": 133,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": "2.9.2",
-            "locked": "2.9.2",
-            "rector_laravel": false
-        },
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "nextcloud/server",
         "url": "https://github.com/nextcloud/server",
         "snapshot": {

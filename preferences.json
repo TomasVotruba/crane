@@ -15,6 +15,13 @@
             "source": "https://github.com/cakephp/cakephp/pull/19909#issuecomment-7516097133"
         }
     },
+    "codeigniter4/CodeIgniter4": {
+        "bc_break_branch": {
+            "branch": "4.8",
+            "reason": "return types on public and protected methods of non-final classes in system/ go to the next minor branch, with an entry under Method Signature Changes in docs/changelogs/v4.8.0.md",
+            "source": "https://github.com/codeigniter4/CodeIgniter4/blob/develop/.github/PULL_REQUEST_TEMPLATE.md"
+        }
+    },
     "craftcms/cms": {
         "bc_break_branch": {
             "branch": "6.x",

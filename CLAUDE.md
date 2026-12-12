@@ -23,7 +23,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 164 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 163 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|
@@ -68,7 +68,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
 2. kept those with 50+ merged pull-requests in the last 30 days
 3. Rector is not required - projects without it have the most room to raise
 4. order: projects using Rector first, then projects without Rector, then projects locked on Rector 1.x; by stars within each group
-5. excluded by hand, never add back: `MyIntervals/PHP-CSS-Parser` - too legacy (PHP 7.2, PHPUnit 8.5); `firefly-iii/firefly-iii` - AI; `coollabsio/coolify` - only maintainers can open pull-requests since 2026-12-09; `glpi-project/glpi` - maintainers do not accept these changes; `dreeveapp/dreeve` - does not accept changes from tools; `chamilo/chamilo-lms` - asks for impossible changes, see https://github.com/chamilo/chamilo-lms/pull/9759; `Cacti/cacti` - needs every change covered by tests, see https://github.com/Cacti/cacti/pull/9484; `vufind-org/vufind` - AI review bot spams pull-requests
+5. excluded by hand, never add back: `MyIntervals/PHP-CSS-Parser` - too legacy (PHP 7.2, PHPUnit 8.5); `firefly-iii/firefly-iii` - AI; `coollabsio/coolify` - only maintainers can open pull-requests since 2026-12-09; `glpi-project/glpi` - maintainers do not accept these changes; `dreeveapp/dreeve` - does not accept changes from tools; `chamilo/chamilo-lms` - asks for impossible changes, see https://github.com/chamilo/chamilo-lms/pull/9759; `Cacti/cacti` - needs every change covered by tests, see https://github.com/Cacti/cacti/pull/9484; `vufind-org/vufind` - AI review bot spams pull-requests; `marko-php/marko` - does not accept many changes
 
 ## Snapshots
 

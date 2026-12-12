@@ -1146,37 +1146,6 @@
         "config": null
     },
     {
-        "repo": "marko-php/marko",
-        "url": "https://github.com/marko-php/marko",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "develop",
-            "commit": "7132918a7398f82f2493698a3113584e5ef67fc7",
-            "commit_date": "2026-12-01T14:19:09Z",
-            "files": "snapshots/marko-php/marko"
-        },
-        "stars": 416,
-        "merged_prs_30d": 82,
-        "min_php": "8.5",
-        "rector": {
-            "constraint": "^2.3",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 1,
-        "config": {
-            "php_sets": null,
-            "prepared_sets": [],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 4,
-            "skipped_rules": 0
-        }
-    },
-    {
         "repo": "psalm/psalm-plugin-laravel",
         "url": "https://github.com/psalm/psalm-plugin-laravel",
         "snapshot": {

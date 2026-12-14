@@ -39,6 +39,16 @@
                 "rule": "LocallyCalledStaticMethodToNonStaticRector",
                 "reason": "keep private static methods static - they do not capture $this, maintainers made them static on purpose",
                 "source": "https://github.com/infection/infection/pull/3907#pullrequestreview-6271076140"
+            },
+            {
+                "rule": "ExplicitNullableObjectInstanceRector",
+                "reason": "keep null comparisons on nullable objects, do not turn them into instanceof",
+                "source": "https://github.com/infection/infection/pull/3918#issuecomment-7696887493"
+            },
+            {
+                "rule": "FlipNegatedTernaryInstanceofRector",
+                "reason": "keep negated instanceof in ternaries as is",
+                "source": "https://github.com/infection/infection/pull/3918#issuecomment-7696887493"
             }
         ]
     },

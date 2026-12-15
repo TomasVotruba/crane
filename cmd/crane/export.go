@@ -1,0 +1,223 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"sort"
+	"strings"
+	"sync"
+
+	"github.com/urfave/cli/v3"
+)
+
+const (
+	exportAuthor = "TomasVotruba"
+	exportSince  = "2026-12-03" // crane started lifting on this day
+)
+
+const exportQuery = `query($q: String!, $after: String) {
+	search(type: ISSUE, query: $q, first: 100, after: $after) {
+		pageInfo { hasNextPage endCursor }
+		nodes { ... on PullRequest {
+			number url title body state createdAt mergedAt additions deletions changedFiles
+			repository { nameWithOwner }
+		} }
+	}
+}`
+
+// rules are named in the title or description, e.g. "ClassPropertyAssignToConstructorPromotionRector"
+var ruleRegex = regexp.MustCompile(`\b[A-Z]\w+Rector\b`)
+
+type pullRequestNode struct {
+	Number       int     `json:"number"`
+	URL          string  `json:"url"`
+	Title        string  `json:"title"`
+	Body         string  `json:"body"`
+	State        string  `json:"state"`
+	CreatedAt    string  `json:"createdAt"`
+	MergedAt     *string `json:"mergedAt"`
+	Additions    int     `json:"additions"`
+	Deletions    int     `json:"deletions"`
+	ChangedFiles int     `json:"changedFiles"`
+	Repository   struct {
+		NameWithOwner string `json:"nameWithOwner"`
+	} `json:"repository"`
+}
+
+type exportedPullRequest struct {
+	Repository   string   `json:"repository"`
+	Number       int      `json:"number"`
+	URL          string   `json:"url"`
+	Title        string   `json:"title"`
+	State        string   `json:"state"`
+	CreatedAt    string   `json:"created_at"`
+	MergedAt     *string  `json:"merged_at"`
+	Additions    int      `json:"additions"`
+	Deletions    int      `json:"deletions"`
+	ChangedFiles int      `json:"changed_files"`
+	Rules        []string `json:"rules"`
+}
+
+type export struct {
+	Since        string                `json:"since"`
+	ProjectStars map[string]int        `json:"project_stars"`
+	PullRequests []exportedPullRequest `json:"pull_requests"`
+}
+
+func exportCommand() *cli.Command {
+	return &cli.Command{
+		Name:  "export",
+		Usage: "export pull-requests to listed projects to JSON, for getrector.com/open-source-crane",
+		Flags: []cli.Flag{
+			&cli.StringFlag{Name: "projects", Value: "projects.json", Usage: "listed projects"},
+			&cli.StringFlag{Name: "output", Value: "pull-requests.json", Usage: "file to write"},
+		},
+		Action: func(ctx context.Context, cmd *cli.Command) error {
+			stars, err := projectStars(cmd.String("projects"))
+			if err != nil {
+				return err
+			}
+			token, err := githubToken()
+			if err != nil {
+				return err
+			}
+			nodes, err := searchPullRequests(ctx, token, stars)
+			if err != nil {
+				return err
+			}
+			if len(nodes) == 0 {
+				return errors.New("no pull-requests found")
+			}
+
+			output := cmd.String("output")
+			if err := os.MkdirAll(filepath.Dir(output), 0o755); err != nil {
+				return err
+			}
+			file, err := os.Create(output)
+			if err != nil {
+				return err
+			}
+			defer file.Close()
+
+			encoder := json.NewEncoder(file)
+			encoder.SetEscapeHTML(false)
+			encoder.SetIndent("", "    ")
+			if err := encoder.Encode(export{Since: exportSince, ProjectStars: stars, PullRequests: exportPullRequests(nodes)}); err != nil {
+				return err
+			}
+			fmt.Printf("%d pull-requests exported to %s\n", len(nodes), output)
+			return nil
+		},
+	}
+}
+
+func projectStars(path string) (map[string]int, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var projects []struct {
+		Repo  string `json:"repo"`
+		Stars int    `json:"stars"`
+	}
+	if err := json.Unmarshal(data, &projects); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	stars := map[string]int{}
+	for _, p := range projects {
+		stars[p.Repo] = p.Stars
+	}
+	return stars, nil
+}
+
+// searchPullRequests finds all pull-requests to the repositories, in parallel batches
+func searchPullRequests(ctx context.Context, token string, stars map[string]int) ([]pullRequestNode, error) {
+	repos := make([]string, 0, len(stars))
+	for repo := range stars {
+		repos = append(repos, repo)
+	}
+	sort.Strings(repos)
+	batches := slices.Collect(slices.Chunk(repos, batchSize))
+
+	results := make([][]pullRequestNode, len(batches))
+	errs := make([]error, len(batches))
+	sem := make(chan struct{}, parallel)
+	var wg sync.WaitGroup
+	for i, batch := range batches {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			results[i], errs[i] = searchPullRequestBatch(ctx, token, batch)
+		}()
+	}
+	wg.Wait()
+
+	return slices.Concat(results...), errors.Join(errs...)
+}
+
+func searchPullRequestBatch(ctx context.Context, token string, repos []string) ([]pullRequestNode, error) {
+	variables := map[string]any{
+		"q": fmt.Sprintf("is:pr author:%s created:>=%s repo:%s", exportAuthor, exportSince, strings.Join(repos, " repo:")),
+	}
+	var nodes []pullRequestNode
+	for {
+		var out struct {
+			Search struct {
+				PageInfo struct {
+					HasNextPage bool   `json:"hasNextPage"`
+					EndCursor   string `json:"endCursor"`
+				} `json:"pageInfo"`
+				Nodes []pullRequestNode `json:"nodes"`
+			} `json:"search"`
+		}
+		if err := graphql(ctx, token, exportQuery, variables, &out); err != nil {
+			return nil, err
+		}
+		nodes = append(nodes, out.Search.Nodes...)
+		if !out.Search.PageInfo.HasNextPage {
+			return nodes, nil
+		}
+		variables["after"] = out.Search.PageInfo.EndCursor
+	}
+}
+
+// exportPullRequests converts the pull-requests, newest first
+func exportPullRequests(nodes []pullRequestNode) []exportedPullRequest {
+	out := make([]exportedPullRequest, 0, len(nodes))
+	for _, node := range nodes {
+		rules := []string{}
+		for _, rule := range ruleRegex.FindAllString(node.Title+" "+node.Body, -1) {
+			if !slices.Contains(rules, rule) {
+				rules = append(rules, rule)
+			}
+		}
+		out = append(out, exportedPullRequest{
+			Repository:   node.Repository.NameWithOwner,
+			Number:       node.Number,
+			URL:          node.URL,
+			Title:        node.Title,
+			State:        strings.ToLower(node.State),
+			CreatedAt:    node.CreatedAt,
+			MergedAt:     node.MergedAt,
+			Additions:    node.Additions,
+			Deletions:    node.Deletions,
+			ChangedFiles: node.ChangedFiles,
+			Rules:        rules,
+		})
+	}
+	sort.Slice(out, func(a, b int) bool {
+		if out[a].CreatedAt != out[b].CreatedAt {
+			return out[a].CreatedAt > out[b].CreatedAt
+		}
+		return out[a].URL < out[b].URL
+	})
+	return out
+}

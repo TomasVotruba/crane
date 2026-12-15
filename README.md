@@ -32,7 +32,7 @@ make build
 # active PHP repositories not yet listed: 500+ stars, 30+ merged pull-requests in 30 days
 ./crane discover --stars 500 --merged 30
 
-# pull-requests as JSON, published every 2 hours to the "data" branch for getrector.com/open-source-crane
+# pull-requests as JSON, one file per project, published every 2 hours to the "data" branch for getrector.com/open-source-crane
 ./crane export
 
 # my pull-requests to listed projects, extra search qualifiers pass through

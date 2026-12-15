@@ -70,13 +70,21 @@ type export struct {
 	PullRequests []exportedPullRequest `json:"pull_requests"`
 }
 
+// projectExport is one file per project, e.g. "projects/laravel-framework.json"
+type projectExport struct {
+	Repository   string                `json:"repository"`
+	Stars        int                   `json:"stars"`
+	Since        string                `json:"since"`
+	PullRequests []exportedPullRequest `json:"pull_requests"`
+}
+
 func exportCommand() *cli.Command {
 	return &cli.Command{
 		Name:  "export",
-		Usage: "export pull-requests to listed projects to JSON, for getrector.com/open-source-crane",
+		Usage: "export pull-requests to JSON, one file per project, for getrector.com/open-source-crane",
 		Flags: []cli.Flag{
 			&cli.StringFlag{Name: "projects", Value: "projects.json", Usage: "listed projects"},
-			&cli.StringFlag{Name: "output", Value: "pull-requests.json", Usage: "file to write"},
+			&cli.StringFlag{Name: "output", Value: "data", Usage: "directory to write to"},
 		},
 		Action: func(ctx context.Context, cmd *cli.Command) error {
 			stars, err := projectStars(cmd.String("projects"))
@@ -96,25 +104,56 @@ func exportCommand() *cli.Command {
 			}
 
 			output := cmd.String("output")
-			if err := os.MkdirAll(filepath.Dir(output), 0o755); err != nil {
+			pullRequests := exportPullRequests(nodes)
+			projects := exportProjects(pullRequests, stars)
+			for _, project := range projects {
+				if err := writeJSON(filepath.Join(output, "projects", projectFilename(project.Repository)), project); err != nil {
+					return err
+				}
+			}
+			// all in one file, until getrector.com reads the project files
+			if err := writeJSON(filepath.Join(output, "pull-requests.json"), export{Since: exportSince, ProjectStars: stars, PullRequests: pullRequests}); err != nil {
 				return err
 			}
-			file, err := os.Create(output)
-			if err != nil {
-				return err
-			}
-			defer file.Close()
-
-			encoder := json.NewEncoder(file)
-			encoder.SetEscapeHTML(false)
-			encoder.SetIndent("", "    ")
-			if err := encoder.Encode(export{Since: exportSince, ProjectStars: stars, PullRequests: exportPullRequests(nodes)}); err != nil {
-				return err
-			}
-			fmt.Printf("%d pull-requests exported to %s\n", len(nodes), output)
+			fmt.Printf("%d pull-requests to %d projects exported to %s\n", len(pullRequests), len(projects), output)
 			return nil
 		},
 	}
+}
+
+// projectFilename turns "laravel/framework" into "laravel-framework.json"
+func projectFilename(repo string) string {
+	return strings.ReplaceAll(repo, "/", "-") + ".json"
+}
+
+// exportProjects groups the pull-requests by project, sorted by name; projects without any are left out
+func exportProjects(pullRequests []exportedPullRequest, stars map[string]int) []projectExport {
+	byRepo := map[string][]exportedPullRequest{}
+	for _, pr := range pullRequests {
+		byRepo[pr.Repository] = append(byRepo[pr.Repository], pr)
+	}
+	projects := make([]projectExport, 0, len(byRepo))
+	for repo, prs := range byRepo {
+		projects = append(projects, projectExport{Repository: repo, Stars: stars[repo], Since: exportSince, PullRequests: prs})
+	}
+	sort.Slice(projects, func(a, b int) bool { return projects[a].Repository < projects[b].Repository })
+	return projects
+}
+
+func writeJSON(path string, value any) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	file, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	encoder := json.NewEncoder(file)
+	encoder.SetEscapeHTML(false)
+	encoder.SetIndent("", "    ")
+	return encoder.Encode(value)
 }
 
 func projectStars(path string) (map[string]int, error) {

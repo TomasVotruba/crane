@@ -33,3 +33,27 @@ func TestExportPullRequests(t *testing.T) {
 		t.Error("want empty rules, got nil")
 	}
 }
+
+func TestExportProjects(t *testing.T) {
+	laravelNewer := exportedPullRequest{Repository: "laravel/framework", Number: 2}
+	cake := exportedPullRequest{Repository: "cakephp/cakephp", Number: 7}
+	laravelOlder := exportedPullRequest{Repository: "laravel/framework", Number: 1}
+
+	got := exportProjects(
+		[]exportedPullRequest{laravelNewer, cake, laravelOlder},
+		map[string]int{"laravel/framework": 35000, "cakephp/cakephp": 8700, "sulu/sulu": 1300},
+	)
+	want := []projectExport{
+		{Repository: "cakephp/cakephp", Stars: 8700, Since: exportSince, PullRequests: []exportedPullRequest{cake}},
+		{Repository: "laravel/framework", Stars: 35000, Since: exportSince, PullRequests: []exportedPullRequest{laravelNewer, laravelOlder}},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %+v, want %+v", got, want)
+	}
+}
+
+func TestProjectFilename(t *testing.T) {
+	if got := projectFilename("laravel/framework"); got != "laravel-framework.json" {
+		t.Errorf("got %s", got)
+	}
+}

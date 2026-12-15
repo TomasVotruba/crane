@@ -68,7 +68,16 @@ Rounded, capped at 10. Skipped rules do not lower the score.
 2. kept those with 50+ merged pull-requests in the last 30 days
 3. Rector is not required - projects without it have the most room to raise
 4. order: projects using Rector first, then projects without Rector, then projects locked on Rector 1.x; by stars within each group
-5. excluded by hand, never add back: `MyIntervals/PHP-CSS-Parser` - too legacy (PHP 7.2, PHPUnit 8.5); `firefly-iii/firefly-iii` - AI; `coollabsio/coolify` - only maintainers can open pull-requests since 2026-12-09; `glpi-project/glpi` - maintainers do not accept these changes; `dreeveapp/dreeve` - does not accept changes from tools; `chamilo/chamilo-lms` - asks for impossible changes, see https://github.com/chamilo/chamilo-lms/pull/9759; `Cacti/cacti` - needs every change covered by tests, see https://github.com/Cacti/cacti/pull/9484; `vufind-org/vufind` - AI review bot spams pull-requests; `marko-php/marko` - does not accept many changes
+5. not listed, never add back. These projects are great as they are, our pull-requests are just not the right fit for them now:
+    - `MyIntervals/PHP-CSS-Parser` - supports PHP 7.2 and PHPUnit 8.5, so most of the rules do not apply yet
+    - `firefly-iii/firefly-iii` - does not accept AI-assisted contributions, see https://docs.firefly-iii.org/explanation/contributing/#no-ai-contributions
+    - `coollabsio/coolify` - pull-requests are open to maintainers only since 2026-12-09
+    - `glpi-project/glpi` - maintainers prefer to make this kind of change themselves, with their own tooling
+    - `dreeveapp/dreeve` - prefers an issue proposing a rule for its own config over tool-generated pull-requests
+    - `chamilo/chamilo-lms` - has different priorities for code readability, see https://github.com/chamilo/chamilo-lms/pull/9759
+    - `Cacti/cacti` - requires test coverage of every changed line, which is out of scope of small refactorings, see https://github.com/Cacti/cacti/pull/9484
+    - `vufind-org/vufind` - uses an automated review process that does not fit many small pull-requests
+    - `marko-php/marko` - prefers to agree on larger style changes in an issue first
 
 ## Snapshots
 
@@ -98,7 +107,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - Never run PHP Rector (`vendor/bin/rector`). Always run rustor (`/var/www/rustor`), the Rust port of Rector, with all wanted rules together. Split the result into commits per rule afterwards.
 - Keep project clones in `/var/www/crane-repositories/<owner>/<repo>/`, one clone per project, reused across runs to save time. Never clone into a scratchpad or temp directory. Always clone with `--depth 5`. Before running rustor, update the clone to the latest base branch.
 - Do not change the Rector version or unrelated code in the same pull-request.
-- craftcms: never rebase open pull-requests onto `5.x` or force-push them - CI never goes green; maintainers resolve minor conflicts in the final merge. This overrides the global rebase rule.
+- craftcms: never rebase open pull-requests onto `5.x` or force-push them - it restarts the CI each time; maintainers resolve minor conflicts in the final merge. This overrides the global rebase rule.
 - codeigniter4: every commit must be signed, always - new commits, amends, rebases and fixups too; the Carson `signed-commits` check fails otherwise. The clone has SSH signing set (`gpg.format ssh`, `user.signingkey ~/.ssh/id_ed25519.pub`, `commit.gpgsign true`); re-sign older commits with `git rebase --exec "git commit --amend --no-edit -S" <base>`. Before every push check each commit carries `BEGIN SSH SIGNATURE` in `git cat-file -p <sha>` (`%G?` shows `N` locally, no allowed signers file).
 - nextcloud/richdocuments: every commit needs a DCO sign-off (`git commit -s`, or `git rebase --signoff <base>` for older commits) - the DCO check fails without it.
 - shopware: after each push, read the report the GitHub Actions bot (Danger) posts on the pull-request and fix every fail and warning: ignored PHPStan errors in touched files - fix them and remove their entries from `phpstan-baseline.php`; missing release info - add an entry to `RELEASE_INFO-6.<minor>.md`.

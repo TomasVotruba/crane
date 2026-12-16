@@ -62,6 +62,8 @@ type exportedPullRequest struct {
 	Deletions    int      `json:"deletions"`
 	ChangedFiles int      `json:"changed_files"`
 	Rules        []string `json:"rules"`
+	// only for merged ones
+	AddedTypes *addedTypes `json:"added_types,omitempty"`
 }
 
 type export struct {
@@ -105,6 +107,11 @@ func exportCommand() *cli.Command {
 
 			output := cmd.String("output")
 			pullRequests := exportPullRequests(nodes)
+			known, err := knownAddedTypes(output)
+			if err != nil {
+				return err
+			}
+			fillAddedTypes(ctx, token, pullRequests, known)
 			projects := exportProjects(pullRequests, stars)
 			for _, project := range projects {
 				if err := writeJSON(filepath.Join(output, "projects", projectFilename(project.Repository)), project); err != nil {

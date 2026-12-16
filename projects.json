@@ -66,43 +66,6 @@
         }
     },
     {
-        "repo": "pestphp/pest",
-        "url": "https://github.com/pestphp/pest",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "5.x",
-            "commit": "12bddc01370a3e0126827b697369fdc9be431525",
-            "commit_date": "2026-12-03T20:18:02Z",
-            "files": "snapshots/pestphp/pest"
-        },
-        "stars": 11802,
-        "merged_prs_30d": 65,
-        "min_php": "8.4",
-        "rector": {
-            "constraint": null,
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 6,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "typeDeclarations",
-                "privatization",
-                "earlyReturn"
-            ],
-            "levels": {},
-            "other_sets": 1,
-            "composer_based": false,
-            "attributes_sets": false,
-            "import_names": false,
-            "rules": 0,
-            "skipped_rules": 11
-        }
-    },
-    {
         "repo": "mautic/mautic",
         "url": "https://github.com/mautic/mautic",
         "snapshot": {
@@ -796,27 +759,6 @@
         }
     },
     {
-        "repo": "OpenMage/magento-lts",
-        "url": "https://github.com/OpenMage/magento-lts",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "07165f9a36320a31c9c321df8899f4cf76994f2b",
-            "commit_date": "2026-12-03T21:39:54Z",
-            "files": "snapshots/OpenMage/magento-lts"
-        },
-        "stars": 939,
-        "merged_prs_30d": 71,
-        "min_php": "8.1",
-        "rector": {
-            "constraint": "^2.8.3",
-            "locked": "2.9.2",
-            "rector_laravel": false
-        },
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "thelia/thelia",
         "url": "https://github.com/thelia/thelia",
         "snapshot": {
@@ -1202,23 +1144,6 @@
             "rules": 1,
             "skipped_rules": 0
         }
-    },
-    {
-        "repo": "nextcloud/server",
-        "url": "https://github.com/nextcloud/server",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "master",
-            "commit": "ca0ddb9eae126ed84d7afd233676d947d98f29cb",
-            "commit_date": "2026-12-03T22:00:31Z",
-            "files": "snapshots/nextcloud/server"
-        },
-        "stars": 37719,
-        "merged_prs_30d": 832,
-        "min_php": "8.3",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
     },
     {
         "repo": "symfony/symfony",
@@ -1656,17 +1581,6 @@
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
-        "config": null
-    },
-    {
-        "repo": "MISP/MISP",
-        "url": "https://github.com/MISP/MISP",
-        "snapshot": null,
-        "stars": 6762,
-        "merged_prs_30d": 44,
-        "min_php": null,
-        "rector": null,
-        "usage_score": null,
         "config": null
     },
     {

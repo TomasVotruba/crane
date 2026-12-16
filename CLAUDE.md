@@ -24,7 +24,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 162 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 158 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|
@@ -80,6 +80,10 @@ Rounded, capped at 10. Skipped rules do not lower the score.
     - `vufind-org/vufind` - uses an automated review process that does not fit many small pull-requests
     - `marko-php/marko` - prefers to agree on larger style changes in an issue first
     - `pixelfed/pixelfed` - maintainers did not have time to review our first pull-request within a week, see https://github.com/pixelfed/pixelfed/pull/8058
+    - `MISP/MISP` - maintainers did not have time to review our first pull-requests, see https://github.com/MISP/MISP/pull/11386
+    - `nextcloud/server` - our first pull-request was approved, but not merged within a week, see https://github.com/nextcloud/server/pull/67727
+    - `OpenMage/magento-lts` - our first pull-request was approved, but not merged within a week, see https://github.com/OpenMage/magento-lts/pull/5944
+    - `pestphp/pest` - our first pull-request was approved, but not merged within a week, see https://github.com/pestphp/pest/pull/2108
 
 ## Snapshots
 

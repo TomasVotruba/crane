@@ -58,5 +58,12 @@
             "reason": "pull-requests template requires develop, master only for hotfixes; each pull-request adds a CHANGELOG.md entry",
             "source": "https://github.com/humhub/humhub/blob/develop/.github/PULL_REQUEST_TEMPLATE.md"
         }
+    },
+    "glpi-project/glpi": {
+        "no_new_prs": {
+            "until": "2027-07",
+            "reason": "no new pull-requests until June/July 2027, to prevent conflicts during the 11 -> 12 -> main merges; already open ones will be merged",
+            "source": "https://github.com/glpi-project/glpi/pull/26676#issuecomment-7765488183"
+        }
     }
 }

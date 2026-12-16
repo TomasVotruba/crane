@@ -24,7 +24,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 163 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 162 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|
@@ -79,6 +79,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
     - `Cacti/cacti` - requires test coverage of every changed line, which is out of scope of small refactorings, see https://github.com/Cacti/cacti/pull/9484
     - `vufind-org/vufind` - uses an automated review process that does not fit many small pull-requests
     - `marko-php/marko` - prefers to agree on larger style changes in an issue first
+    - `pixelfed/pixelfed` - maintainers did not have time to review our first pull-request within a week, see https://github.com/pixelfed/pixelfed/pull/8058
 
 ## Snapshots
 

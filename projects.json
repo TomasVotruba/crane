@@ -1421,17 +1421,6 @@
         "config": null
     },
     {
-        "repo": "invoiceninja/invoiceninja",
-        "url": "https://github.com/invoiceninja/invoiceninja",
-        "snapshot": null,
-        "stars": 10659,
-        "merged_prs_30d": 53,
-        "min_php": "8.3",
-        "rector": null,
-        "usage_score": null,
-        "config": null
-    },
-    {
         "repo": "woocommerce/woocommerce",
         "url": "https://github.com/woocommerce/woocommerce",
         "snapshot": {

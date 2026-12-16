@@ -24,7 +24,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 158 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 157 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|
@@ -84,6 +84,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
     - `nextcloud/server` - our first pull-request was approved, but not merged within a week, see https://github.com/nextcloud/server/pull/67727
     - `OpenMage/magento-lts` - our first pull-request was approved, but not merged within a week, see https://github.com/OpenMage/magento-lts/pull/5944
     - `pestphp/pest` - our first pull-request was approved, but not merged within a week, see https://github.com/pestphp/pest/pull/2108
+    - `invoiceninja/invoiceninja` - maintainers did not have time to respond to our first pull-requests, already open ones stay open, see https://github.com/invoiceninja/invoiceninja/pull/13581
 
 ## Snapshots
 

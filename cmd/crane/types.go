@@ -33,6 +33,10 @@ func (a addedTypes) plus(b addedTypes, sign int) addedTypes {
 	}
 }
 
+func (a addedTypes) sum() int {
+	return a.Property + a.Return + a.Param + a.Closure
+}
+
 type changedFile struct {
 	Filename string `json:"filename"`
 	Patch    string `json:"patch"` // empty for binary and very large files
@@ -85,9 +89,15 @@ func countPatchTypes(patch string) addedTypes {
 
 // countTypes counts native types in a piece of PHP code
 func countTypes(code string) addedTypes {
-	code = ignoredCodeRegex.ReplaceAllString(docLineRegex.ReplaceAllString(code, ""), "''")
+	types, _ := countTypePositions(code)
+	return types
+}
 
-	var types addedTypes
+// countTypePositions counts native types, and all the places that could have one
+func countTypePositions(code string) (types, possible addedTypes) {
+	// whole comments first, the lines left are from a docblock cut by the start of the hunk
+	code = docLineRegex.ReplaceAllString(ignoredCodeRegex.ReplaceAllString(code, "''"), "")
+
 	var rest strings.Builder // code without signatures, where properties are left
 	for {
 		match := functionRegex.FindStringSubmatchIndex(code)
@@ -97,7 +107,8 @@ func countTypes(code string) addedTypes {
 		rest.WriteString(code[:match[0]])
 		// "$fn(", "->fn(" and "::fn(" are calls
 		isCall := match[0] > 0 && strings.ContainsRune("$>:", rune(code[match[0]-1]))
-		isClosure := match[2] == match[3]
+		name := code[match[2]:match[3]]
+		isClosure := name == ""
 		params, tail := splitParams(code[match[1]:])
 		if isCall {
 			code = code[match[1]:]
@@ -107,29 +118,35 @@ func countTypes(code string) addedTypes {
 
 		for _, param := range params {
 			param = strings.TrimSpace(attributeRegex.ReplaceAllString(param, ""))
-			modifiers := modifiersRegex.FindString(param)
-			if !typedParamRegex.MatchString(param[len(modifiers):]) {
+			if !strings.Contains(param, "$") { // no params or trailing comma
 				continue
 			}
+			modifiers := modifiersRegex.FindString(param)
+			one := addedTypes{Param: 1}
 			switch {
 			case modifiers != "": // promoted property
-				types.Property++
+				one = addedTypes{Property: 1}
 			case isClosure:
-				types.Closure++
-			default:
-				types.Param++
+				one = addedTypes{Closure: 1}
+			}
+			possible = possible.plus(one, 1)
+			if typedParamRegex.MatchString(param[len(modifiers):]) {
+				types = types.plus(one, 1)
 			}
 		}
 
 		if isClosure {
 			code = code[len(closureUseRegex.FindString(code)):]
 		}
+		one := addedTypes{Return: 1}
+		if isClosure {
+			one = addedTypes{Closure: 1}
+		}
 		if returnTypeRegex.MatchString(code) {
-			if isClosure {
-				types.Closure++
-			} else {
-				types.Return++
-			}
+			types = types.plus(one, 1)
+			possible = possible.plus(one, 1)
+		} else if name != "__construct" && name != "__destruct" { // these cannot have one
+			possible = possible.plus(one, 1)
 		}
 	}
 	rest.WriteString(code)
@@ -138,9 +155,12 @@ func countTypes(code string) addedTypes {
 		declaration := strings.TrimSpace(match[1]) + " "
 		if modifiersRegex.FindString(declaration) != declaration {
 			types.Property++
+			possible.Property++
+		} else if declaration != "static " { // static variable in a function
+			possible.Property++
 		}
 	}
-	return types
+	return types, possible
 }
 
 // splitParams splits code after the opening bracket to params and the code behind the closing one
@@ -197,13 +217,13 @@ func fillAddedTypes(ctx context.Context, token string, pullRequests []exportedPu
 	wg.Wait()
 }
 
-// knownAddedTypes reads counts from the previous export, by pull-request url
-func knownAddedTypes(output string) (map[string]*addedTypes, error) {
+// previousProjects reads the previous export
+func previousProjects(output string) ([]projectExport, error) {
 	paths, err := filepath.Glob(filepath.Join(output, "projects", "*.json"))
 	if err != nil {
 		return nil, err
 	}
-	known := map[string]*addedTypes{}
+	var projects []projectExport
 	for _, path := range paths {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -213,13 +233,22 @@ func knownAddedTypes(output string) (map[string]*addedTypes, error) {
 		if err := json.Unmarshal(data, &project); err != nil {
 			return nil, fmt.Errorf("%s: %w", path, err)
 		}
+		projects = append(projects, project)
+	}
+	return projects, nil
+}
+
+// knownAddedTypes takes counts from the previous export, by pull-request url
+func knownAddedTypes(previous []projectExport) map[string]*addedTypes {
+	known := map[string]*addedTypes{}
+	for _, project := range previous {
 		for _, pr := range project.PullRequests {
 			if pr.AddedTypes != nil {
 				known[pr.URL] = pr.AddedTypes
 			}
 		}
 	}
-	return known, nil
+	return known
 }
 
 func fetchAddedTypes(ctx context.Context, token, repo string, number int) (addedTypes, error) {

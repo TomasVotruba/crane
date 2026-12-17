@@ -25,7 +25,7 @@ const exportQuery = `query($q: String!, $after: String) {
 	search(type: ISSUE, query: $q, first: 100, after: $after) {
 		pageInfo { hasNextPage endCursor }
 		nodes { ... on PullRequest {
-			number url title body state createdAt mergedAt additions deletions changedFiles
+			number url title body state createdAt mergedAt additions deletions changedFiles baseRefName baseRefOid
 			repository { nameWithOwner }
 		} }
 	}
@@ -45,6 +45,8 @@ type pullRequestNode struct {
 	Additions    int     `json:"additions"`
 	Deletions    int     `json:"deletions"`
 	ChangedFiles int     `json:"changedFiles"`
+	BaseRefName  string  `json:"baseRefName"`
+	BaseRefOid   string  `json:"baseRefOid"`
 	Repository   struct {
 		NameWithOwner string `json:"nameWithOwner"`
 	} `json:"repository"`
@@ -74,9 +76,11 @@ type export struct {
 
 // projectExport is one file per project, e.g. "projects/laravel-framework.json"
 type projectExport struct {
-	Repository   string                `json:"repository"`
-	Stars        int                   `json:"stars"`
-	Since        string                `json:"since"`
+	Repository string `json:"repository"`
+	Stars      int    `json:"stars"`
+	Since      string `json:"since"`
+	// only for projects with a merged pull-request
+	TypeCoverage *typeCoverage         `json:"type_coverage,omitempty"`
 	PullRequests []exportedPullRequest `json:"pull_requests"`
 }
 
@@ -107,12 +111,13 @@ func exportCommand() *cli.Command {
 
 			output := cmd.String("output")
 			pullRequests := exportPullRequests(nodes)
-			known, err := knownAddedTypes(output)
+			previous, err := previousProjects(output)
 			if err != nil {
 				return err
 			}
-			fillAddedTypes(ctx, token, pullRequests, known)
+			fillAddedTypes(ctx, token, pullRequests, knownAddedTypes(previous))
 			projects := exportProjects(pullRequests, stars)
+			fillTypeCoverage(ctx, token, projects, liftedBranches(nodes), previous)
 			for _, project := range projects {
 				if err := writeJSON(filepath.Join(output, "projects", projectFilename(project.Repository)), project); err != nil {
 					return err

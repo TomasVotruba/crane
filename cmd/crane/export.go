@@ -81,6 +81,7 @@ type projectExport struct {
 	Since      string `json:"since"`
 	// only for projects with a merged pull-request
 	TypeCoverage *typeCoverage         `json:"type_coverage,omitempty"`
+	Tools        *projectTools         `json:"tools,omitempty"`
 	PullRequests []exportedPullRequest `json:"pull_requests"`
 }
 
@@ -117,7 +118,7 @@ func exportCommand() *cli.Command {
 			}
 			fillAddedTypes(ctx, token, pullRequests, knownAddedTypes(previous))
 			projects := exportProjects(pullRequests, stars)
-			fillTypeCoverage(ctx, token, projects, liftedBranches(nodes), previous)
+			fillMeasures(ctx, token, projects, liftedBranches(nodes), previous)
 			for _, project := range projects {
 				if err := writeJSON(filepath.Join(output, "projects", projectFilename(project.Repository)), project); err != nil {
 					return err

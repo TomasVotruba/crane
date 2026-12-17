@@ -24,7 +24,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 157 projects, snapshot from 2026-12-04. 20 added on 2026-12-10 from `crane discover` are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 146 projects, snapshot from 2026-12-04. 11 with fewer than 30 merged pull-requests in 30 days removed on 2026-12-17, with their snapshots. Added on 2026-12-10 from `crane discover`, 17 are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|

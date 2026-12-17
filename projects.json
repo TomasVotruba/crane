@@ -1094,27 +1094,6 @@
         }
     },
     {
-        "repo": "sunchayn/nimbus",
-        "url": "https://github.com/sunchayn/nimbus",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "base",
-            "commit": "f602697fd974775310f5fe659435e5b1b7286073",
-            "commit_date": "2026-12-01T23:13:54Z",
-            "files": "snapshots/sunchayn/nimbus"
-        },
-        "stars": 346,
-        "merged_prs_30d": 93,
-        "min_php": "8.2",
-        "rector": {
-            "constraint": "^1.2 || ^2.2",
-            "locked": "2.8.5",
-            "rector_laravel": false
-        },
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "canyongbs/advisingapp",
         "url": "https://github.com/canyongbs/advisingapp",
         "snapshot": {
@@ -1199,17 +1178,6 @@
         "min_php": "8.4",
         "rector": null,
         "usage_score": 0,
-        "config": null
-    },
-    {
-        "repo": "livewire/livewire",
-        "url": "https://github.com/livewire/livewire",
-        "snapshot": null,
-        "stars": 23589,
-        "merged_prs_30d": 15,
-        "min_php": "8.1",
-        "rector": null,
-        "usage_score": null,
         "config": null
     },
     {
@@ -1438,23 +1406,6 @@
         "config": null
     },
     {
-        "repo": "doctrine/orm",
-        "url": "https://github.com/doctrine/orm",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "3.8.x",
-            "commit": "f7e7c1ac93984404b5875472c1e21724c802be37",
-            "commit_date": "2026-11-25T16:51:37Z",
-            "files": "snapshots/doctrine/orm"
-        },
-        "stars": 10170,
-        "merged_prs_30d": 57,
-        "min_php": "8.1",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "kanboard/kanboard",
         "url": "https://github.com/kanboard/kanboard",
         "snapshot": null,
@@ -1463,23 +1414,6 @@
         "min_php": "8.1",
         "rector": null,
         "usage_score": null,
-        "config": null
-    },
-    {
-        "repo": "doctrine/dbal",
-        "url": "https://github.com/doctrine/dbal",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "4.6.x",
-            "commit": "4d4b832fb6ce8afb18c90dc83aa36072e5570611",
-            "commit_date": "2026-11-28T21:04:23Z",
-            "files": "snapshots/doctrine/dbal"
-        },
-        "stars": 9704,
-        "merged_prs_30d": 61,
-        "min_php": "8.2",
-        "rector": null,
-        "usage_score": 0,
         "config": null
     },
     {
@@ -1567,23 +1501,6 @@
         },
         "stars": 6775,
         "merged_prs_30d": 199,
-        "min_php": "8.3",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
-        "repo": "thedevdojo/wave",
-        "url": "https://github.com/thedevdojo/wave",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "97dffccba25ca88113674e39de8b0ffa37fbabca",
-            "commit_date": "2026-12-02T16:02:51Z",
-            "files": "snapshots/thedevdojo/wave"
-        },
-        "stars": 6546,
-        "merged_prs_30d": 99,
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
@@ -2076,23 +1993,6 @@
         "config": null
     },
     {
-        "repo": "modelcontextprotocol/php-sdk",
-        "url": "https://github.com/modelcontextprotocol/php-sdk",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "1c7f8c4d78fcfe8d0056c82d9a80001c32d81338",
-            "commit_date": "2026-11-27T14:01:52Z",
-            "files": "snapshots/modelcontextprotocol/php-sdk"
-        },
-        "stars": 1694,
-        "merged_prs_30d": 81,
-        "min_php": "8.2",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "trypostit/trypost",
         "url": "https://github.com/trypostit/trypost",
         "snapshot": {
@@ -2569,23 +2469,6 @@
         "config": null
     },
     {
-        "repo": "SimpleMachines/SMF",
-        "url": "https://github.com/SimpleMachines/SMF",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "release-3.0",
-            "commit": "76047f61e8387463842cc3c09a128e9d9751e2c4",
-            "commit_date": "2026-12-02T05:47:48Z",
-            "files": "snapshots/SimpleMachines/SMF"
-        },
-        "stars": 763,
-        "merged_prs_30d": 63,
-        "min_php": "8.4",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "getsentry/sentry-symfony",
         "url": "https://github.com/getsentry/sentry-symfony",
         "snapshot": {
@@ -2620,23 +2503,6 @@
         "config": null
     },
     {
-        "repo": "Lomkit/laravel-rest-api",
-        "url": "https://github.com/Lomkit/laravel-rest-api",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "3.x",
-            "commit": "fa0f769b5ad774b42b6900e37deee964f9d847e2",
-            "commit_date": "2026-11-21T12:06:53Z",
-            "files": "snapshots/Lomkit/laravel-rest-api"
-        },
-        "stars": 654,
-        "merged_prs_30d": 186,
-        "min_php": "8.3",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "xunholy/k8s-gitops",
         "url": "https://github.com/xunholy/k8s-gitops",
         "snapshot": {
@@ -2649,23 +2515,6 @@
         "stars": 642,
         "merged_prs_30d": 113,
         "min_php": null,
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
-        "repo": "shish/shimmie2",
-        "url": "https://github.com/shish/shimmie2",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "73da83daac042d33ed4a8693f9e286c59fafb0c4",
-            "commit_date": "2026-12-03T01:31:47Z",
-            "files": "snapshots/shish/shimmie2"
-        },
-        "stars": 635,
-        "merged_prs_30d": 75,
-        "min_php": "8.5",
         "rector": null,
         "usage_score": 0,
         "config": null
@@ -2892,23 +2741,6 @@
         "config": null
     },
     {
-        "repo": "GlotPress/GlotPress",
-        "url": "https://github.com/GlotPress/GlotPress",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "develop",
-            "commit": "56950cab0fd37da3b84455090fe24d3a9fbff7ea",
-            "commit_date": "2026-12-01T13:41:19Z",
-            "files": "snapshots/GlotPress/GlotPress"
-        },
-        "stars": 407,
-        "merged_prs_30d": 52,
-        "min_php": "7.4",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "WordPress/ai",
         "url": "https://github.com/WordPress/ai",
         "snapshot": {
@@ -2938,23 +2770,6 @@
         "stars": 404,
         "merged_prs_30d": 310,
         "min_php": "8.2",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
-        "repo": "azerioid/azerioid-stack-manager",
-        "url": "https://github.com/azerioid/azerioid-stack-manager",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "525e5d20559db178f2e4bb4874ed89d6b8bf9a4b",
-            "commit_date": "2026-11-24T15:27:09Z",
-            "files": null
-        },
-        "stars": 388,
-        "merged_prs_30d": 50,
-        "min_php": null,
         "rector": null,
         "usage_score": 0,
         "config": null

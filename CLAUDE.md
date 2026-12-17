@@ -108,6 +108,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - After a pull-request is created, merged or closed, update the log issue https://github.com/TomasVotruba/crane/issues/8 with `go run ./cmd/my-prs -issue 8`.
 
 - One small step per pull-request: one level raised by a few points, one prepared set, or one skipped rule removed.
+- Apply a single rule to the whole project in one pull-request. Never split one rule into more pull-requests by directory, file name or size, e.g. "bridges A-I" and "bridges J-Z".
 - When a pull-request applies several rules, make one commit per rule, so the review can go commit by commit.
 - Start the pull-request title with a `[category]`, e.g. `[php]`, `[tests]` or `[types]`.
 - Read the project's contributing guide and CI setup first. Run the project's own Rector, coding standard and tests before pushing.

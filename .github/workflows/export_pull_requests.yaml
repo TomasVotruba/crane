@@ -34,6 +34,8 @@ jobs:
                 run: go run ./cmd/crane export --output data
                 env:
                     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                    # some projects require packages right from GitHub, over the anonymous API limit
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
 
             # single commit, so the "data" branch does not grow
             -

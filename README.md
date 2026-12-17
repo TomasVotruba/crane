@@ -38,8 +38,12 @@ make build
 # my pull-requests to listed projects, extra search qualifiers pass through
 go run ./cmd/my-prs is:open
 
-# rewrite the pull-requests log issue #8, grouped by repository
-go run ./cmd/my-prs -issue 8
+# create or update one issue per project, with merged pull-requests out of all in the title
+go run ./cmd/my-prs -issues
 ```
+
+## Progress
+
+Each project with pull-requests has its own [issue](https://github.com/TomasVotruba/crane/issues). The title shows how many are merged out of all merged and open ones, e.g. `craftcms/cms - 30/33`. Issues are updated every few minutes, so merged pull-requests show up on their own.
 
 All read from the GitHub GraphQL search, with `GITHUB_TOKEN` or the `gh` login.

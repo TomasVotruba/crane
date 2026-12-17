@@ -1,7 +1,7 @@
 // Command my-prs lists my pull-requests to projects in projects.json, created since 2026-12-03,
 // plus those still open created in the last 3 weeks.
-// Usage: go run ./cmd/my-prs [-issue N] [extra search qualifiers, e.g. is:open]
-// With -issue, the list grouped by repository replaces the body of that crane issue, read fresh without the cache.
+// Usage: go run ./cmd/my-prs [-issues] [extra search qualifiers, e.g. is:open]
+// With -issues, each repository gets its own crane issue, created or updated, read fresh without the cache.
 package main
 
 import (
@@ -30,7 +30,6 @@ const (
 	since       = "2026-12-03"
 	cacheTTL    = 10 * time.Minute
 	openWindow  = 21 // days back from today for still open pull-requests created before since
-	issueRepo   = "TomasVotruba/crane"
 )
 
 // GraphQL search, as REST search allows only 30 requests per minute
@@ -90,9 +89,9 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	issue := flag.Int("issue", 0, "crane issue number to replace with the list grouped by repository")
+	issues := flag.Bool("issues", false, "create or update one crane issue per repository")
 	flag.Parse()
-	c := client{token: token, extra: strings.Join(flag.Args(), " "), fresh: *issue > 0}
+	c := client{token: token, extra: strings.Join(flag.Args(), " "), fresh: *issues}
 
 	var batches [][]string
 	for i := 0; i < len(repos); i += batchSize {
@@ -146,8 +145,8 @@ func run() error {
 		return all[a].URL < all[b].URL
 	})
 
-	if *issue > 0 {
-		return c.updateIssue(*issue, issueBody(all))
+	if *issues {
+		return c.syncIssues(projectIssues(all))
 	}
 
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
@@ -297,101 +296,4 @@ func (c client) fetch(body []byte) ([]byte, error) {
 		_ = os.WriteFile(cacheFile, data, 0o600)
 	}
 	return data, nil
-}
-
-// issueBody groups the pull-requests by repository, all merged marked and on top, open first, then newest first, merged ones checked, closed ones left out
-func issueBody(all []pullRequest) string {
-	var prs []pullRequest
-	for _, pr := range all {
-		if pr.State != "CLOSED" {
-			prs = append(prs, pr)
-		}
-	}
-	byRepo := map[string][]pullRequest{}
-	var repos []string
-	for _, pr := range prs {
-		name := pr.Repository.NameWithOwner
-		if _, ok := byRepo[name]; !ok {
-			repos = append(repos, name)
-		}
-		byRepo[name] = append(byRepo[name], pr)
-	}
-	merged, open := map[string]int{}, map[string]int{}
-	for _, pr := range prs {
-		switch pr.State {
-		case "MERGED":
-			merged[pr.Repository.NameWithOwner]++
-		case "OPEN":
-			open[pr.Repository.NameWithOwner]++
-		}
-	}
-	// all merged first, then most merged, then fewest still open
-	sort.Slice(repos, func(a, b int) bool {
-		ra, rb := repos[a], repos[b]
-		if (open[ra] == 0) != (open[rb] == 0) {
-			return open[ra] == 0
-		}
-		if merged[ra] != merged[rb] {
-			return merged[ra] > merged[rb]
-		}
-		if open[ra] != open[rb] {
-			return open[ra] < open[rb]
-		}
-		return strings.ToLower(ra) < strings.ToLower(rb)
-	})
-
-	// open first within each repository, newest first otherwise
-	for _, repo := range repos {
-		sort.SliceStable(byRepo[repo], func(a, b int) bool {
-			return byRepo[repo][a].State == "OPEN" && byRepo[repo][b].State != "OPEN"
-		})
-	}
-
-	var b strings.Builder
-	fmt.Fprintf(&b, "Merged and open pull-requests to listed projects since %s, plus open ones from the last 3 weeks, grouped by repository; ⚠️ all merged, needs more pull-requests, on top, then most merged first, then fewest open; open ones on top in each repository. Updated with `go run ./cmd/my-prs -issue N`.\n", since)
-	for _, repo := range repos {
-		heading := repo
-		if open[repo] == 0 {
-			heading += " ⚠️ needs more PRs"
-		}
-		fmt.Fprintf(&b, "\n## %s\n\n", heading)
-		for _, pr := range byRepo[repo] {
-			check := " "
-			if pr.State == "MERGED" {
-				check = "x"
-			}
-			warning := ""
-			if pr.needsRebase() {
-				warning = " 🔴 **needs rebase**"
-			}
-			fmt.Fprintf(&b, "- [%s] %s %s%s\n", check, pr.CreatedAt[:10], pr.URL, warning)
-		}
-	}
-	return b.String()
-}
-
-func (c client) updateIssue(number int, body string) error {
-	payload, err := json.Marshal(map[string]string{"body": body})
-	if err != nil {
-		return err
-	}
-	url := fmt.Sprintf("https://api.github.com/repos/%s/issues/%d", issueRepo, number)
-	req, err := http.NewRequest(http.MethodPatch, url, bytes.NewReader(payload))
-	if err != nil {
-		return err
-	}
-	req.Header.Set("Authorization", "Bearer "+c.token)
-	req.Header.Set("Accept", "application/vnd.github+json")
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		data, _ := io.ReadAll(resp.Body)
-		return fmt.Errorf("updating issue #%d: github responded %s: %s", number, resp.Status, data)
-	}
-	fmt.Printf("Updated https://github.com/%s/issues/%d\n", issueRepo, number)
-	return nil
 }

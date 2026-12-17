@@ -59,7 +59,7 @@ func liftedBranches(nodes []pullRequestNode) map[string]liftedBranch {
 	return branches
 }
 
-// fillMeasures adds type coverage and used tools of projects in parallel; commits measured in the previous export are reused.
+// fillMeasures adds type coverage, used tools and dependencies of projects in parallel; commits measured in the previous export are reused.
 // A failed project keeps its previous values.
 func fillMeasures(ctx context.Context, token string, projects []projectExport, branches map[string]liftedBranch, previous []projectExport) {
 	known := map[string]projectExport{}
@@ -81,41 +81,70 @@ func fillMeasures(ctx context.Context, token string, projects []projectExport, b
 			sem <- struct{}{}
 			defer func() { <-sem }()
 			knownProject := known[project.Repository]
-			coverage, tools, err := measureProject(ctx, token, project.Repository, branch, knownProject)
+			measures, err := measureProject(ctx, token, project.Repository, branch, knownProject)
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "measures of %s skipped: %s\n", project.Repository, err)
-				coverage, tools = knownProject.TypeCoverage, knownProject.Tools
+				measures = knownProject.projectMeasures
 			}
-			project.TypeCoverage, project.Tools = coverage, tools
+			project.projectMeasures = measures
 		}()
 	}
 	wg.Wait()
 }
 
-func measureProject(ctx context.Context, token, repo string, branch liftedBranch, known projectExport) (*typeCoverage, *projectTools, error) {
+func measureProject(ctx context.Context, token, repo string, branch liftedBranch, known projectExport) (projectMeasures, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 
 	head, err := fetchHeadCommit(ctx, token, repo, branch.Name)
 	if err != nil {
-		return nil, nil, err
+		return projectMeasures{}, err
 	}
 
 	var start measuredTypes
 	if known.TypeCoverage != nil && known.TypeCoverage.Start.Commit == branch.StartCommit {
 		start = known.TypeCoverage.Start
-	} else if start, _, err = measureCommit(ctx, repo, branch.StartCommit); err != nil {
-		return nil, nil, err
+	} else if start, err = measureStart(ctx, repo, branch.StartCommit); err != nil {
+		return projectMeasures{}, err
 	}
 
-	if known.TypeCoverage != nil && known.TypeCoverage.Now.Commit == head && known.Tools != nil {
-		return &typeCoverage{Start: start, Now: known.TypeCoverage.Now}, known.Tools, nil
+	if known.TypeCoverage != nil && known.TypeCoverage.Now.Commit == head && known.Tools != nil && known.Dependencies != nil {
+		measures := known.projectMeasures
+		measures.TypeCoverage = &typeCoverage{Start: start, Now: known.TypeCoverage.Now}
+		return measures, nil
 	}
-	now, tools, err := measureCommit(ctx, repo, head)
+
+	dir, err := checkoutCommit(ctx, repo, head)
 	if err != nil {
-		return nil, nil, err
+		return projectMeasures{}, err
 	}
-	return &typeCoverage{Start: start, Now: now}, &tools, nil
+	defer os.RemoveAll(dir)
+
+	now, err := measureTypes(dir, head)
+	if err != nil {
+		return projectMeasures{}, err
+	}
+	tools := detectTools(dir)
+	dependencies, err := measureDependencies(ctx, dir)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "dependencies of %s skipped: %s\n", repo, err)
+		dependencies = known.Dependencies
+	}
+	return projectMeasures{TypeCoverage: &typeCoverage{Start: start, Now: now}, Tools: &tools, Dependencies: dependencies}, nil
+}
+
+func measureStart(ctx context.Context, repo, commit string) (measuredTypes, error) {
+	dir, err := checkoutCommit(ctx, repo, commit)
+	if err != nil {
+		return measuredTypes{}, err
+	}
+	defer os.RemoveAll(dir)
+	return measureTypes(dir, commit)
+}
+
+func measureTypes(dir, commit string) (measuredTypes, error) {
+	typed, total, err := measureDirectory(dir)
+	return measuredTypes{Commit: commit, Typed: typed, Total: total}, err
 }
 
 func fetchHeadCommit(ctx context.Context, token, repo, branch string) (string, error) {
@@ -137,13 +166,13 @@ func fetchHeadCommit(ctx context.Context, token, repo, branch string) (string, e
 	return string(sha), err
 }
 
-// measureCommit reads files from git, as GitHub archives leave out "export-ignore" paths, mostly tests
-func measureCommit(ctx context.Context, repo, commit string) (measuredTypes, projectTools, error) {
+// checkoutCommit reads files from git, as GitHub archives leave out "export-ignore" paths, mostly tests.
+// The caller removes the returned directory.
+func checkoutCommit(ctx context.Context, repo, commit string) (string, error) {
 	dir, err := os.MkdirTemp("", "crane-")
 	if err != nil {
-		return measuredTypes{}, projectTools{}, err
+		return "", err
 	}
-	defer os.RemoveAll(dir)
 
 	for _, args := range [][]string{
 		{"init", "-q"},
@@ -151,11 +180,11 @@ func measureCommit(ctx context.Context, repo, commit string) (measuredTypes, pro
 		{"checkout", "-q", "FETCH_HEAD"},
 	} {
 		if output, err := exec.CommandContext(ctx, "git", append([]string{"-C", dir}, args...)...).CombinedOutput(); err != nil {
-			return measuredTypes{}, projectTools{}, fmt.Errorf("git %s: %w: %s", args[0], err, output)
+			os.RemoveAll(dir)
+			return "", fmt.Errorf("git %s: %w: %s", args[0], err, output)
 		}
 	}
-	typed, total, err := measureDirectory(dir)
-	return measuredTypes{Commit: commit, Typed: typed, Total: total}, detectTools(dir), err
+	return dir, nil
 }
 
 // measureDirectory counts types in all PHP files, except vendor

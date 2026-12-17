@@ -79,10 +79,15 @@ type projectExport struct {
 	Repository string `json:"repository"`
 	Stars      int    `json:"stars"`
 	Since      string `json:"since"`
-	// only for projects with a merged pull-request
-	TypeCoverage *typeCoverage         `json:"type_coverage,omitempty"`
-	Tools        *projectTools         `json:"tools,omitempty"`
+	projectMeasures
 	PullRequests []exportedPullRequest `json:"pull_requests"`
+}
+
+// projectMeasures are only for projects with a merged pull-request
+type projectMeasures struct {
+	TypeCoverage *typeCoverage        `json:"type_coverage,omitempty"`
+	Tools        *projectTools        `json:"tools,omitempty"`
+	Dependencies *projectDependencies `json:"dependencies,omitempty"`
 }
 
 func exportCommand() *cli.Command {

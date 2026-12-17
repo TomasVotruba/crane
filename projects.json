@@ -1181,6 +1181,23 @@
         "config": null
     },
     {
+        "repo": "livewire/livewire",
+        "url": "https://github.com/livewire/livewire",
+        "snapshot": {
+            "measured_at": "2026-12-17",
+            "branch": "4.x",
+            "commit": "46705cf7725d3c19b2154653a868d128d4e0fa43",
+            "commit_date": "2026-12-14T15:36:47Z",
+            "files": "snapshots/livewire/livewire"
+        },
+        "stars": 23582,
+        "merged_prs_30d": 18,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": 0,
+        "config": null
+    },
+    {
         "repo": "guzzle/guzzle",
         "url": "https://github.com/guzzle/guzzle",
         "snapshot": {

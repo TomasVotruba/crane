@@ -8,21 +8,23 @@
 <style>
 	:root {
 		color-scheme: light dark;
-		--bg: light-dark(#fff, #16181c);
-		--soft: light-dark(#f3f4f6, #22252b);
-		--line: light-dark(#dfe2e7, #343841);
-		--text: light-dark(#1c1f24, #e6e8eb);
-		--muted: light-dark(#626975, #9aa2ae);
-		--link: light-dark(#0b5cad, #7db7f5);
-		--red: light-dark(#b3261e, #ff9a92);
-		--amber: light-dark(#8a5300, #f0b962);
-		--green: light-dark(#1a6e36, #7fd398);
+		--bg: light-dark(#ffffff, #0d1117);
+		--soft: light-dark(#f6f8fa, #151b23);
+		--line: light-dark(#d1d9e0, #3d444d);
+		--text: light-dark(#1f2328, #f0f6fc);
+		--muted: light-dark(#59636e, #9198a1);
+		--link: light-dark(#0969da, #4493f8);
+		--red: light-dark(#d1242f, #f85149);
+		--amber: light-dark(#9a6700, #d29922);
+		--green: light-dark(#1a7f37, #3fb950);
+		--purple: light-dark(#8250df, #ab7df8);
 	}
 	* { box-sizing: border-box; }
-	body { margin: 0 auto; max-width: 1200px; padding: 20px; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+	body { margin: 0 auto; max-width: 1200px; padding: 20px; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif; }
 	header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
 	h1 { font-size: 20px; margin: 0; }
-	h2 { font-size: 15px; margin: 24px 0 4px; }
+	h2 { font-size: 14px; margin: 0; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); }
+	h2 a { color: inherit; }
 	#status { color: var(--muted); margin-left: auto; }
 	#status.error { color: var(--red); }
 	button, input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; }
@@ -42,13 +44,23 @@
 	.red { color: var(--red); }
 	.amber { color: var(--amber); }
 	.green { color: var(--green); }
-	.tag { white-space: nowrap; margin-right: 10px; }
+	.purple { color: var(--purple); }
+	.icon { width: 16px; height: 16px; fill: currentColor; vertical-align: text-bottom; flex: none; }
+	.label { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; padding: 0 8px; border: 1px solid; border-radius: 2em; font-size: 12px; font-weight: 500; line-height: 20px; }
+	.labels { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+	.box { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 16px; overflow: hidden; background: var(--bg); }
 	.toggle { border: 0; padding: 0; background: none; text-align: left; }
 	.details td { background: var(--soft); }
 	.details p { margin: 4px 0; }
-	.pr { display: flex; gap: 10px; padding: 5px 0; align-items: baseline; }
+	.pr { display: flex; gap: 8px; padding: 8px 16px; align-items: flex-start; }
+	.pr:hover { background: var(--soft); }
+	.pr + .pr { border-top: 1px solid var(--line); }
+	.pr > .icon { margin-top: 3px; }
 	.pr .title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-	#view > .pr { border-bottom: 1px solid var(--line); }
+	.pr .title > a { color: var(--text); font-size: 15px; font-weight: 600; }
+	.pr .title > a:hover { color: var(--link); }
+	.meta { color: var(--muted); font-size: 12px; }
+	.details .box { margin: 8px 0; }
 </style>
 </head>
 <body>
@@ -63,8 +75,32 @@
 
 <script>
 const tabs = { action: 'Needs action', projects: 'Projects', next: 'Next PR' };
-const actionColors = { 'changes requested': 'red', 'conflict': 'red', 'CI failing': 'red', 'new comment': 'amber' };
-const stateColors = { open: 'amber', merged: 'green', closed: 'muted' };
+const actions = {
+	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
+	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
+	'conflict': { icon: 'conflict', color: 'red', label: 'Conflict' },
+	'CI failing': { icon: 'failure', color: 'red', label: 'CI failing' },
+};
+const states = {
+	open: { color: 'green', label: 'Open' },
+	draft: { color: 'muted', label: 'Draft' },
+	merged: { color: 'purple', label: 'Merged' },
+	closed: { color: 'red', label: 'Closed' },
+};
+// GitHub Octicons, MIT license, https://github.com/primer/octicons
+const icons = {
+	open: 'M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z',
+	draft: 'M3.25 1A2.25 2.25 0 0 1 4 5.372v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.251 2.251 0 0 1 3.25 1Zm9.5 14a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5ZM2.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0ZM3.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm9.5 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM14 7.5a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Zm0-4.25a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z',
+	merged: 'M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z',
+	closed: 'M3.25 1A2.25 2.25 0 0 1 4 5.372v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.251 2.251 0 0 1 3.25 1Zm9.5 5.5a.75.75 0 0 1 .75.75v3.378a2.251 2.251 0 1 1-1.5 0V7.25a.75.75 0 0 1 .75-.75Zm-2.03-5.273a.75.75 0 0 1 1.06 0l.97.97.97-.97a.748.748 0 0 1 1.265.332.75.75 0 0 1-.205.729l-.97.97.97.97a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-.97-.97-.97.97a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l.97-.97-.97-.97a.75.75 0 0 1 0-1.06ZM2.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0ZM3.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm9.5 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z',
+	success: 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z',
+	failure: 'M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z',
+	pending: 'M8 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z',
+	comment: 'M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 13.25 12H9.06l-2.573 2.573A1.458 1.458 0 0 1 4 13.543V12H2.75A1.75 1.75 0 0 1 1 10.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h4.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z',
+	changes: 'M1 1.75C1 .784 1.784 0 2.75 0h7.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177l-2.914-2.914a.25.25 0 0 0-.177-.073ZM8 3.25a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0V7h-1.5a.75.75 0 0 1 0-1.5h1.5V4A.75.75 0 0 1 8 3.25Zm-3 8a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z',
+	conflict: 'M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+	repo: 'M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z',
+};
 const view = document.getElementById('view');
 const status = document.getElementById('status');
 const filter = document.getElementById('filter');
@@ -84,7 +120,26 @@ function el(name, attributes = {}, ...children) {
 	return node;
 }
 
-const tag = (text, color) => el('span', { class: 'tag ' + color }, text);
+// title makes the icon readable on hover and by screen readers; without it the icon is only a decoration
+function icon(name, color = '', title = '') {
+	const create = (tagName) => document.createElementNS('http://www.w3.org/2000/svg', tagName);
+	const svg = create('svg');
+	svg.setAttribute('viewBox', '0 0 16 16');
+	svg.setAttribute('class', 'icon ' + color);
+	if (title) {
+		svg.setAttribute('role', 'img');
+		svg.append(create('title'));
+		svg.firstChild.textContent = title;
+	} else {
+		svg.setAttribute('aria-hidden', 'true');
+	}
+	const path = create('path');
+	path.setAttribute('d', icons[name]);
+	svg.append(path);
+	return svg;
+}
+
+const label = (text, color, iconName) => el('span', { class: 'label ' + color }, iconName ? icon(iconName) : '', text);
 const link = (url, text) => el('a', { href: url, target: '_blank', rel: 'noopener' }, text);
 const repoLink = (project) => link('https://github.com/' + project.repo, project.repo);
 const day = (date) => date ? date.slice(0, 10) : '-';
@@ -92,24 +147,31 @@ const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1)
 const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.length > 0);
 const canTakeNext = (project) => project.open === 0 && !project.no_new_prs;
 
-function pullRequest(pr) {
-	const tags = pr.actions.map((action) => tag(action, actionColors[action]));
-	if (pr.conflict && !pr.actions.includes('conflict')) tags.push(tag('conflict, maintainers resolve it', 'muted'));
+// ciIcon is the mark next to the title, the same as on GitHub
+function ciIcon(pr) {
 	const failed = pr.failed_checks || [];
 	const ignored = pr.ignored_checks || [];
-	const checks = failed.length ? failed.slice(0, 3).join(', ') + (failed.length > 3 ? ' and ' + (failed.length - 3) + ' more' : '') : '';
-	if (ignored.length && !failed.length) {
-		const note = tag('only reports failing', 'muted');
-		note.title = ignored.join('\n');
-		tags.push(note);
-	}
-	if (pr.ci === 'pending' || pr.ci === 'expected') tags.push(tag('CI running', 'muted'));
-	if (pr.draft) tags.push(tag('draft', 'muted'));
+	if (pr.actions.includes('CI failing')) return icon('failure', 'red', 'Failing: ' + (failed.join(', ') || 'unknown check'));
+	if (ignored.length) return icon('failure', 'muted', 'Only reports failing: ' + ignored.join(', '));
+	if (pr.ci === 'success') return icon('success', 'green', 'All checks passed');
+	if (pr.ci === 'pending' || pr.ci === 'expected') return icon('pending', 'amber', 'Checks running');
+	return '';
+}
+
+function pullRequest(pr) {
+	const name = pr.draft ? 'draft' : pr.state;
+	const state = states[name];
+	const failed = pr.failed_checks || [];
+	const checks = failed.slice(0, 3).join(', ') + (failed.length > 3 ? ' and ' + (failed.length - 3) + ' more' : '');
+	const labels = pr.actions.map((action) => label(actions[action].label, actions[action].color, actions[action].icon));
+	if (pr.conflict && !pr.actions.includes('conflict')) labels.push(label('Conflict, maintainers resolve it', 'muted', 'conflict'));
 	return el('div', { class: 'pr' },
-		el('span', { class: 'muted number' }, day(pr.created_at)),
-		el('span', { class: 'title' }, link(pr.url, '#' + pr.number + ' ' + pr.title),
-			checks ? el('div', { class: 'muted', title: failed.join('\n') }, checks) : ''),
-		el('span', {}, ...tags, pr.actions.length ? '' : tag(pr.state, stateColors[pr.state])));
+		icon(name, state.color, state.label),
+		el('div', { class: 'title' },
+			link(pr.url, pr.title), ' ', ciIcon(pr),
+			el('div', { class: 'meta' }, '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
+				+ (pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''))),
+		el('div', { class: 'labels' }, ...labels));
 }
 
 function preferences(project) {
@@ -127,7 +189,7 @@ function actionView(projects) {
 	const found = projects.filter((project) => actionable(project).length);
 	if (!found.length) return [el('p', {}, 'Nothing needs your action.')];
 	found.sort((a, b) => actionable(b).length - actionable(a).length || a.repo.localeCompare(b.repo));
-	return found.flatMap((project) => [el('h2', {}, repoLink(project)), ...actionable(project).map(pullRequest)]);
+	return found.map((project) => el('section', { class: 'box' }, el('h2', {}, icon('repo', 'muted'), ' ', repoLink(project)), ...actionable(project).map(pullRequest)));
 }
 
 const columns = [
@@ -176,7 +238,7 @@ function table(projects) {
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: columns.length },
 			el('p', {}, link('https://github.com/' + project.repo, 'Open on GitHub')),
 			...preferences(project),
-			...(project.pull_requests.length ? project.pull_requests.map(pullRequest) : [el('p', { class: 'muted' }, 'No pull-requests yet')])))];
+			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map(pullRequest)) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
 	});
 	return el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
 }
@@ -198,15 +260,15 @@ function nextView(projects) {
 	const fresh = free.filter((project) => project.merged + project.closed === 0)
 		.sort((a, b) => (a.usage_score ?? 99) - (b.usage_score ?? 99) || b.stars - a.stars);
 	const declined = free.filter((project) => project.merged === 0 && project.closed > 0);
-	const list = (title, items) => !items.length ? [] : [el('h2', {}, title + ' (' + items.length + ')'), ...items.map((project) =>
-		el('div', { class: 'pr' }, el('span', { class: 'title' }, repoLink(project), ...preferences(project).map((line) => { line.className = 'muted'; return line; })),
+	const list = (title, items) => !items.length ? [] : [el('section', { class: 'box' }, el('h2', {}, title + ' (' + items.length + ')'), ...items.map((project) =>
+		el('div', { class: 'pr' }, icon('repo', 'muted'), el('div', { class: 'title' }, repoLink(project), ...preferences(project).map((line) => { line.className = 'muted'; return line; })),
 			el('span', { class: 'muted' }, [
 				project.merged ? project.merged + ' merged, last ' + day(project.last_merged_at) : '',
 				project.closed ? project.closed + ' closed' : '',
 				'score ' + (project.usage_score ?? 'not measured'),
 				project.stars.toLocaleString() + ' stars',
 				project.rector ? '' : 'no Rector',
-			].filter(Boolean).join(' · '))))];
+			].filter(Boolean).join(' · ')))))];
 	const views = [...list('All merged, ready for more', started), ...list('No pull-request yet, lowest score first', fresh), ...list('Only closed pull-requests', declined)];
 	return views.length ? views : [el('p', {}, 'No project is free for a next pull-request.')];
 }

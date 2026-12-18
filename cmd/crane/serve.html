@@ -108,7 +108,7 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-let sort = { key: 'open', descending: true };
+const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true } };
 const expanded = new Set();
 
 // text is always set as text, never as HTML, as titles come from GitHub
@@ -206,6 +206,11 @@ const columns = [
 	{ key: 'stars', label: 'Stars', number: true },
 	{ key: 'min_php', label: 'PHP' },
 ];
+// open pull-requests and actions are always 0 there
+const nextColumns = [
+	...columns.filter((column) => !['action', 'open'].includes(column.key)),
+	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
+];
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
 
 function compare(a, b) {
@@ -213,13 +218,14 @@ function compare(a, b) {
 	return String(a).localeCompare(String(b), undefined, { numeric: true });
 }
 
-function table(projects) {
+function table(projects, columns, tab) {
+	const sort = sorts[tab];
 	const head = el('tr', {}, ...columns.map((column) => {
 		const active = sort.key === column.key;
 		const arrow = active ? (sort.descending ? ' ↓' : ' ↑') : '';
 		return el('th', { class: column.number ? 'number' : '', 'aria-sort': active ? (sort.descending ? 'descending' : 'ascending') : 'none' },
 			el('button', { onclick: () => {
-				sort = { key: column.key, descending: active ? !sort.descending : Boolean(column.number) || column.key === 'last_merged_at' };
+				sorts[tab] = { key: column.key, descending: active ? !sort.descending : Boolean(column.number) || column.key === 'last_merged_at' };
 				render();
 			} }, column.label + arrow));
 	}));
@@ -245,36 +251,20 @@ function table(projects) {
 	return el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
 }
 
-function projectsView(projects) {
+function sortedTable(projects, columns, tab) {
+	const sort = sorts[tab];
 	const column = columns.find((item) => item.key === sort.key);
 	const isEmpty = (value) => value === null || value === '';
 	return [table([...projects].sort((a, b) => {
 		const first = valueOf(a, column), second = valueOf(b, column);
 		// empty values always last
-		if (isEmpty(first) || isEmpty(second)) return isEmpty(first) - isEmpty(second);
-		return compare(first, second) * (sort.descending ? -1 : 1) || b.stars - a.stars;
-	}))];
+		if (isEmpty(first) !== isEmpty(second)) return isEmpty(first) - isEmpty(second);
+		return (isEmpty(first) ? 0 : compare(first, second) * (sort.descending ? -1 : 1)) || b.stars - a.stars;
+	}), columns, tab)];
 }
 
-function nextView(projects) {
-	const free = projects.filter(canTakeNext);
-	const started = free.filter((project) => project.merged > 0).sort((a, b) => b.merged - a.merged);
-	const fresh = free.filter((project) => project.merged + project.closed === 0)
-		.sort((a, b) => (a.usage_score ?? 99) - (b.usage_score ?? 99) || b.stars - a.stars);
-	const declined = free.filter((project) => project.merged === 0 && project.closed > 0);
-	const list = (title, items) => !items.length ? [] : [el('section', { class: 'box' }, el('h2', {}, title + ' (' + items.length + ')'), ...items.map((project) =>
-		el('div', { class: 'pr' }, icon('repo', 'muted'), el('div', { class: 'title' }, repoLink(project), ...preferences(project).map((line) => { line.className = 'muted'; return line; })),
-			el('span', { class: 'muted' }, [
-				project.merged ? project.merged + ' merged, last ' + day(project.last_merged_at) : '',
-				project.closed ? project.closed + ' closed' : '',
-				'score ' + (project.usage_score ?? 'not measured'),
-				project.stars.toLocaleString() + ' stars',
-				project.downloads_30d === null ? '' : project.downloads_30d.toLocaleString() + ' downloads / month',
-				project.rector ? '' : 'no Rector',
-			].filter(Boolean).join(' · ')))))];
-	const views = [...list('All merged, ready for more', started), ...list('No pull-request yet, lowest score first', fresh), ...list('Only closed pull-requests', declined)];
-	return views.length ? views : [el('p', {}, 'No project is free for a next pull-request.')];
-}
+const projectsView = (projects) => sortedTable(projects, columns, 'projects');
+const nextView = (projects) => sortedTable(projects.filter(canTakeNext), nextColumns, 'next');
 
 function render() {
 	if (!data) return;

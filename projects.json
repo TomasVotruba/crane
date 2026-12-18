@@ -518,41 +518,6 @@
         }
     },
     {
-        "repo": "drush-ops/drush",
-        "url": "https://github.com/drush-ops/drush",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "15.x",
-            "commit": "4805bf71e3a2f1d48851c5a215285fdc366329ce",
-            "commit_date": "2026-11-30T14:52:54Z",
-            "files": "snapshots/drush-ops/drush"
-        },
-        "stars": 2375,
-        "merged_prs_30d": 53,
-        "min_php": "8.3",
-        "rector": {
-            "constraint": "^2",
-            "locked": null,
-            "rector_laravel": false
-        },
-        "usage_score": 5,
-        "config": {
-            "php_sets": "auto",
-            "prepared_sets": [
-                "deadCode",
-                "codeQuality",
-                "typeDeclarations"
-            ],
-            "levels": {},
-            "other_sets": 0,
-            "composer_based": false,
-            "attributes_sets": true,
-            "import_names": true,
-            "rules": 0,
-            "skipped_rules": 15
-        }
-    },
-    {
         "repo": "infection/infection",
         "url": "https://github.com/infection/infection",
         "snapshot": {
@@ -1045,23 +1010,6 @@
         "stars": 25881,
         "merged_prs_30d": 82,
         "min_php": "8.4",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
-        "repo": "livewire/livewire",
-        "url": "https://github.com/livewire/livewire",
-        "snapshot": {
-            "measured_at": "2026-12-17",
-            "branch": "4.x",
-            "commit": "46705cf7725d3c19b2154653a868d128d4e0fa43",
-            "commit_date": "2026-12-14T15:36:47Z",
-            "files": "snapshots/livewire/livewire"
-        },
-        "stars": 23582,
-        "merged_prs_30d": 18,
-        "min_php": "8.1",
         "rector": null,
         "usage_score": 0,
         "config": null

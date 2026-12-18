@@ -24,7 +24,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 129 projects, snapshot from 2026-12-04. Removed on 2026-12-17, with their snapshots: 11 with fewer than 30 merged pull-requests in 30 days, and 18 with fewer than 500 stars - `nextcloud/richdocuments` and `canyongbs/advisingapp` stay below 500 stars, as they have my pull-requests. `livewire/livewire` added on 2026-12-17 by hand, below the merged pull-request rule - it bundles work into release pull-requests. Added on 2026-12-10 from `crane discover`, 17 are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 127 projects, snapshot from 2026-12-04. Removed on 2026-12-17, with their snapshots: 11 with fewer than 30 merged pull-requests in 30 days, and 18 with fewer than 500 stars - `nextcloud/richdocuments` and `canyongbs/advisingapp` stay below 500 stars, as they have my pull-requests. Removed on 2026-12-18: `livewire/livewire` and `drush-ops/drush`, with 20 or fewer merged pull-requests in 30 days. Added on 2026-12-10 from `crane discover`, 17 are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|

@@ -7,7 +7,7 @@ List of popular PHP projects that use Rector and have room to raise it. The work
 - `projects.json` - the data, one object per project. Keys are documented below.
 - `snapshots/<owner>/<repo>/` - full copy of `composer.json` and `rector.php` at the measured commit.
 - `README.md` - human-facing description and metaphor, kept short.
-- `preferences.json` - per-project preferences from maintainers, keyed by repository; `skip_rules` lists Rector rules not to apply in pull-requests to that project, with the reason and its source; `base_branch` names the branch pull-requests must target; `bc_break_branch` names the branch for BC breaking pull-requests, e.g. method signature changes; `no_rebase` - do not rebase or force-push open pull-requests, maintainers resolve conflicts on merge; `no_new_prs` - do not open new pull-requests before the `until` month, already open ones can be finished.
+- `preferences.json` - per-project preferences from maintainers, keyed by repository; `skip_rules` lists Rector rules not to apply in pull-requests to that project, with the reason and its source; `skip_packages` lists dependencies not to upgrade there, bundled copies included; `base_branch` names the branch pull-requests must target; `bc_break_branch` names the branch for BC breaking pull-requests, e.g. method signature changes; `no_rebase` - do not rebase or force-push open pull-requests, maintainers resolve conflicts on merge; `no_new_prs` - do not open new pull-requests before the `until` month, already open ones can be finished.
 - `cmd/crane`, `cmd/my-prs` - Go commands, see "Commands" below.
 
 ## Commands
@@ -104,7 +104,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 
 ## Pull-requests to listed projects
 
-- Read the project's entry in `preferences.json` first and never apply its skipped rules.
+- Read the project's entry in `preferences.json` first and never apply its skipped rules or upgrade its skipped packages.
 - After a pull-request is created, merged or closed, always update the project issues with `go run ./cmd/my-prs -issues`.
 
 - One small step per pull-request: one level raised by a few points, one prepared set, or one skipped rule removed.

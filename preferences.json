@@ -65,5 +65,14 @@
             "reason": "no new pull-requests until June/July 2027, to prevent conflicts during the 11 -> 12 -> main merges; already open ones will be merged",
             "source": "https://github.com/glpi-project/glpi/pull/26676#issuecomment-7765488183"
         }
+    },
+    "kanboard/kanboard": {
+        "skip_packages": [
+            {
+                "package": "erusev/parsedown",
+                "reason": "do not upgrade the bundled Parsedown to 1.8 - text with invalid UTF-8 disappears and long paragraphs need far more memory; maintainers will upgrade it themselves in a separate pull-request with workarounds",
+                "source": "https://github.com/kanboard/kanboard/pull/6072#issuecomment-7830072599"
+            }
+        ]
     }
 }

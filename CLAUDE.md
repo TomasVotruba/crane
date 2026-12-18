@@ -25,7 +25,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 125 projects, snapshot from 2026-12-04. Removed on 2026-12-17, with their snapshots: 11 with fewer than 30 merged pull-requests in 30 days, and 18 with fewer than 500 stars - `nextcloud/richdocuments` and `canyongbs/advisingapp` stay below 500 stars, as they have my pull-requests. Removed on 2026-12-18: `livewire/livewire` and `drush-ops/drush`, with 20 or fewer merged pull-requests in 30 days. Added on 2026-12-10 from `crane discover`, 17 are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 122 projects, snapshot from 2026-12-04. Removed on 2026-12-17, with their snapshots: 11 with fewer than 30 merged pull-requests in 30 days, and 18 with fewer than 500 stars - `nextcloud/richdocuments` and `canyongbs/advisingapp` stay below 500 stars, as they have my pull-requests. Removed on 2026-12-18: `livewire/livewire` and `drush-ops/drush`, with 20 or fewer merged pull-requests in 30 days. Added on 2026-12-10 from `crane discover`, 17 are not measured yet: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|
@@ -88,6 +88,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
     - `invoiceninja/invoiceninja` - maintainers did not have time to respond to our first pull-requests, already open ones stay open, see https://github.com/invoiceninja/invoiceninja/pull/13581
     - `guzzle/guzzle` - do not contribute, never open new pull-requests there: not interested in small refactorings on 8.x or in tests; wants an issue first for 9.0, and php-cs-fixer rules across all guzzle projects, see https://github.com/guzzle/guzzle/pull/4253#issuecomment-7849364129
     - `symfony/symfony` - do not contribute, never open new pull-requests there: maintainers decline changes that touch many lines, as they make merging bug fixes up from older branches harder, see https://github.com/symfony/symfony/pull/69669#issuecomment-7835069010
+    - `symfony/symfony-docs`, `symfony/ai`, `symfony/ux` - do not contribute, skipped together with `symfony/symfony`
 
 ## Snapshots
 

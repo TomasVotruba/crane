@@ -1674,23 +1674,6 @@
         "config": null
     },
     {
-        "repo": "symfony/symfony-docs",
-        "url": "https://github.com/symfony/symfony-docs",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "8.3",
-            "commit": "72188d055407aaaea52fb5d6196ec6d9a8b97516",
-            "commit_date": "2026-12-03T07:45:25Z",
-            "files": null
-        },
-        "stars": 2321,
-        "merged_prs_30d": 69,
-        "min_php": null,
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "Novik/ruTorrent",
         "url": "https://github.com/Novik/ruTorrent",
         "snapshot": {
@@ -1980,23 +1963,6 @@
         "config": null
     },
     {
-        "repo": "symfony/ai",
-        "url": "https://github.com/symfony/ai",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "1b191c188f749869adcc7f5cdd5ec23276b29ede",
-            "commit_date": "2026-12-03T18:30:57Z",
-            "files": "snapshots/symfony/ai"
-        },
-        "stars": 1254,
-        "merged_prs_30d": 98,
-        "min_php": null,
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "ppy/osu-web",
         "url": "https://github.com/ppy/osu-web",
         "snapshot": {
@@ -2060,23 +2026,6 @@
         "stars": 1112,
         "merged_prs_30d": 56,
         "min_php": "8.4",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
-        "repo": "symfony/ux",
-        "url": "https://github.com/symfony/ux",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "3.x",
-            "commit": "f866b267272558a58c4c6618f2cc58ae999ccbc9",
-            "commit_date": "2026-12-02T21:46:37Z",
-            "files": "snapshots/symfony/ux"
-        },
-        "stars": 1087,
-        "merged_prs_30d": 183,
-        "min_php": null,
         "rector": null,
         "usage_score": 0,
         "config": null

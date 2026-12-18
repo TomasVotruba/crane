@@ -21,7 +21,6 @@ var splitPackages = map[string]string{
 	"codeigniter4/CodeIgniter4": "codeigniter4/framework",
 	"lunarphp/lunar":            "lunarphp/core",
 	"mautic/mautic":             "mautic/core-lib",
-	"symfony/ai":                "symfony/ai-platform",
 }
 
 // monthlyNumbers are from the last 30 days; downloads are null for projects that are not on Packagist

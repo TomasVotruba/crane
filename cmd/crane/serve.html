@@ -196,13 +196,14 @@ function actionView(projects) {
 const columns = [
 	{ key: 'repo', label: 'Project' },
 	{ key: 'action', label: 'Action', number: true, value: (p) => actionable(p).length },
-	{ key: 'open', label: 'Open', number: true },
-	{ key: 'merged', label: 'Merged', number: true },
-	{ key: 'closed', label: 'Closed', number: true },
+	{ key: 'open', label: 'My open', number: true },
+	{ key: 'merged', label: 'My merged', number: true },
+	{ key: 'closed', label: 'My closed', number: true },
 	{ key: 'last_merged_at', label: 'Last merge', show: (p) => day(p.last_merged_at) },
+	{ key: 'merged_prs_30d', label: 'PRs merged / month', number: true },
+	{ key: 'downloads_30d', label: 'Downloads / month', number: true, title: (p) => p.package },
 	{ key: 'usage_score', label: 'Score', number: true },
 	{ key: 'stars', label: 'Stars', number: true },
-	{ key: 'merged_prs_30d', label: 'All merged, 30 days', number: true },
 	{ key: 'min_php', label: 'PHP' },
 ];
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
@@ -233,7 +234,7 @@ function table(projects) {
 				} }, (isOpen ? '▾ ' : '▸ ') + project.repo), project.preferences ? el('span', { class: 'muted' }, ' · has preferences') : '');
 			}
 			const value = column.show ? column.show(project) : valueOf(project, column);
-			return el('td', { class: column.number ? 'number' : '' }, value === null || value === '' ? '-' : value.toLocaleString());
+			return el('td', { class: column.number ? 'number' : '', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value.toLocaleString());
 		}));
 		if (!isOpen) return [row];
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: columns.length },

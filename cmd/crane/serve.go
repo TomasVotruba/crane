@@ -217,6 +217,8 @@ type listedProject struct {
 	Repo         string          `json:"repo"`
 	Stars        int             `json:"stars"`
 	MergedPRs30d int             `json:"merged_prs_30d"`
+	Package      string          `json:"package"`       // on Packagist, not in projects.json
+	Downloads30d *int            `json:"downloads_30d"` // from Packagist, not in projects.json
 	MinPHP       *string         `json:"min_php"`
 	Rector       json.RawMessage `json:"rector"`
 	UsageScore   *int            `json:"usage_score"`
@@ -236,12 +238,12 @@ func serveCommand() *cli.Command {
 			if err != nil {
 				return err
 			}
-			load := func(ctx context.Context) (dashboard, error) {
-				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"))
-			}
 			cacheDir, err := os.UserCacheDir()
 			if err != nil {
 				return err
+			}
+			load := func(ctx context.Context) (dashboard, error) {
+				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane", "monthly.json"))
 			}
 			cache := newDashboardCache(filepath.Join(cacheDir, "crane", "serve.json"), load)
 			listener, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(cmd.Int("port"))))
@@ -457,7 +459,7 @@ func newAgentSummary(d dashboard) agentSummary {
 	return summary
 }
 
-func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath string) (dashboard, error) {
+func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, monthlyPath string) (dashboard, error) {
 	var projects []listedProject
 	if err := readJSON(projectsPath, &projects); err != nil {
 		return dashboard{}, err
@@ -467,8 +469,10 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath str
 		return dashboard{}, err
 	}
 	stars := map[string]int{}
-	for _, p := range projects {
+	repos := make([]string, len(projects))
+	for i, p := range projects {
 		stars[p.Repo] = p.Stars
+		repos[i] = p.Repo
 	}
 
 	var all []pullRequestNode
@@ -478,7 +482,12 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath str
 	var wg sync.WaitGroup
 	wg.Go(func() { all, allErr = searchPullRequests(ctx, token, stars) })
 	wg.Go(func() { open, openErr = searchOpenPullRequests(ctx, token, projects, now) })
+	var monthly map[string]monthlyNumbers
+	var monthlyErr error
+	wg.Go(func() { monthly, monthlyErr = loadMonthly(ctx, token, monthlyPath, repos, now) })
 	wg.Wait()
+	logMonthlyError(monthlyErr)
+	addMonthly(projects, monthly)
 	if err := errors.Join(allErr, openErr); err != nil {
 		return dashboard{}, err
 	}

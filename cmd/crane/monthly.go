@@ -1,0 +1,218 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/url"
+	"os"
+	"slices"
+	"strings"
+	"sync"
+	"time"
+)
+
+const monthlyTTL = 24 * time.Hour // the numbers move slowly
+
+// splitPackages are the main packages of projects published on Packagist only in parts, or under another name
+var splitPackages = map[string]string{
+	"codeigniter4/CodeIgniter4": "codeigniter4/framework",
+	"lunarphp/lunar":            "lunarphp/core",
+	"mautic/mautic":             "mautic/core-lib",
+	"symfony/ai":                "symfony/ai-platform",
+}
+
+// monthlyNumbers are from the last 30 days; downloads are null for projects that are not on Packagist
+type monthlyNumbers struct {
+	MergedPRs int    `json:"merged_prs"`
+	Package   string `json:"package"`
+	Downloads *int   `json:"downloads"`
+}
+
+type monthlyCache struct {
+	UpdatedAt time.Time                 `json:"updated_at"`
+	Projects  map[string]monthlyNumbers `json:"projects"`
+}
+
+// loadMonthly reads the numbers from the cache file, or again once it is old or misses a project.
+// On a failure it returns the cached numbers together with the error.
+func loadMonthly(ctx context.Context, token, path string, repos []string, now time.Time) (map[string]monthlyNumbers, error) {
+	var cache monthlyCache
+	if err := readJSON(path, &cache); err != nil {
+		cache = monthlyCache{} // missing or broken, read again
+	}
+	isMissing := func(repo string) bool {
+		_, found := cache.Projects[repo]
+		return !found
+	}
+	if now.Sub(cache.UpdatedAt) < monthlyTTL && !slices.ContainsFunc(repos, isMissing) {
+		return cache.Projects, nil
+	}
+	fetched, err := fetchMonthly(ctx, token, repos, now)
+	if err != nil {
+		return cache.Projects, err
+	}
+	return fetched, writeJSON(path, monthlyCache{UpdatedAt: now, Projects: fetched})
+}
+
+func fetchMonthly(ctx context.Context, token string, repos []string, now time.Time) (map[string]monthlyNumbers, error) {
+	candidates := make([]candidate, len(repos))
+	for i, repo := range repos {
+		candidates[i].Repo = repo
+	}
+	var names map[string]string
+	var mergedErr, namesErr error
+	var wg sync.WaitGroup
+	wg.Go(func() {
+		mergedErr = countMergedPullRequests(ctx, token, candidates, now.AddDate(0, 0, -30).Format(time.DateOnly))
+	})
+	wg.Go(func() { names, namesErr = fetchPackageNames(ctx, token, repos) })
+	wg.Wait()
+	if err := errors.Join(mergedErr, namesErr); err != nil {
+		return nil, err
+	}
+
+	numbers := make([]monthlyNumbers, len(repos))
+	errs := make([]error, len(repos))
+	sem := make(chan struct{}, parallel)
+	for i, c := range candidates {
+		numbers[i].MergedPRs = c.Merged
+		name := names[c.Repo]
+		if name == "" {
+			continue
+		}
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			numbers[i].Downloads, errs[i] = fetchDownloads(ctx, name, c.Repo)
+			if numbers[i].Downloads != nil {
+				numbers[i].Package = name
+			}
+		})
+	}
+	wg.Wait()
+
+	byRepo := map[string]monthlyNumbers{}
+	for i, repo := range repos {
+		byRepo[repo] = numbers[i]
+	}
+	return byRepo, errors.Join(errs...)
+}
+
+// fetchPackageNames reads names from root composer.json files, left out when there is none
+func fetchPackageNames(ctx context.Context, token string, repos []string) (map[string]string, error) {
+	batches := slices.Collect(slices.Chunk(repos, batchSize))
+	results := make([][]string, len(batches))
+	errs := make([]error, len(batches))
+	sem := make(chan struct{}, parallel)
+	var wg sync.WaitGroup
+	for i, batch := range batches {
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			var query strings.Builder
+			query.WriteString("query {")
+			for j, repo := range batch {
+				owner, name, _ := strings.Cut(repo, "/")
+				fmt.Fprintf(&query, ` r%d: repository(owner: %q, name: %q) { object(expression: "HEAD:composer.json") { ... on Blob { text } } }`, j, owner, name)
+			}
+			query.WriteString(" }")
+
+			var out map[string]struct {
+				Object struct {
+					Text string `json:"text"`
+				} `json:"object"`
+			}
+			errs[i] = graphql(ctx, token, query.String(), nil, &out)
+			for j := range batch {
+				results[i] = append(results[i], packageName(out[fmt.Sprintf("r%d", j)].Object.Text))
+			}
+		})
+	}
+	wg.Wait()
+
+	names := map[string]string{}
+	for i, name := range slices.Concat(results...) {
+		names[repos[i]] = name
+		if split, found := splitPackages[repos[i]]; found {
+			names[repos[i]] = split
+		}
+	}
+	return names, errors.Join(errs...)
+}
+
+// packageName is empty without a valid composer.json or a name in it
+func packageName(composerJSON string) string {
+	var composer struct {
+		Name string `json:"name"`
+	}
+	_ = json.Unmarshal([]byte(composerJSON), &composer)
+	if strings.Count(composer.Name, "/") != 1 {
+		return ""
+	}
+	return strings.ToLower(composer.Name)
+}
+
+// fetchDownloads returns nil when the package is not on Packagist or belongs to someone else
+func fetchDownloads(ctx context.Context, name, repo string) (*int, error) {
+	vendor, short, _ := strings.Cut(name, "/")
+	address := "https://packagist.org/packages/" + url.PathEscape(vendor) + "/" + url.PathEscape(short) + ".json"
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, address, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", "crane")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusNotFound {
+		return nil, nil
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("%s: packagist responded %s", name, resp.Status)
+	}
+
+	var out struct {
+		Package struct {
+			Repository string `json:"repository"`
+			Downloads  struct {
+				Monthly int `json:"monthly"`
+			} `json:"downloads"`
+		} `json:"package"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+		return nil, fmt.Errorf("%s: %w", name, err)
+	}
+	if !sameOwner(out.Package.Repository, repo) {
+		return nil, nil
+	}
+	return &out.Package.Downloads.Monthly, nil
+}
+
+// sameOwner is false for a project that kept the package name of its starter kit, e.g. "laravel/react-starter-kit"
+func sameOwner(repositoryURL, repo string) bool {
+	owner, _, _ := strings.Cut(repo, "/")
+	return strings.HasPrefix(strings.ToLower(repositoryURL), strings.ToLower("https://github.com/"+owner+"/"))
+}
+
+// addMonthly replaces the older count from projects.json and adds downloads
+func addMonthly(projects []listedProject, monthly map[string]monthlyNumbers) {
+	for i, p := range projects {
+		if numbers, found := monthly[p.Repo]; found {
+			projects[i].MergedPRs30d = numbers.MergedPRs
+			projects[i].Package = numbers.Package
+			projects[i].Downloads30d = numbers.Downloads
+		}
+	}
+}
+
+// logMonthlyError keeps the page working without the monthly numbers
+func logMonthlyError(err error) {
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "monthly numbers:", err)
+	}
+}

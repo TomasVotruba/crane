@@ -35,6 +35,9 @@ make build
 # pull-requests as JSON, one file per project, published every 2 hours to the "data" branch for getrector.com/open-source-crane
 ./crane export
 
+# projects and my pull-requests in the browser, on http://127.0.0.1:8090
+./crane serve
+
 # my pull-requests to listed projects, extra search qualifiers pass through
 go run ./cmd/my-prs is:open
 

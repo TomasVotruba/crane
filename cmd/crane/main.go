@@ -17,6 +17,7 @@ func main() {
 			reposCommand(),
 			discoverCommand(),
 			exportCommand(),
+			serveCommand(),
 		},
 	}
 

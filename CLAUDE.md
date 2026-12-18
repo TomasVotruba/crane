@@ -86,7 +86,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
     - `OpenMage/magento-lts` - our first pull-request was approved, but not merged within a week, see https://github.com/OpenMage/magento-lts/pull/5944
     - `pestphp/pest` - our first pull-request was approved, but not merged within a week, see https://github.com/pestphp/pest/pull/2108
     - `invoiceninja/invoiceninja` - maintainers did not have time to respond to our first pull-requests, already open ones stay open, see https://github.com/invoiceninja/invoiceninja/pull/13581
-    - `guzzle/guzzle` - do not contribute, never open new pull-requests there: not interested in small refactorings on 8.x or in tests; wants an issue first for 9.0, and php-cs-fixer rules across all guzzle projects, already open ones stay open, see https://github.com/guzzle/guzzle/pull/4253#issuecomment-7849364129
+    - `guzzle/guzzle` - do not contribute, never open new pull-requests there: not interested in small refactorings on 8.x or in tests; wants an issue first for 9.0, and php-cs-fixer rules across all guzzle projects, see https://github.com/guzzle/guzzle/pull/4253#issuecomment-7849364129
 
 ## Snapshots
 

@@ -422,6 +422,7 @@ type agentNext struct {
 	Merged      int                        `json:"merged"`
 	Closed      int                        `json:"closed"`
 	UsageScore  *int                       `json:"usage_score"`
+	Downloads   *int                       `json:"downloads_30d"`
 	Preferences map[string]json.RawMessage `json:"preferences,omitempty"`
 }
 
@@ -451,7 +452,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			summary.NeedsAction = append(summary.NeedsAction, agentProject{project.Repo, project.Preferences, actionable})
 		}
 		if project.CanTakeNext {
-			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Merged, project.Closed, project.UsageScore, project.Preferences})
+			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Merged, project.Closed, project.UsageScore, project.Downloads30d, project.Preferences})
 		}
 	}
 	// projects with the most merged pull-requests first, the rest stays in the order of projects.json

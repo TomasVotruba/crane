@@ -269,6 +269,7 @@ function nextView(projects) {
 				project.closed ? project.closed + ' closed' : '',
 				'score ' + (project.usage_score ?? 'not measured'),
 				project.stars.toLocaleString() + ' stars',
+				project.downloads_30d === null ? '' : project.downloads_30d.toLocaleString() + ' downloads / month',
 				project.rector ? '' : 'no Rector',
 			].filter(Boolean).join(' · ')))))];
 	const views = [...list('All merged, ready for more', started), ...list('No pull-request yet, lowest score first', fresh), ...list('Only closed pull-requests', declined)];

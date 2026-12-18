@@ -49,6 +49,41 @@ func TestOpenPullRequestActions(t *testing.T) {
 	}
 }
 
+func TestSplitFailedChecks(t *testing.T) {
+	var checks []check
+	if err := json.Unmarshal([]byte(`[
+		{"name": "PHP 8.4", "conclusion": "SUCCESS"},
+		{"name": "PHP 8.5", "conclusion": null},
+		{"name": "Code Coverage", "conclusion": "FAILURE", "checkSuite": {"app": {"slug": "github-actions"}}},
+		{"name": "PHP Lint", "conclusion": "FAILURE"},
+		{"name": "PHP Lint", "conclusion": "FAILURE"},
+		{"name": "SonarCloud Code Analysis", "conclusion": "FAILURE", "checkSuite": {"app": {"slug": "sonarqubecloud"}}},
+		{"name": "dependency-security / npm audit (all)", "conclusion": "FAILURE"},
+		{"context": "coverage/coveralls", "state": "FAILURE"},
+		{"context": "ci/build", "state": "ERROR"}
+	]`), &checks); err != nil {
+		t.Fatal(err)
+	}
+
+	failed, ignored := splitFailedChecks(checks)
+	if want := []string{"Code Coverage", "PHP Lint", "ci/build"}; !reflect.DeepEqual(failed, want) {
+		t.Errorf("failed: got %v, want %v", failed, want)
+	}
+	if want := []string{"SonarCloud Code Analysis", "coverage/coveralls", "dependency-security / npm audit (all)"}; !reflect.DeepEqual(ignored, want) {
+		t.Errorf("ignored: got %v, want %v", ignored, want)
+	}
+
+	pr := openPullRequestFrom(t, `{"commits": {"nodes": [{"commit": {"statusCheckRollup": {"state": "FAILURE"}}}]}}`)
+	pr.ignoredChecks = ignored
+	if got := pr.actions(false); len(got) != 0 {
+		t.Errorf("only ignored checks: got %v", got)
+	}
+	pr.failedChecks = failed
+	if got := pr.actions(false); !reflect.DeepEqual(got, []string{"CI failing"}) {
+		t.Errorf("failed checks: got %v", got)
+	}
+}
+
 func TestBuildProjects(t *testing.T) {
 	mergedAt := "2026-12-06T10:00:00Z"
 	node := func(url, state, createdAt string, mergedAt *string) pullRequestNode {

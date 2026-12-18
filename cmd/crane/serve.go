@@ -9,6 +9,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"regexp"
 	"slices"
 	"sort"
 	"strconv"
@@ -39,6 +40,29 @@ const openDetailsQuery = `query($q: String!, $after: String) {
 	}
 }`
 
+// checks are read only for pull-requests with a failing one; big projects have more than 100 of them
+const checksQuery = `query($url: URI!, $after: String) {
+	resource(url: $url) { ... on PullRequest {
+		commits(last: 1) { nodes { commit { statusCheckRollup { contexts(first: 100, after: $after) {
+			pageInfo { hasNextPage endCursor }
+			nodes {
+				... on CheckRun { name conclusion checkSuite { app { slug } } }
+				... on StatusContext { context state }
+			}
+		} } } } }
+	} }
+}`
+
+// reportApps post reports on the code, they do not test it
+var reportApps = []string{"codecov", "sonarqubecloud"}
+
+// reportChecks fail without a mistake in the pull-request. Do not match any "coverage" here,
+// e.g. the "Code Coverage" job of phpunit runs the tests and fails with them.
+var reportChecks = regexp.MustCompile(`(?i)^(codecov|coverage)/|\b(composer|npm) audit\b` +
+	`|^Mutation Testing Code Review Annotations|^Annotations Status$` + // infection, untested changed lines
+	`|^Detect API Changes$` + // humhub, the review bot cannot comment on pull-requests from forks
+	`|^Release readiness$`) // OpnForm, only sums up the other jobs
+
 //go:embed serve.html
 var dashboardPage []byte
 
@@ -56,7 +80,10 @@ type openPullRequest struct {
 	pullRequestNode
 	IsDraft   bool   `json:"isDraft"`
 	Mergeable string `json:"mergeable"`
-	Comments  struct {
+	// names of failing checks, filled only when ci() is failing
+	failedChecks  []string
+	ignoredChecks []string
+	Comments      struct {
 		Nodes []struct {
 			CreatedAt string `json:"createdAt"`
 			Author    actor  `json:"author"`
@@ -88,6 +115,10 @@ func (pr openPullRequest) ci() string {
 		return ""
 	}
 	return strings.ToLower(pr.Commits.Nodes[0].Commit.StatusCheckRollup.State)
+}
+
+func (pr openPullRequest) ciFailing() bool {
+	return pr.ci() == "failure" || pr.ci() == "error"
 }
 
 // feedback is "changes requested" or "new comment" when a maintainer wrote after my last commit, comment or review
@@ -137,7 +168,7 @@ func (pr openPullRequest) actions(noRebase bool) []string {
 	if pr.Mergeable == "CONFLICTING" && !noRebase {
 		actions = append(actions, "conflict")
 	}
-	if ci := pr.ci(); ci == "failure" || ci == "error" {
+	if pr.ciFailing() && (len(pr.failedChecks) > 0 || len(pr.ignoredChecks) == 0) {
 		actions = append(actions, "CI failing")
 	}
 	return actions
@@ -154,6 +185,9 @@ type dashboardPullRequest struct {
 	CI        string   `json:"ci"`
 	Conflict  bool     `json:"conflict"`
 	Actions   []string `json:"actions"`
+	// failing checks, those that only report on the code are ignored
+	FailedChecks  []string `json:"failed_checks,omitempty"`
+	IgnoredChecks []string `json:"ignored_checks,omitempty"`
 }
 
 type dashboardProject struct {
@@ -300,7 +334,103 @@ func searchOpenPullRequests(ctx context.Context, token string, projects []listed
 		})
 	}
 	wg.Wait()
-	return slices.Concat(results...), errors.Join(errs...)
+	if err := errors.Join(errs...); err != nil {
+		return nil, err
+	}
+	open := slices.Concat(results...)
+	return open, fillFailedChecks(ctx, token, open)
+}
+
+// fillFailedChecks reads names of failing checks, in parallel
+func fillFailedChecks(ctx context.Context, token string, open []openPullRequest) error {
+	errs := make([]error, len(open))
+	sem := make(chan struct{}, parallel)
+	var wg sync.WaitGroup
+	for i := range open {
+		if !open[i].ciFailing() {
+			continue
+		}
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			checks, err := fetchChecks(ctx, token, open[i].URL)
+			open[i].failedChecks, open[i].ignoredChecks = splitFailedChecks(checks)
+			errs[i] = err
+		})
+	}
+	wg.Wait()
+	return errors.Join(errs...)
+}
+
+// check is a CheckRun with name and conclusion, or an older StatusContext with context and state
+type check struct {
+	Name       string `json:"name"`
+	Conclusion string `json:"conclusion"`
+	CheckSuite struct {
+		App struct {
+			Slug string `json:"slug"`
+		} `json:"app"`
+	} `json:"checkSuite"`
+	Context string `json:"context"`
+	State   string `json:"state"`
+}
+
+func fetchChecks(ctx context.Context, token, url string) ([]check, error) {
+	variables := map[string]any{"url": url}
+	var checks []check
+	for {
+		var out struct {
+			Resource struct {
+				Commits struct {
+					Nodes []struct {
+						Commit struct {
+							StatusCheckRollup struct {
+								Contexts struct {
+									PageInfo struct {
+										HasNextPage bool   `json:"hasNextPage"`
+										EndCursor   string `json:"endCursor"`
+									} `json:"pageInfo"`
+									Nodes []check `json:"nodes"`
+								} `json:"contexts"`
+							} `json:"statusCheckRollup"`
+						} `json:"commit"`
+					} `json:"nodes"`
+				} `json:"commits"`
+			} `json:"resource"`
+		}
+		if err := graphql(ctx, token, checksQuery, variables, &out); err != nil {
+			return nil, err
+		}
+		if len(out.Resource.Commits.Nodes) == 0 {
+			return checks, nil
+		}
+		contexts := out.Resource.Commits.Nodes[0].Commit.StatusCheckRollup.Contexts
+		checks = append(checks, contexts.Nodes...)
+		if !contexts.PageInfo.HasNextPage {
+			return checks, nil
+		}
+		variables["after"] = contexts.PageInfo.EndCursor
+	}
+}
+
+// splitFailedChecks returns sorted names of failing checks, apart from those that only report on the code
+func splitFailedChecks(checks []check) (failed, ignored []string) {
+	for _, c := range checks {
+		switch c.Conclusion + c.State {
+		case "FAILURE", "ERROR", "TIMED_OUT", "CANCELLED", "STARTUP_FAILURE", "ACTION_REQUIRED":
+		default:
+			continue
+		}
+		name := c.Name + c.Context
+		if slices.Contains(reportApps, c.CheckSuite.App.Slug) || reportChecks.MatchString(name) {
+			ignored = append(ignored, name)
+		} else {
+			failed = append(failed, name)
+		}
+	}
+	slices.Sort(failed)
+	slices.Sort(ignored)
+	return slices.Compact(failed), slices.Compact(ignored)
 }
 
 func searchOpenBatch(ctx context.Context, token, q string) ([]openPullRequest, error) {
@@ -339,6 +469,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		byRepo[repo] = append(byRepo[repo], dashboardPullRequest{
 			Number: pr.Number, URL: pr.URL, Title: pr.Title, State: "open", CreatedAt: pr.CreatedAt,
 			Draft: pr.IsDraft, CI: pr.ci(), Conflict: pr.Mergeable == "CONFLICTING", Actions: pr.actions(noRebase),
+			FailedChecks: pr.failedChecks, IgnoredChecks: pr.ignoredChecks,
 		})
 	}
 	for _, pr := range all {

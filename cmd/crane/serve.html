@@ -95,11 +95,20 @@ const canTakeNext = (project) => project.open === 0 && !project.no_new_prs;
 function pullRequest(pr) {
 	const tags = pr.actions.map((action) => tag(action, actionColors[action]));
 	if (pr.conflict && !pr.actions.includes('conflict')) tags.push(tag('conflict, maintainers resolve it', 'muted'));
+	const failed = pr.failed_checks || [];
+	const ignored = pr.ignored_checks || [];
+	const checks = failed.length ? failed.slice(0, 3).join(', ') + (failed.length > 3 ? ' and ' + (failed.length - 3) + ' more' : '') : '';
+	if (ignored.length && !failed.length) {
+		const note = tag('only reports failing', 'muted');
+		note.title = ignored.join('\n');
+		tags.push(note);
+	}
 	if (pr.ci === 'pending' || pr.ci === 'expected') tags.push(tag('CI running', 'muted'));
 	if (pr.draft) tags.push(tag('draft', 'muted'));
 	return el('div', { class: 'pr' },
 		el('span', { class: 'muted number' }, day(pr.created_at)),
-		el('span', { class: 'title' }, link(pr.url, '#' + pr.number + ' ' + pr.title)),
+		el('span', { class: 'title' }, link(pr.url, '#' + pr.number + ' ' + pr.title),
+			checks ? el('div', { class: 'muted', title: failed.join('\n') }, checks) : ''),
 		el('span', {}, ...tags, pr.actions.length ? '' : tag(pr.state, stateColors[pr.state])));
 }
 

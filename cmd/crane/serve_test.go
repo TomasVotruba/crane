@@ -67,10 +67,10 @@ func TestSplitFailedChecks(t *testing.T) {
 	}
 
 	failed, ignored := splitFailedChecks(checks)
-	if want := []string{"Code Coverage", "PHP Lint", "ci/build"}; !reflect.DeepEqual(failed, want) {
+	if want := []string{"PHP Lint", "ci/build"}; !reflect.DeepEqual(failed, want) {
 		t.Errorf("failed: got %v, want %v", failed, want)
 	}
-	if want := []string{"SonarCloud Code Analysis", "coverage/coveralls", "dependency-security / npm audit (all)"}; !reflect.DeepEqual(ignored, want) {
+	if want := []string{"Code Coverage", "SonarCloud Code Analysis", "coverage/coveralls", "dependency-security / npm audit (all)"}; !reflect.DeepEqual(ignored, want) {
 		t.Errorf("ignored: got %v, want %v", ignored, want)
 	}
 

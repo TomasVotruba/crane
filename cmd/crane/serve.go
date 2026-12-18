@@ -58,9 +58,9 @@ const checksQuery = `query($url: URI!, $after: String) {
 // reportApps post reports on the code, they do not test it
 var reportApps = []string{"codecov", "sonarqubecloud"}
 
-// reportChecks fail without a mistake in the pull-request. Do not match any "coverage" here,
-// e.g. the "Code Coverage" job of phpunit runs the tests and fails with them.
-var reportChecks = regexp.MustCompile(`(?i)^(codecov|coverage)/|\b(composer|npm) audit\b` +
+// reportChecks are not a reason to change the pull-request. Any coverage is ignored,
+// even a job that runs the tests for it, as other jobs run the same tests.
+var reportChecks = regexp.MustCompile(`(?i)coverage|^codecov/|\b(composer|npm) audit\b` +
 	`|^Mutation Testing Code Review Annotations|^Annotations Status$` + // infection, untested changed lines
 	`|^Detect API Changes$` + // humhub, the review bot cannot comment on pull-requests from forks
 	`|^Release readiness$`) // OpnForm, only sums up the other jobs

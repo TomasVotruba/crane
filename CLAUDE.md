@@ -115,6 +115,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - Start the pull-request title with a `[category]`, e.g. `[php]`, `[tests]` or `[types]`.
 - Read the project's contributing guide and CI setup first. Run the project's own Rector, coding standard and tests before pushing.
 - Never run PHP Rector (`vendor/bin/rector`). Always run rustor (`/var/www/rustor`), the Rust port of Rector, with all wanted rules together. Split the result into commits per rule afterwards.
+- Always pull the latest rustor and rebuild it before running: `git -C /var/www/rustor pull --ff-only`, then `cargo build --release` in `/var/www/rustor`.
 - Never run the PHP version of ECS. Always pass `--blink`, the Go engine: `vendor/bin/ecs check --blink --fix`.
 - Keep project clones in `/var/www/crane-repositories/<owner>/<repo>/`, one clone per project, reused across runs to save time. Never clone into a scratchpad or temp directory. Always clone with `--depth 5`. Before running rustor, update the clone to the latest base branch.
 - Do not change the Rector version or unrelated code in the same pull-request.

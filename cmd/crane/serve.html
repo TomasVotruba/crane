@@ -75,7 +75,7 @@
 <main id="view"></main>
 
 <script>
-const tabs = { action: 'Needs action', projects: 'Projects', next: 'Next PR' };
+const tabs = { action: 'Needs action', green: 'Green', hungry: 'Hungry', projects: 'Projects', next: 'Next PR' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -108,7 +108,8 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true } };
+const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true }, hungry: { key: 'last_merged_at', descending: true } };
+const hungryDays = 7;
 const expanded = new Set();
 
 // text is always set as text, never as HTML, as titles come from GitHub
@@ -146,6 +147,15 @@ const repoLink = (project) => link('https://github.com/' + project.repo, project
 const day = (date) => date ? date.slice(0, 10) : '-';
 const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1) : 'action';
 const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.length > 0);
+// isGreen is an open pull-request, not a draft, with passing CI; failing reports are ignored, the same as in "Needs action"
+const isGreen = (pr) => pr.state === 'open' && !pr.draft
+	&& (pr.ci === 'success' || ((pr.ignored_checks || []).length > 0 && !pr.actions.includes('CI failing')));
+const green = (project) => project.pull_requests.filter(isGreen);
+const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
+const isPaused = (project) => new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
+// isHungry is a project that merged my pull-request recently and has none to review now, drafts do not count
+const isHungry = (project) => Date.now() - Date.parse(project.last_merged_at) <= hungryDays * 24 * 60 * 60 * 1000
+	&& project.open === drafts(project).length && !isPaused(project);
 const canTakeNext = (project) => project.can_take_next;
 
 // ciIcon is the mark next to the title, the same as on GitHub
@@ -186,12 +196,16 @@ function preferences(project) {
 	return lines;
 }
 
-function actionView(projects) {
-	const found = projects.filter((project) => actionable(project).length);
-	if (!found.length) return [el('p', {}, 'Nothing needs your action.')];
-	found.sort((a, b) => actionable(b).length - actionable(a).length || a.repo.localeCompare(b.repo));
-	return found.map((project) => el('section', { class: 'box' }, el('h2', {}, icon('repo', 'muted'), ' ', repoLink(project)), ...actionable(project).map(pullRequest)));
+// pullRequestsView groups the selected pull-requests by project, those with the most first
+function pullRequestsView(projects, select, emptyText) {
+	const found = projects.filter((project) => select(project).length);
+	if (!found.length) return [el('p', {}, emptyText)];
+	found.sort((a, b) => select(b).length - select(a).length || a.repo.localeCompare(b.repo));
+	return found.map((project) => el('section', { class: 'box' }, el('h2', {}, icon('repo', 'muted'), ' ', repoLink(project)), ...select(project).map(pullRequest)));
 }
+
+const actionView = (projects) => pullRequestsView(projects, actionable, 'Nothing needs your action.');
+const greenView = (projects) => pullRequestsView(projects, green, 'No green pull-requests.');
 
 const columns = [
 	{ key: 'repo', label: 'Project' },
@@ -210,6 +224,11 @@ const columns = [
 const nextColumns = [
 	...columns.filter((column) => !['action', 'open'].includes(column.key)),
 	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
+];
+const hungryColumns = [
+	nextColumns[0],
+	{ key: 'drafts', label: 'My drafts', number: true, value: (p) => drafts(p).length },
+	...nextColumns.slice(1),
 ];
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
 
@@ -265,12 +284,15 @@ function sortedTable(projects, columns, tab) {
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
 const nextView = (projects) => sortedTable(projects.filter(canTakeNext), nextColumns, 'next');
+const hungryView = (projects) => sortedTable(projects.filter(isHungry), hungryColumns, 'hungry');
 
 function render() {
 	if (!data) return;
 	const tab = currentTab();
 	const counts = {
 		action: data.projects.reduce((sum, project) => sum + actionable(project).length, 0),
+		green: data.projects.reduce((sum, project) => sum + green(project).length, 0),
+		hungry: data.projects.filter(isHungry).length,
 		projects: data.projects.length,
 		next: data.projects.filter(canTakeNext).length,
 	};
@@ -279,7 +301,7 @@ function render() {
 
 	const needle = filter.value.trim().toLowerCase();
 	const projects = data.projects.filter((project) => project.repo.toLowerCase().includes(needle));
-	view.replaceChildren(...{ action: actionView, projects: projectsView, next: nextView }[tab](projects));
+	view.replaceChildren(...{ action: actionView, green: greenView, hungry: hungryView, projects: projectsView, next: nextView }[tab](projects));
 }
 
 async function load(fresh) {

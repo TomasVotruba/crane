@@ -18,7 +18,7 @@ import (
 )
 
 // excluded by hand, see "Selection rules" in CLAUDE.md
-var excludedRepos = []string{"MyIntervals/PHP-CSS-Parser", "firefly-iii/firefly-iii", "coollabsio/coolify", "glpi-project/glpi", "dreeveapp/dreeve", "chamilo/chamilo-lms", "Cacti/cacti", "vufind-org/vufind", "marko-php/marko", "pixelfed/pixelfed", "MISP/MISP", "nextcloud/server", "OpenMage/magento-lts", "pestphp/pest", "invoiceninja/invoiceninja", "guzzle/guzzle"}
+var excludedRepos = []string{"MyIntervals/PHP-CSS-Parser", "firefly-iii/firefly-iii", "coollabsio/coolify", "glpi-project/glpi", "dreeveapp/dreeve", "chamilo/chamilo-lms", "Cacti/cacti", "vufind-org/vufind", "marko-php/marko", "pixelfed/pixelfed", "MISP/MISP", "nextcloud/server", "OpenMage/magento-lts", "pestphp/pest", "invoiceninja/invoiceninja", "guzzle/guzzle", "symfony/symfony"}
 
 // star ranges searched one by one, a search returns at most 1000 repositories
 var starRanges = [][2]int{{500, 699}, {700, 999}, {1000, 1499}, {1500, 2499}, {2500, 4999}, {5000, 0}}

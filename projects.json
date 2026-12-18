@@ -959,23 +959,6 @@
         }
     },
     {
-        "repo": "symfony/symfony",
-        "url": "https://github.com/symfony/symfony",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "8.3",
-            "commit": "253d8abaf9134ebd700cd43fa076db50fcdf17df",
-            "commit_date": "2026-11-30T21:09:34Z",
-            "files": "snapshots/symfony/symfony"
-        },
-        "stars": 31526,
-        "merged_prs_30d": 589,
-        "min_php": "8.4",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "composer/composer",
         "url": "https://github.com/composer/composer",
         "snapshot": null,

@@ -1015,23 +1015,6 @@
         "config": null
     },
     {
-        "repo": "guzzle/guzzle",
-        "url": "https://github.com/guzzle/guzzle",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "8.6",
-            "commit": "d55f64afcb060d98a911f6c078e87059092f2aea",
-            "commit_date": "2026-12-01T23:28:28Z",
-            "files": "snapshots/guzzle/guzzle"
-        },
-        "stars": 23450,
-        "merged_prs_30d": 96,
-        "min_php": "7.4",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "PHPMailer/PHPMailer",
         "url": "https://github.com/PHPMailer/PHPMailer",
         "snapshot": null,

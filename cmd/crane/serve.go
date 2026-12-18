@@ -9,6 +9,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"sort"
@@ -23,7 +24,8 @@ import (
 const (
 	dashboardTTL     = 5 * time.Minute
 	dashboardTimeout = 2 * time.Minute
-	openWindowDays   = 21 // open pull-requests created before exportSince are included this many days back
+	refreshRetry     = time.Minute // pause after a failed refresh
+	openWindowDays   = 21          // open pull-requests created before exportSince are included this many days back
 )
 
 // review details are needed only for open pull-requests, the rest comes from the export query
@@ -166,7 +168,7 @@ func (pr openPullRequest) actions(noRebase bool) []string {
 		actions = append(actions, feedback)
 	}
 	if pr.Mergeable == "CONFLICTING" && !noRebase {
-		actions = append(actions, "conflict")
+		actions = append(actions, "needs rebase")
 	}
 	if pr.ciFailing() && (len(pr.failedChecks) > 0 || len(pr.ignoredChecks) == 0) {
 		actions = append(actions, "CI failing")
@@ -193,7 +195,7 @@ type dashboardPullRequest struct {
 type dashboardProject struct {
 	listedProject
 	Preferences  map[string]json.RawMessage `json:"preferences"`
-	NoNewPRs     bool                       `json:"no_new_prs"`
+	CanTakeNext  bool                       `json:"can_take_next"` // no open pull-request and not paused by no_new_prs
 	Merged       int                        `json:"merged"`
 	Open         int                        `json:"open"`
 	Closed       int                        `json:"closed"`
@@ -205,6 +207,9 @@ type dashboard struct {
 	UpdatedAt time.Time          `json:"updated_at"`
 	Since     string             `json:"since"`
 	Projects  []dashboardProject `json:"projects"`
+	// set only in responses, when the data is shown before a refresh ends
+	Refreshing   bool   `json:"refreshing,omitempty"`
+	RefreshError string `json:"refresh_error,omitempty"`
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -234,43 +239,222 @@ func serveCommand() *cli.Command {
 			load := func(ctx context.Context) (dashboard, error) {
 				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"))
 			}
+			cacheDir, err := os.UserCacheDir()
+			if err != nil {
+				return err
+			}
+			cache := newDashboardCache(filepath.Join(cacheDir, "crane", "serve.json"), load)
 			listener, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(cmd.Int("port"))))
 			if err != nil {
 				return err
 			}
 			fmt.Printf("Open http://%s\n", listener.Addr())
-			return http.Serve(listener, dashboardHandler(load))
+			return http.Serve(listener, dashboardHandler(cache))
 		},
 	}
 }
 
-// dashboardHandler serves the page and its data, kept in memory for dashboardTTL; ?fresh=1 skips it
-func dashboardHandler(load func(context.Context) (dashboard, error)) http.Handler {
-	var mu sync.Mutex
-	var current dashboard
+// dashboardCache keeps the last data in memory and on disk, so the page shows it at once, also after a restart
+type dashboardCache struct {
+	load func(context.Context) (dashboard, error)
+	path string
 
+	mu        sync.Mutex
+	current   dashboard
+	triedAt   time.Time
+	lastErr   error
+	refreshed chan struct{} // closed when the running refresh ends, nil when none runs
+}
+
+func newDashboardCache(path string, load func(context.Context) (dashboard, error)) *dashboardCache {
+	c := &dashboardCache{load: load, path: path}
+	// a missing or broken file only means there is nothing to show at once
+	if err := readJSON(path, &c.current); err != nil {
+		c.current = dashboard{}
+	}
+	return c
+}
+
+// refresh starts reading GitHub, or joins the refresh that already runs
+func (c *dashboardCache) refresh() <-chan struct{} {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.refreshed != nil {
+		return c.refreshed
+	}
+	done := make(chan struct{})
+	c.refreshed = done
+	go func() {
+		defer close(done)
+		ctx, cancel := context.WithTimeout(context.Background(), dashboardTimeout)
+		defer cancel()
+		loaded, err := c.load(ctx)
+		if err == nil {
+			if saveErr := writeJSON(c.path, loaded); saveErr != nil {
+				fmt.Fprintln(os.Stderr, saveErr)
+			}
+		}
+
+		c.mu.Lock()
+		defer c.mu.Unlock()
+		if err == nil {
+			c.current = loaded
+		}
+		c.lastErr = err
+		c.triedAt = time.Now()
+		c.refreshed = nil
+	}()
+	return done
+}
+
+// latest waits for GitHub when the data is older than dashboardTTL, or always with fresh
+func (c *dashboardCache) latest(ctx context.Context, fresh bool) (dashboard, error) {
+	c.mu.Lock()
+	current := c.current
+	c.mu.Unlock()
+	if !fresh && time.Since(current.UpdatedAt) <= dashboardTTL {
+		return current, nil
+	}
+	select {
+	case <-c.refresh():
+	case <-ctx.Done():
+		return dashboard{}, ctx.Err()
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.current, c.lastErr
+}
+
+// instant returns the last data at once and refreshes old ones in the background
+func (c *dashboardCache) instant(ctx context.Context) (dashboard, error) {
+	c.mu.Lock()
+	empty := c.current.UpdatedAt.IsZero()
+	old := time.Since(c.current.UpdatedAt) > dashboardTTL && time.Since(c.triedAt) > refreshRetry
+	c.mu.Unlock()
+	if empty {
+		return c.latest(ctx, false)
+	}
+	if old {
+		c.refresh()
+	}
+
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	current := c.current
+	current.Refreshing = c.refreshed != nil
+	if c.lastErr != nil {
+		current.RefreshError = c.lastErr.Error()
+	}
+	return current, nil
+}
+
+// dashboardHandler serves the page to browsers and JSON to agents on the same address
+func dashboardHandler(cache *dashboardCache) http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = w.Write(dashboardPage)
-	})
-	mux.HandleFunc("GET /data.json", func(w http.ResponseWriter, r *http.Request) {
-		mu.Lock()
-		defer mu.Unlock()
-		if r.URL.Query().Has("fresh") || time.Since(current.UpdatedAt) > dashboardTTL {
-			ctx, cancel := context.WithTimeout(r.Context(), dashboardTimeout)
-			defer cancel()
-			loaded, err := load(ctx)
-			if err != nil {
-				http.Error(w, err.Error(), http.StatusBadGateway)
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Vary", "Accept")
+		// browsers always ask for HTML, curl and agents do not
+		if strings.Contains(r.Header.Get("Accept"), "text/html") {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = w.Write(dashboardPage)
+			return
+		}
+		loaded, err := cache.latest(r.Context(), r.URL.Query().Has("fresh"))
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadGateway)
+			return
+		}
+		repo := r.URL.Query().Get("repo")
+		if repo == "" {
+			sendJSON(w, newAgentSummary(loaded))
+			return
+		}
+		for _, project := range loaded.Projects {
+			if strings.EqualFold(project.Repo, repo) {
+				sendJSON(w, project)
 				return
 			}
-			current = loaded
 		}
-		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(current)
+		http.Error(w, repo+" is not in projects.json", http.StatusNotFound)
+	})
+	mux.HandleFunc("GET /data.json", func(w http.ResponseWriter, r *http.Request) {
+		var loaded dashboard
+		var err error
+		if r.URL.Query().Has("fresh") {
+			loaded, err = cache.latest(r.Context(), true)
+		} else {
+			loaded, err = cache.instant(r.Context())
+		}
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadGateway)
+			return
+		}
+		sendJSON(w, loaded)
 	})
 	return mux
+}
+
+func sendJSON(w http.ResponseWriter, value any) {
+	w.Header().Set("Content-Type", "application/json")
+	encoder := json.NewEncoder(w)
+	encoder.SetEscapeHTML(false)
+	_ = encoder.Encode(value)
+}
+
+// agentSummary is the short version for agents, as the whole data would fill their context
+type agentSummary struct {
+	UpdatedAt   time.Time         `json:"updated_at"`
+	Help        map[string]string `json:"help"`
+	NeedsAction []agentProject    `json:"needs_action"`
+	NextPR      []agentNext       `json:"next_pr"`
+}
+
+type agentProject struct {
+	Repo         string                     `json:"repo"`
+	Preferences  map[string]json.RawMessage `json:"preferences,omitempty"`
+	PullRequests []dashboardPullRequest     `json:"pull_requests"`
+}
+
+type agentNext struct {
+	Repo        string                     `json:"repo"`
+	Merged      int                        `json:"merged"`
+	Closed      int                        `json:"closed"`
+	UsageScore  *int                       `json:"usage_score"`
+	Preferences map[string]json.RawMessage `json:"preferences,omitempty"`
+}
+
+// newAgentSummary has the same content as the "Needs action" and "Next PR" tabs
+func newAgentSummary(d dashboard) agentSummary {
+	summary := agentSummary{
+		UpdatedAt: d.UpdatedAt,
+		Help: map[string]string{
+			"/?repo=owner/name": "one project with all its pull-requests and preferences",
+			"/data.json":        "all projects with all pull-requests, large; sent at once, so it can be old, see updated_at",
+			"?fresh=1":          "read GitHub again, otherwise the data is up to 5 minutes old",
+			"actions":           "needs rebase, CI failing, changes requested, new comment",
+			"ignored_checks":    "failing checks that only report on the code, nothing to fix",
+			"preferences":       "wishes of the maintainers, always follow them",
+		},
+		NeedsAction: []agentProject{},
+		NextPR:      []agentNext{},
+	}
+	for _, project := range d.Projects {
+		var actionable []dashboardPullRequest
+		for _, pr := range project.PullRequests {
+			if len(pr.Actions) > 0 {
+				actionable = append(actionable, pr)
+			}
+		}
+		if len(actionable) > 0 {
+			summary.NeedsAction = append(summary.NeedsAction, agentProject{project.Repo, project.Preferences, actionable})
+		}
+		if project.CanTakeNext {
+			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Merged, project.Closed, project.UsageScore, project.Preferences})
+		}
+	}
+	// projects with the most merged pull-requests first, the rest stays in the order of projects.json
+	sort.SliceStable(summary.NextPR, func(a, b int) bool { return summary.NextPR[a].Merged > summary.NextPR[b].Merged })
+	return summary
 }
 
 func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath string) (dashboard, error) {
@@ -489,6 +673,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		if project.PullRequests == nil {
 			project.PullRequests = []dashboardPullRequest{}
 		}
+		paused := false
 		if raw, found := project.Preferences["no_new_prs"]; found {
 			var pause struct {
 				Until string `json:"until"`
@@ -496,7 +681,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 			if err := json.Unmarshal(raw, &pause); err != nil {
 				return nil, fmt.Errorf("no_new_prs of %s: %w", listed.Repo, err)
 			}
-			project.NoNewPRs = now.Format("2006-01") < pause.Until
+			paused = now.Format("2006-01") < pause.Until
 		}
 		for _, pr := range project.PullRequests {
 			switch pr.State {
@@ -511,6 +696,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 				project.Closed++
 			}
 		}
+		project.CanTakeNext = project.Open == 0 && !paused
 		sort.SliceStable(project.PullRequests, func(a, b int) bool {
 			return project.PullRequests[a].CreatedAt > project.PullRequests[b].CreatedAt
 		})

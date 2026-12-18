@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
@@ -32,7 +33,7 @@ func TestOpenPullRequestActions(t *testing.T) {
 	}{
 		"nothing to do":         {code: `{` + commit + `}`, want: []string{}},
 		"no checks":             {code: `{"commits": {"nodes": [{"commit": {"statusCheckRollup": null}}]}}`, want: []string{}},
-		"conflict and CI":       {code: `{"mergeable": "CONFLICTING", ` + failing + `}`, want: []string{"conflict", "CI failing"}},
+		"conflict and CI":       {code: `{"mergeable": "CONFLICTING", ` + failing + `}`, want: []string{"needs rebase", "CI failing"}},
 		"conflict left as is":   {code: `{"mergeable": "CONFLICTING", ` + commit + `}`, noRebase: true, want: []string{}},
 		"bot comment":           {code: `{` + commit + `, "comments": {"nodes": [{"createdAt": "2026-12-11T10:00:00Z", "author": {"login": "codecov", "__typename": "Bot"}}]}}`, want: []string{}},
 		"deleted account":       {code: `{` + commit + `, "comments": {"nodes": [{"createdAt": "2026-12-11T10:00:00Z", "author": null}]}}`, want: []string{}},
@@ -116,36 +117,123 @@ func TestBuildProjects(t *testing.T) {
 	if len(one.PullRequests) != 3 || one.PullRequests[0].URL != "open" || !one.PullRequests[0].Draft {
 		t.Errorf("want the open draft once and first, got %+v", one.PullRequests)
 	}
-	if one.NoNewPRs || !projects[1].NoNewPRs {
-		t.Error("only b/two is paused")
+	if one.CanTakeNext || projects[1].CanTakeNext {
+		t.Error("a/one has an open pull-request and b/two is paused")
 	}
-	if build(time.Date(2027, 7, 1, 0, 0, 0, 0, time.UTC))[1].NoNewPRs {
+	if !build(time.Date(2027, 7, 1, 0, 0, 0, 0, time.UTC))[1].CanTakeNext {
 		t.Error("the pause ends in its until month")
 	}
 }
 
-func TestDashboardHandler(t *testing.T) {
-	loads := 0
-	var loadErr error
-	handler := dashboardHandler(func(context.Context) (dashboard, error) {
-		loads++
-		return dashboard{UpdatedAt: time.Now()}, loadErr
-	})
-	get := func(path string) int {
+func getPage(handler http.Handler) *httptest.ResponseRecorder {
+	request := httptest.NewRequest(http.MethodGet, "/", nil)
+	request.Header.Set("Accept", "text/html,application/xhtml+xml,*/*;q=0.8")
+	recorder := httptest.NewRecorder()
+	handler.ServeHTTP(recorder, request)
+	return recorder
+}
+
+func TestAgentJSON(t *testing.T) {
+	handler := dashboardHandler(newDashboardCache(filepath.Join(t.TempDir(), "serve.json"), func(context.Context) (dashboard, error) {
+		return dashboard{UpdatedAt: time.Now(), Projects: []dashboardProject{
+			{listedProject: listedProject{Repo: "a/one"}, PullRequests: []dashboardPullRequest{
+				{Number: 1, Actions: []string{"needs rebase"}},
+				{Number: 2, Actions: []string{}},
+			}},
+			{listedProject: listedProject{Repo: "b/two"}, CanTakeNext: true},
+			{listedProject: listedProject{Repo: "c/three"}, CanTakeNext: true, Merged: 3},
+		}}, nil
+	}))
+	get := func(path string, out any) int {
+		request := httptest.NewRequest(http.MethodGet, path, nil)
+		request.Header.Set("Accept", "*/*")
 		recorder := httptest.NewRecorder()
-		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+		handler.ServeHTTP(recorder, request)
+		if recorder.Code == http.StatusOK {
+			if err := json.Unmarshal(recorder.Body.Bytes(), out); err != nil {
+				t.Fatal(err)
+			}
+		}
 		return recorder.Code
 	}
 
-	if code := get("/"); code != http.StatusOK || loads != 0 {
-		t.Errorf("page: got %d with %d loads", code, loads)
+	var summary agentSummary
+	get("/", &summary)
+	if len(summary.NeedsAction) != 1 || len(summary.NeedsAction[0].PullRequests) != 1 || summary.NeedsAction[0].PullRequests[0].Number != 1 {
+		t.Errorf("want only the pull-request to rebase, got %+v", summary.NeedsAction)
 	}
-	get("/data.json")
-	if get("/data.json"); loads != 1 {
-		t.Errorf("want data kept in memory, got %d loads", loads)
+	if len(summary.NextPR) != 2 || summary.NextPR[0].Repo != "c/three" {
+		t.Errorf("want the most merged project first, got %+v", summary.NextPR)
 	}
-	loadErr = errors.New("rate limited")
-	if code := get("/data.json?fresh=1"); code != http.StatusBadGateway || loads != 2 {
-		t.Errorf("fresh: got %d with %d loads", code, loads)
+
+	var project dashboardProject
+	if get("/?repo=A/one", &project); len(project.PullRequests) != 2 {
+		t.Errorf("want all pull-requests of one project, got %+v", project)
+	}
+	if code := get("/?repo=x/unknown", nil); code != http.StatusNotFound {
+		t.Errorf("unknown project: got %d", code)
+	}
+	if got := getPage(handler).Header().Get("Content-Type"); got != "text/html; charset=utf-8" {
+		t.Errorf("browser: got %s", got)
+	}
+}
+
+func TestDashboardCache(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "serve.json")
+	old := time.Now().Add(-time.Hour).UTC()
+	if err := writeJSON(path, dashboard{UpdatedAt: old, Since: "old"}); err != nil {
+		t.Fatal(err)
+	}
+	release := make(chan error)
+	loads := 0
+	cache := newDashboardCache(path, func(context.Context) (dashboard, error) {
+		loads++
+		err := <-release
+		return dashboard{UpdatedAt: time.Now().UTC(), Since: "new"}, err
+	})
+	ctx := context.Background()
+
+	// old data from the disk at once, with one refresh for both requests
+	for range 2 {
+		if got, err := cache.instant(ctx); err != nil || got.Since != "old" || !got.Refreshing {
+			t.Fatalf("want old data while refreshing, got %+v, %v", got, err)
+		}
+	}
+	done := cache.refresh()
+	release <- nil
+	<-done
+	if got, _ := cache.instant(ctx); got.Since != "new" || got.Refreshing || loads != 1 {
+		t.Errorf("want new data after 1 load, got %+v after %d", got, loads)
+	}
+	if got, _ := cache.latest(ctx, false); got.Since != "new" || loads != 1 {
+		t.Errorf("want recent data without a load, got %+v after %d", got, loads)
+	}
+	if got := newDashboardCache(path, nil).current; got.Since != "new" {
+		t.Errorf("want new data on the disk, got %+v", got)
+	}
+
+	// a failed refresh is reported and keeps the last data
+	go func() { release <- errors.New("rate limited") }()
+	if _, err := cache.latest(ctx, true); err == nil {
+		t.Error("want the error of a forced refresh")
+	}
+	if got, err := cache.instant(ctx); err != nil || got.Since != "new" || got.RefreshError != "rate limited" {
+		t.Errorf("want the last data with the error, got %+v, %v", got, err)
+	}
+}
+
+func TestDashboardHandler(t *testing.T) {
+	handler := dashboardHandler(newDashboardCache(filepath.Join(t.TempDir(), "serve.json"), func(context.Context) (dashboard, error) {
+		return dashboard{}, errors.New("rate limited")
+	}))
+	for path, want := range map[string]int{"/": http.StatusBadGateway, "/data.json": http.StatusBadGateway, "/unknown": http.StatusNotFound} {
+		recorder := httptest.NewRecorder()
+		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+		if recorder.Code != want {
+			t.Errorf("%s: got %d, want %d", path, recorder.Code, want)
+		}
+	}
+	if code := getPage(handler).Code; code != http.StatusOK {
+		t.Errorf("page works without data, got %d", code)
 	}
 }

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crane</title>
 <link rel="icon" href="data:,">
+<link rel="alternate" type="application/json" href="/data.json">
 <style>
 	:root {
 		color-scheme: light dark;
@@ -78,7 +79,7 @@ const tabs = { action: 'Needs action', projects: 'Projects', next: 'Next PR' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
-	'conflict': { icon: 'conflict', color: 'red', label: 'Conflict' },
+	'needs rebase': { icon: 'conflict', color: 'red', label: 'Needs rebase' },
 	'CI failing': { icon: 'failure', color: 'red', label: 'CI failing' },
 };
 const states = {
@@ -145,7 +146,7 @@ const repoLink = (project) => link('https://github.com/' + project.repo, project
 const day = (date) => date ? date.slice(0, 10) : '-';
 const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1) : 'action';
 const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.length > 0);
-const canTakeNext = (project) => project.open === 0 && !project.no_new_prs;
+const canTakeNext = (project) => project.can_take_next;
 
 // ciIcon is the mark next to the title, the same as on GitHub
 function ciIcon(pr) {
@@ -164,7 +165,7 @@ function pullRequest(pr) {
 	const failed = pr.failed_checks || [];
 	const checks = failed.slice(0, 3).join(', ') + (failed.length > 3 ? ' and ' + (failed.length - 3) + ' more' : '');
 	const labels = pr.actions.map((action) => label(actions[action].label, actions[action].color, actions[action].icon));
-	if (pr.conflict && !pr.actions.includes('conflict')) labels.push(label('Conflict, maintainers resolve it', 'muted', 'conflict'));
+	if (pr.conflict && !pr.actions.includes('needs rebase')) labels.push(label('Conflict, maintainers resolve it', 'muted', 'conflict'));
 	return el('div', { class: 'pr' },
 		icon(name, state.color, state.label),
 		el('div', { class: 'title' },
@@ -292,12 +293,22 @@ function render() {
 async function load(fresh) {
 	refresh.disabled = true;
 	status.className = '';
-	status.textContent = 'Loading from GitHub...';
+	status.textContent = data ? 'Refreshing...' : 'Loading from GitHub...';
 	try {
 		const response = await fetch('/data.json' + (fresh ? '?fresh=1' : ''));
 		if (!response.ok) throw new Error(await response.text());
 		data = await response.json();
-		status.textContent = 'Updated ' + new Date(data.updated_at).toLocaleTimeString();
+		const updated = new Date(data.updated_at);
+		const isToday = updated.toDateString() === new Date().toDateString();
+		status.textContent = 'Updated ' + (isToday ? updated.toLocaleTimeString() : updated.toLocaleString());
+		if (data.refreshing) {
+			// older data is shown at once, ask for the new ones until they are ready
+			status.textContent += ', refreshing...';
+			setTimeout(() => load(false), 2000);
+		} else if (data.refresh_error) {
+			status.className = 'error';
+			status.textContent += ', refresh failed: ' + data.refresh_error;
+		}
 		render();
 	} catch (error) {
 		status.className = 'error';

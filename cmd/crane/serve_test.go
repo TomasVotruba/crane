@@ -97,7 +97,7 @@ func TestBuildProjects(t *testing.T) {
 
 	build := func(now time.Time) []dashboardProject {
 		projects, err := buildProjects(
-			[]listedProject{{Repo: "a/one"}, {Repo: "b/two"}},
+			[]listedProject{{Repo: "a/one"}, {Repo: "b/two"}, {Repo: "c/three", Avoid: json.RawMessage(`{"reason": "x"}`)}},
 			preferences,
 			[]pullRequestNode{openNode, node("merged", "MERGED", "2026-12-05T10:00:00Z", &mergedAt), node("closed", "CLOSED", "2026-12-04T10:00:00Z", nil)},
 			[]openPullRequest{{pullRequestNode: openNode, IsDraft: true}},
@@ -119,6 +119,9 @@ func TestBuildProjects(t *testing.T) {
 	}
 	if one.CanTakeNext || projects[1].CanTakeNext {
 		t.Error("a/one has an open pull-request and b/two is paused")
+	}
+	if projects[2].CanTakeNext {
+		t.Error("c/three is marked to avoid")
 	}
 	if !build(time.Date(2027, 7, 1, 0, 0, 0, 0, time.UTC))[1].CanTakeNext {
 		t.Error("the pause ends in its until month")

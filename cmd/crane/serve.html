@@ -152,7 +152,7 @@ const isGreen = (pr) => pr.state === 'open' && !pr.draft
 	&& (pr.ci === 'success' || ((pr.ignored_checks || []).length > 0 && !pr.actions.includes('CI failing')));
 const green = (project) => project.pull_requests.filter(isGreen);
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
-const isPaused = (project) => new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
+const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
 // isHungry is a project that merged my pull-request recently and has none to review now, drafts do not count
 const isHungry = (project) => Date.now() - Date.parse(project.last_merged_at) <= hungryDays * 24 * 60 * 60 * 1000
 	&& project.open === drafts(project).length && !isPaused(project);
@@ -265,6 +265,7 @@ function table(projects, columns, tab) {
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: columns.length },
 			el('p', {}, link('https://github.com/' + project.repo, 'Open on GitHub')),
 			...preferences(project),
+			project.avoid ? el('p', {}, 'avoid: ' + project.avoid.reason) : '',
 			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map(pullRequest)) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
 	});
 	return el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));

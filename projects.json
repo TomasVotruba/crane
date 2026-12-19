@@ -1383,7 +1383,11 @@
         "min_php": "8.1",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not open new pull-requests: first reviews are very detailed for small refactorings, and @param docblocks are read at runtime by the language server, so removing them can break it",
+            "source": "https://github.com/phan/phan/pull/5901"
+        }
     },
     {
         "repo": "phpseclib/phpseclib",

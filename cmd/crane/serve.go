@@ -195,7 +195,7 @@ type dashboardPullRequest struct {
 type dashboardProject struct {
 	listedProject
 	Preferences  map[string]json.RawMessage `json:"preferences"`
-	CanTakeNext  bool                       `json:"can_take_next"` // no open pull-request and not paused by no_new_prs
+	CanTakeNext  bool                       `json:"can_take_next"` // no open pull-request and not paused by no_new_prs or avoid
 	Merged       int                        `json:"merged"`
 	Open         int                        `json:"open"`
 	Closed       int                        `json:"closed"`
@@ -222,6 +222,7 @@ type listedProject struct {
 	MinPHP       *string         `json:"min_php"`
 	Rector       json.RawMessage `json:"rector"`
 	UsageScore   *int            `json:"usage_score"`
+	Avoid        json.RawMessage `json:"avoid,omitempty"` // reason and source, no new pull-requests
 }
 
 func serveCommand() *cli.Command {
@@ -683,7 +684,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		if project.PullRequests == nil {
 			project.PullRequests = []dashboardPullRequest{}
 		}
-		paused := false
+		paused := listed.Avoid != nil
 		if raw, found := project.Preferences["no_new_prs"]; found {
 			var pause struct {
 				Until string `json:"until"`
@@ -691,7 +692,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 			if err := json.Unmarshal(raw, &pause); err != nil {
 				return nil, fmt.Errorf("no_new_prs of %s: %w", listed.Repo, err)
 			}
-			paused = now.Format("2006-01") < pause.Until
+			paused = paused || now.Format("2006-01") < pause.Until
 		}
 		for _, pr := range project.PullRequests {
 			switch pr.State {

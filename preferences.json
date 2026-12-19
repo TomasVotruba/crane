@@ -9,10 +9,10 @@
         ]
     },
     "cakephp/cakephp": {
-        "bc_break_branch": {
+        "base_branch": {
             "branch": "6.x",
-            "reason": "BC breaking changes, e.g. any method signature change, go to 6.x",
-            "source": "https://github.com/cakephp/cakephp/pull/19909#issuecomment-7516097133"
+            "reason": "all pull-requests go to 6.x, the development branch for the next major, BC breaking ones included; they are too noisy for the stable 5.x",
+            "source": "https://github.com/cakephp/cakephp/pull/19926#issuecomment-7866277456"
         }
     },
     "codeigniter4/CodeIgniter4": {

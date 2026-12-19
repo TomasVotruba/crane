@@ -1607,6 +1607,10 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
+        "avoid": {
+            "reason": "do not open new pull-requests: docblocks list every parameter, natively typed or not, so maintainers decline changes to them; low chance that other small refactorings would fit",
+            "source": "https://github.com/Open-Web-Analytics/Open-Web-Analytics/pull/1773#issuecomment-7873405603"
+        },
         "config": null
     },
     {

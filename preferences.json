@@ -67,6 +67,10 @@
         }
     },
     "kanboard/kanboard": {
+        "no_new_dependencies": {
+            "reason": "do not add new dependencies, dev tools like Rector included; rules that change public methods do not fit either, as plugins override them",
+            "source": "https://github.com/kanboard/kanboard/pull/6068#pullrequestreview-6426913042"
+        },
         "skip_packages": [
             {
                 "package": "erusev/parsedown",

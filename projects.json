@@ -1290,23 +1290,6 @@
         "config": null
     },
     {
-        "repo": "flarum/framework",
-        "url": "https://github.com/flarum/framework",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "2.x",
-            "commit": "f1a41285a6c83b29adffa6551f594c802d08b81e",
-            "commit_date": "2026-12-03T16:36:36Z",
-            "files": "snapshots/flarum/framework"
-        },
-        "stars": 6775,
-        "merged_prs_30d": 199,
-        "min_php": "8.3",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "nWidart/laravel-modules",
         "url": "https://github.com/nWidart/laravel-modules",
         "snapshot": {

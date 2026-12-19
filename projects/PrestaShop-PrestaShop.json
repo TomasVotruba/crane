@@ -1,0 +1,33 @@
+{
+    "repository": "PrestaShop/PrestaShop",
+    "stars": 9272,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 43772,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/43772",
+            "title": "Tests: Make PHPUnit data providers static",
+            "state": "open",
+            "created_at": "2026-12-05T13:49:12Z",
+            "merged_at": null,
+            "additions": 330,
+            "deletions": 330,
+            "changed_files": 181,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 43761,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/43761",
+            "title": "[php 8.x] Use PHPUnit DataProvider and Depends attributes",
+            "state": "open",
+            "created_at": "2026-12-04T10:37:22Z",
+            "merged_at": null,
+            "additions": 1197,
+            "deletions": 1971,
+            "changed_files": 380,
+            "rules": []
+        }
+    ]
+}

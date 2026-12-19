@@ -1,0 +1,20 @@
+{
+    "repository": "pimcore/pimcore",
+    "stars": 3893,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "pimcore/pimcore",
+            "number": 19871,
+            "url": "https://github.com/pimcore/pimcore/pull/19871",
+            "title": "[docs] Remove docblock tags that duplicate native types",
+            "state": "open",
+            "created_at": "2026-12-19T00:23:53Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 273,
+            "changed_files": 45,
+            "rules": []
+        }
+    ]
+}

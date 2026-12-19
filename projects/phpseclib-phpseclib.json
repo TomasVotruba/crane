@@ -1,0 +1,46 @@
+{
+    "repository": "phpseclib/phpseclib",
+    "stars": 5611,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2512,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2512",
+            "title": "[php 8.0] Use match instead of switch",
+            "state": "closed",
+            "created_at": "2026-12-18T22:13:20Z",
+            "merged_at": null,
+            "additions": 54,
+            "deletions": 106,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2511,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2511",
+            "title": "[4.0] Use PHP 8.1 features",
+            "state": "open",
+            "created_at": "2026-12-18T21:56:29Z",
+            "merged_at": null,
+            "additions": 232,
+            "deletions": 363,
+            "changed_files": 88,
+            "rules": []
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2510,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2510",
+            "title": "[4.0] Tests: use specific PHPUnit assertions",
+            "state": "open",
+            "created_at": "2026-12-18T21:56:23Z",
+            "merged_at": null,
+            "additions": 89,
+            "deletions": 89,
+            "changed_files": 14,
+            "rules": []
+        }
+    ]
+}

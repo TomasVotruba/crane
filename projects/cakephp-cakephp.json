@@ -1,0 +1,834 @@
+{
+    "repository": "cakephp/cakephp",
+    "stars": 8800,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "9ec6dc5da9e961667696483558bbde021c34d2a9",
+            "typed": 25066,
+            "total": 28514
+        },
+        "now": {
+            "commit": "b4eca9b55c342d25c6b4820d8aac124a432b7fc0",
+            "typed": 25524,
+            "total": 28599
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "~2.9.6",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 19,
+        "median_age_days": 274,
+        "bumps": [
+            {
+                "name": "boundwize/structarmed",
+                "from": "0.22.30",
+                "to": "0.24.0",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19982,
+            "url": "https://github.com/cakephp/cakephp/pull/19982",
+            "title": "[rector] Remove unused skips and report them",
+            "state": "merged",
+            "created_at": "2026-12-17T21:48:24Z",
+            "merged_at": "2026-12-18T13:34:38Z",
+            "additions": 7,
+            "deletions": 24,
+            "changed_files": 1,
+            "rules": [
+                "AddVoidReturnTypeWhereNoReturnRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19981,
+            "url": "https://github.com/cakephp/cakephp/pull/19981",
+            "title": "[psalm] Update Psalm to 7.44.0",
+            "state": "merged",
+            "created_at": "2026-12-17T21:39:13Z",
+            "merged_at": "2026-12-18T13:33:08Z",
+            "additions": 2,
+            "deletions": 26,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19980,
+            "url": "https://github.com/cakephp/cakephp/pull/19980",
+            "title": "[rector] Bump Rector to 2.9.6",
+            "state": "merged",
+            "created_at": "2026-12-17T21:38:10Z",
+            "merged_at": "2026-12-18T13:33:43Z",
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19979,
+            "url": "https://github.com/cakephp/cakephp/pull/19979",
+            "title": "[code-style] Fix comment spacing, indentation and blank lines between class members",
+            "state": "open",
+            "created_at": "2026-12-17T21:16:04Z",
+            "merged_at": null,
+            "additions": 729,
+            "deletions": 674,
+            "changed_files": 71,
+            "rules": []
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19978,
+            "url": "https://github.com/cakephp/cakephp/pull/19978",
+            "title": "[code-style] Use self, explicit braces in dynamic access and simpler concatenation",
+            "state": "open",
+            "created_at": "2026-12-17T21:15:56Z",
+            "merged_at": null,
+            "additions": 131,
+            "deletions": 131,
+            "changed_files": 57,
+            "rules": []
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19977,
+            "url": "https://github.com/cakephp/cakephp/pull/19977",
+            "title": "[docblock] Remove param descriptions that repeat the param name",
+            "state": "open",
+            "created_at": "2026-12-17T21:15:48Z",
+            "merged_at": null,
+            "additions": 251,
+            "deletions": 251,
+            "changed_files": 95,
+            "rules": []
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19976,
+            "url": "https://github.com/cakephp/cakephp/pull/19976",
+            "title": "[docblock] Remove method descriptions that repeat the method name, mostly in tests",
+            "state": "open",
+            "created_at": "2026-12-17T21:15:42Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 1452,
+            "changed_files": 204,
+            "rules": []
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19975,
+            "url": "https://github.com/cakephp/cakephp/pull/19975",
+            "title": "[docblock] Remove useless default comments",
+            "state": "open",
+            "created_at": "2026-12-17T21:15:35Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 771,
+            "changed_files": 334,
+            "rules": []
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19965,
+            "url": "https://github.com/cakephp/cakephp/pull/19965",
+            "title": "[phpstan] Remove new.static errors from baseline",
+            "state": "open",
+            "created_at": "2026-12-16T01:05:32Z",
+            "merged_at": null,
+            "additions": 18,
+            "deletions": 114,
+            "changed_files": 21,
+            "rules": []
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19964,
+            "url": "https://github.com/cakephp/cakephp/pull/19964",
+            "title": "[phpstan] Fix baseline errors in TestCase and ControllerFactory",
+            "state": "merged",
+            "created_at": "2026-12-16T01:04:05Z",
+            "merged_at": "2026-12-16T17:36:12Z",
+            "additions": 10,
+            "deletions": 65,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19963,
+            "url": "https://github.com/cakephp/cakephp/pull/19963",
+            "title": "[phpstan] Remove RedisEngine and View errors from the baseline",
+            "state": "merged",
+            "created_at": "2026-12-16T01:03:43Z",
+            "merged_at": "2026-12-16T19:22:33Z",
+            "additions": 24,
+            "deletions": 73,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19926,
+            "url": "https://github.com/cakephp/cakephp/pull/19926",
+            "title": "[rector] Remove skips of rules applied in recent pull-requests",
+            "state": "open",
+            "created_at": "2026-12-10T21:56:17Z",
+            "merged_at": null,
+            "additions": 312,
+            "deletions": 283,
+            "changed_files": 103,
+            "rules": [
+                "ClosureReturnTypeRector",
+                "AddArrowFunctionReturnTypeRector"
+            ]
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19909,
+            "url": "https://github.com/cakephp/cakephp/pull/19909",
+            "title": "[types] Add static return type to chaining methods",
+            "state": "closed",
+            "created_at": "2026-12-08T10:56:11Z",
+            "merged_at": null,
+            "additions": 373,
+            "deletions": 360,
+            "changed_files": 98,
+            "rules": []
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19908,
+            "url": "https://github.com/cakephp/cakephp/pull/19908",
+            "title": "[types] Add return types in test app",
+            "state": "merged",
+            "created_at": "2026-12-08T10:51:41Z",
+            "merged_at": "2026-12-09T16:38:26Z",
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 12,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19907,
+            "url": "https://github.com/cakephp/cakephp/pull/19907",
+            "title": "[tests] Promote constructor-assigned properties in test classes",
+            "state": "merged",
+            "created_at": "2026-12-08T10:42:25Z",
+            "merged_at": "2026-12-13T18:13:06Z",
+            "additions": 35,
+            "deletions": 151,
+            "changed_files": 24,
+            "rules": [
+                "ClassPropertyAssignToConstructorPromotionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19906,
+            "url": "https://github.com/cakephp/cakephp/pull/19906",
+            "title": "[php] Promote constructor-assigned properties in console classes",
+            "state": "merged",
+            "created_at": "2026-12-08T10:42:23Z",
+            "merged_at": "2026-12-09T15:20:28Z",
+            "additions": 13,
+            "deletions": 76,
+            "changed_files": 5,
+            "rules": [
+                "ClassPropertyAssignToConstructorPromotionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19905,
+            "url": "https://github.com/cakephp/cakephp/pull/19905",
+            "title": "[php] Promote constructor-assigned properties in exceptions",
+            "state": "merged",
+            "created_at": "2026-12-08T10:42:20Z",
+            "merged_at": "2026-12-09T15:21:12Z",
+            "additions": 11,
+            "deletions": 43,
+            "changed_files": 5,
+            "rules": [
+                "ClassPropertyAssignToConstructorPromotionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19904,
+            "url": "https://github.com/cakephp/cakephp/pull/19904",
+            "title": "[docblock] Remove method descriptions that repeat the method name",
+            "state": "merged",
+            "created_at": "2026-12-08T10:31:04Z",
+            "merged_at": "2026-12-13T18:13:44Z",
+            "additions": 0,
+            "deletions": 128,
+            "changed_files": 44,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19903,
+            "url": "https://github.com/cakephp/cakephp/pull/19903",
+            "title": "[php] Use arrow functions for closures with single return in tests",
+            "state": "closed",
+            "created_at": "2026-12-08T10:20:00Z",
+            "merged_at": null,
+            "additions": 734,
+            "deletions": 1578,
+            "changed_files": 102,
+            "rules": [
+                "ClosureToArrowFunctionRector"
+            ]
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19902,
+            "url": "https://github.com/cakephp/cakephp/pull/19902",
+            "title": "[php] Use ::class instead of class name strings",
+            "state": "merged",
+            "created_at": "2026-12-08T10:19:57Z",
+            "merged_at": "2026-12-08T12:05:16Z",
+            "additions": 39,
+            "deletions": 23,
+            "changed_files": 21,
+            "rules": [
+                "StringClassNameToClassConstantRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19901,
+            "url": "https://github.com/cakephp/cakephp/pull/19901",
+            "title": "[php] Promote constructor-assigned properties",
+            "state": "closed",
+            "created_at": "2026-12-08T10:19:55Z",
+            "merged_at": null,
+            "additions": 94,
+            "deletions": 511,
+            "changed_files": 49,
+            "rules": [
+                "ClassPropertyAssignToConstructorPromotionRector"
+            ]
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19900,
+            "url": "https://github.com/cakephp/cakephp/pull/19900",
+            "title": "[dead-code] Inline local variables that only alias a property",
+            "state": "merged",
+            "created_at": "2026-12-08T09:55:47Z",
+            "merged_at": "2026-12-08T11:16:09Z",
+            "additions": 35,
+            "deletions": 49,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19895,
+            "url": "https://github.com/cakephp/cakephp/pull/19895",
+            "title": "[types] Add return types to closures in tests",
+            "state": "merged",
+            "created_at": "2026-12-07T14:57:16Z",
+            "merged_at": "2026-12-08T06:20:58Z",
+            "additions": 247,
+            "deletions": 247,
+            "changed_files": 65,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 247
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19894,
+            "url": "https://github.com/cakephp/cakephp/pull/19894",
+            "title": "[types] Add return types to closures in src",
+            "state": "merged",
+            "created_at": "2026-12-07T14:57:03Z",
+            "merged_at": "2026-12-08T06:19:44Z",
+            "additions": 32,
+            "deletions": 32,
+            "changed_files": 23,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 32
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19893,
+            "url": "https://github.com/cakephp/cakephp/pull/19893",
+            "title": "[types] Add return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-07T14:56:56Z",
+            "merged_at": "2026-12-08T06:18:55Z",
+            "additions": 48,
+            "deletions": 48,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 48
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19892,
+            "url": "https://github.com/cakephp/cakephp/pull/19892",
+            "title": "[dead-code] Remove small dead code bits in src and tests",
+            "state": "merged",
+            "created_at": "2026-12-07T14:35:56Z",
+            "merged_at": "2026-12-08T06:17:21Z",
+            "additions": 9,
+            "deletions": 14,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19890,
+            "url": "https://github.com/cakephp/cakephp/pull/19890",
+            "title": "[dead-code] Remove @param tags that repeat native types in src",
+            "state": "merged",
+            "created_at": "2026-12-07T10:40:37Z",
+            "merged_at": "2026-12-07T11:52:34Z",
+            "additions": 0,
+            "deletions": 64,
+            "changed_files": 30,
+            "rules": [
+                "RemoveUselessParamTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19889,
+            "url": "https://github.com/cakephp/cakephp/pull/19889",
+            "title": "[dead-code] Remove @return tags that repeat native types in src",
+            "state": "merged",
+            "created_at": "2026-12-07T10:40:34Z",
+            "merged_at": "2026-12-08T06:11:21Z",
+            "additions": 0,
+            "deletions": 2689,
+            "changed_files": 483,
+            "rules": [
+                "RemoveUselessReturnTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19888,
+            "url": "https://github.com/cakephp/cakephp/pull/19888",
+            "title": "[dead-code] Remove @var tags that repeat native types in src",
+            "state": "merged",
+            "created_at": "2026-12-07T10:40:25Z",
+            "merged_at": "2026-12-07T11:52:08Z",
+            "additions": 0,
+            "deletions": 1229,
+            "changed_files": 242,
+            "rules": [
+                "RemoveUselessVarTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19885,
+            "url": "https://github.com/cakephp/cakephp/pull/19885",
+            "title": "[rector] Update to Rector 2.9",
+            "state": "merged",
+            "created_at": "2026-12-06T20:51:18Z",
+            "merged_at": "2026-12-07T11:51:23Z",
+            "additions": 7,
+            "deletions": 14,
+            "changed_files": 2,
+            "rules": [
+                "NewlineAfterStatementRector",
+                "RemoveNullArgOnNullDefaultParamRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19884,
+            "url": "https://github.com/cakephp/cakephp/pull/19884",
+            "title": "[dead-code] Remove @param tags that repeat native types in tests",
+            "state": "merged",
+            "created_at": "2026-12-06T20:32:15Z",
+            "merged_at": "2026-12-07T11:51:50Z",
+            "additions": 0,
+            "deletions": 113,
+            "changed_files": 28,
+            "rules": [
+                "RemoveUselessParamTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19883,
+            "url": "https://github.com/cakephp/cakephp/pull/19883",
+            "title": "[dead-code] Remove @return tags that repeat native types in tests",
+            "state": "merged",
+            "created_at": "2026-12-06T20:32:08Z",
+            "merged_at": "2026-12-07T06:29:54Z",
+            "additions": 0,
+            "deletions": 740,
+            "changed_files": 135,
+            "rules": [
+                "RemoveUselessReturnTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19882,
+            "url": "https://github.com/cakephp/cakephp/pull/19882",
+            "title": "[dead-code] Remove @var tags that repeat native types in tests",
+            "state": "merged",
+            "created_at": "2026-12-06T20:31:52Z",
+            "merged_at": "2026-12-07T02:15:55Z",
+            "additions": 0,
+            "deletions": 253,
+            "changed_files": 90,
+            "rules": [
+                "RemoveUselessVarTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19881,
+            "url": "https://github.com/cakephp/cakephp/pull/19881",
+            "title": "[types] Add Response types to controllers in TestApp",
+            "state": "merged",
+            "created_at": "2026-12-06T14:09:29Z",
+            "merged_at": "2026-12-07T06:29:10Z",
+            "additions": 49,
+            "deletions": 44,
+            "changed_files": 10,
+            "rules": [
+                "ReturnTypeFromStrictTypedCallRector",
+                "BoolReturnTypeFromBooleanConstReturnsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 42,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19880,
+            "url": "https://github.com/cakephp/cakephp/pull/19880",
+            "title": "[types] Add void return type to protected test helper methods",
+            "state": "merged",
+            "created_at": "2026-12-06T13:48:48Z",
+            "merged_at": "2026-12-06T14:06:55Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19878,
+            "url": "https://github.com/cakephp/cakephp/pull/19878",
+            "title": "[tests] Use assertNull() and assertCount() over assertSame(), call parent::setUp()",
+            "state": "merged",
+            "created_at": "2026-12-05T23:17:57Z",
+            "merged_at": "2026-12-06T04:19:33Z",
+            "additions": 6,
+            "deletions": 5,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19877,
+            "url": "https://github.com/cakephp/cakephp/pull/19877",
+            "title": "[tests] Use dedicated PHPUnit assertions over assert(), foreach loops and count() compares + add phpstan-phpunit to keep instanceof types",
+            "state": "merged",
+            "created_at": "2026-12-05T21:29:23Z",
+            "merged_at": "2026-12-06T12:47:58Z",
+            "additions": 89,
+            "deletions": 42,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19875,
+            "url": "https://github.com/cakephp/cakephp/pull/19875",
+            "title": "[tests] Use assertInstanceOf() instead of assertNotNull() on nullable objects",
+            "state": "merged",
+            "created_at": "2026-12-05T18:59:09Z",
+            "merged_at": "2026-12-05T21:44:34Z",
+            "additions": 48,
+            "deletions": 44,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19874,
+            "url": "https://github.com/cakephp/cakephp/pull/19874",
+            "title": "[tests] Use willThrowException() in mock expectations",
+            "state": "merged",
+            "created_at": "2026-12-05T18:57:51Z",
+            "merged_at": "2026-12-05T19:09:08Z",
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19873,
+            "url": "https://github.com/cakephp/cakephp/pull/19873",
+            "title": "[tests] Use assertSame() where the expected type is known",
+            "state": "merged",
+            "created_at": "2026-12-05T18:47:30Z",
+            "merged_at": "2026-12-05T19:00:07Z",
+            "additions": 199,
+            "deletions": 199,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19872,
+            "url": "https://github.com/cakephp/cakephp/pull/19872",
+            "title": "[tests] Put expected value first in PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-05T14:37:05Z",
+            "merged_at": "2026-12-05T15:02:23Z",
+            "additions": 132,
+            "deletions": 132,
+            "changed_files": 31,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19871,
+            "url": "https://github.com/cakephp/cakephp/pull/19871",
+            "title": "[tests] Use specific PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-05T14:36:13Z",
+            "merged_at": "2026-12-05T14:49:32Z",
+            "additions": 57,
+            "deletions": 55,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "cakephp/cakephp",
+            "number": 19870,
+            "url": "https://github.com/cakephp/cakephp/pull/19870",
+            "title": "[tests] Use createMock() instead of getMockBuilder() with default options",
+            "state": "merged",
+            "created_at": "2026-12-05T13:41:52Z",
+            "merged_at": "2026-12-05T13:56:26Z",
+            "additions": 20,
+            "deletions": 24,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

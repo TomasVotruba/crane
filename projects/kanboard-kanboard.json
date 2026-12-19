@@ -1,0 +1,188 @@
+{
+    "repository": "kanboard/kanboard",
+    "stars": 10000,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "61e72c3a26013de28d1bb3eab8103904273efabf",
+            "typed": 2378,
+            "total": 14083
+        },
+        "now": {
+            "commit": "c3c664929e72b53257d29234d2cabaa3795d5424",
+            "typed": 5010,
+            "total": 14000
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.1.0",
+        "total": 10,
+        "median_age_days": 94,
+        "bumps": []
+    },
+    "pull_requests": [
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6072,
+            "url": "https://github.com/kanboard/kanboard/pull/6072",
+            "title": "chore(deps): bump dependencies within PHP 8.1",
+            "state": "merged",
+            "created_at": "2026-12-17T16:51:16Z",
+            "merged_at": "2026-12-19T01:45:53Z",
+            "additions": 1212,
+            "deletions": 766,
+            "changed_files": 32,
+            "rules": [],
+            "added_types": {
+                "property": 10,
+                "return": 24,
+                "param": 14,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6069,
+            "url": "https://github.com/kanboard/kanboard/pull/6069",
+            "title": "refactor: add void return type to public test methods",
+            "state": "merged",
+            "created_at": "2026-12-15T09:41:51Z",
+            "merged_at": "2026-12-16T03:37:20Z",
+            "additions": 1774,
+            "deletions": 1774,
+            "changed_files": 336,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1774,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6068,
+            "url": "https://github.com/kanboard/kanboard/pull/6068",
+            "title": "build: add rector with the applied rules",
+            "state": "open",
+            "created_at": "2026-12-15T09:41:49Z",
+            "merged_at": null,
+            "additions": 200,
+            "deletions": 2,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6061,
+            "url": "https://github.com/kanboard/kanboard/pull/6061",
+            "title": "refactor: use short array syntax",
+            "state": "merged",
+            "created_at": "2026-12-12T20:32:49Z",
+            "merged_at": "2026-12-13T19:12:15Z",
+            "additions": 8944,
+            "deletions": 8944,
+            "changed_files": 1054,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6060,
+            "url": "https://github.com/kanboard/kanboard/pull/6060",
+            "title": "refactor: add native types to closures, private methods and properties",
+            "state": "merged",
+            "created_at": "2026-12-12T20:32:47Z",
+            "merged_at": "2026-12-14T00:01:01Z",
+            "additions": 773,
+            "deletions": 842,
+            "changed_files": 189,
+            "rules": [],
+            "added_types": {
+                "property": 68,
+                "return": 575,
+                "param": 82,
+                "closure": 119
+            }
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6054,
+            "url": "https://github.com/kanboard/kanboard/pull/6054",
+            "title": "refactor: remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-11T09:02:51Z",
+            "merged_at": "2026-12-11T23:03:01Z",
+            "additions": 70,
+            "deletions": 86,
+            "changed_files": 41,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6053,
+            "url": "https://github.com/kanboard/kanboard/pull/6053",
+            "title": "refactor: use PHP 8 string functions and null coalescing operators",
+            "state": "merged",
+            "created_at": "2026-12-11T09:02:48Z",
+            "merged_at": "2026-12-11T22:27:25Z",
+            "additions": 166,
+            "deletions": 210,
+            "changed_files": 89,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6048,
+            "url": "https://github.com/kanboard/kanboard/pull/6048",
+            "title": "refactor: remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:16Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 10,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "kanboard/kanboard",
+            "number": 6047,
+            "url": "https://github.com/kanboard/kanboard/pull/6047",
+            "title": "refactor: remove @param and @return tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-10T10:17:13Z",
+            "merged_at": "2026-12-11T04:54:57Z",
+            "additions": 0,
+            "deletions": 581,
+            "changed_files": 220,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

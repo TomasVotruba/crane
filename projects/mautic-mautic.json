@@ -1,0 +1,1081 @@
+{
+    "repository": "mautic/mautic",
+    "stars": 11165,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "b3b0996a3fa78a89c9daf181090ace468734b5e9",
+            "typed": 54376,
+            "total": 60348
+        },
+        "now": {
+            "commit": "acf7f3d2ab621775956f6b1671dc13ccd8d1382c",
+            "typed": 55467,
+            "total": 60378
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.4",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.4.1",
+        "total": 29,
+        "median_age_days": 19,
+        "bumps": [
+            {
+                "name": "composer/installers",
+                "from": "2.3.0",
+                "to": "2.4.0",
+                "major": false
+            },
+            {
+                "name": "cweagans/composer-patches",
+                "from": "1.7.3",
+                "to": "2.0.0",
+                "major": true
+            },
+            {
+                "name": "dg/bypass-finals",
+                "from": "1.11.1",
+                "to": "1.11.2",
+                "major": false
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "13.5.2",
+                "to": "13.5.4",
+                "major": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.4",
+                "to": "2.9.7",
+                "major": false
+            },
+            {
+                "name": "symfony/browser-kit",
+                "from": "8.2.1",
+                "to": "8.2.2",
+                "major": false
+            },
+            {
+                "name": "symfony/web-profiler-bundle",
+                "from": "8.2.1",
+                "to": "8.2.2",
+                "major": false
+            },
+            {
+                "name": "symplify/easy-coding-standard",
+                "from": "13.3.26",
+                "to": "13.3.27",
+                "major": false
+            },
+            {
+                "name": "tomasvotruba/type-coverage",
+                "from": "2.5.1",
+                "to": "2.5.2",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "mautic/mautic",
+            "number": 18737,
+            "url": "https://github.com/mautic/mautic/pull/18737",
+            "title": "[events] Remove last custom dispatchEvent() overrides in models",
+            "state": "merged",
+            "created_at": "2026-12-19T11:30:01Z",
+            "merged_at": "2026-12-19T14:13:51Z",
+            "additions": 83,
+            "deletions": 101,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 0,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18736,
+            "url": "https://github.com/mautic/mautic/pull/18736",
+            "title": "[events] Remove unused event name constants",
+            "state": "merged",
+            "created_at": "2026-12-19T11:23:51Z",
+            "merged_at": "2026-12-19T13:36:09Z",
+            "additions": 79,
+            "deletions": 449,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18732,
+            "url": "https://github.com/mautic/mautic/pull/18732",
+            "title": "Keep built menus per MenuBuilder instance instead of in a static variable",
+            "state": "merged",
+            "created_at": "2026-12-18T22:43:28Z",
+            "merged_at": "2026-12-19T11:12:35Z",
+            "additions": 29,
+            "deletions": 10,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 1,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18731,
+            "url": "https://github.com/mautic/mautic/pull/18731",
+            "title": "[baseline] Fix property types that do not match assigned values",
+            "state": "merged",
+            "created_at": "2026-12-18T21:58:37Z",
+            "merged_at": "2026-12-19T13:19:25Z",
+            "additions": 66,
+            "deletions": 246,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 2,
+                "return": 0,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18730,
+            "url": "https://github.com/mautic/mautic/pull/18730",
+            "title": "[baseline] Add missing param types to CRM integrations",
+            "state": "merged",
+            "created_at": "2026-12-18T21:52:56Z",
+            "merged_at": "2026-12-19T11:47:49Z",
+            "additions": 58,
+            "deletions": 197,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 46,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18729,
+            "url": "https://github.com/mautic/mautic/pull/18729",
+            "title": "[baseline] Add missing param, property and return types",
+            "state": "merged",
+            "created_at": "2026-12-18T21:47:22Z",
+            "merged_at": "2026-12-19T08:52:21Z",
+            "additions": 95,
+            "deletions": 178,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 8,
+                "return": 7,
+                "param": 5,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18705,
+            "url": "https://github.com/mautic/mautic/pull/18705",
+            "title": "[baseline] Add param types to LeadModel and ListModel",
+            "state": "merged",
+            "created_at": "2026-12-17T14:44:46Z",
+            "merged_at": "2026-12-17T21:58:41Z",
+            "additions": 98,
+            "deletions": 114,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 5,
+                "param": 17,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18704,
+            "url": "https://github.com/mautic/mautic/pull/18704",
+            "title": "[baseline] Add param types to CampaignModel and campaign LeadRepository",
+            "state": "merged",
+            "created_at": "2026-12-17T14:44:43Z",
+            "merged_at": "2026-12-17T21:03:00Z",
+            "additions": 25,
+            "deletions": 97,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 14,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18703,
+            "url": "https://github.com/mautic/mautic/pull/18703",
+            "title": "[fix] Search email stat by email id on page hit",
+            "state": "merged",
+            "created_at": "2026-12-17T14:41:56Z",
+            "merged_at": "2026-12-17T21:38:38Z",
+            "additions": 54,
+            "deletions": 1,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18688,
+            "url": "https://github.com/mautic/mautic/pull/18688",
+            "title": "[composer] Bump guzzlehttp/guzzle to 7.19.1 to fix blocked install",
+            "state": "merged",
+            "created_at": "2026-12-17T10:43:13Z",
+            "merged_at": "2026-12-17T11:22:07Z",
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18687,
+            "url": "https://github.com/mautic/mautic/pull/18687",
+            "title": "[phpstan] Bump symplify/phpstan-rules to 14.22.0",
+            "state": "merged",
+            "created_at": "2026-12-16T23:10:53Z",
+            "merged_at": "2026-12-17T11:55:11Z",
+            "additions": 6,
+            "deletions": 6,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18686,
+            "url": "https://github.com/mautic/mautic/pull/18686",
+            "title": "[baseline] Add param types to PageBundle",
+            "state": "merged",
+            "created_at": "2026-12-16T21:01:35Z",
+            "merged_at": "2026-12-17T21:06:24Z",
+            "additions": 27,
+            "deletions": 155,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 23,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18685,
+            "url": "https://github.com/mautic/mautic/pull/18685",
+            "title": "[baseline] Add param types to FormBundle",
+            "state": "merged",
+            "created_at": "2026-12-16T21:01:29Z",
+            "merged_at": "2026-12-17T21:11:47Z",
+            "additions": 13,
+            "deletions": 43,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 6,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18684,
+            "url": "https://github.com/mautic/mautic/pull/18684",
+            "title": "[baseline] Add param types to EmailBundle",
+            "state": "merged",
+            "created_at": "2026-12-16T21:01:23Z",
+            "merged_at": "2026-12-17T22:01:08Z",
+            "additions": 14,
+            "deletions": 75,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 11,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18664,
+            "url": "https://github.com/mautic/mautic/pull/18664",
+            "title": "[baseline] Add native types to CRM integrations",
+            "state": "merged",
+            "created_at": "2026-12-15T13:46:19Z",
+            "merged_at": "2026-12-16T15:39:05Z",
+            "additions": 42,
+            "deletions": 89,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 3,
+                "param": 7,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18663,
+            "url": "https://github.com/mautic/mautic/pull/18663",
+            "title": "[baseline] Add native types to Salesforce API client",
+            "state": "merged",
+            "created_at": "2026-12-15T13:46:12Z",
+            "merged_at": "2026-12-15T17:44:38Z",
+            "additions": 47,
+            "deletions": 197,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 7,
+                "return": 7,
+                "param": 18,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18662,
+            "url": "https://github.com/mautic/mautic/pull/18662",
+            "title": "[baseline] Add native types to CRM API clients and transport",
+            "state": "merged",
+            "created_at": "2026-12-15T13:46:05Z",
+            "merged_at": "2026-12-15T18:06:21Z",
+            "additions": 62,
+            "deletions": 213,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 13,
+                "param": 21,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18661,
+            "url": "https://github.com/mautic/mautic/pull/18661",
+            "title": "[baseline] Add native types to FullContact services",
+            "state": "merged",
+            "created_at": "2026-12-15T13:45:58Z",
+            "merged_at": "2026-12-15T17:44:33Z",
+            "additions": 21,
+            "deletions": 76,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 11,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18660,
+            "url": "https://github.com/mautic/mautic/pull/18660",
+            "title": "[baseline] Add native types to Core, Dashboard, Lead and Plugin bundles",
+            "state": "merged",
+            "created_at": "2026-12-15T13:45:52Z",
+            "merged_at": "2026-12-15T17:44:29Z",
+            "additions": 40,
+            "deletions": 145,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 2,
+                "return": 2,
+                "param": 17,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18657,
+            "url": "https://github.com/mautic/mautic/pull/18657",
+            "title": "[baseline] Add native types to Page, Plugin, Point, Report, Stats, User and Integrations bundles",
+            "state": "merged",
+            "created_at": "2026-12-15T08:37:34Z",
+            "merged_at": "2026-12-15T18:10:09Z",
+            "additions": 174,
+            "deletions": 484,
+            "changed_files": 45,
+            "rules": [],
+            "added_types": {
+                "property": 9,
+                "return": 9,
+                "param": 48,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18656,
+            "url": "https://github.com/mautic/mautic/pull/18656",
+            "title": "[type-declaration] Add native types to Lead, Form, Notification, Sms and Webhook bundles",
+            "state": "merged",
+            "created_at": "2026-12-15T08:37:28Z",
+            "merged_at": "2026-12-15T12:15:43Z",
+            "additions": 134,
+            "deletions": 522,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 8,
+                "return": 5,
+                "param": 54,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18655,
+            "url": "https://github.com/mautic/mautic/pull/18655",
+            "title": "[baseline] Add native types to Campaign, Channel, DynamicContent and Email bundles",
+            "state": "merged",
+            "created_at": "2026-12-15T08:37:22Z",
+            "merged_at": "2026-12-15T13:59:26Z",
+            "additions": 109,
+            "deletions": 379,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 9,
+                "return": 10,
+                "param": 38,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18654,
+            "url": "https://github.com/mautic/mautic/pull/18654",
+            "title": "[type-declaration] Add native types to Core, Config, Install and Api bundles",
+            "state": "merged",
+            "created_at": "2026-12-15T08:37:17Z",
+            "merged_at": "2026-12-15T13:59:05Z",
+            "additions": 134,
+            "deletions": 372,
+            "changed_files": 44,
+            "rules": [],
+            "added_types": {
+                "property": 3,
+                "return": 8,
+                "param": 47,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18653,
+            "url": "https://github.com/mautic/mautic/pull/18653",
+            "title": "[type-declaration] Add param, return and property types to reduce PHPStan baseline (batch 4)",
+            "state": "closed",
+            "created_at": "2026-12-14T23:54:42Z",
+            "merged_at": null,
+            "additions": 352,
+            "deletions": 1691,
+            "changed_files": 161,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18635,
+            "url": "https://github.com/mautic/mautic/pull/18635",
+            "title": "[type-declaration] Add param types to CRM integrations",
+            "state": "merged",
+            "created_at": "2026-12-13T16:52:32Z",
+            "merged_at": "2026-12-14T16:21:57Z",
+            "additions": 142,
+            "deletions": 481,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 46,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18634,
+            "url": "https://github.com/mautic/mautic/pull/18634",
+            "title": "[baseline] Add param types to AbstractIntegration and its overrides",
+            "state": "merged",
+            "created_at": "2026-12-13T16:52:29Z",
+            "merged_at": "2026-12-16T13:53:43Z",
+            "additions": 157,
+            "deletions": 278,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 5,
+                "param": 42,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18633,
+            "url": "https://github.com/mautic/mautic/pull/18633",
+            "title": "[baseline] Add param types to IntegrationEntityRepository",
+            "state": "closed",
+            "created_at": "2026-12-13T16:52:27Z",
+            "merged_at": null,
+            "additions": 11,
+            "deletions": 153,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18632,
+            "url": "https://github.com/mautic/mautic/pull/18632",
+            "title": "[baseline] Add param types to legacy integrations",
+            "state": "merged",
+            "created_at": "2026-12-13T16:20:19Z",
+            "merged_at": "2026-12-16T16:41:09Z",
+            "additions": 30,
+            "deletions": 171,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 25,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18631,
+            "url": "https://github.com/mautic/mautic/pull/18631",
+            "title": "[baseline] Add int, mixed and union param types to integrations, MailHelper and Mailbox",
+            "state": "closed",
+            "created_at": "2026-12-13T16:12:26Z",
+            "merged_at": null,
+            "additions": 5,
+            "deletions": 36,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18630,
+            "url": "https://github.com/mautic/mautic/pull/18630",
+            "title": "[baseline] Add string param types to integrations, MailHelper and Mailbox",
+            "state": "closed",
+            "created_at": "2026-12-13T16:12:23Z",
+            "merged_at": null,
+            "additions": 3,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18629,
+            "url": "https://github.com/mautic/mautic/pull/18629",
+            "title": "[baseline] Add array param types to integrations and Mailbox",
+            "state": "closed",
+            "created_at": "2026-12-13T16:12:21Z",
+            "merged_at": null,
+            "additions": 3,
+            "deletions": 8,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18628,
+            "url": "https://github.com/mautic/mautic/pull/18628",
+            "title": "[baseline] Add param types to Core, Channel and Stats",
+            "state": "merged",
+            "created_at": "2026-12-13T16:04:00Z",
+            "merged_at": "2026-12-16T16:40:46Z",
+            "additions": 67,
+            "deletions": 328,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 48,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18627,
+            "url": "https://github.com/mautic/mautic/pull/18627",
+            "title": "[baseline] Add param types to Email, Page and Form",
+            "state": "closed",
+            "created_at": "2026-12-13T16:03:57Z",
+            "merged_at": null,
+            "additions": 108,
+            "deletions": 274,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18626,
+            "url": "https://github.com/mautic/mautic/pull/18626",
+            "title": "[baseline] Add param types to Lead and Campaign models",
+            "state": "closed",
+            "created_at": "2026-12-13T16:03:55Z",
+            "merged_at": null,
+            "additions": 84,
+            "deletions": 207,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18625,
+            "url": "https://github.com/mautic/mautic/pull/18625",
+            "title": "[baseline] Add param types to Lead entities",
+            "state": "merged",
+            "created_at": "2026-12-13T16:03:53Z",
+            "merged_at": "2026-12-17T11:37:53Z",
+            "additions": 128,
+            "deletions": 236,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 25,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18624,
+            "url": "https://github.com/mautic/mautic/pull/18624",
+            "title": "[baseline] Add param types to stat repositories, models and form types (batch 3)",
+            "state": "merged",
+            "created_at": "2026-12-13T16:00:34Z",
+            "merged_at": "2026-12-17T13:07:11Z",
+            "additions": 235,
+            "deletions": 1033,
+            "changed_files": 43,
+            "rules": [],
+            "added_types": {
+                "property": 3,
+                "return": 4,
+                "param": 143,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18623,
+            "url": "https://github.com/mautic/mautic/pull/18623",
+            "title": "[baseline] Add return types to interfaces and helpers (batch 3)",
+            "state": "merged",
+            "created_at": "2026-12-13T15:56:58Z",
+            "merged_at": "2026-12-15T12:39:24Z",
+            "additions": 19,
+            "deletions": 93,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 13,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18622,
+            "url": "https://github.com/mautic/mautic/pull/18622",
+            "title": "[type-declaration] Add param types to repositories and models",
+            "state": "closed",
+            "created_at": "2026-12-13T15:52:33Z",
+            "merged_at": null,
+            "additions": 160,
+            "deletions": 959,
+            "changed_files": 22,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18621,
+            "url": "https://github.com/mautic/mautic/pull/18621",
+            "title": "[baseline] Add property types to installer steps, events and helpers (batch 3)",
+            "state": "merged",
+            "created_at": "2026-12-13T15:50:08Z",
+            "merged_at": "2026-12-15T11:49:10Z",
+            "additions": 64,
+            "deletions": 200,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 26,
+                "return": 3,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18620,
+            "url": "https://github.com/mautic/mautic/pull/18620",
+            "title": "[baseline] Add param types to MailHelper, Mailbox and ApiMetadataDriver",
+            "state": "merged",
+            "created_at": "2026-12-13T15:48:10Z",
+            "merged_at": "2026-12-15T13:30:31Z",
+            "additions": 49,
+            "deletions": 312,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 2,
+                "return": 2,
+                "param": 43,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18619,
+            "url": "https://github.com/mautic/mautic/pull/18619",
+            "title": "[type-declaration] Add property types to Lead, FullContact_Base and ModeratedCommand",
+            "state": "merged",
+            "created_at": "2026-12-13T15:39:52Z",
+            "merged_at": "2026-12-14T13:56:59Z",
+            "additions": 60,
+            "deletions": 310,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 33,
+                "return": 17,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18618,
+            "url": "https://github.com/mautic/mautic/pull/18618",
+            "title": "[type-declaration] Add return types to CommonRepository, CommonEntity and controllers",
+            "state": "merged",
+            "created_at": "2026-12-13T15:38:28Z",
+            "merged_at": "2026-12-14T13:56:48Z",
+            "additions": 17,
+            "deletions": 96,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 15,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18617,
+            "url": "https://github.com/mautic/mautic/pull/18617",
+            "title": "[type-declaration] Add property types to MonitoredEmail Message and AbstractLookup",
+            "state": "merged",
+            "created_at": "2026-12-13T15:35:43Z",
+            "merged_at": "2026-12-14T16:25:52Z",
+            "additions": 59,
+            "deletions": 191,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 26,
+                "return": 1,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18616,
+            "url": "https://github.com/mautic/mautic/pull/18616",
+            "title": "[type-declaration] Add return types to SchedulerInterface and AbstractPermissions",
+            "state": "merged",
+            "created_at": "2026-12-13T15:34:14Z",
+            "merged_at": "2026-12-14T13:57:15Z",
+            "additions": 19,
+            "deletions": 107,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 16,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18615,
+            "url": "https://github.com/mautic/mautic/pull/18615",
+            "title": "Narrow return types, test asserts and mocks in 7 files",
+            "state": "merged",
+            "created_at": "2026-12-12T23:56:13Z",
+            "merged_at": "2026-12-14T16:20:52Z",
+            "additions": 17,
+            "deletions": 26,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18614,
+            "url": "https://github.com/mautic/mautic/pull/18614",
+            "title": "[type-declaration] Add param types to array callback closures",
+            "state": "merged",
+            "created_at": "2026-12-12T23:56:06Z",
+            "merged_at": "2026-12-14T13:50:55Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18613,
+            "url": "https://github.com/mautic/mautic/pull/18613",
+            "title": "[phpunit] Type willReturnCallback() arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-12T23:56:00Z",
+            "merged_at": "2026-12-14T13:50:45Z",
+            "additions": 2,
+            "deletions": 3,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18612,
+            "url": "https://github.com/mautic/mautic/pull/18612",
+            "title": "[phpunit] Assert array key exists before key use",
+            "state": "merged",
+            "created_at": "2026-12-12T23:55:54Z",
+            "merged_at": "2026-12-14T13:50:36Z",
+            "additions": 18,
+            "deletions": 0,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18611,
+            "url": "https://github.com/mautic/mautic/pull/18611",
+            "title": "[symfony] Add param types from route requirement regex",
+            "state": "merged",
+            "created_at": "2026-12-12T23:55:47Z",
+            "merged_at": "2026-12-14T16:21:14Z",
+            "additions": 23,
+            "deletions": 26,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 11,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18610,
+            "url": "https://github.com/mautic/mautic/pull/18610",
+            "title": "[phpunit] Narrow mock property types to single MockObject",
+            "state": "closed",
+            "created_at": "2026-12-12T23:55:31Z",
+            "merged_at": null,
+            "additions": 661,
+            "deletions": 196,
+            "changed_files": 71,
+            "rules": []
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18609,
+            "url": "https://github.com/mautic/mautic/pull/18609",
+            "title": "[events] Remove leftovers after generic entity event migration",
+            "state": "merged",
+            "created_at": "2026-12-12T23:03:11Z",
+            "merged_at": "2026-12-14T13:50:27Z",
+            "additions": 11,
+            "deletions": 64,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18607,
+            "url": "https://github.com/mautic/mautic/pull/18607",
+            "title": "[coding-style] rename catch variables after their type",
+            "state": "merged",
+            "created_at": "2026-12-12T21:09:49Z",
+            "merged_at": "2026-12-14T13:50:06Z",
+            "additions": 476,
+            "deletions": 476,
+            "changed_files": 129,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18608,
+            "url": "https://github.com/mautic/mautic/pull/18608",
+            "title": "[coding-style] split chained assignments",
+            "state": "merged",
+            "created_at": "2026-12-12T21:09:49Z",
+            "merged_at": "2026-12-14T13:50:15Z",
+            "additions": 217,
+            "deletions": 90,
+            "changed_files": 51,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18605,
+            "url": "https://github.com/mautic/mautic/pull/18605",
+            "title": "[coding-style] replace version_compare(PHP_VERSION) with PHP_VERSION_ID comparison",
+            "state": "merged",
+            "created_at": "2026-12-12T21:09:48Z",
+            "merged_at": "2026-12-14T13:49:12Z",
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "mautic/mautic",
+            "number": 18606,
+            "url": "https://github.com/mautic/mautic/pull/18606",
+            "title": "[coding-style] make array_search() strict",
+            "state": "merged",
+            "created_at": "2026-12-12T21:09:48Z",
+            "merged_at": "2026-12-15T11:48:53Z",
+            "additions": 96,
+            "deletions": 6,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,382 @@
+{
+    "repository": "sulu/sulu",
+    "stars": 1360,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "5c09f1571cd60274911f64673f9cd6301d409edd",
+            "typed": 24527,
+            "total": 32550
+        },
+        "now": {
+            "commit": "3b9ae2cdae5cfea8d2f0b6425555dc060b98e2bd",
+            "typed": 24822,
+            "total": 32621
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "^2.0",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "^2.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 123,
+        "median_age_days": 13,
+        "bumps": []
+    },
+    "pull_requests": [
+        {
+            "repository": "sulu/sulu",
+            "number": 9384,
+            "url": "https://github.com/sulu/sulu/pull/9384",
+            "title": "[deprecation] Deprecate calling setters with null default without an argument",
+            "state": "open",
+            "created_at": "2026-12-11T16:51:34Z",
+            "merged_at": null,
+            "additions": 118,
+            "deletions": 0,
+            "changed_files": 16,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9382,
+            "url": "https://github.com/sulu/sulu/pull/9382",
+            "title": "Register Rector rules applied in recent pull-requests",
+            "state": "open",
+            "created_at": "2026-12-10T22:56:10Z",
+            "merged_at": null,
+            "additions": 54,
+            "deletions": 106,
+            "changed_files": 34,
+            "rules": [
+                "AddClosureVoidReturnTypeWhereNoReturnRector",
+                "RecastingRemovalRector",
+                "SimplifyUselessVariableRector",
+                "RemoveParentDelegatingClassMethodRector",
+                "RemoveUnusedForeachKeyRector",
+                "RemoveUnusedNonEmptyArrayBeforeForeachRector",
+                "RemoveNullArgOnNullDefaultParamRector"
+            ]
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9369,
+            "url": "https://github.com/sulu/sulu/pull/9369",
+            "title": "[docblock] Remove method descriptions that repeat the method name",
+            "state": "open",
+            "created_at": "2026-12-08T10:31:04Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 472,
+            "changed_files": 34,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9367,
+            "url": "https://github.com/sulu/sulu/pull/9367",
+            "title": "[php 5.5] Use ::class instead of class name strings",
+            "state": "open",
+            "created_at": "2026-12-07T22:58:30Z",
+            "merged_at": null,
+            "additions": 65,
+            "deletions": 48,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9366,
+            "url": "https://github.com/sulu/sulu/pull/9366",
+            "title": "[php 8.0] Promote constructor properties",
+            "state": "open",
+            "created_at": "2026-12-07T22:58:28Z",
+            "merged_at": null,
+            "additions": 205,
+            "deletions": 862,
+            "changed_files": 51,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9365,
+            "url": "https://github.com/sulu/sulu/pull/9365",
+            "title": "[php 8.0] Make private properties assigned only in constructor readonly",
+            "state": "open",
+            "created_at": "2026-12-07T22:58:25Z",
+            "merged_at": null,
+            "additions": 1701,
+            "deletions": 1701,
+            "changed_files": 621,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9364,
+            "url": "https://github.com/sulu/sulu/pull/9364",
+            "title": "[dead-code] Remove dead conditions and useless ternaries",
+            "state": "open",
+            "created_at": "2026-12-07T22:28:37Z",
+            "merged_at": null,
+            "additions": 6,
+            "deletions": 23,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9363,
+            "url": "https://github.com/sulu/sulu/pull/9363",
+            "title": "[dead-code] Remove unused private method params and default arguments",
+            "state": "open",
+            "created_at": "2026-12-07T22:28:35Z",
+            "merged_at": null,
+            "additions": 29,
+            "deletions": 49,
+            "changed_files": 21,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9362,
+            "url": "https://github.com/sulu/sulu/pull/9362",
+            "title": "Inline property copies and remove dead property defaults",
+            "state": "open",
+            "created_at": "2026-12-07T22:28:32Z",
+            "merged_at": null,
+            "additions": 14,
+            "deletions": 25,
+            "changed_files": 12,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9361,
+            "url": "https://github.com/sulu/sulu/pull/9361",
+            "title": "Remove unused variables and foreach keys",
+            "state": "merged",
+            "created_at": "2026-12-07T22:28:29Z",
+            "merged_at": "2026-12-09T10:35:28Z",
+            "additions": 22,
+            "deletions": 31,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9360,
+            "url": "https://github.com/sulu/sulu/pull/9360",
+            "title": "Remove test kernel methods that only call parent",
+            "state": "merged",
+            "created_at": "2026-12-07T20:57:40Z",
+            "merged_at": "2026-12-07T21:13:51Z",
+            "additions": 0,
+            "deletions": 53,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9352,
+            "url": "https://github.com/sulu/sulu/pull/9352",
+            "title": "Return values directly instead of assigning to a variable first",
+            "state": "merged",
+            "created_at": "2026-12-07T15:15:19Z",
+            "merged_at": "2026-12-07T18:43:57Z",
+            "additions": 15,
+            "deletions": 45,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9351,
+            "url": "https://github.com/sulu/sulu/pull/9351",
+            "title": "Remove null arguments passed to parameters with null default",
+            "state": "merged",
+            "created_at": "2026-12-07T15:07:23Z",
+            "merged_at": "2026-12-07T18:43:20Z",
+            "additions": 21,
+            "deletions": 29,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9350,
+            "url": "https://github.com/sulu/sulu/pull/9350",
+            "title": "Remove casts to the type the value already has",
+            "state": "merged",
+            "created_at": "2026-12-07T15:06:57Z",
+            "merged_at": "2026-12-07T18:47:16Z",
+            "additions": 41,
+            "deletions": 41,
+            "changed_files": 41,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9348,
+            "url": "https://github.com/sulu/sulu/pull/9348",
+            "title": "Small PHPUnit cleanups in tests",
+            "state": "merged",
+            "created_at": "2026-12-07T14:46:29Z",
+            "merged_at": "2026-12-07T18:42:50Z",
+            "additions": 27,
+            "deletions": 49,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9347,
+            "url": "https://github.com/sulu/sulu/pull/9347",
+            "title": "Add return types to private methods",
+            "state": "closed",
+            "created_at": "2026-12-07T14:46:26Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 0,
+            "changed_files": 0,
+            "rules": []
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9345,
+            "url": "https://github.com/sulu/sulu/pull/9345",
+            "title": "Add bool return type to private methods returning bool",
+            "state": "merged",
+            "created_at": "2026-12-07T14:14:00Z",
+            "merged_at": "2026-12-07T14:44:36Z",
+            "additions": 3,
+            "deletions": 7,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9344,
+            "url": "https://github.com/sulu/sulu/pull/9344",
+            "title": "Add void return type to public methods in final classes",
+            "state": "merged",
+            "created_at": "2026-12-07T14:13:57Z",
+            "merged_at": "2026-12-07T14:37:25Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9343,
+            "url": "https://github.com/sulu/sulu/pull/9343",
+            "title": "Add void return type to closures without return",
+            "state": "merged",
+            "created_at": "2026-12-07T14:12:27Z",
+            "merged_at": "2026-12-07T17:43:24Z",
+            "additions": 17,
+            "deletions": 17,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 17
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9335,
+            "url": "https://github.com/sulu/sulu/pull/9335",
+            "title": "Fix PHPStan errors failing PHP Lint on 3.0",
+            "state": "merged",
+            "created_at": "2026-12-07T10:12:26Z",
+            "merged_at": "2026-12-07T11:54:52Z",
+            "additions": 1,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sulu/sulu",
+            "number": 9333,
+            "url": "https://github.com/sulu/sulu/pull/9333",
+            "title": "Use assertCount() instead of comparing count()",
+            "state": "merged",
+            "created_at": "2026-12-07T00:24:23Z",
+            "merged_at": "2026-12-07T11:34:44Z",
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

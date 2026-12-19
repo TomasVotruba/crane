@@ -1,0 +1,338 @@
+{
+    "repository": "codeigniter4/CodeIgniter4",
+    "stars": 6025,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e36433e503b077ffbabf46da7bf5b9a2433f54f7",
+            "typed": 16841,
+            "total": 21715
+        },
+        "now": {
+            "commit": "bd280e656ed450dfec6e83d849d0684b22e64c6c",
+            "typed": 16972,
+            "total": 21777
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.6",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "^2.4.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 16,
+        "median_age_days": 24,
+        "bumps": [
+            {
+                "name": "rector/rector",
+                "from": "2.9.6",
+                "to": "2.9.7",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10956,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10956",
+            "title": "refactor: use self for own class name in types and instanceof",
+            "state": "open",
+            "created_at": "2026-12-19T14:16:48Z",
+            "merged_at": null,
+            "additions": 40,
+            "deletions": 26,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10955,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10955",
+            "title": "docs: fix invalid docblocks, add conditional return type to service()",
+            "state": "merged",
+            "created_at": "2026-12-19T14:15:30Z",
+            "merged_at": "2026-12-19T15:31:36Z",
+            "additions": 81,
+            "deletions": 13,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10944,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10944",
+            "title": "refactor: remove param descriptions that repeat the param name",
+            "state": "merged",
+            "created_at": "2026-12-17T21:44:43Z",
+            "merged_at": "2026-12-18T10:34:46Z",
+            "additions": 6,
+            "deletions": 21,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10943,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10943",
+            "title": "docs: remove method descriptions that repeat the method name",
+            "state": "merged",
+            "created_at": "2026-12-17T21:44:28Z",
+            "merged_at": "2026-12-18T08:21:43Z",
+            "additions": 0,
+            "deletions": 248,
+            "changed_files": 51,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10942,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10942",
+            "title": "refactor: remove useless default comments",
+            "state": "merged",
+            "created_at": "2026-12-17T21:44:20Z",
+            "merged_at": "2026-12-18T08:21:25Z",
+            "additions": 0,
+            "deletions": 204,
+            "changed_files": 78,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10902,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10902",
+            "title": "refactor!: add string return type to `EncrypterInterface::encrypt()` and `decrypt()`",
+            "state": "merged",
+            "created_at": "2026-12-15T15:07:01Z",
+            "merged_at": "2026-12-16T16:33:46Z",
+            "additions": 10,
+            "deletions": 12,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 8,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10901,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10901",
+            "title": "refactor!: add bool return type to `ConnectionInterface::setDatabase()`",
+            "state": "merged",
+            "created_at": "2026-12-15T15:06:59Z",
+            "merged_at": "2026-12-16T11:02:53Z",
+            "additions": 5,
+            "deletions": 9,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10897,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10897",
+            "title": "refactor: add bool return type to `ResultInterface::dataSeek()`",
+            "state": "merged",
+            "created_at": "2026-12-14T23:14:36Z",
+            "merged_at": "2026-12-15T17:55:58Z",
+            "additions": 9,
+            "deletions": 9,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 7,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10887,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10887",
+            "title": "refactor: add string and bool return types",
+            "state": "closed",
+            "created_at": "2026-12-12T21:01:46Z",
+            "merged_at": null,
+            "additions": 99,
+            "deletions": 166,
+            "changed_files": 26,
+            "rules": []
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10886,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10886",
+            "title": "refactor!: add union, array, class return types and magic method param types",
+            "state": "merged",
+            "created_at": "2026-12-12T21:01:41Z",
+            "merged_at": "2026-12-18T11:55:54Z",
+            "additions": 151,
+            "deletions": 199,
+            "changed_files": 75,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 101,
+                "param": 10,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10885,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10885",
+            "title": "test: add `assertArrayHasKey()` assertion before array key use",
+            "state": "merged",
+            "created_at": "2026-12-12T21:01:36Z",
+            "merged_at": "2026-12-15T15:04:51Z",
+            "additions": 285,
+            "deletions": 1,
+            "changed_files": 55,
+            "rules": [
+                "AddKeysExistsAssertForKeyUseRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10876,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10876",
+            "title": "refactor: narrow object return type in tests",
+            "state": "merged",
+            "created_at": "2026-12-10T10:08:42Z",
+            "merged_at": "2026-12-12T14:04:11Z",
+            "additions": 3,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10875,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10875",
+            "title": "refactor: use ::class, double quotes and split chained assigns",
+            "state": "merged",
+            "created_at": "2026-12-10T10:08:17Z",
+            "merged_at": "2026-12-10T16:40:39Z",
+            "additions": 65,
+            "deletions": 59,
+            "changed_files": 39,
+            "rules": [
+                "StringClassNameToClassConstantRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10874,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10874",
+            "title": "refactor: add `void` return type to public methods",
+            "state": "merged",
+            "created_at": "2026-12-09T16:28:59Z",
+            "merged_at": "2026-12-10T09:10:18Z",
+            "additions": 20,
+            "deletions": 18,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 16,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10873,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10873",
+            "title": "refactor: add `static` return type to fluent methods",
+            "state": "merged",
+            "created_at": "2026-12-09T16:28:57Z",
+            "merged_at": "2026-12-10T08:39:09Z",
+            "additions": 271,
+            "deletions": 668,
+            "changed_files": 66,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 268,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "codeigniter4/CodeIgniter4",
+            "number": 10872,
+            "url": "https://github.com/codeigniter4/CodeIgniter4/pull/10872",
+            "title": "refactor: add inferred return and param types",
+            "state": "merged",
+            "created_at": "2026-12-09T11:29:45Z",
+            "merged_at": "2026-12-10T00:05:10Z",
+            "additions": 49,
+            "deletions": 41,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 31,
+                "param": 0,
+                "closure": 12
+            }
+        }
+    ]
+}

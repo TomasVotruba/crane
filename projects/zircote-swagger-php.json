@@ -1,0 +1,20 @@
+{
+    "repository": "zircote/swagger-php",
+    "stars": 5302,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2503,
+            "url": "https://github.com/zircote/swagger-php/pull/2503",
+            "title": "refactor: use self for the enclosing class name",
+            "state": "closed",
+            "created_at": "2026-12-19T00:21:12Z",
+            "merged_at": null,
+            "additions": 34,
+            "deletions": 34,
+            "changed_files": 13,
+            "rules": []
+        }
+    ]
+}

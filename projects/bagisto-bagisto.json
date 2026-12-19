@@ -1,0 +1,224 @@
+{
+    "repository": "bagisto/bagisto",
+    "stars": 28515,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e261fb10a69632fa3542d5acbb5b30897e4b6cdb",
+            "typed": 8537,
+            "total": 18207
+        },
+        "now": {
+            "commit": "ed750b027188ffe736631a3964adef07be18935b",
+            "typed": 12844,
+            "total": 18207
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 48,
+        "median_age_days": 120,
+        "bumps": [
+            {
+                "name": "bacon/bacon-qr-code",
+                "from": "2.0.8",
+                "to": "3.1.1",
+                "major": true
+            },
+            {
+                "name": "elasticsearch/elasticsearch",
+                "from": "8.19.0",
+                "to": "9.6.1",
+                "major": true
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.17.0",
+                "to": "8.8.1",
+                "major": true
+            },
+            {
+                "name": "intervention/image",
+                "from": "4.4.1",
+                "to": "4.4.4",
+                "major": false
+            },
+            {
+                "name": "khaled.alshamaa/ar-php",
+                "from": "6.3.4",
+                "to": "7.5.0",
+                "major": true
+            },
+            {
+                "name": "laravel/ai",
+                "from": "0.7.2",
+                "to": "1.6.0",
+                "major": true
+            },
+            {
+                "name": "laravel/boost",
+                "from": "2.10.4",
+                "to": "2.11.2",
+                "major": false
+            },
+            {
+                "name": "laravel/cashier",
+                "from": "16.11.0",
+                "to": "16.12.0",
+                "major": false
+            },
+            {
+                "name": "laravel/framework",
+                "from": "13.44.1",
+                "to": "13.48.0",
+                "major": false
+            },
+            {
+                "name": "laravel/octane",
+                "from": "2.26.0",
+                "to": "2.28.0",
+                "major": false
+            },
+            {
+                "name": "laravel/pint",
+                "from": "1.32.3",
+                "to": "1.33.0",
+                "major": false
+            },
+            {
+                "name": "laravel/reverb",
+                "from": "1.14.0",
+                "to": "1.15.0",
+                "major": false
+            },
+            {
+                "name": "laravel/ui",
+                "from": "4.6.3",
+                "to": "4.6.4",
+                "major": false
+            },
+            {
+                "name": "maatwebsite/excel",
+                "from": "4.0.7",
+                "to": "4.0.8",
+                "major": false
+            },
+            {
+                "name": "mpdf/mpdf",
+                "from": "8.3.1",
+                "to": "8.3.2",
+                "major": false
+            },
+            {
+                "name": "nesbot/carbon",
+                "from": "3.15.2",
+                "to": "3.16.0",
+                "major": false
+            },
+            {
+                "name": "pestphp/pest",
+                "from": "5.3.7",
+                "to": "5.4.0",
+                "major": false
+            },
+            {
+                "name": "pragmarx/google2fa",
+                "from": "8.0.3",
+                "to": "9.1.0",
+                "major": true
+            },
+            {
+                "name": "predis/predis",
+                "from": "2.4.1",
+                "to": "3.8.2",
+                "major": true
+            },
+            {
+                "name": "razorpay/razorpay",
+                "from": "2.9.3",
+                "to": "2.9.4",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-responsecache",
+                "from": "8.7.0",
+                "to": "8.7.1",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-sitemap",
+                "from": "8.2.0",
+                "to": "8.2.2",
+                "major": false
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "17.6.1",
+                "to": "24.0.0",
+                "major": true
+            },
+            {
+                "name": "symfony/brevo-mailer",
+                "from": "7.4.22",
+                "to": "8.0.13",
+                "major": true
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "7.4.24",
+                "to": "8.0.16",
+                "major": true
+            },
+            {
+                "name": "web-token/jwt-framework",
+                "from": "4.2.8",
+                "to": "4.3.1",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11686,
+            "url": "https://github.com/bagisto/bagisto/pull/11686",
+            "title": "refactor: remove docblock tags and assigns that repeat native code",
+            "state": "merged",
+            "created_at": "2026-12-17T22:45:58Z",
+            "merged_at": "2026-12-19T15:43:05Z",
+            "additions": 11,
+            "deletions": 45,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11685,
+            "url": "https://github.com/bagisto/bagisto/pull/11685",
+            "title": "refactor: add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-17T22:45:56Z",
+            "merged_at": "2026-12-18T17:46:53Z",
+            "additions": 4306,
+            "deletions": 4306,
+            "changed_files": 785,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 4305
+            }
+        }
+    ]
+}

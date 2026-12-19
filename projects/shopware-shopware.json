@@ -1,0 +1,244 @@
+{
+    "repository": "shopware/shopware",
+    "stars": 3487,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e3ae1939fe7423c8df9954447dc3461854155f14",
+            "typed": 141783,
+            "total": 145347
+        },
+        "now": {
+            "commit": "4876df234df6a2ba17af686563162394aaccffb7",
+            "typed": 149238,
+            "total": 150550
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.3",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "shopware/shopware",
+            "number": 24168,
+            "url": "https://github.com/shopware/shopware/pull/24168",
+            "title": "chore: Use first-class callables over string callables",
+            "state": "merged",
+            "created_at": "2026-12-11T17:27:52Z",
+            "merged_at": "2026-12-18T13:09:04Z",
+            "additions": 74,
+            "deletions": 67,
+            "changed_files": 57,
+            "rules": [
+                "FunctionFirstClassCallableRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24167,
+            "url": "https://github.com/shopware/shopware/pull/24167",
+            "title": "chore: Use ??= over if null checks",
+            "state": "open",
+            "created_at": "2026-12-11T17:27:49Z",
+            "merged_at": null,
+            "additions": 154,
+            "deletions": 355,
+            "changed_files": 88,
+            "rules": [
+                "IfToNullCoalescingAssignRector"
+            ]
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24164,
+            "url": "https://github.com/shopware/shopware/pull/24164",
+            "title": "chore: Return values directly over useless variables",
+            "state": "merged",
+            "created_at": "2026-12-11T17:02:51Z",
+            "merged_at": "2026-12-18T13:38:23Z",
+            "additions": 62,
+            "deletions": 160,
+            "changed_files": 50,
+            "rules": [
+                "SimplifyUselessVariableRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24163,
+            "url": "https://github.com/shopware/shopware/pull/24163",
+            "title": "chore: Use ??= and first-class callables",
+            "state": "closed",
+            "created_at": "2026-12-11T17:02:45Z",
+            "merged_at": null,
+            "additions": 219,
+            "deletions": 417,
+            "changed_files": 140,
+            "rules": [
+                "IfToNullCoalescingAssignRector",
+                "FunctionFirstClassCallableRector"
+            ]
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24162,
+            "url": "https://github.com/shopware/shopware/pull/24162",
+            "title": "chore: Use arrow functions for short single-return closures",
+            "state": "open",
+            "created_at": "2026-12-11T17:02:38Z",
+            "merged_at": null,
+            "additions": 34,
+            "deletions": 96,
+            "changed_files": 26,
+            "rules": []
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24161,
+            "url": "https://github.com/shopware/shopware/pull/24161",
+            "title": "chore: Remove null args that repeat the default value and redundant casts",
+            "state": "closed",
+            "created_at": "2026-12-11T17:02:31Z",
+            "merged_at": null,
+            "additions": 295,
+            "deletions": 324,
+            "changed_files": 159,
+            "rules": [
+                "RemoveNullArgOnNullDefaultParamRector",
+                "RemoveNullNamedArgOnNullDefaultParamRector",
+                "RecastingRemovalRector"
+            ]
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24160,
+            "url": "https://github.com/shopware/shopware/pull/24160",
+            "title": "chore: Add return types to the last untyped closures",
+            "state": "merged",
+            "created_at": "2026-12-11T17:02:23Z",
+            "merged_at": "2026-12-15T08:56:43Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [
+                "ClosureReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24040,
+            "url": "https://github.com/shopware/shopware/pull/24040",
+            "title": "chore: Add return types to arrow functions returning calls",
+            "state": "merged",
+            "created_at": "2026-12-09T17:05:52Z",
+            "merged_at": "2026-12-11T09:03:17Z",
+            "additions": 141,
+            "deletions": 132,
+            "changed_files": 99,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 131
+            }
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24033,
+            "url": "https://github.com/shopware/shopware/pull/24033",
+            "title": "chore: Add inferred array param types and docblocks",
+            "state": "merged",
+            "created_at": "2026-12-09T11:35:59Z",
+            "merged_at": "2026-12-10T15:33:31Z",
+            "additions": 493,
+            "deletions": 383,
+            "changed_files": 172,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 8,
+                "param": 11,
+                "closure": 159
+            }
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24032,
+            "url": "https://github.com/shopware/shopware/pull/24032",
+            "title": "chore: Add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-09T11:35:56Z",
+            "merged_at": "2026-12-10T08:51:59Z",
+            "additions": 464,
+            "deletions": 435,
+            "changed_files": 201,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 4,
+                "param": 0,
+                "closure": 420
+            }
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24031,
+            "url": "https://github.com/shopware/shopware/pull/24031",
+            "title": "chore: Add return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-09T11:35:52Z",
+            "merged_at": "2026-12-11T14:03:00Z",
+            "additions": 1642,
+            "deletions": 1530,
+            "changed_files": 698,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 1,
+                "closure": 1578
+            }
+        },
+        {
+            "repository": "shopware/shopware",
+            "number": 24030,
+            "url": "https://github.com/shopware/shopware/pull/24030",
+            "title": "[types] Add inferred return and param types",
+            "state": "closed",
+            "created_at": "2026-12-09T11:28:17Z",
+            "merged_at": null,
+            "additions": 1274,
+            "deletions": 1153,
+            "changed_files": 649,
+            "rules": []
+        }
+    ]
+}

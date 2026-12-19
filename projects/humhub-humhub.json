@@ -1,0 +1,1197 @@
+{
+    "repository": "humhub/humhub",
+    "stars": 6797,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f5e7e5024e118ec536da42945c6660e3b1bb8f99",
+            "typed": 11157,
+            "total": 24587
+        },
+        "now": {
+            "commit": "359852a5b5e4e67551b2340b025ca0525c59a52d",
+            "typed": 16299,
+            "total": 25543
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.4",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 61,
+        "median_age_days": 223,
+        "bumps": [
+            {
+                "name": "altcha-org/altcha",
+                "from": "1.3.3",
+                "to": "2.5.0",
+                "major": true
+            },
+            {
+                "name": "codeception/codeception",
+                "from": "5.3.5",
+                "to": "5.4.0",
+                "major": false
+            },
+            {
+                "name": "codeception/module-asserts",
+                "from": "3.2.1",
+                "to": "3.3.0",
+                "major": false
+            },
+            {
+                "name": "codeception/module-rest",
+                "from": "3.4.3",
+                "to": "3.4.4",
+                "major": false
+            },
+            {
+                "name": "codeception/module-webdriver",
+                "from": "3.2.2",
+                "to": "4.0.5",
+                "major": true
+            },
+            {
+                "name": "codeception/specify",
+                "from": "1.4.0",
+                "to": "2.0.0",
+                "major": true
+            },
+            {
+                "name": "codeception/verify",
+                "from": "1.5.0",
+                "to": "3.4.0",
+                "major": true
+            },
+            {
+                "name": "directorytree/ldaprecord",
+                "from": "4.0.6",
+                "to": "4.1.3",
+                "major": false
+            },
+            {
+                "name": "firebase/php-jwt",
+                "from": "7.1.0",
+                "to": "7.3.1",
+                "major": false
+            },
+            {
+                "name": "friendsofphp/php-cs-fixer",
+                "from": "3.95.15",
+                "to": "3.95.33",
+                "major": false
+            },
+            {
+                "name": "guzzlehttp/psr7",
+                "from": "2.13.8",
+                "to": "3.7.0",
+                "major": true
+            },
+            {
+                "name": "league/oauth2-server",
+                "from": "9.4.1",
+                "to": "9.5.0",
+                "major": false
+            },
+            {
+                "name": "mobiledetect/mobiledetectlib",
+                "from": "4.10.0",
+                "to": "4.11.0",
+                "major": false
+            },
+            {
+                "name": "phpoffice/phpspreadsheet",
+                "from": "5.10.0",
+                "to": "5.13.0",
+                "major": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.4",
+                "to": "2.9.7",
+                "major": false
+            },
+            {
+                "name": "symfony/browser-kit",
+                "from": "6.4.53",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/mercure",
+                "from": "0.8.0",
+                "to": "0.10.0",
+                "major": true
+            },
+            {
+                "name": "web-token/jwt-library",
+                "from": "4.2.10",
+                "to": "4.3.1",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2",
+                "from": "2.0.55",
+                "to": "2.0.56",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-authclient",
+                "from": "2.2.17",
+                "to": "2.2.19",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-bootstrap5",
+                "from": "2.0.51",
+                "to": "2.0.52",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-debug",
+                "from": "2.1.28",
+                "to": "2.1.29",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-faker",
+                "from": "2.0.5",
+                "to": "2.1.0",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-gii",
+                "from": "2.2.7",
+                "to": "2.3.0",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-httpclient",
+                "from": "2.0.17",
+                "to": "2.0.18",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-imagine",
+                "from": "2.3.1",
+                "to": "2.4.0",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-jui",
+                "from": "2.0.7",
+                "to": "2.1.0",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-queue",
+                "from": "2.3.8",
+                "to": "2.3.9",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-redis",
+                "from": "2.1.2",
+                "to": "2.1.3",
+                "major": false
+            },
+            {
+                "name": "yiisoft/yii2-symfonymailer",
+                "from": "2.0.4",
+                "to": "4.0.0",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "humhub/humhub",
+            "number": 8993,
+            "url": "https://github.com/humhub/humhub/pull/8993",
+            "title": "[ci] Speed up Codeception tests, cancel outdated runs",
+            "state": "open",
+            "created_at": "2026-12-19T19:34:24Z",
+            "merged_at": null,
+            "additions": 9,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8991,
+            "url": "https://github.com/humhub/humhub/pull/8991",
+            "title": "[tests] Update PHPUnit to 11, remove unused codeception/specify",
+            "state": "open",
+            "created_at": "2026-12-19T15:06:26Z",
+            "merged_at": null,
+            "additions": 514,
+            "deletions": 575,
+            "changed_files": 23,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8986,
+            "url": "https://github.com/humhub/humhub/pull/8986",
+            "title": "[deps] Update PhpSpreadsheet and Yii extension packages",
+            "state": "open",
+            "created_at": "2026-12-17T23:08:19Z",
+            "merged_at": null,
+            "additions": 184,
+            "deletions": 98,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8985,
+            "url": "https://github.com/humhub/humhub/pull/8985",
+            "title": "[deps] Update LDAP, JWT, OAuth2 and HTTP client packages",
+            "state": "open",
+            "created_at": "2026-12-17T23:08:10Z",
+            "merged_at": null,
+            "additions": 293,
+            "deletions": 128,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8984,
+            "url": "https://github.com/humhub/humhub/pull/8984",
+            "title": "[deps] Update Codeception, PHP CS Fixer and Yii dev packages",
+            "state": "open",
+            "created_at": "2026-12-17T23:08:00Z",
+            "merged_at": null,
+            "additions": 477,
+            "deletions": 410,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8983,
+            "url": "https://github.com/humhub/humhub/pull/8983",
+            "title": "[deps] Update composer dependencies",
+            "state": "closed",
+            "created_at": "2026-12-17T22:32:08Z",
+            "merged_at": null,
+            "additions": 917,
+            "deletions": 602,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8982,
+            "url": "https://github.com/humhub/humhub/pull/8982",
+            "title": "[cs] Remove dead docblock headers and doubled empty lines in docblocks",
+            "state": "merged",
+            "created_at": "2026-12-17T21:10:43Z",
+            "merged_at": "2026-12-17T21:55:08Z",
+            "additions": 1,
+            "deletions": 78,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8979,
+            "url": "https://github.com/humhub/humhub/pull/8979",
+            "title": "[cs] Remove doubled empty lines",
+            "state": "merged",
+            "created_at": "2026-12-17T14:31:06Z",
+            "merged_at": "2026-12-17T18:07:37Z",
+            "additions": 1,
+            "deletions": 421,
+            "changed_files": 275,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8978,
+            "url": "https://github.com/humhub/humhub/pull/8978",
+            "title": "[cs] Use single quotes for strings without variables",
+            "state": "merged",
+            "created_at": "2026-12-17T14:30:51Z",
+            "merged_at": "2026-12-17T18:09:06Z",
+            "additions": 860,
+            "deletions": 859,
+            "changed_files": 193,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8977,
+            "url": "https://github.com/humhub/humhub/pull/8977",
+            "title": "[cs] Fix types and order in docblocks",
+            "state": "merged",
+            "created_at": "2026-12-17T14:30:36Z",
+            "merged_at": "2026-12-17T21:54:22Z",
+            "additions": 239,
+            "deletions": 258,
+            "changed_files": 151,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8976,
+            "url": "https://github.com/humhub/humhub/pull/8976",
+            "title": "[cs] Remove needless parentheses, unused imports and is_null()",
+            "state": "merged",
+            "created_at": "2026-12-17T14:30:22Z",
+            "merged_at": "2026-12-17T21:53:31Z",
+            "additions": 46,
+            "deletions": 66,
+            "changed_files": 50,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8975,
+            "url": "https://github.com/humhub/humhub/pull/8975",
+            "title": "[cs] Add space after // and # in comments",
+            "state": "merged",
+            "created_at": "2026-12-17T14:30:08Z",
+            "merged_at": "2026-12-17T18:06:39Z",
+            "additions": 61,
+            "deletions": 60,
+            "changed_files": 42,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8974,
+            "url": "https://github.com/humhub/humhub/pull/8974",
+            "title": "Update Symfony mailer packages to latest 7.4",
+            "state": "merged",
+            "created_at": "2026-12-17T14:28:37Z",
+            "merged_at": "2026-12-17T18:05:29Z",
+            "additions": 77,
+            "deletions": 67,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8970,
+            "url": "https://github.com/humhub/humhub/pull/8970",
+            "title": "[ci] Add PHPStan on level 0",
+            "state": "merged",
+            "created_at": "2026-12-16T22:55:52Z",
+            "merged_at": "2026-12-17T18:13:05Z",
+            "additions": 138,
+            "deletions": 38,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8967,
+            "url": "https://github.com/humhub/humhub/pull/8967",
+            "title": "[code-quality] Use === over == where both sides have the same type",
+            "state": "merged",
+            "created_at": "2026-12-16T14:59:13Z",
+            "merged_at": "2026-12-16T17:39:02Z",
+            "additions": 21,
+            "deletions": 20,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8966,
+            "url": "https://github.com/humhub/humhub/pull/8966",
+            "title": "[php] Use ??= over remaining if-null assigns",
+            "state": "merged",
+            "created_at": "2026-12-16T14:59:02Z",
+            "merged_at": "2026-12-16T17:38:00Z",
+            "additions": 16,
+            "deletions": 39,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8965,
+            "url": "https://github.com/humhub/humhub/pull/8965",
+            "title": "[code-quality] Use positive instanceof in ternaries",
+            "state": "merged",
+            "created_at": "2026-12-16T14:58:52Z",
+            "merged_at": "2026-12-16T17:38:00Z",
+            "additions": 25,
+            "deletions": 23,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8964,
+            "url": "https://github.com/humhub/humhub/pull/8964",
+            "title": "[tests] Add string return type to test helper methods",
+            "state": "merged",
+            "created_at": "2026-12-16T14:52:47Z",
+            "merged_at": "2026-12-16T17:38:00Z",
+            "additions": 4,
+            "deletions": 3,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8963,
+            "url": "https://github.com/humhub/humhub/pull/8963",
+            "title": "[types] Add bool return type to down() of migrations and test helpers",
+            "state": "merged",
+            "created_at": "2026-12-16T14:52:36Z",
+            "merged_at": "2026-12-16T17:37:38Z",
+            "additions": 47,
+            "deletions": 46,
+            "changed_files": 47,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 46,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8962,
+            "url": "https://github.com/humhub/humhub/pull/8962",
+            "title": "[types] Add bool return type to methods of tests and migrations that return a native bool call",
+            "state": "merged",
+            "created_at": "2026-12-16T14:52:26Z",
+            "merged_at": "2026-12-16T17:37:39Z",
+            "additions": 4,
+            "deletions": 5,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8961,
+            "url": "https://github.com/humhub/humhub/pull/8961",
+            "title": "[types] Add void return type to protected methods of tests and migrations",
+            "state": "merged",
+            "created_at": "2026-12-16T14:52:16Z",
+            "merged_at": "2026-12-16T17:37:38Z",
+            "additions": 56,
+            "deletions": 55,
+            "changed_files": 42,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 55,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8960,
+            "url": "https://github.com/humhub/humhub/pull/8960",
+            "title": "[types] Add array return type to methods of tests and final classes that return an array literal",
+            "state": "merged",
+            "created_at": "2026-12-16T14:52:06Z",
+            "merged_at": "2026-12-16T17:37:39Z",
+            "additions": 19,
+            "deletions": 18,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 18,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8959,
+            "url": "https://github.com/humhub/humhub/pull/8959",
+            "title": "[types] Add void return type to remaining public methods of tests, migrations and final classes",
+            "state": "merged",
+            "created_at": "2026-12-16T14:51:54Z",
+            "merged_at": "2026-12-16T17:37:38Z",
+            "additions": 53,
+            "deletions": 52,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 52,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8946,
+            "url": "https://github.com/humhub/humhub/pull/8946",
+            "title": "[code-quality] Use [] === over empty(), simplify negated conditions, && and || over and and or",
+            "state": "merged",
+            "created_at": "2026-12-13T15:29:03Z",
+            "merged_at": "2026-12-15T10:17:44Z",
+            "additions": 48,
+            "deletions": 47,
+            "changed_files": 29,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8945,
+            "url": "https://github.com/humhub/humhub/pull/8945",
+            "title": "[code-quality] Use direct paths over dirname(__DIR__) concat",
+            "state": "merged",
+            "created_at": "2026-12-13T15:28:58Z",
+            "merged_at": "2026-12-15T10:17:26Z",
+            "additions": 44,
+            "deletions": 43,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8944,
+            "url": "https://github.com/humhub/humhub/pull/8944",
+            "title": "[code-quality] Return bool expressions directly",
+            "state": "merged",
+            "created_at": "2026-12-13T15:28:54Z",
+            "merged_at": "2026-12-15T10:18:52Z",
+            "additions": 44,
+            "deletions": 213,
+            "changed_files": 33,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8943,
+            "url": "https://github.com/humhub/humhub/pull/8943",
+            "title": "[code-quality] Return null explicitly",
+            "state": "merged",
+            "created_at": "2026-12-13T09:12:46Z",
+            "merged_at": "2026-12-15T10:17:26Z",
+            "additions": 31,
+            "deletions": 16,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8932,
+            "url": "https://github.com/humhub/humhub/pull/8932",
+            "title": "[rector] Register rules applied in recent pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-10T21:58:07Z",
+            "merged_at": "2026-12-11T10:19:26Z",
+            "additions": 539,
+            "deletions": 488,
+            "changed_files": 206,
+            "rules": [
+                "RemoveAlwaysElseRector",
+                "ExplicitNullableObjectInstanceRector",
+                "RemoveUnusedVariableAssignRector",
+                "RemoveNullPropertyInitializationRector",
+                "RemoveUselessVarTagRector",
+                "ClosureReturnTypeRector",
+                "AddArrowFunctionReturnTypeRector",
+                "TypedPropertyFromAssignsRector",
+                "AssertComparisonToSpecificMethodRector",
+                "FlipAssertRector",
+                "AssertCompareOnCountableWithMethodToAssertCountRector",
+                "AssertEqualsToSameRector",
+                "AssertNotOperatorRector",
+                "AssertEmptyNullableObjectToAssertInstanceofRector",
+                "AssertSameBoolNullToSpecificMethodRector",
+                "AssertInstanceOfComparisonRector",
+                "AssertFalseStrposToContainsRector",
+                "DataProviderArrayItemsNewLinedRector",
+                "UseIdenticalOverEqualWithSameTypeRector"
+            ],
+            "added_types": {
+                "property": 11,
+                "return": 0,
+                "param": 0,
+                "closure": 56
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8930,
+            "url": "https://github.com/humhub/humhub/pull/8930",
+            "title": "[deps] Upgrade Rector to 2.9.4 and PHPStan to 2.4.0",
+            "state": "merged",
+            "created_at": "2026-12-10T16:44:51Z",
+            "merged_at": "2026-12-10T17:22:20Z",
+            "additions": 17,
+            "deletions": 16,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8929,
+            "url": "https://github.com/humhub/humhub/pull/8929",
+            "title": "[dead-code] Remove unused private properties, constants and closure uses",
+            "state": "merged",
+            "created_at": "2026-12-10T16:43:48Z",
+            "merged_at": "2026-12-10T17:25:13Z",
+            "additions": 7,
+            "deletions": 18,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8928,
+            "url": "https://github.com/humhub/humhub/pull/8928",
+            "title": "[dead-code] Remove dead docblock tags",
+            "state": "merged",
+            "created_at": "2026-12-10T16:38:48Z",
+            "merged_at": "2026-12-10T17:24:17Z",
+            "additions": 7,
+            "deletions": 58,
+            "changed_files": 36,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8924,
+            "url": "https://github.com/humhub/humhub/pull/8924",
+            "title": "[dead-code] Remove unused private methods",
+            "state": "merged",
+            "created_at": "2026-12-10T10:35:17Z",
+            "merged_at": "2026-12-10T12:06:12Z",
+            "additions": 1,
+            "deletions": 51,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8923,
+            "url": "https://github.com/humhub/humhub/pull/8923",
+            "title": "[dead-code] Remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-10T10:30:13Z",
+            "merged_at": "2026-12-10T17:23:16Z",
+            "additions": 35,
+            "deletions": 57,
+            "changed_files": 25,
+            "rules": [
+                "RemoveUnreachableStatementRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8922,
+            "url": "https://github.com/humhub/humhub/pull/8922",
+            "title": "[types] Add private property types, readonly final classes",
+            "state": "merged",
+            "created_at": "2026-12-10T10:29:50Z",
+            "merged_at": "2026-12-10T12:19:58Z",
+            "additions": 121,
+            "deletions": 155,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 51,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8921,
+            "url": "https://github.com/humhub/humhub/pull/8921",
+            "title": "[types] Add arrow function return types",
+            "state": "merged",
+            "created_at": "2026-12-10T10:29:39Z",
+            "merged_at": "2026-12-10T12:07:02Z",
+            "additions": 111,
+            "deletions": 110,
+            "changed_files": 65,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 112
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8920,
+            "url": "https://github.com/humhub/humhub/pull/8920",
+            "title": "[code-quality] Return bool expressions directly, direct paths",
+            "state": "closed",
+            "created_at": "2026-12-10T10:29:25Z",
+            "merged_at": null,
+            "additions": 132,
+            "deletions": 301,
+            "changed_files": 85,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8919,
+            "url": "https://github.com/humhub/humhub/pull/8919",
+            "title": "[tests] Add declare(strict_types=1) to test support files and configs",
+            "state": "merged",
+            "created_at": "2026-12-10T10:29:14Z",
+            "merged_at": "2026-12-10T12:08:51Z",
+            "additions": 390,
+            "deletions": 0,
+            "changed_files": 196,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8918,
+            "url": "https://github.com/humhub/humhub/pull/8918",
+            "title": "[tests] Add declare(strict_types=1) to test fixtures and data",
+            "state": "merged",
+            "created_at": "2026-12-10T10:29:03Z",
+            "merged_at": "2026-12-10T12:07:53Z",
+            "additions": 183,
+            "deletions": 0,
+            "changed_files": 92,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8917,
+            "url": "https://github.com/humhub/humhub/pull/8917",
+            "title": "[code-quality] Use ::class over class name strings",
+            "state": "merged",
+            "created_at": "2026-12-10T10:28:48Z",
+            "merged_at": "2026-12-10T12:18:59Z",
+            "additions": 141,
+            "deletions": 87,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8916,
+            "url": "https://github.com/humhub/humhub/pull/8916",
+            "title": "[php] Use ??= over if-null assign",
+            "state": "merged",
+            "created_at": "2026-12-10T10:28:36Z",
+            "merged_at": "2026-12-10T12:05:22Z",
+            "additions": 142,
+            "deletions": 359,
+            "changed_files": 90,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8911,
+            "url": "https://github.com/humhub/humhub/pull/8911",
+            "title": "[code-quality] Use identical comparison, remove else after return",
+            "state": "merged",
+            "created_at": "2026-12-09T23:49:36Z",
+            "merged_at": "2026-12-10T08:12:58Z",
+            "additions": 187,
+            "deletions": 207,
+            "changed_files": 78,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8912,
+            "url": "https://github.com/humhub/humhub/pull/8912",
+            "title": "[php] Add declare(strict_types=1) where it is safe",
+            "state": "merged",
+            "created_at": "2026-12-09T23:49:36Z",
+            "merged_at": "2026-12-10T08:10:50Z",
+            "additions": 599,
+            "deletions": 0,
+            "changed_files": 293,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8913,
+            "url": "https://github.com/humhub/humhub/pull/8913",
+            "title": "[tests] Add declare(strict_types=1) to tests",
+            "state": "merged",
+            "created_at": "2026-12-09T23:49:36Z",
+            "merged_at": "2026-12-10T08:14:09Z",
+            "additions": 636,
+            "deletions": 1,
+            "changed_files": 318,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8914,
+            "url": "https://github.com/humhub/humhub/pull/8914",
+            "title": "[types] Use instanceof on nullable objects",
+            "state": "merged",
+            "created_at": "2026-12-09T23:49:36Z",
+            "merged_at": "2026-12-10T08:12:04Z",
+            "additions": 182,
+            "deletions": 181,
+            "changed_files": 99,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8907,
+            "url": "https://github.com/humhub/humhub/pull/8907",
+            "title": "[types] Add array return type to methods that always return an array",
+            "state": "open",
+            "created_at": "2026-12-09T15:38:57Z",
+            "merged_at": null,
+            "additions": 277,
+            "deletions": 271,
+            "changed_files": 170,
+            "rules": []
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8906,
+            "url": "https://github.com/humhub/humhub/pull/8906",
+            "title": "[dead-code] Remove null property defaults, unused imports and unused variable assigns",
+            "state": "merged",
+            "created_at": "2026-12-09T15:33:09Z",
+            "merged_at": "2026-12-09T16:03:46Z",
+            "additions": 133,
+            "deletions": 244,
+            "changed_files": 146,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8905,
+            "url": "https://github.com/humhub/humhub/pull/8905",
+            "title": "[tests] Add void return type to public methods of tests",
+            "state": "merged",
+            "created_at": "2026-12-09T15:32:16Z",
+            "merged_at": "2026-12-09T16:05:03Z",
+            "additions": 3277,
+            "deletions": 3276,
+            "changed_files": 438,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3276,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8904,
+            "url": "https://github.com/humhub/humhub/pull/8904",
+            "title": "[types] Add void return type to public methods of migrations",
+            "state": "merged",
+            "created_at": "2026-12-09T13:52:58Z",
+            "merged_at": "2026-12-09T14:30:26Z",
+            "additions": 276,
+            "deletions": 275,
+            "changed_files": 237,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 273,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8903,
+            "url": "https://github.com/humhub/humhub/pull/8903",
+            "title": "[types] Add closure, arrow function and private method types",
+            "state": "merged",
+            "created_at": "2026-12-09T13:42:01Z",
+            "merged_at": "2026-12-09T14:39:32Z",
+            "additions": 444,
+            "deletions": 443,
+            "changed_files": 229,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 118,
+                "param": 40,
+                "closure": 319
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8902,
+            "url": "https://github.com/humhub/humhub/pull/8902",
+            "title": "[types] Add void return type to public methods of final classes",
+            "state": "merged",
+            "created_at": "2026-12-09T13:41:58Z",
+            "merged_at": "2026-12-09T16:02:40Z",
+            "additions": 9,
+            "deletions": 8,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 8,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8901,
+            "url": "https://github.com/humhub/humhub/pull/8901",
+            "title": "[tests] Use specific asserts and Codeception DataProvider attribute",
+            "state": "merged",
+            "created_at": "2026-12-09T13:41:56Z",
+            "merged_at": "2026-12-09T14:38:22Z",
+            "additions": 183,
+            "deletions": 207,
+            "changed_files": 47,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8900,
+            "url": "https://github.com/humhub/humhub/pull/8900",
+            "title": "[docs] Remove @param, @return and @var tags that repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-09T13:41:53Z",
+            "merged_at": "2026-12-09T14:37:14Z",
+            "additions": 1,
+            "deletions": 1105,
+            "changed_files": 249,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "humhub/humhub",
+            "number": 8897,
+            "url": "https://github.com/humhub/humhub/pull/8897",
+            "title": "[tests] Use specific asserts instead of assertTrue() on an expression",
+            "state": "merged",
+            "created_at": "2026-12-08T22:12:28Z",
+            "merged_at": "2026-12-09T13:20:03Z",
+            "additions": 45,
+            "deletions": 44,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "repository": "getsentry/sentry-php",
+    "stars": 1916,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "getsentry/sentry-php",
+            "number": 2528,
+            "url": "https://github.com/getsentry/sentry-php/pull/2528",
+            "title": "ref: Add return types to closures",
+            "state": "open",
+            "created_at": "2026-12-18T22:06:26Z",
+            "merged_at": null,
+            "additions": 31,
+            "deletions": 31,
+            "changed_files": 14,
+            "rules": []
+        },
+        {
+            "repository": "getsentry/sentry-php",
+            "number": 2527,
+            "url": "https://github.com/getsentry/sentry-php/pull/2527",
+            "title": "ref(tests): Use stricter PHPUnit assertions",
+            "state": "open",
+            "created_at": "2026-12-18T22:06:23Z",
+            "merged_at": null,
+            "additions": 28,
+            "deletions": 28,
+            "changed_files": 9,
+            "rules": []
+        }
+    ]
+}

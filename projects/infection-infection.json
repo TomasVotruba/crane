@@ -1,0 +1,579 @@
+{
+    "repository": "infection/infection",
+    "stars": 2279,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "b318ed7e1897a37d6e1fc54f292e016b39cf9892",
+            "typed": 13198,
+            "total": 14213
+        },
+        "now": {
+            "commit": "7e35397658311853507fc2e6dfe340409484fd35",
+            "typed": 13888,
+            "total": 14683
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 43,
+        "median_age_days": 35,
+        "bumps": [
+            {
+                "name": "carthage-software/mago",
+                "from": "1.66.3",
+                "to": "1.67.0",
+                "major": false
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "12.5.48",
+                "to": "12.5.50",
+                "major": false
+            },
+            {
+                "name": "shipmonk/dead-code-detector",
+                "from": "1.6.0",
+                "to": "1.6.1",
+                "major": false
+            },
+            {
+                "name": "symfony/console",
+                "from": "7.4.3",
+                "to": "7.4.27",
+                "major": false
+            },
+            {
+                "name": "symfony/filesystem",
+                "from": "7.4.23",
+                "to": "7.4.27",
+                "major": false
+            },
+            {
+                "name": "symfony/finder",
+                "from": "7.4.8",
+                "to": "7.4.27",
+                "major": false
+            },
+            {
+                "name": "symfony/polyfill-php85",
+                "from": "1.33.0",
+                "to": "1.44.0",
+                "major": false
+            },
+            {
+                "name": "symfony/process",
+                "from": "7.4.11",
+                "to": "7.4.27",
+                "major": false
+            },
+            {
+                "name": "symfony/yaml",
+                "from": "7.4.18",
+                "to": "7.4.27",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "infection/infection",
+            "number": 3966,
+            "url": "https://github.com/infection/infection/pull/3966",
+            "title": "refactor: Import short class names",
+            "state": "merged",
+            "created_at": "2026-12-19T13:14:14Z",
+            "merged_at": "2026-12-19T19:39:38Z",
+            "additions": 16,
+            "deletions": 10,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3961,
+            "url": "https://github.com/infection/infection/pull/3961",
+            "title": "refactor: Put promoted properties on separate lines",
+            "state": "open",
+            "created_at": "2026-12-19T11:28:15Z",
+            "merged_at": null,
+            "additions": 22,
+            "deletions": 14,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3960,
+            "url": "https://github.com/infection/infection/pull/3960",
+            "title": "refactor: Unify docblock line span",
+            "state": "open",
+            "created_at": "2026-12-19T11:28:09Z",
+            "merged_at": null,
+            "additions": 88,
+            "deletions": 51,
+            "changed_files": 38,
+            "rules": []
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3956,
+            "url": "https://github.com/infection/infection/pull/3956",
+            "title": "cs: Make variables in strings explicit",
+            "state": "merged",
+            "created_at": "2026-12-19T00:27:34Z",
+            "merged_at": "2026-12-19T18:04:01Z",
+            "additions": 181,
+            "deletions": 170,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3955,
+            "url": "https://github.com/infection/infection/pull/3955",
+            "title": "refactor: Put empty bodies on a single line",
+            "state": "closed",
+            "created_at": "2026-12-19T00:25:27Z",
+            "merged_at": null,
+            "additions": 339,
+            "deletions": 753,
+            "changed_files": 325,
+            "rules": []
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3954,
+            "url": "https://github.com/infection/infection/pull/3954",
+            "title": "refactor: Order imports by class, function and const",
+            "state": "open",
+            "created_at": "2026-12-19T00:25:21Z",
+            "merged_at": null,
+            "additions": 1025,
+            "deletions": 1022,
+            "changed_files": 451,
+            "rules": []
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3953,
+            "url": "https://github.com/infection/infection/pull/3953",
+            "title": "refactor: Make variables in strings explicit and unify multiline calls and docblocks",
+            "state": "closed",
+            "created_at": "2026-12-19T00:25:14Z",
+            "merged_at": null,
+            "additions": 729,
+            "deletions": 628,
+            "changed_files": 68,
+            "rules": []
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3952,
+            "url": "https://github.com/infection/infection/pull/3952",
+            "title": "build(rector): Update rector/rector to 2.9.7",
+            "state": "merged",
+            "created_at": "2026-12-18T19:20:16Z",
+            "merged_at": "2026-12-18T19:25:36Z",
+            "additions": 7,
+            "deletions": 7,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3936,
+            "url": "https://github.com/infection/infection/pull/3936",
+            "title": "refactor: Register already applied rules in rector.php",
+            "state": "merged",
+            "created_at": "2026-12-15T09:51:02Z",
+            "merged_at": "2026-12-15T18:13:21Z",
+            "additions": 33,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [
+                "AllowMockObjectsForDataProviderRector",
+                "MergePhpstanDocTagIntoNativeRector",
+                "SimplifyQuoteEscapeRector",
+                "UseClassKeywordForClassNameResolutionRector",
+                "PrivatizeLocalGetterToPropertyRector",
+                "AssertComparisonToSpecificMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3935,
+            "url": "https://github.com/infection/infection/pull/3935",
+            "title": "test: Declare strict types in e2e fixture sources",
+            "state": "merged",
+            "created_at": "2026-12-15T09:35:04Z",
+            "merged_at": "2026-12-15T23:07:49Z",
+            "additions": 156,
+            "deletions": 26,
+            "changed_files": 69,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3934,
+            "url": "https://github.com/infection/infection/pull/3934",
+            "title": "refactor: Import names, keep PhpParser nodes partially imported",
+            "state": "merged",
+            "created_at": "2026-12-15T09:34:58Z",
+            "merged_at": "2026-12-18T20:50:03Z",
+            "additions": 877,
+            "deletions": 806,
+            "changed_files": 59,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3933,
+            "url": "https://github.com/infection/infection/pull/3933",
+            "title": "refactor: Make `SchemaConfigurationBuilder::$testFrameworkExtraArgs` readonly",
+            "state": "merged",
+            "created_at": "2026-12-15T09:34:52Z",
+            "merged_at": "2026-12-15T11:56:33Z",
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3932,
+            "url": "https://github.com/infection/infection/pull/3932",
+            "title": "test: Remove unused imports in test fixtures",
+            "state": "merged",
+            "created_at": "2026-12-15T09:34:47Z",
+            "merged_at": "2026-12-15T12:03:22Z",
+            "additions": 0,
+            "deletions": 5,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3931,
+            "url": "https://github.com/infection/infection/pull/3931",
+            "title": "test: Use assertSame() over assertTrue() with comparison in e2e fixtures",
+            "state": "closed",
+            "created_at": "2026-12-15T09:34:43Z",
+            "merged_at": null,
+            "additions": 7,
+            "deletions": 7,
+            "changed_files": 7,
+            "rules": []
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3930,
+            "url": "https://github.com/infection/infection/pull/3930",
+            "title": "refactor: Use `#[AsCommand]` for command name and description",
+            "state": "merged",
+            "created_at": "2026-12-15T09:34:38Z",
+            "merged_at": "2026-12-15T22:58:12Z",
+            "additions": 12,
+            "deletions": 13,
+            "changed_files": 6,
+            "rules": [
+                "CommandConfigureToAttributeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3918,
+            "url": "https://github.com/infection/infection/pull/3918",
+            "title": "refactor: Make nullable object checks explicit with instanceof",
+            "state": "closed",
+            "created_at": "2026-12-11T17:18:43Z",
+            "merged_at": null,
+            "additions": 96,
+            "deletions": 91,
+            "changed_files": 60,
+            "rules": [
+                "ExplicitNullableObjectInstanceRector",
+                "FlipNegatedTernaryInstanceofRector"
+            ]
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3917,
+            "url": "https://github.com/infection/infection/pull/3917",
+            "title": "refactor: Unskip arrow function and closure return types",
+            "state": "merged",
+            "created_at": "2026-12-11T16:59:24Z",
+            "merged_at": "2026-12-11T20:23:21Z",
+            "additions": 189,
+            "deletions": 172,
+            "changed_files": 58,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector",
+                "ClosureReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 168
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3916,
+            "url": "https://github.com/infection/infection/pull/3916",
+            "title": "refactor: Unskip 3 code-quality rules",
+            "state": "merged",
+            "created_at": "2026-12-11T16:59:22Z",
+            "merged_at": "2026-12-13T15:34:17Z",
+            "additions": 44,
+            "deletions": 20,
+            "changed_files": 13,
+            "rules": [
+                "NegatedAndsToPositiveOrsRector",
+                "SimplifyDeMorganBinaryRector",
+                "VariableConstFetchToClassConstFetchRector",
+                "AbsolutizeRequireAndIncludePathRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 4,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3915,
+            "url": "https://github.com/infection/infection/pull/3915",
+            "title": "refactor: Unskip RemovePhpVersionIdCheckRector",
+            "state": "merged",
+            "created_at": "2026-12-11T16:59:19Z",
+            "merged_at": "2026-12-11T19:13:20Z",
+            "additions": 0,
+            "deletions": 95,
+            "changed_files": 4,
+            "rules": [
+                "RemovePhpVersionIdCheckRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3914,
+            "url": "https://github.com/infection/infection/pull/3914",
+            "title": "[php] Unskip SensitiveHereNowDocRector",
+            "state": "closed",
+            "created_at": "2026-12-11T16:59:17Z",
+            "merged_at": null,
+            "additions": 36,
+            "deletions": 38,
+            "changed_files": 6,
+            "rules": [
+                "SensitiveHereNowDocRector"
+            ]
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3912,
+            "url": "https://github.com/infection/infection/pull/3912",
+            "title": "refactor: Read property directly over trivial getter and name variables in @var tags",
+            "state": "merged",
+            "created_at": "2026-12-11T09:01:38Z",
+            "merged_at": "2026-12-11T11:23:02Z",
+            "additions": 3,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3911,
+            "url": "https://github.com/infection/infection/pull/3911",
+            "title": "refactor: Finalize @final classes that are not mocked and make them readonly",
+            "state": "merged",
+            "created_at": "2026-12-11T09:01:35Z",
+            "merged_at": "2026-12-11T19:14:06Z",
+            "additions": 39,
+            "deletions": 46,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3908,
+            "url": "https://github.com/infection/infection/pull/3908",
+            "title": "[code-quality] Typed constants, narrower return types, @param over @phpstan-param and quote escapes",
+            "state": "merged",
+            "created_at": "2026-12-09T22:54:03Z",
+            "merged_at": "2026-12-10T06:31:25Z",
+            "additions": 39,
+            "deletions": 21,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3907,
+            "url": "https://github.com/infection/infection/pull/3907",
+            "title": "[types] Add void return types to public methods",
+            "state": "merged",
+            "created_at": "2026-12-09T22:54:01Z",
+            "merged_at": "2026-12-09T23:48:01Z",
+            "additions": 56,
+            "deletions": 56,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 56,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3906,
+            "url": "https://github.com/infection/infection/pull/3906",
+            "title": "[tests] Declare strict types and finalize test classes in e2e fixtures",
+            "state": "merged",
+            "created_at": "2026-12-09T22:53:59Z",
+            "merged_at": "2026-12-10T01:01:10Z",
+            "additions": 254,
+            "deletions": 80,
+            "changed_files": 88,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3904,
+            "url": "https://github.com/infection/infection/pull/3904",
+            "title": "[coding-style] Simplify quote escapes, separate new assign sets and use ::class in a test",
+            "state": "merged",
+            "created_at": "2026-12-09T22:30:28Z",
+            "merged_at": "2026-12-09T22:36:15Z",
+            "additions": 29,
+            "deletions": 21,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "infection/infection",
+            "number": 3902,
+            "url": "https://github.com/infection/infection/pull/3902",
+            "title": "[types] Add string param type to arrow functions over explode()",
+            "state": "merged",
+            "created_at": "2026-12-09T11:30:24Z",
+            "merged_at": "2026-12-09T13:29:49Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        }
+    ]
+}

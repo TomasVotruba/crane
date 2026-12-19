@@ -1,0 +1,51 @@
+{
+    "repository": "EasyCorp/EasyAdminBundle",
+    "stars": 4307,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f828f281581d54a3fceb13a79b532de5f80b41ec",
+            "typed": 14583,
+            "total": 15065
+        },
+        "now": {
+            "commit": "0a02aaadc7c4149ebf51c3f7330680ed77514bb8",
+            "typed": 14583,
+            "total": 15065
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 48,
+        "median_age_days": 8,
+        "bumps": []
+    },
+    "pull_requests": [
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8061,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8061",
+            "title": "[php] Use PHP 8 syntax",
+            "state": "merged",
+            "created_at": "2026-12-19T15:03:36Z",
+            "merged_at": "2026-12-19T19:52:05Z",
+            "additions": 93,
+            "deletions": 113,
+            "changed_files": 39,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

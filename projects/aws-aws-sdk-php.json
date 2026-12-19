@@ -1,0 +1,46 @@
+{
+    "repository": "aws/aws-sdk-php",
+    "stars": 6208,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3538,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3538",
+            "title": "[types] Add native types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-19T13:31:45Z",
+            "merged_at": null,
+            "additions": 1580,
+            "deletions": 1502,
+            "changed_files": 253,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3537,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3537",
+            "title": "[tests] Use specific PHPUnit assertions and simpler mocks, for stricter tests and clearer failures",
+            "state": "open",
+            "created_at": "2026-12-19T13:19:56Z",
+            "merged_at": null,
+            "additions": 400,
+            "deletions": 692,
+            "changed_files": 83,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3534,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3534",
+            "title": "[docs] Remove docblock tags that duplicate native types",
+            "state": "open",
+            "created_at": "2026-12-19T00:27:43Z",
+            "merged_at": null,
+            "additions": 15,
+            "deletions": 3274,
+            "changed_files": 258,
+            "rules": []
+        }
+    ]
+}

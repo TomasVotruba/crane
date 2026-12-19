@@ -1,0 +1,20 @@
+{
+    "repository": "flarum/framework",
+    "stars": 6775,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "flarum/framework",
+            "number": 5864,
+            "url": "https://github.com/flarum/framework/pull/5864",
+            "title": "[2.x] chore: remove docblock tags that duplicate native types",
+            "state": "open",
+            "created_at": "2026-12-19T00:23:55Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 125,
+            "changed_files": 25,
+            "rules": []
+        }
+    ]
+}

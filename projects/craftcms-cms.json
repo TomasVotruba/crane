@@ -1,0 +1,1404 @@
+{
+    "repository": "craftcms/cms",
+    "stars": 3634,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "10546c5e9b088e06729afcacb3e7557cffb88ece",
+            "typed": 27597,
+            "total": 31570
+        },
+        "now": {
+            "commit": "d2a1cf26aec21f0ee215a6bab00434a3fee4b224",
+            "typed": 30223,
+            "total": 32562
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.6",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 59,
+        "median_age_days": 60,
+        "bumps": [
+            {
+                "name": "codeception/lib-innerbrowser",
+                "from": "4.0.1",
+                "to": "4.1.1",
+                "major": false
+            },
+            {
+                "name": "codeception/module-asserts",
+                "from": "3.2.1",
+                "to": "3.3.0",
+                "major": false
+            },
+            {
+                "name": "codeception/module-phpbrowser",
+                "from": "3.0.2",
+                "to": "4.1.0",
+                "major": true
+            },
+            {
+                "name": "craftcms/server-check",
+                "from": "5.1.0",
+                "to": "6.0.0",
+                "major": true
+            },
+            {
+                "name": "elvanto/litemoji",
+                "from": "4.3.0",
+                "to": "5.2.0",
+                "major": true
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.1",
+                "to": "8.8.1",
+                "major": true
+            },
+            {
+                "name": "illuminate/collections",
+                "from": "11.51.0",
+                "to": "12.77.0",
+                "major": true
+            },
+            {
+                "name": "illuminate/support",
+                "from": "11.51.0",
+                "to": "12.77.0",
+                "major": true
+            },
+            {
+                "name": "league/factory-muffin",
+                "from": "3.3.1",
+                "to": "4.0.0",
+                "major": true
+            },
+            {
+                "name": "mcp/sdk",
+                "from": "0.9.0",
+                "to": "0.10.0",
+                "major": true
+            },
+            {
+                "name": "mspirkov/yii2-phpstan",
+                "from": "0.21.1",
+                "to": "0.24.0",
+                "major": true
+            },
+            {
+                "name": "phpdocumentor/reflection-docblock",
+                "from": "5.6.7",
+                "to": "6.0.3",
+                "major": true
+            },
+            {
+                "name": "pixelandtonic/graphql-php",
+                "from": "14.11.10.4",
+                "to": "15.31.5",
+                "major": true
+            },
+            {
+                "name": "pragmarx/google2fa",
+                "from": "8.0.3",
+                "to": "9.1.0",
+                "major": true
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.6",
+                "to": "2.9.7",
+                "major": false
+            },
+            {
+                "name": "symfony/dom-crawler",
+                "from": "6.4.53",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "voku/portable-ascii",
+                "from": "2.1.1",
+                "to": "3.0.1",
+                "major": true
+            },
+            {
+                "name": "yiisoft/yii2-debug",
+                "from": "2.1.28",
+                "to": "2.1.29",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "craftcms/cms",
+            "number": 21844,
+            "url": "https://github.com/craftcms/cms/pull/21844",
+            "title": "[dependencies] Bump mcp/sdk, google2fa, reflection-docblock and 2 dev packages",
+            "state": "open",
+            "created_at": "2026-12-17T21:41:13Z",
+            "merged_at": null,
+            "additions": 47,
+            "deletions": 33,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21828,
+            "url": "https://github.com/craftcms/cms/pull/21828",
+            "title": "[docblocks] Remove useless default comments",
+            "state": "merged",
+            "created_at": "2026-12-17T15:55:45Z",
+            "merged_at": "2026-12-18T19:34:14Z",
+            "additions": 1,
+            "deletions": 801,
+            "changed_files": 376,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21827,
+            "url": "https://github.com/craftcms/cms/pull/21827",
+            "title": "[code-style] Add space after function and fn in closures",
+            "state": "open",
+            "created_at": "2026-12-17T15:55:36Z",
+            "merged_at": null,
+            "additions": 2188,
+            "deletions": 2184,
+            "changed_files": 528,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21826,
+            "url": "https://github.com/craftcms/cms/pull/21826",
+            "title": "[docblocks] Trim blank lines at docblock edges",
+            "state": "closed",
+            "created_at": "2026-12-17T15:55:28Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 383,
+            "changed_files": 167,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21825,
+            "url": "https://github.com/craftcms/cms/pull/21825",
+            "title": "[docblocks] Remove empty docblocks and trim blank lines at docblock edges",
+            "state": "merged",
+            "created_at": "2026-12-17T15:55:21Z",
+            "merged_at": "2026-12-18T19:34:00Z",
+            "additions": 0,
+            "deletions": 1021,
+            "changed_files": 212,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21824,
+            "url": "https://github.com/craftcms/cms/pull/21824",
+            "title": "[docblocks] Remove superfluous docblock tags",
+            "state": "merged",
+            "created_at": "2026-12-17T15:55:10Z",
+            "merged_at": "2026-12-18T19:34:29Z",
+            "additions": 0,
+            "deletions": 11296,
+            "changed_files": 964,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21823,
+            "url": "https://github.com/craftcms/cms/pull/21823",
+            "title": "[code-style] Add blank line after opening PHP tag",
+            "state": "merged",
+            "created_at": "2026-12-17T15:54:37Z",
+            "merged_at": "2026-12-18T19:33:47Z",
+            "additions": 1538,
+            "deletions": 0,
+            "changed_files": 1538,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21783,
+            "url": "https://github.com/craftcms/cms/pull/21783",
+            "title": "[phpstan] Use Model directly in EnvAttributeParserBehavior generics",
+            "state": "closed",
+            "created_at": "2026-12-16T18:36:14Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21772,
+            "url": "https://github.com/craftcms/cms/pull/21772",
+            "title": "[phpstan] Add generic types to query docblocks",
+            "state": "open",
+            "created_at": "2026-12-16T01:09:15Z",
+            "merged_at": null,
+            "additions": 109,
+            "deletions": 51,
+            "changed_files": 49,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21771,
+            "url": "https://github.com/craftcms/cms/pull/21771",
+            "title": "[phpstan] Add generic types to collection docblocks",
+            "state": "closed",
+            "created_at": "2026-12-16T01:08:28Z",
+            "merged_at": null,
+            "additions": 125,
+            "deletions": 58,
+            "changed_files": 35,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21770,
+            "url": "https://github.com/craftcms/cms/pull/21770",
+            "title": "[phpstan] Raise PHPStan to level 6",
+            "state": "merged",
+            "created_at": "2026-12-16T01:04:42Z",
+            "merged_at": "2026-12-16T13:55:04Z",
+            "additions": 98,
+            "deletions": 94,
+            "changed_files": 72,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 50,
+                "param": 48,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21767,
+            "url": "https://github.com/craftcms/cms/pull/21767",
+            "title": "[code-style] Enable Rector coding style set",
+            "state": "merged",
+            "created_at": "2026-12-15T20:46:41Z",
+            "merged_at": "2026-12-15T23:04:50Z",
+            "additions": 257,
+            "deletions": 163,
+            "changed_files": 90,
+            "rules": [
+                "StrictArraySearchRector",
+                "CatchExceptionNameMatchingTypeRector",
+                "UseClassKeywordForClassNameResolutionRector",
+                "MakeInheritedMethodVisibilitySameAsParentRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21766,
+            "url": "https://github.com/craftcms/cms/pull/21766",
+            "title": "[rector] Use code quality, docblock and privatization sets instead of single rules",
+            "state": "merged",
+            "created_at": "2026-12-15T20:46:34Z",
+            "merged_at": "2026-12-18T19:33:34Z",
+            "additions": 47,
+            "deletions": 49,
+            "changed_files": 1,
+            "rules": [
+                "SafeDeclareStrictTypesRector",
+                "ExplicitNullableObjectInstanceRector",
+                "ThrowWithPreviousExceptionRector",
+                "IssetOnPropertyObjectToPropertyExistsRector",
+                "SortCallLikeNamedArgsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21765,
+            "url": "https://github.com/craftcms/cms/pull/21765",
+            "title": "[php] Raise Rector PHP set to 8.2",
+            "state": "merged",
+            "created_at": "2026-12-15T20:46:28Z",
+            "merged_at": "2026-12-16T00:20:12Z",
+            "additions": 120,
+            "deletions": 113,
+            "changed_files": 67,
+            "rules": [
+                "ReturnNeverTypeRector",
+                "ArrowFunctionDelegatingCallToFirstClassCallableRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21752,
+            "url": "https://github.com/craftcms/cms/pull/21752",
+            "title": "[code-quality] Simplify conditions and boolean returns",
+            "state": "merged",
+            "created_at": "2026-12-15T13:47:44Z",
+            "merged_at": "2026-12-15T17:46:08Z",
+            "additions": 119,
+            "deletions": 173,
+            "changed_files": 55,
+            "rules": [
+                "SimplifyIfReturnBoolRector",
+                "UseIdenticalOverEqualWithSameTypeRector",
+                "NegatedAndsToPositiveOrsRector",
+                "SimplifyDeMorganBinaryRector",
+                "RepeatedOrEqualToInArrayRector",
+                "RepeatedAndNotEqualToNotInArrayRector",
+                "InlineIfToExplicitIfRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21751,
+            "url": "https://github.com/craftcms/cms/pull/21751",
+            "title": "[code-quality] Return early instead of else and reassigned variables",
+            "state": "merged",
+            "created_at": "2026-12-15T13:47:41Z",
+            "merged_at": "2026-12-15T17:58:25Z",
+            "additions": 144,
+            "deletions": 152,
+            "changed_files": 47,
+            "rules": [
+                "ReturnEarlyIfVariableRector",
+                "RemoveAlwaysElseRector",
+                "ChangeIfElseValueAssignToEarlyReturnRector",
+                "PreparedValueToEarlyReturnRector",
+                "SingularSwitchToIfRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21750,
+            "url": "https://github.com/craftcms/cms/pull/21750",
+            "title": "[code-quality] Use explicit arrays instead of compact()",
+            "state": "merged",
+            "created_at": "2026-12-15T13:47:38Z",
+            "merged_at": "2026-12-15T17:44:15Z",
+            "additions": 141,
+            "deletions": 125,
+            "changed_files": 33,
+            "rules": [
+                "CompactToVariablesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21749,
+            "url": "https://github.com/craftcms/cms/pull/21749",
+            "title": "[code-quality] Compare known arrays with [] instead of empty()",
+            "state": "merged",
+            "created_at": "2026-12-15T13:47:35Z",
+            "merged_at": "2026-12-15T18:01:09Z",
+            "additions": 394,
+            "deletions": 382,
+            "changed_files": 154,
+            "rules": [
+                "SimplifyEmptyCheckOnEmptyArrayRector",
+                "ArrayExplicitBoolCompareRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21748,
+            "url": "https://github.com/craftcms/cms/pull/21748",
+            "title": "[code-quality] Enable Rector code quality set",
+            "state": "closed",
+            "created_at": "2026-12-15T13:34:44Z",
+            "merged_at": null,
+            "additions": 789,
+            "deletions": 830,
+            "changed_files": 217,
+            "rules": [
+                "SimplifyEmptyCheckOnEmptyArrayRector",
+                "ReturnEarlyIfVariableRector",
+                "SimplifyIfReturnBoolRector",
+                "CompactToVariablesRector",
+                "UseIdenticalOverEqualWithSameTypeRector",
+                "RemoveAlwaysElseRector",
+                "SafeDeclareStrictTypesRector",
+                "FlipTypeControlToUseExclusiveTypeRector",
+                "ObjectExplicitBoolCompareRector",
+                "ThrowWithPreviousExceptionRector",
+                "IssetOnPropertyObjectToPropertyExistsRector",
+                "LocallyCalledStaticMethodToNonStaticRector",
+                "SortCallLikeNamedArgsRector"
+            ]
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21747,
+            "url": "https://github.com/craftcms/cms/pull/21747",
+            "title": "[types] Enable Rector type declaration set",
+            "state": "merged",
+            "created_at": "2026-12-15T13:34:07Z",
+            "merged_at": "2026-12-15T18:07:29Z",
+            "additions": 146,
+            "deletions": 52,
+            "changed_files": 31,
+            "rules": [
+                "BinaryOpNullableToInstanceofRector",
+                "EmptyOnNullableObjectToInstanceOfRector",
+                "WhileNullableToInstanceofRector"
+            ],
+            "added_types": {
+                "property": 2,
+                "return": 19,
+                "param": 8,
+                "closure": 19
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21743,
+            "url": "https://github.com/craftcms/cms/pull/21743",
+            "title": "[rector] Bump Rector to 2.9.5 and PHPStan to 2.4.0",
+            "state": "merged",
+            "created_at": "2026-12-15T09:30:41Z",
+            "merged_at": "2026-12-15T17:43:28Z",
+            "additions": 62,
+            "deletions": 26,
+            "changed_files": 13,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector",
+                "AssertEqualsToSameRector",
+                "BoolReturnTypeFromBooleanConstReturnsRector",
+                "RemoveParentDelegatingClassMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 5
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21738,
+            "url": "https://github.com/craftcms/cms/pull/21738",
+            "title": "[types] Add return types to closures and arrow functions in src",
+            "state": "merged",
+            "created_at": "2026-12-14T23:49:09Z",
+            "merged_at": "2026-12-15T09:34:52Z",
+            "additions": 2066,
+            "deletions": 2014,
+            "changed_files": 625,
+            "rules": [
+                "AddClosureVoidReturnTypeWhereNoReturnRector",
+                "AddClosureNeverReturnTypeRector",
+                "ClosureReturnTypeRector",
+                "AddArrowFunctionReturnTypeRector",
+                "AddArrowFunctionParamArrayWhereDimFetchRector",
+                "ReturnTypeFromStrictNewArrayRector",
+                "NarrowObjectReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 2025
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21737,
+            "url": "https://github.com/craftcms/cms/pull/21737",
+            "title": "[docblocks] Merge @phpstan- tags into native tags, add array @param tags",
+            "state": "merged",
+            "created_at": "2026-12-14T23:42:37Z",
+            "merged_at": "2026-12-15T08:34:00Z",
+            "additions": 353,
+            "deletions": 246,
+            "changed_files": 136,
+            "rules": [
+                "MergePhpstanDocTagIntoNativeRector",
+                "AddParamArrayDocblockFromDimFetchAccessRector",
+                "AddParamArrayDocblockBasedOnCallableNativeFuncCallRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21736,
+            "url": "https://github.com/craftcms/cms/pull/21736",
+            "title": "[php] Make private properties readonly",
+            "state": "merged",
+            "created_at": "2026-12-14T23:40:58Z",
+            "merged_at": "2026-12-15T09:35:13Z",
+            "additions": 91,
+            "deletions": 87,
+            "changed_files": 43,
+            "rules": [
+                "ReadOnlyPropertyRector",
+                "ReadOnlyClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21735,
+            "url": "https://github.com/craftcms/cms/pull/21735",
+            "title": "[dead-code] Enable Rector dead code set",
+            "state": "merged",
+            "created_at": "2026-12-14T23:39:56Z",
+            "merged_at": "2026-12-15T08:34:24Z",
+            "additions": 18,
+            "deletions": 43,
+            "changed_files": 15,
+            "rules": [
+                "RemoveDuplicatedCaseInSwitchRector",
+                "RemoveUselessUnionReturnDocblockRector",
+                "RemoveNullArgOnNullDefaultParamRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21661,
+            "url": "https://github.com/craftcms/cms/pull/21661",
+            "title": "[rector] Bump Rector to 2.6.7",
+            "state": "merged",
+            "created_at": "2026-12-11T09:12:04Z",
+            "merged_at": "2026-12-14T11:57:43Z",
+            "additions": 66,
+            "deletions": 121,
+            "changed_files": 35,
+            "rules": [
+                "IfToNullCoalescingAssignRector",
+                "AddArrowFunctionReturnTypeRector",
+                "SimplifyBoolIdenticalTrueRector",
+                "RemoveDefaultValueFromAssignedPropertyRector",
+                "RemoveNonExistingVarAnnotationRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21656,
+            "url": "https://github.com/craftcms/cms/pull/21656",
+            "title": "[rector] Register rules applied in recent pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-10T21:57:23Z",
+            "merged_at": "2026-12-14T13:25:17Z",
+            "additions": 170,
+            "deletions": 166,
+            "changed_files": 69,
+            "rules": [
+                "ArrayToFirstClassCallableRector",
+                "ClosureReturnTypeRector",
+                "ExplicitNullableParamTypeRector",
+                "RemoveDeadConditionAboveReturnRector",
+                "RemoveDeadIfBlockRector",
+                "RemoveReflectionSetAccessibleCallsRector",
+                "RemoveUnusedPrivateMethodParameterRector",
+                "RemoveUnusedPromotedPropertyRector",
+                "RemoveUnusedVariableAssignRector",
+                "StaticDataProviderClassMethodRector",
+                "ChangeSwitchToMatchRector",
+                "AssertEqualsToSameRector",
+                "AssertCompareOnCountableWithMethodToAssertCountRector",
+                "AddVoidReturnTypeWhereNoReturnRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 72
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21603,
+            "url": "https://github.com/craftcms/cms/pull/21603",
+            "title": "[tests] Use assertCount() for countable comparisons",
+            "state": "merged",
+            "created_at": "2026-12-09T10:30:24Z",
+            "merged_at": "2026-12-09T19:13:28Z",
+            "additions": 13,
+            "deletions": 13,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21602,
+            "url": "https://github.com/craftcms/cms/pull/21602",
+            "title": "[tests] Use assertSame() for scalar comparisons",
+            "state": "merged",
+            "created_at": "2026-12-09T10:30:14Z",
+            "merged_at": "2026-12-09T19:07:44Z",
+            "additions": 45,
+            "deletions": 45,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21593,
+            "url": "https://github.com/craftcms/cms/pull/21593",
+            "title": "[php] Promote constructor properties",
+            "state": "merged",
+            "created_at": "2026-12-08T23:37:44Z",
+            "merged_at": "2026-12-09T21:24:36Z",
+            "additions": 38,
+            "deletions": 263,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21592,
+            "url": "https://github.com/craftcms/cms/pull/21592",
+            "title": "[php] Remove setAccessible() calls, no-op since PHP 8.1",
+            "state": "merged",
+            "created_at": "2026-12-08T23:35:06Z",
+            "merged_at": "2026-12-09T19:06:37Z",
+            "additions": 0,
+            "deletions": 3,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21591,
+            "url": "https://github.com/craftcms/cms/pull/21591",
+            "title": "[php] Use match instead of switch",
+            "state": "merged",
+            "created_at": "2026-12-08T23:35:03Z",
+            "merged_at": "2026-12-09T19:06:59Z",
+            "additions": 98,
+            "deletions": 170,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21590,
+            "url": "https://github.com/craftcms/cms/pull/21590",
+            "title": "[types] Add native types to closures, arrow functions and private methods",
+            "state": "merged",
+            "created_at": "2026-12-08T22:34:02Z",
+            "merged_at": "2026-12-09T19:07:25Z",
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 7,
+                "param": 0,
+                "closure": 8
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21589,
+            "url": "https://github.com/craftcms/cms/pull/21589",
+            "title": "[docblocks] Add array @param, @return and @var tags",
+            "state": "merged",
+            "created_at": "2026-12-08T22:33:56Z",
+            "merged_at": "2026-12-09T19:05:39Z",
+            "additions": 68,
+            "deletions": 4,
+            "changed_files": 33,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21588,
+            "url": "https://github.com/craftcms/cms/pull/21588",
+            "title": "[php] Modernize PHP syntax and remove dead variables",
+            "state": "merged",
+            "created_at": "2026-12-08T22:33:50Z",
+            "merged_at": "2026-12-09T21:38:41Z",
+            "additions": 25,
+            "deletions": 38,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21587,
+            "url": "https://github.com/craftcms/cms/pull/21587",
+            "title": "[tests] Enable Rector PHPUnit code quality set",
+            "state": "merged",
+            "created_at": "2026-12-08T22:30:59Z",
+            "merged_at": "2026-12-09T21:29:20Z",
+            "additions": 118,
+            "deletions": 78,
+            "changed_files": 31,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21586,
+            "url": "https://github.com/craftcms/cms/pull/21586",
+            "title": "[dead-code] Add Rector dead code level 30",
+            "state": "merged",
+            "created_at": "2026-12-08T22:30:55Z",
+            "merged_at": "2026-12-09T21:43:11Z",
+            "additions": 67,
+            "deletions": 484,
+            "changed_files": 58,
+            "rules": [
+                "SimplifyUselessVariableRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21585,
+            "url": "https://github.com/craftcms/cms/pull/21585",
+            "title": "[types] Raise Rector type coverage level to 6",
+            "state": "merged",
+            "created_at": "2026-12-08T22:30:52Z",
+            "merged_at": "2026-12-09T20:08:40Z",
+            "additions": 647,
+            "deletions": 630,
+            "changed_files": 211,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 631
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21584,
+            "url": "https://github.com/craftcms/cms/pull/21584",
+            "title": "[php] Enable Rector PHP 8.0 set",
+            "state": "merged",
+            "created_at": "2026-12-08T22:30:49Z",
+            "merged_at": "2026-12-10T16:07:29Z",
+            "additions": 107,
+            "deletions": 95,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21583,
+            "url": "https://github.com/craftcms/cms/pull/21583",
+            "title": "[php] Apply smaller PHP, type declaration and dead code rules",
+            "state": "closed",
+            "created_at": "2026-12-08T22:19:58Z",
+            "merged_at": null,
+            "additions": 145,
+            "deletions": 122,
+            "changed_files": 64,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21582,
+            "url": "https://github.com/craftcms/cms/pull/21582",
+            "title": "[types] Add array @param tags from local method calls",
+            "state": "merged",
+            "created_at": "2026-12-08T22:19:41Z",
+            "merged_at": "2026-12-09T19:59:14Z",
+            "additions": 34,
+            "deletions": 1,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21581,
+            "url": "https://github.com/craftcms/cms/pull/21581",
+            "title": "[types] Add array type to closure params used as arrays in array callbacks",
+            "state": "merged",
+            "created_at": "2026-12-08T22:19:34Z",
+            "merged_at": "2026-12-09T19:04:39Z",
+            "additions": 24,
+            "deletions": 24,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 26
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21580,
+            "url": "https://github.com/craftcms/cms/pull/21580",
+            "title": "[php] Make implicitly nullable param types explicit",
+            "state": "merged",
+            "created_at": "2026-12-08T22:19:28Z",
+            "merged_at": "2026-12-08T22:44:49Z",
+            "additions": 46,
+            "deletions": 46,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21579,
+            "url": "https://github.com/craftcms/cms/pull/21579",
+            "title": "[php] Use ??= instead of if null check with assign",
+            "state": "merged",
+            "created_at": "2026-12-08T22:19:21Z",
+            "merged_at": "2026-12-08T22:43:12Z",
+            "additions": 305,
+            "deletions": 683,
+            "changed_files": 105,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21577,
+            "url": "https://github.com/craftcms/cms/pull/21577",
+            "title": "[types] Add void return type to public methods that return nothing",
+            "state": "merged",
+            "created_at": "2026-12-08T22:04:51Z",
+            "merged_at": "2026-12-08T22:42:27Z",
+            "additions": 84,
+            "deletions": 84,
+            "changed_files": 76,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 81,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21518,
+            "url": "https://github.com/craftcms/cms/pull/21518",
+            "title": "[docblock] Remove method descriptions that repeat the method name",
+            "state": "merged",
+            "created_at": "2026-12-08T10:31:07Z",
+            "merged_at": "2026-12-08T18:34:18Z",
+            "additions": 0,
+            "deletions": 239,
+            "changed_files": 64,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21509,
+            "url": "https://github.com/craftcms/cms/pull/21509",
+            "title": "[php] Use first-class callable syntax instead of array callables",
+            "state": "merged",
+            "created_at": "2026-12-07T23:18:54Z",
+            "merged_at": "2026-12-08T17:58:59Z",
+            "additions": 138,
+            "deletions": 138,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21508,
+            "url": "https://github.com/craftcms/cms/pull/21508",
+            "title": "[php] Remove unused exception variables in catch",
+            "state": "merged",
+            "created_at": "2026-12-07T23:18:51Z",
+            "merged_at": "2026-12-08T18:00:25Z",
+            "additions": 15,
+            "deletions": 15,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21507,
+            "url": "https://github.com/craftcms/cms/pull/21507",
+            "title": "[types] Add void return type to private methods",
+            "state": "merged",
+            "created_at": "2026-12-07T23:18:48Z",
+            "merged_at": "2026-12-08T17:59:59Z",
+            "additions": 22,
+            "deletions": 22,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 21,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21506,
+            "url": "https://github.com/craftcms/cms/pull/21506",
+            "title": "[types] Add return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-07T23:18:45Z",
+            "merged_at": "2026-12-08T18:03:45Z",
+            "additions": 553,
+            "deletions": 553,
+            "changed_files": 258,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 548
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21505,
+            "url": "https://github.com/craftcms/cms/pull/21505",
+            "title": "[types] Add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-07T23:18:43Z",
+            "merged_at": "2026-12-08T18:30:55Z",
+            "additions": 56,
+            "deletions": 56,
+            "changed_files": 41,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 55
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21504,
+            "url": "https://github.com/craftcms/cms/pull/21504",
+            "title": "[tests] Make PHPUnit data providers static",
+            "state": "merged",
+            "created_at": "2026-12-07T23:18:40Z",
+            "merged_at": "2026-12-08T17:58:08Z",
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21503,
+            "url": "https://github.com/craftcms/cms/pull/21503",
+            "title": "[tests] Use DataProvider attribute instead of @dataProvider annotation",
+            "state": "merged",
+            "created_at": "2026-12-07T23:18:37Z",
+            "merged_at": "2026-12-08T19:35:05Z",
+            "additions": 589,
+            "deletions": 1178,
+            "changed_files": 120,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21502,
+            "url": "https://github.com/craftcms/cms/pull/21502",
+            "title": "[dead-code] Remove unused private params, recasts and foreach key",
+            "state": "merged",
+            "created_at": "2026-12-07T22:28:51Z",
+            "merged_at": "2026-12-08T17:59:21Z",
+            "additions": 13,
+            "deletions": 13,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21501,
+            "url": "https://github.com/craftcms/cms/pull/21501",
+            "title": "[dead-code] Remove redundant conditions",
+            "state": "merged",
+            "created_at": "2026-12-07T22:28:48Z",
+            "merged_at": "2026-12-08T17:54:28Z",
+            "additions": 50,
+            "deletions": 73,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21500,
+            "url": "https://github.com/craftcms/cms/pull/21500",
+            "title": "[dead-code] Remove redundant property defaults",
+            "state": "merged",
+            "created_at": "2026-12-07T22:28:45Z",
+            "merged_at": "2026-12-08T17:53:43Z",
+            "additions": 24,
+            "deletions": 24,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21459,
+            "url": "https://github.com/craftcms/cms/pull/21459",
+            "title": "[dead-doc] Remove @var tags that only repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-07T10:30:30Z",
+            "merged_at": "2026-12-07T19:12:45Z",
+            "additions": 0,
+            "deletions": 1183,
+            "changed_files": 201,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21458,
+            "url": "https://github.com/craftcms/cms/pull/21458",
+            "title": "[dead-doc] Remove @return tags that only repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-07T10:30:27Z",
+            "merged_at": "2026-12-07T19:40:52Z",
+            "additions": 0,
+            "deletions": 4961,
+            "changed_files": 617,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 3,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21457,
+            "url": "https://github.com/craftcms/cms/pull/21457",
+            "title": "[dead-doc] Remove @param tags that only repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-07T10:30:23Z",
+            "merged_at": "2026-12-07T18:04:58Z",
+            "additions": 0,
+            "deletions": 3943,
+            "changed_files": 464,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 4,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21445,
+            "url": "https://github.com/craftcms/cms/pull/21445",
+            "title": "[dead-code] Remove dead code and redundant docblocks",
+            "state": "closed",
+            "created_at": "2026-12-06T23:00:23Z",
+            "merged_at": null,
+            "additions": 92,
+            "deletions": 10652,
+            "changed_files": 755,
+            "rules": []
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21380,
+            "url": "https://github.com/craftcms/cms/pull/21380",
+            "title": "[php] Use ::class on objects instead of get_class()",
+            "state": "merged",
+            "created_at": "2026-12-05T10:58:52Z",
+            "merged_at": "2026-12-07T04:24:59Z",
+            "additions": 101,
+            "deletions": 97,
+            "changed_files": 53,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21379,
+            "url": "https://github.com/craftcms/cms/pull/21379",
+            "title": "[types] Add known void return types where no return",
+            "state": "merged",
+            "created_at": "2026-12-05T07:22:25Z",
+            "merged_at": "2026-12-06T23:48:58Z",
+            "additions": 261,
+            "deletions": 261,
+            "changed_files": 112,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 11,
+                "param": 0,
+                "closure": 235
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21376,
+            "url": "https://github.com/craftcms/cms/pull/21376",
+            "title": "[tests] Use specific PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-04T21:26:02Z",
+            "merged_at": "2026-12-06T20:44:01Z",
+            "additions": 37,
+            "deletions": 37,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "craftcms/cms",
+            "number": 21346,
+            "url": "https://github.com/craftcms/cms/pull/21346",
+            "title": "[tests] Remove test prefix from data provider methods",
+            "state": "merged",
+            "created_at": "2026-12-03T20:20:43Z",
+            "merged_at": "2026-12-04T18:24:25Z",
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

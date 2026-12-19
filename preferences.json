@@ -74,5 +74,14 @@
                 "source": "https://github.com/kanboard/kanboard/pull/6072#issuecomment-7830072599"
             }
         ]
+    },
+    "zircote/swagger-php": {
+        "skip_rules": [
+            {
+                "rule": "OwnClassNameToSelfRector",
+                "reason": "keep explicit class names, do not turn them into self - they read without extra context and code is easier to move around",
+                "source": "https://github.com/zircote/swagger-php/pull/2503#issuecomment-7858853292"
+            }
+        ]
     }
 }

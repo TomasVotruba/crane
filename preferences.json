@@ -59,6 +59,13 @@
             "source": "https://github.com/humhub/humhub/blob/develop/.github/PULL_REQUEST_TEMPLATE.md"
         }
     },
+    "FreshRSS/FreshRSS": {
+        "merge_only": {
+            "branch": "edge",
+            "reason": "never rebase or force-push pull-requests, it rewrites history and breaks what has been done before; to update a branch or resolve conflicts, merge the base branch into it with git merge edge and push normally",
+            "source": "https://github.com/FreshRSS/FreshRSS/pull/9843#issuecomment-7887566835"
+        }
+    },
     "glpi-project/glpi": {
         "no_new_prs": {
             "until": "2027-07",

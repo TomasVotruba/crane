@@ -73,6 +73,20 @@
             "source": "https://github.com/glpi-project/glpi/pull/26676#issuecomment-7765488183"
         }
     },
+    "doctrine/orm": {
+        "base_branch": {
+            "branch": "3.9.x",
+            "reason": "next minor branch, our first pull-request was approved there; it moves with each minor release, so use the lowest upcoming branch in .doctrine-project.json",
+            "source": "https://github.com/doctrine/orm/pull/12854"
+        }
+    },
+    "doctrine/dbal": {
+        "base_branch": {
+            "branch": "4.7.x",
+            "reason": "refactorings go to the next minor branch; it moves with each minor release, so use the lowest upcoming branch in .doctrine-project.json",
+            "source": "https://github.com/doctrine/dbal/blob/4.6.x/AGENTS.md"
+        }
+    },
     "kanboard/kanboard": {
         "no_new_dependencies": {
             "reason": "do not add new dependencies, dev tools like Rector included; rules that change public methods do not fit either, as plugins override them",

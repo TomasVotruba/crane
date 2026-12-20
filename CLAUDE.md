@@ -112,7 +112,6 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 ## Pull-requests to listed projects
 
 - Read the project's entry in `preferences.json` first and never apply its skipped rules or upgrade its skipped packages.
-- After a pull-request is created, merged or closed, always update the project issues with `go run ./cmd/my-prs -issues`.
 - Always check the CI of our open pull-requests. If Rector is failing there, apply the diff from its CI log to the code and push it right away, without asking. Do not run Rector locally.
 
 - One small step per pull-request: one level raised by a few points, one prepared set, or one skipped rule removed.

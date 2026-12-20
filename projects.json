@@ -1206,12 +1206,34 @@
         "config": null
     },
     {
+        "repo": "doctrine/orm",
+        "url": "https://github.com/doctrine/orm",
+        "snapshot": null,
+        "stars": 10171,
+        "merged_prs_30d": 20,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "kanboard/kanboard",
         "url": "https://github.com/kanboard/kanboard",
         "snapshot": null,
         "stars": 10000,
         "merged_prs_30d": 66,
         "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "doctrine/dbal",
+        "url": "https://github.com/doctrine/dbal",
+        "snapshot": null,
+        "stars": 9700,
+        "merged_prs_30d": 17,
+        "min_php": "8.2",
         "rector": null,
         "usage_score": null,
         "config": null

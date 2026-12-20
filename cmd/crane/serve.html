@@ -26,6 +26,7 @@
 	h1 { font-size: 20px; margin: 0; }
 	h2 { font-size: 14px; margin: 0; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); }
 	h2 a { color: inherit; }
+	#filter { width: 150px; }
 	#status { color: var(--muted); margin-left: auto; }
 	#status.error { color: var(--red); }
 	button, input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; }
@@ -62,6 +63,16 @@
 	.pr .title > a:hover { color: var(--link); }
 	.meta { color: var(--muted); font-size: 12px; }
 	.details .box { margin: 8px 0; }
+	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
+	.tile { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
+	a.tile:hover { background: var(--soft); text-decoration: none; }
+	.tile strong { display: block; font-size: 28px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+	.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 16px; align-items: start; }
+	.overview .box > p { margin: 0; padding: 10px 16px; }
+	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
+	.overview h2 a { color: var(--link); font-weight: 400; }
+	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
+	.row + .row, .pr + .row, .row + .pr { border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -75,7 +86,7 @@
 <main id="view"></main>
 
 <script>
-const tabs = { action: 'Needs action', green: 'Green', hungry: 'Hungry', projects: 'Projects', next: 'Next PR' };
+const tabs = { overview: 'Overview', action: 'Needs action', green: 'Green', hungry: 'Hungry', projects: 'Projects', next: 'Next PR' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -110,6 +121,7 @@ const refresh = document.getElementById('refresh');
 let data = null;
 const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true }, hungry: { key: 'last_merged_at', descending: true } };
 const hungryDays = 7;
+const overviewLimit = 8;
 const expanded = new Set();
 
 // text is always set as text, never as HTML, as titles come from GitHub
@@ -145,7 +157,7 @@ const label = (text, color, iconName) => el('span', { class: 'label ' + color },
 const link = (url, text) => el('a', { href: url, target: '_blank', rel: 'noopener' }, text);
 const repoLink = (project) => link('https://github.com/' + project.repo, project.repo);
 const day = (date) => date ? date.slice(0, 10) : '-';
-const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1) : 'action';
+const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1) : 'overview';
 const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.length > 0);
 // isGreen is an open pull-request, not a draft, with passing CI; failing reports are ignored, the same as in "Needs action"
 const isGreen = (pr) => pr.state === 'open' && !pr.draft
@@ -180,7 +192,7 @@ function pullRequest(pr) {
 		icon(name, state.color, state.label),
 		el('div', { class: 'title' },
 			link(pr.url, pr.title), ' ', ciIcon(pr),
-			el('div', { class: 'meta' }, '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
+			el('div', { class: 'meta' }, (pr.repo ? pr.repo + ' ' : '') + '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
 				+ (pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''))),
 		el('div', { class: 'labels' }, ...labels));
 }
@@ -206,6 +218,68 @@ function pullRequestsView(projects, select, emptyText) {
 
 const actionView = (projects) => pullRequestsView(projects, actionable, 'Nothing needs your action.');
 const greenView = (projects) => pullRequestsView(projects, green, 'No green pull-requests.');
+
+// inWeek is true for a date in the last 7 days, or in the 7 days before them with weeksAgo 1
+function inWeek(date, weeksAgo = 0) {
+	const days = (Date.now() - Date.parse(date)) / (24 * 60 * 60 * 1000);
+	return days > weeksAgo * 7 && days <= (weeksAgo + 1) * 7;
+}
+
+function tile(title, number, note, tab) {
+	return el(tab ? 'a' : 'div', { class: 'tile', ...(tab ? { href: '#' + tab } : {}) }, title, el('strong', {}, number.toLocaleString()), el('span', { class: 'meta' }, note));
+}
+
+function overviewBox(title, tab, total, rows, emptyText) {
+	return el('section', { class: 'box' },
+		el('h2', {}, title, tab && total ? el('a', { href: '#' + tab }, tabs[tab] + ' ' + total) : ''),
+		...(rows.length ? rows : [el('p', { class: 'muted' }, emptyText)]));
+}
+
+// weekRows are projects with a pull-request merged in the last 7 days, those with the most first; a click lists them
+function weekRows(projects) {
+	return projects.map((project) => ({ repo: project.repo, merged: project.pull_requests.filter((pr) => inWeek(pr.merged_at)) }))
+		.filter((item) => item.merged.length)
+		.sort((a, b) => b.merged.length - a.merged.length || a.repo.localeCompare(b.repo))
+		.flatMap(({ repo, merged }) => {
+			const key = 'week ' + repo;
+			const isOpen = expanded.has(key);
+			const row = el('button', { class: 'row', 'aria-expanded': isOpen, onclick: () => {
+				isOpen ? expanded.delete(key) : expanded.add(key);
+				render();
+			} }, (isOpen ? '▾ ' : '▸ ') + repo, el('span', { class: 'number' }, String(merged.length)));
+			return isOpen ? [row, ...merged.sort((a, b) => b.merged_at.localeCompare(a.merged_at)).map(pullRequest)] : [row];
+		});
+}
+
+function overviewView(projects) {
+	const all = projects.flatMap((project) => project.pull_requests.map((pr) => ({ ...pr, repo: project.repo })));
+	const count = (select) => all.filter(select).length;
+	const oldestFirst = (a, b) => a.created_at.localeCompare(b.created_at);
+	// the same order as in actions, so maintainers waiting for my answer go first
+	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
+	const attention = all.filter((pr) => pr.actions.length).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
+	const waiting = all.filter((pr) => isGreen(pr) && !pr.actions.length).sort(oldestFirst);
+	const hungry = projects.filter(isHungry).sort((a, b) => b.last_merged_at.localeCompare(a.last_merged_at));
+	const merged = count((pr) => pr.state === 'merged');
+	const closed = count((pr) => pr.state === 'closed');
+
+	return [
+		el('div', { class: 'tiles' },
+			tile('Needs action', attention.length, 'of ' + count((pr) => pr.state === 'open') + ' open', 'action'),
+			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before'),
+			tile('Opened in 7 days', count((pr) => inWeek(pr.created_at)), count((pr) => inWeek(pr.created_at, 1)) + ' the week before'),
+			tile('Waiting for maintainers', waiting.length, 'passing CI, nothing to do', 'green'),
+			tile('Merged in total', merged, (merged + closed ? Math.round(100 * merged / (merged + closed)) + '% accepted ' : '') + 'since ' + data.since.slice(5))),
+		el('div', { class: 'overview' },
+			el('div', {},
+				overviewBox('Needs action', 'action', attention.length, attention.slice(0, overviewLimit).map(pullRequest), 'Nothing needs your action.'),
+				overviewBox('Waiting for maintainers the longest', 'green', count(isGreen), waiting.slice(0, overviewLimit).map(pullRequest), 'No pull-requests are waiting.')),
+			el('div', {},
+				overviewBox('Merged in the last 7 days', '', 0, weekRows(projects), 'Nothing merged in the last 7 days.'),
+				overviewBox('Hungry for a next pull-request', 'hungry', hungry.length, hungry.slice(0, overviewLimit).map((project) =>
+					el('div', { class: 'row' }, repoLink(project), el('span', { class: 'meta' }, 'last merge ' + day(project.last_merged_at)))), 'No hungry projects.'))),
+	];
+}
 
 const columns = [
 	{ key: 'repo', label: 'Project' },
@@ -298,11 +372,11 @@ function render() {
 		next: data.projects.filter(canTakeNext).length,
 	};
 	document.getElementById('tabs').replaceChildren(...Object.entries(tabs).flatMap(([key, label]) =>
-		[el('button', { 'aria-current': key === tab, onclick: () => { location.hash = key; } }, label + ' ' + counts[key]), ' ']));
+		[el('button', { 'aria-current': key === tab, onclick: () => { location.hash = key; } }, key in counts ? label + ' ' + counts[key] : label), ' ']));
 
 	const needle = filter.value.trim().toLowerCase();
 	const projects = data.projects.filter((project) => project.repo.toLowerCase().includes(needle));
-	view.replaceChildren(...{ action: actionView, green: greenView, hungry: hungryView, projects: projectsView, next: nextView }[tab](projects));
+	view.replaceChildren(...{ overview: overviewView, action: actionView, green: greenView, hungry: hungryView, projects: projectsView, next: nextView }[tab](projects));
 }
 
 async function load(fresh) {

@@ -62,6 +62,7 @@
 	.pr .title > a { color: var(--text); font-size: 15px; font-weight: 600; }
 	.pr .title > a:hover { color: var(--link); }
 	.meta { color: var(--muted); font-size: 12px; }
+	.check { padding: 0 6px; line-height: 20px; }
 	.details .box { margin: 8px 0; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
 	.tile { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
@@ -123,6 +124,10 @@ const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merge
 const hungryDays = 7;
 const overviewLimit = 8;
 const expanded = new Set();
+// checked are "Needs action" items hidden on the homepage, kept in the browser; a new kind of action shows the item again
+const checkedKey = 'crane.checked';
+const checked = new Set(JSON.parse(localStorage.getItem(checkedKey) || '[]'));
+const checkKey = (pr) => pr.url + ' ' + [...pr.actions].sort().join(',');
 
 // text is always set as text, never as HTML, as titles come from GitHub
 function el(name, attributes = {}, ...children) {
@@ -181,7 +186,20 @@ function ciIcon(pr) {
 	return '';
 }
 
-function pullRequest(pr) {
+function check(pr) {
+	checked.add(checkKey(pr));
+	localStorage.setItem(checkedKey, JSON.stringify([...checked]));
+	render();
+}
+
+// forgets checked items that need no action anymore, so the storage does not grow
+function pruneChecked() {
+	const current = new Set(data.projects.flatMap((project) => actionable(project).map(checkKey)));
+	for (const key of checked) if (!current.has(key)) checked.delete(key);
+	localStorage.setItem(checkedKey, JSON.stringify([...checked]));
+}
+
+function pullRequest(pr, onCheck = null) {
 	const name = pr.draft ? 'draft' : pr.state;
 	const state = states[name];
 	const failed = pr.failed_checks || [];
@@ -194,7 +212,8 @@ function pullRequest(pr) {
 			link(pr.url, pr.title), ' ', ciIcon(pr),
 			el('div', { class: 'meta' }, (pr.repo ? pr.repo + ' ' : '') + '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
 				+ (pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''))),
-		el('div', { class: 'labels' }, ...labels));
+		el('div', { class: 'labels' }, ...labels,
+			typeof onCheck === 'function' ? el('button', { class: 'check', title: 'Checked, hide it until another action comes', onclick: () => onCheck(pr) }, '✓') : ''));
 }
 
 function preferences(project) {
@@ -257,7 +276,7 @@ function overviewView(projects) {
 	const oldestFirst = (a, b) => a.created_at.localeCompare(b.created_at);
 	// the same order as in actions, so maintainers waiting for my answer go first
 	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
-	const attention = all.filter((pr) => pr.actions.length).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
+	const attention = all.filter((pr) => pr.actions.length && !checked.has(checkKey(pr))).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
 	const waiting = all.filter((pr) => isGreen(pr) && !pr.actions.length).sort(oldestFirst);
 	const hungry = projects.filter(isHungry).sort((a, b) => b.last_merged_at.localeCompare(a.last_merged_at));
 	const merged = count((pr) => pr.state === 'merged');
@@ -272,7 +291,7 @@ function overviewView(projects) {
 			tile('Merged in total', merged, (merged + closed ? Math.round(100 * merged / (merged + closed)) + '% accepted ' : '') + 'since ' + data.since.slice(5))),
 		el('div', { class: 'overview' },
 			el('div', {},
-				overviewBox('Needs action', 'action', attention.length, attention.slice(0, overviewLimit).map(pullRequest), 'Nothing needs your action.'),
+				overviewBox('Needs action', 'action', attention.length, attention.slice(0, overviewLimit).map((pr) => pullRequest(pr, check)), 'Nothing needs your action.'),
 				overviewBox('Waiting for maintainers the longest', 'green', count(isGreen), waiting.slice(0, overviewLimit).map(pullRequest), 'No pull-requests are waiting.')),
 			el('div', {},
 				overviewBox('Merged in the last 7 days', '', 0, weekRows(projects), 'Nothing merged in the last 7 days.'),
@@ -398,6 +417,7 @@ async function load(fresh) {
 			status.className = 'error';
 			status.textContent += ', refresh failed: ' + data.refresh_error;
 		}
+		if (!data.refreshing) pruneChecked();
 		render();
 	} catch (error) {
 		status.className = 'error';

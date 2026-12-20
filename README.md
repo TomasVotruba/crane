@@ -24,6 +24,9 @@ Data in [`projects.json`](projects.json), source files in [`snapshots`](snapshot
 ## Commands
 
 ```bash
+# build and start the local page in one step, same as make build + ./crane serve
+./run.sh
+
 make build
 
 # local clones and how many of my pull-requests to each are still open

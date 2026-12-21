@@ -27,6 +27,9 @@ Data in [`projects.json`](projects.json), source files in [`snapshots`](snapshot
 # build and start the local page in one step, same as make build + ./crane serve
 ./run.sh
 
+# rebase open pull-requests of an author on their target branch on GitHub, skip conflicts and no-rebase projects
+./rebase-prs.sh TomasVotruba
+
 make build
 
 # local clones and how many of my pull-requests to each are still open

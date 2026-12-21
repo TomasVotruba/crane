@@ -543,8 +543,13 @@ func readJSON(path string, out any) error {
 
 // searchOpenPullRequests finds my open pull-requests with their reviews and CI, in parallel batches
 func searchOpenPullRequests(ctx context.Context, token string, projects []listedProject, now time.Time) ([]openPullRequest, error) {
-	from := min(exportSince, now.AddDate(0, 0, -openWindowDays).Format(time.DateOnly))
-	batches := slices.Collect(slices.Chunk(projects, batchSize))
+	window := now.AddDate(0, 0, -openWindowDays).Format(time.DateOnly)
+	repos := make([]string, len(projects))
+	for i, p := range projects {
+		repos[i] = p.Repo
+	}
+	sort.Strings(repos)
+	batches := sinceBatches(repos)
 	results := make([][]openPullRequest, len(batches))
 	errs := make([]error, len(batches))
 	sem := make(chan struct{}, parallel)
@@ -553,10 +558,7 @@ func searchOpenPullRequests(ctx context.Context, token string, projects []listed
 		wg.Go(func() {
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			q := fmt.Sprintf("is:pr is:open author:%s created:>=%s", exportAuthor, from)
-			for _, p := range batch {
-				q += " repo:" + p.Repo
-			}
+			q := fmt.Sprintf("is:pr is:open author:%s created:>=%s repo:%s", exportAuthor, min(batch.since, window), strings.Join(batch.repos, " repo:"))
 			results[i], errs[i] = searchOpenBatch(ctx, token, q)
 		})
 	}

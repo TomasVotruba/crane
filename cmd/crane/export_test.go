@@ -3,6 +3,7 @@ package main
 import (
 	"reflect"
 	"testing"
+	"time"
 )
 
 func TestExportPullRequests(t *testing.T) {
@@ -55,5 +56,24 @@ func TestExportProjects(t *testing.T) {
 func TestProjectFilename(t *testing.T) {
 	if got := projectFilename("laravel/framework"); got != "laravel-framework.json" {
 		t.Errorf("got %s", got)
+	}
+}
+
+func TestSinceBatches(t *testing.T) {
+	got := sinceBatches([]string{"cakephp/cakephp", "laravel/framework", "mautic/mautic"})
+	want := []repoBatch{
+		{since: "2026-06-01", repos: []string{"mautic/mautic"}},
+		{since: exportSince, repos: []string{"cakephp/cakephp", "laravel/framework"}},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %+v, want %+v", got, want)
+	}
+}
+
+func TestMonthRanges(t *testing.T) {
+	got := monthRanges("2026-09-15", time.Date(2026, 12, 21, 0, 0, 0, 0, time.UTC))
+	want := []string{"2026-09-15..2026-09-30", "2026-10-01..2026-10-31", "2026-11-01..2026-11-30", ">=2026-12-01"}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %v, want %v", got, want)
 	}
 }

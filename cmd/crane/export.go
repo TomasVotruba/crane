@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -12,6 +13,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/urfave/cli/v3"
 )
@@ -20,6 +22,57 @@ const (
 	exportAuthor = "TomasVotruba"
 	exportSince  = "2026-12-03" // crane started lifting on this day
 )
+
+// exportSinceByRepo takes pull-requests to these projects from an earlier day
+var exportSinceByRepo = map[string]string{
+	"mautic/mautic": "2026-06-01",
+}
+
+func sinceFor(repo string) string {
+	if since, ok := exportSinceByRepo[repo]; ok {
+		return since
+	}
+	return exportSince
+}
+
+type repoBatch struct {
+	since   string
+	created string // search qualifier value, e.g. ">=2026-12-03" or "2026-07-01..2026-07-31"
+	repos   []string
+}
+
+// monthRanges splits the days from since to now into months, the last one open-ended
+func monthRanges(since string, now time.Time) []string {
+	from, err := time.Parse(time.DateOnly, since)
+	if err != nil {
+		return []string{">=" + since}
+	}
+	var ranges []string
+	for {
+		next := time.Date(from.Year(), from.Month()+1, 1, 0, 0, 0, 0, time.UTC)
+		if next.After(now) {
+			return append(ranges, ">="+from.Format(time.DateOnly))
+		}
+		ranges = append(ranges, from.Format(time.DateOnly)+".."+next.AddDate(0, 0, -1).Format(time.DateOnly))
+		from = next
+	}
+}
+
+// sinceBatches splits sorted repositories into batches of batchSize, each with one created-since day
+func sinceBatches(repos []string) []repoBatch {
+	bySince := map[string][]string{}
+	for _, repo := range repos {
+		bySince[sinceFor(repo)] = append(bySince[sinceFor(repo)], repo)
+	}
+	days := slices.Sorted(maps.Keys(bySince))
+	var batches []repoBatch
+	for _, since := range days {
+		for chunk := range slices.Chunk(bySince[since], batchSize) {
+			batches = append(batches, repoBatch{since: since, repos: chunk})
+		}
+	}
+	return batches
+}
 
 const exportQuery = `query($q: String!, $after: String) {
 	search(type: ISSUE, query: $q, first: 100, after: $after) {
@@ -152,7 +205,7 @@ func exportProjects(pullRequests []exportedPullRequest, stars map[string]int) []
 	}
 	projects := make([]projectExport, 0, len(byRepo))
 	for repo, prs := range byRepo {
-		projects = append(projects, projectExport{Repository: repo, Stars: stars[repo], Since: exportSince, PullRequests: prs})
+		projects = append(projects, projectExport{Repository: repo, Stars: stars[repo], Since: sinceFor(repo), PullRequests: prs})
 	}
 	sort.Slice(projects, func(a, b int) bool { return projects[a].Repository < projects[b].Repository })
 	return projects
@@ -200,7 +253,18 @@ func searchPullRequests(ctx context.Context, token string, stars map[string]int)
 		repos = append(repos, repo)
 	}
 	sort.Strings(repos)
-	batches := slices.Collect(slices.Chunk(repos, batchSize))
+	// search returns at most 1000 results, so earlier days are searched month by month
+	var batches []repoBatch
+	for _, batch := range sinceBatches(repos) {
+		if batch.since == exportSince {
+			batch.created = ">=" + batch.since
+			batches = append(batches, batch)
+			continue
+		}
+		for _, created := range monthRanges(batch.since, time.Now().UTC()) {
+			batches = append(batches, repoBatch{since: batch.since, created: created, repos: batch.repos})
+		}
+	}
 
 	results := make([][]pullRequestNode, len(batches))
 	errs := make([]error, len(batches))
@@ -212,7 +276,7 @@ func searchPullRequests(ctx context.Context, token string, stars map[string]int)
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			results[i], errs[i] = searchPullRequestBatch(ctx, token, batch)
+			results[i], errs[i] = searchPullRequestBatch(ctx, token, batch.created, batch.repos)
 		}()
 	}
 	wg.Wait()
@@ -220,9 +284,9 @@ func searchPullRequests(ctx context.Context, token string, stars map[string]int)
 	return slices.Concat(results...), errors.Join(errs...)
 }
 
-func searchPullRequestBatch(ctx context.Context, token string, repos []string) ([]pullRequestNode, error) {
+func searchPullRequestBatch(ctx context.Context, token, created string, repos []string) ([]pullRequestNode, error) {
 	variables := map[string]any{
-		"q": fmt.Sprintf("is:pr author:%s created:>=%s repo:%s", exportAuthor, exportSince, strings.Join(repos, " repo:")),
+		"q": fmt.Sprintf("is:pr author:%s created:%s repo:%s", exportAuthor, created, strings.Join(repos, " repo:")),
 	}
 	var nodes []pullRequestNode
 	for {

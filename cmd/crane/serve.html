@@ -186,6 +186,11 @@ const link = (url, text) => el('a', { href: url, target: '_blank', rel: 'noopene
 const repoLink = (project) => link('https://github.com/' + project.repo, project.repo);
 const day = (date) => date ? date.slice(0, 10) : '-';
 // daysAgo counts whole days, "today" for less than one
+function minutesAgo(date) {
+	const minutes = Math.floor((Date.now() - Date.parse(date)) / (60 * 1000));
+	return minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : Math.floor(minutes / 60) + ' h ago';
+}
+
 function daysAgo(date) {
 	const days = Math.floor((Date.now() - Date.parse(date)) / (24 * 60 * 60 * 1000));
 	return days < 1 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago';
@@ -418,9 +423,8 @@ async function load(fresh) {
 		if (!response.ok) throw new Error(await response.text());
 		data = await response.json();
 		checked = new Set(data.checked || []);
-		const updated = new Date(data.updated_at);
-		const isToday = updated.toDateString() === new Date().toDateString();
-		status.textContent = 'Updated ' + (isToday ? updated.toLocaleTimeString([], { hour12: false }) : updated.toLocaleString([], { hour12: false }));
+		status.textContent = 'Updated ' + minutesAgo(data.updated_at);
+		status.title = new Date(data.updated_at).toLocaleString([], { hour12: false });
 		if (data.refreshing) {
 			// older data is shown at once, ask for the new ones until they are ready
 			status.textContent += ', refreshing...';
@@ -442,6 +446,10 @@ refresh.addEventListener('click', () => load(true));
 filter.addEventListener('input', render);
 addEventListener('hashchange', render);
 setInterval(() => load(false), 5 * 60 * 1000);
+// keep "X min ago" current between the loads
+setInterval(() => {
+	if (data && !data.refreshing && !status.className && !refresh.disabled) status.textContent = 'Updated ' + minutesAgo(data.updated_at);
+}, 60 * 1000);
 load(false);
 </script>
 </body>

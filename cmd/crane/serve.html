@@ -111,7 +111,7 @@
 <main id="view"></main>
 
 <script>
-const tabs = { overview: 'Overview', green: 'Green', hungry: 'Hungry', projects: 'Projects', next: 'Next PR' };
+const tabs = { overview: 'Overview', green: 'Green', projects: 'Projects', next: 'Next PR' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -144,7 +144,7 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true }, hungry: { key: 'last_merged_at', descending: true } };
+const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true }, overview: { key: 'last_merged_at', descending: true } };
 const hungryDays = 7;
 const overviewLimit = 8;
 const expanded = new Set();
@@ -302,7 +302,7 @@ function overviewView(projects) {
 	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
 	const attention = all.filter((pr) => pr.actions.length && !checked.has(checkKey(pr))).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
 	const waiting = all.filter((pr) => isGreen(pr) && !pr.actions.length).sort(oldestFirst);
-	const hungry = projects.filter(isHungry).sort((a, b) => b.last_merged_at.localeCompare(a.last_merged_at));
+	const hungry = projects.filter(isHungry);
 	const merged = count((pr) => pr.state === 'merged');
 	const closed = count((pr) => pr.state === 'closed');
 
@@ -317,8 +317,7 @@ function overviewView(projects) {
 				overviewBox('Needs action', '', 0, attention.map((pr) => pullRequest(pr, check)), 'Nothing needs your action.'),
 				overviewBox('Waiting for maintainers the longest', 'green', count(isGreen), waiting.slice(0, overviewLimit).map(pullRequest), 'No pull-requests are waiting.')),
 			el('div', {},
-				overviewBox('Hungry for a next pull-request', 'hungry', hungry.length, hungry.slice(0, overviewLimit).map((project) =>
-					el('div', { class: 'row' }, repoLink(project), el('span', { class: 'meta', title: day(project.last_merged_at) }, 'last merge ' + daysAgo(project.last_merged_at)))), 'No hungry projects.'))),
+				overviewBox('Hungry for a next pull-request', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 10) : [], 'No hungry projects.'))),
 	];
 }
 
@@ -340,11 +339,8 @@ const nextColumns = [
 	...columns.filter((column) => !['action', 'open'].includes(column.key)),
 	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
 ];
-const hungryColumns = [
-	nextColumns[0],
-	{ key: 'drafts', label: 'My drafts', number: true, value: (p) => drafts(p).length },
-	...nextColumns.slice(1),
-];
+// the homepage shows the hungry projects with fewer columns
+const overviewHungryColumns = columns.filter((column) => ['repo', 'merged', 'last_merged_at', 'merged_prs_30d'].includes(column.key));
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
 
 function compare(a, b) {
@@ -386,7 +382,7 @@ function table(projects, columns, tab) {
 	return el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
 }
 
-function sortedTable(projects, columns, tab) {
+function sortedTable(projects, columns, tab, limit) {
 	const sort = sorts[tab];
 	const column = columns.find((item) => item.key === sort.key);
 	const isEmpty = (value) => value === null || value === '';
@@ -395,19 +391,17 @@ function sortedTable(projects, columns, tab) {
 		// empty values always last
 		if (isEmpty(first) !== isEmpty(second)) return isEmpty(first) - isEmpty(second);
 		return (isEmpty(first) ? 0 : compare(first, second) * (sort.descending ? -1 : 1)) || b.stars - a.stars;
-	}), columns, tab)];
+	}).slice(0, limit), columns, tab)];
 }
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
 const nextView = (projects) => sortedTable(projects.filter(canTakeNext), nextColumns, 'next');
-const hungryView = (projects) => sortedTable(projects.filter(isHungry), hungryColumns, 'hungry');
 
 function render() {
 	if (!data) return;
 	const tab = currentTab();
 	const counts = {
 		green: data.projects.reduce((sum, project) => sum + green(project).length, 0),
-		hungry: data.projects.filter(isHungry).length,
 		projects: data.projects.length,
 		next: data.projects.filter(canTakeNext).length,
 	};
@@ -416,7 +410,7 @@ function render() {
 
 	const needle = filter.value.trim().toLowerCase();
 	const projects = data.projects.filter((project) => project.repo.toLowerCase().includes(needle));
-	view.replaceChildren(...{ overview: overviewView, green: greenView, hungry: hungryView, projects: projectsView, next: nextView }[tab](projects));
+	view.replaceChildren(...{ overview: overviewView, green: greenView, projects: projectsView, next: nextView }[tab](projects));
 }
 
 async function load(fresh) {

@@ -420,7 +420,7 @@ async function load(fresh) {
 		checked = new Set(data.checked || []);
 		const updated = new Date(data.updated_at);
 		const isToday = updated.toDateString() === new Date().toDateString();
-		status.textContent = 'Updated ' + (isToday ? updated.toLocaleTimeString() : updated.toLocaleString());
+		status.textContent = 'Updated ' + (isToday ? updated.toLocaleTimeString([], { hour12: false }) : updated.toLocaleString([], { hour12: false }));
 		if (data.refreshing) {
 			// older data is shown at once, ask for the new ones until they are ready
 			status.textContent += ', refreshing...';

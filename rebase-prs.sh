@@ -29,12 +29,12 @@ rebase() {
     behind=$(gh api "repos/$repo/compare/$base...$owner:$head" --jq .behind_by 2>/dev/null || echo "?")
     if [ "$behind" = "0" ]; then echo -e "up-to-date\t$repo\t$url"; return; fi
 
-    if gh api graphql -f id="$id" -f query='mutation($id: ID!) {
+    if error=$(gh api graphql -f id="$id" -f query='mutation($id: ID!) {
         updatePullRequestBranch(input: {pullRequestId: $id, updateMethod: REBASE}) { pullRequest { url } }
-    }' > /dev/null 2>&1; then
+    }' 2>&1 > /dev/null); then
         echo -e "rebased\t$repo\t$url\t$behind commits behind $base"
     else
-        echo -e "failed\t$repo\t$url\tGitHub refused, likely a conflict"
+        echo -e "failed\t$repo\t$url\t$(tail -1 <<< "$error" | sed 's/^gh: //' | cut -c1-120)"
     fi
 }
 export -f rebase

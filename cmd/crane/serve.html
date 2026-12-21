@@ -161,6 +161,11 @@ const label = (text, color, iconName) => el('span', { class: 'label ' + color },
 const link = (url, text) => el('a', { href: url, target: '_blank', rel: 'noopener' }, text);
 const repoLink = (project) => link('https://github.com/' + project.repo, project.repo);
 const day = (date) => date ? date.slice(0, 10) : '-';
+// daysAgo counts whole days, "today" for less than one
+function daysAgo(date) {
+	const days = Math.floor((Date.now() - Date.parse(date)) / (24 * 60 * 60 * 1000));
+	return days < 1 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago';
+}
 const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1) : 'overview';
 const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.length > 0);
 // isGreen is an open pull-request, not a draft, with passing CI; failing reports are ignored, the same as in "Needs action" on the homepage
@@ -307,7 +312,7 @@ function overviewView(projects) {
 			el('div', {},
 				overviewBox('Merged in the last 7 days', '', 0, weekRows(projects), 'Nothing merged in the last 7 days.'),
 				overviewBox('Hungry for a next pull-request', 'hungry', hungry.length, hungry.slice(0, overviewLimit).map((project) =>
-					el('div', { class: 'row' }, repoLink(project), el('span', { class: 'meta' }, 'last merge ' + day(project.last_merged_at)))), 'No hungry projects.'))),
+					el('div', { class: 'row' }, repoLink(project), el('span', { class: 'meta', title: day(project.last_merged_at) }, 'last merge ' + daysAgo(project.last_merged_at)))), 'No hungry projects.'))),
 	];
 }
 

@@ -294,22 +294,6 @@ function overviewBox(title, tab, total, rows, emptyText) {
 		...(rows.length ? rows : [el('p', { class: 'muted' }, emptyText)]));
 }
 
-// weekRows are projects with a pull-request merged in the last 7 days, those with the most first; a click lists them
-function weekRows(projects) {
-	return projects.map((project) => ({ repo: project.repo, merged: project.pull_requests.filter((pr) => inWeek(pr.merged_at)) }))
-		.filter((item) => item.merged.length)
-		.sort((a, b) => b.merged.length - a.merged.length || a.repo.localeCompare(b.repo))
-		.flatMap(({ repo, merged }) => {
-			const key = 'week ' + repo;
-			const isOpen = expanded.has(key);
-			const row = el('button', { class: 'row', 'aria-expanded': isOpen, onclick: () => {
-				isOpen ? expanded.delete(key) : expanded.add(key);
-				render();
-			} }, (isOpen ? '▾ ' : '▸ ') + repo, el('span', { class: 'number' }, String(merged.length)));
-			return isOpen ? [row, ...merged.sort((a, b) => b.merged_at.localeCompare(a.merged_at)).map(pullRequest)] : [row];
-		});
-}
-
 function overviewView(projects) {
 	const all = projects.flatMap((project) => project.pull_requests.map((pr) => ({ ...pr, repo: project.repo })));
 	const count = (select) => all.filter(select).length;
@@ -333,7 +317,6 @@ function overviewView(projects) {
 				overviewBox('Needs action', '', 0, attention.map((pr) => pullRequest(pr, check)), 'Nothing needs your action.'),
 				overviewBox('Waiting for maintainers the longest', 'green', count(isGreen), waiting.slice(0, overviewLimit).map(pullRequest), 'No pull-requests are waiting.')),
 			el('div', {},
-				overviewBox('Merged in the last 7 days', '', 0, weekRows(projects), 'Nothing merged in the last 7 days.'),
 				overviewBox('Hungry for a next pull-request', 'hungry', hungry.length, hungry.slice(0, overviewLimit).map((project) =>
 					el('div', { class: 'row' }, repoLink(project), el('span', { class: 'meta', title: day(project.last_merged_at) }, 'last merge ' + daysAgo(project.last_merged_at)))), 'No hungry projects.'))),
 	];

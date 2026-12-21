@@ -63,6 +63,7 @@
 	.pr .title > a { color: var(--text); font-size: 15px; font-weight: 600; }
 	.pr .title > a:hover { color: var(--link); }
 	.meta { color: var(--muted); font-size: 12px; }
+	.needs-action .meta .repo { font-size: 14px; }
 	.check { padding: 0 6px; line-height: 20px; }
 	.details .box { margin: 8px 0; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -257,11 +258,11 @@ function pullRequest(pr, onCheck = null) {
 	const checks = failed.slice(0, 3).join(', ') + (failed.length > 3 ? ' and ' + (failed.length - 3) + ' more' : '');
 	const labels = pr.actions.map((action) => label(actions[action].label, actions[action].color, actions[action].icon));
 	if (pr.conflict && !pr.actions.includes('needs rebase')) labels.push(label('Conflict, maintainers resolve it', 'muted', 'conflict'));
-	return el('div', { class: 'pr' },
+	return el('div', { class: onCheck ? 'pr needs-action' : 'pr' },
 		icon(name, state.color, state.label),
 		el('div', { class: 'title' },
 			link(pr.url, pr.title), ' ', ciIcon(pr),
-			el('div', { class: 'meta' }, (pr.repo ? pr.repo + ' ' : '') + '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
+			el('div', { class: 'meta' }, pr.repo ? el('span', { class: 'repo' }, pr.repo) : '', (pr.repo ? ' ' : '') + '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
 				+ (pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''))),
 		el('div', { class: 'labels' }, ...labels,
 			typeof onCheck === 'function' ? el('button', { class: 'check', title: 'Checked, hide it until another action comes', onclick: () => onCheck(pr) }, '✓') : ''));

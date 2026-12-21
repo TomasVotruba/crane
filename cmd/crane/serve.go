@@ -459,7 +459,7 @@ type agentNext struct {
 	Preferences map[string]json.RawMessage `json:"preferences,omitempty"`
 }
 
-// newAgentSummary has the same content as the "Needs action" and "Next PR" tabs
+// newAgentSummary has the same content as "Needs action" on the homepage, unchecked items included, and the "Next PR" tab
 func newAgentSummary(d dashboard) agentSummary {
 	summary := agentSummary{
 		UpdatedAt: d.UpdatedAt,

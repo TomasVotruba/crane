@@ -146,7 +146,6 @@ const refresh = document.getElementById('refresh');
 let data = null;
 const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true }, overview: { key: 'last_merged_at', descending: true } };
 const hungryDays = 7;
-const overviewLimit = 8;
 const expanded = new Set();
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
@@ -312,7 +311,6 @@ function overviewView(projects) {
 	// the same order as in actions, so maintainers waiting for my answer go first
 	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
 	const attention = all.filter((pr) => pr.actions.length && !checked.has(checkKey(pr))).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
-	const waiting = all.filter((pr) => isGreen(pr) && !pr.actions.length).sort(oldestFirst);
 	const hungry = projects.filter(isHungry);
 
 	return [
@@ -321,8 +319,7 @@ function overviewView(projects) {
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			el('div', {},
-				overviewBox('Needs action', '', 0, attention.map((pr) => pullRequest(pr, check)), 'Nothing needs your action.'),
-				overviewBox('Waiting for maintainers the longest', 'green', count(isGreen), waiting.slice(0, overviewLimit).map(pullRequest), 'No pull-requests are waiting.')),
+				overviewBox('Needs action', '', 0, attention.map((pr) => pullRequest(pr, check)), 'Nothing needs your action.')),
 			el('div', {},
 				overviewBox('Hungry for a next pull-request', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 10) : [], 'No hungry projects.'))),
 	];

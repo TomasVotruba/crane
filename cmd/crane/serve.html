@@ -124,9 +124,8 @@ const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merge
 const hungryDays = 7;
 const overviewLimit = 8;
 const expanded = new Set();
-// checked are "Needs action" items hidden on the homepage, kept in the browser; a new kind of action shows the item again
-const checkedKey = 'crane.checked';
-const checked = new Set(JSON.parse(localStorage.getItem(checkedKey) || '[]'));
+// checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
+let checked = new Set();
 const checkKey = (pr) => pr.url + ' ' + [...pr.actions].sort().join(',');
 
 // text is always set as text, never as HTML, as titles come from GitHub
@@ -186,17 +185,30 @@ function ciIcon(pr) {
 	return '';
 }
 
-function check(pr) {
+const postChecked = (pr) => fetch('/checked', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: pr.url, actions: pr.actions }) });
+
+async function check(pr) {
 	checked.add(checkKey(pr));
-	localStorage.setItem(checkedKey, JSON.stringify([...checked]));
 	render();
+	try {
+		const response = await postChecked(pr);
+		if (!response.ok) throw new Error(await response.text());
+	} catch (error) {
+		checked.delete(checkKey(pr));
+		status.className = 'error';
+		status.textContent = 'Not checked: ' + error.message;
+		render();
+	}
 }
 
-// forgets checked items that need no action anymore, so the storage does not grow
-function pruneChecked() {
-	const current = new Set(data.projects.flatMap((project) => actionable(project).map(checkKey)));
-	for (const key of checked) if (!current.has(key)) checked.delete(key);
-	localStorage.setItem(checkedKey, JSON.stringify([...checked]));
+// moves items checked before the server kept them, from the browser to the server, once
+async function moveLocalChecked() {
+	const keys = JSON.parse(localStorage.getItem('crane.checked') || '[]');
+	if (!keys.length) return false;
+	const all = data.projects.flatMap(actionable);
+	const results = await Promise.all(all.filter((pr) => keys.includes(checkKey(pr))).map(postChecked));
+	if (results.every((response) => response.ok)) localStorage.removeItem('crane.checked');
+	return results.length > 0;
 }
 
 function pullRequest(pr, onCheck = null) {
@@ -406,6 +418,7 @@ async function load(fresh) {
 		const response = await fetch('/data.json' + (fresh ? '?fresh=1' : ''));
 		if (!response.ok) throw new Error(await response.text());
 		data = await response.json();
+		checked = new Set(data.checked || []);
 		const updated = new Date(data.updated_at);
 		const isToday = updated.toDateString() === new Date().toDateString();
 		status.textContent = 'Updated ' + (isToday ? updated.toLocaleTimeString() : updated.toLocaleString());
@@ -417,7 +430,7 @@ async function load(fresh) {
 			status.className = 'error';
 			status.textContent += ', refresh failed: ' + data.refresh_error;
 		}
-		if (!data.refreshing) pruneChecked();
+		if (await moveLocalChecked()) return load(false);
 		render();
 	} catch (error) {
 		status.className = 'error';

@@ -6,7 +6,6 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
-	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
@@ -137,7 +136,7 @@ func getPage(handler http.Handler) *httptest.ResponseRecorder {
 }
 
 func TestAgentJSON(t *testing.T) {
-	handler := dashboardHandler(newDashboardCache(filepath.Join(t.TempDir(), "serve.json"), func(context.Context) (dashboard, error) {
+	handler := dashboardHandler(newDashboardCache(testStore(t), func(context.Context) (dashboard, error) {
 		return dashboard{UpdatedAt: time.Now(), Projects: []dashboardProject{
 			{listedProject: listedProject{Repo: "a/one"}, PullRequests: []dashboardPullRequest{
 				{Number: 1, Actions: []string{"needs rebase"}},
@@ -182,14 +181,14 @@ func TestAgentJSON(t *testing.T) {
 }
 
 func TestDashboardCache(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "serve.json")
+	db := testStore(t)
 	old := time.Now().Add(-time.Hour).UTC()
-	if err := writeJSON(path, dashboard{UpdatedAt: old, Since: "old"}); err != nil {
+	if err := db.saveDashboard(dashboard{UpdatedAt: old, Since: "old"}); err != nil {
 		t.Fatal(err)
 	}
 	release := make(chan error)
 	loads := 0
-	cache := newDashboardCache(path, func(context.Context) (dashboard, error) {
+	cache := newDashboardCache(db, func(context.Context) (dashboard, error) {
 		loads++
 		err := <-release
 		return dashboard{UpdatedAt: time.Now().UTC(), Since: "new"}, err
@@ -211,8 +210,8 @@ func TestDashboardCache(t *testing.T) {
 	if got, _ := cache.latest(ctx, false); got.Since != "new" || loads != 1 {
 		t.Errorf("want recent data without a load, got %+v after %d", got, loads)
 	}
-	if got := newDashboardCache(path, nil).current; got.Since != "new" {
-		t.Errorf("want new data on the disk, got %+v", got)
+	if got := newDashboardCache(db, nil).current; got.Since != "new" {
+		t.Errorf("want new data in the store, got %+v", got)
 	}
 
 	// a failed refresh is reported and keeps the last data
@@ -226,7 +225,7 @@ func TestDashboardCache(t *testing.T) {
 }
 
 func TestDashboardHandler(t *testing.T) {
-	handler := dashboardHandler(newDashboardCache(filepath.Join(t.TempDir(), "serve.json"), func(context.Context) (dashboard, error) {
+	handler := dashboardHandler(newDashboardCache(testStore(t), func(context.Context) (dashboard, error) {
 		return dashboard{}, errors.New("rate limited")
 	}))
 	for path, want := range map[string]int{"/": http.StatusBadGateway, "/data.json": http.StatusBadGateway, "/unknown": http.StatusNotFound} {

@@ -208,8 +208,9 @@ type dashboard struct {
 	Since     string             `json:"since"`
 	Projects  []dashboardProject `json:"projects"`
 	// set only in responses, when the data is shown before a refresh ends
-	Refreshing   bool   `json:"refreshing,omitempty"`
-	RefreshError string `json:"refresh_error,omitempty"`
+	Refreshing   bool     `json:"refreshing,omitempty"`
+	RefreshError string   `json:"refresh_error,omitempty"`
+	Checked      []string `json:"checked,omitempty"` // "Needs action" items hidden on the homepage, the url and actionKey
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -246,7 +247,12 @@ func serveCommand() *cli.Command {
 			load := func(ctx context.Context) (dashboard, error) {
 				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane", "monthly.json"))
 			}
-			cache := newDashboardCache(filepath.Join(cacheDir, "crane", "serve.json"), load)
+			db, err := openStore(filepath.Join(cacheDir, "crane", "crane.db"))
+			if err != nil {
+				return err
+			}
+			defer db.Close()
+			cache := newDashboardCache(db, load)
 			listener, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(cmd.Int("port"))))
 			if err != nil {
 				return err
@@ -257,10 +263,10 @@ func serveCommand() *cli.Command {
 	}
 }
 
-// dashboardCache keeps the last data in memory and on disk, so the page shows it at once, also after a restart
+// dashboardCache keeps the last data in memory and in SQLite, so the page shows it at once, also after a restart
 type dashboardCache struct {
-	load func(context.Context) (dashboard, error)
-	path string
+	load  func(context.Context) (dashboard, error)
+	store *store
 
 	mu        sync.Mutex
 	current   dashboard
@@ -269,12 +275,14 @@ type dashboardCache struct {
 	refreshed chan struct{} // closed when the running refresh ends, nil when none runs
 }
 
-func newDashboardCache(path string, load func(context.Context) (dashboard, error)) *dashboardCache {
-	c := &dashboardCache{load: load, path: path}
-	// a missing or broken file only means there is nothing to show at once
-	if err := readJSON(path, &c.current); err != nil {
-		c.current = dashboard{}
+func newDashboardCache(store *store, load func(context.Context) (dashboard, error)) *dashboardCache {
+	c := &dashboardCache{load: load, store: store}
+	// broken data only means there is nothing to show at once
+	current, err := store.loadDashboard()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
 	}
+	c.current = current
 	return c
 }
 
@@ -293,7 +301,7 @@ func (c *dashboardCache) refresh() <-chan struct{} {
 		defer cancel()
 		loaded, err := c.load(ctx)
 		if err == nil {
-			if saveErr := writeJSON(c.path, loaded); saveErr != nil {
+			if saveErr := c.store.saveDashboard(loaded); saveErr != nil {
 				fmt.Fprintln(os.Stderr, saveErr)
 			}
 		}
@@ -392,7 +400,31 @@ func dashboardHandler(cache *dashboardCache) http.Handler {
 			http.Error(w, err.Error(), http.StatusBadGateway)
 			return
 		}
+		if loaded.Checked, err = cache.store.checked(); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		sendJSON(w, loaded)
+	})
+	// JSON only, so other sites cannot post here without a preflight the server does not answer
+	mux.HandleFunc("POST /checked", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Content-Type") != "application/json" {
+			http.Error(w, "send application/json", http.StatusUnsupportedMediaType)
+			return
+		}
+		var item struct {
+			URL     string   `json:"url"`
+			Actions []string `json:"actions"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&item); err != nil || item.URL == "" || len(item.Actions) == 0 {
+			http.Error(w, "send url and actions", http.StatusBadRequest)
+			return
+		}
+		if err := cache.store.check(item.URL, item.Actions); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
 	})
 	return mux
 }

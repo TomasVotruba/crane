@@ -1,0 +1,206 @@
+package main
+
+import (
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"time"
+
+	_ "modernc.org/sqlite"
+)
+
+const storeSchema = `
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS projects (position INTEGER PRIMARY KEY, repo TEXT NOT NULL, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS pull_requests (
+	repo TEXT NOT NULL,
+	position INTEGER NOT NULL,
+	url TEXT NOT NULL,
+	number INTEGER NOT NULL,
+	title TEXT NOT NULL,
+	state TEXT NOT NULL,
+	created_at TEXT NOT NULL,
+	merged_at TEXT,
+	draft INTEGER NOT NULL,
+	ci TEXT NOT NULL,
+	conflict INTEGER NOT NULL,
+	actions TEXT NOT NULL,
+	action_key TEXT NOT NULL,
+	failed_checks TEXT NOT NULL,
+	ignored_checks TEXT NOT NULL,
+	PRIMARY KEY (repo, position)
+);
+CREATE TABLE IF NOT EXISTS checked (url TEXT NOT NULL, actions TEXT NOT NULL, checked_at TEXT NOT NULL, PRIMARY KEY (url, actions));
+`
+
+// store keeps the dashboard and the checked "Needs action" items in SQLite
+type store struct {
+	db *sql.DB
+}
+
+func openStore(path string) (*store, error) {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return nil, err
+	}
+	db, err := sql.Open("sqlite", path+"?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)")
+	if err != nil {
+		return nil, err
+	}
+	if _, err := db.Exec(storeSchema); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return &store{db: db}, nil
+}
+
+func (s *store) Close() error {
+	return s.db.Close()
+}
+
+// actionKey is the same for the same actions in any order
+func actionKey(actions []string) string {
+	sorted := slices.Clone(actions)
+	slices.Sort(sorted)
+	return strings.Join(sorted, ",")
+}
+
+// saveDashboard replaces the stored data and forgets checked items that need no action anymore
+func (s *store) saveDashboard(d dashboard) error {
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, table := range []string{"meta", "projects", "pull_requests"} {
+		if _, err := tx.Exec("DELETE FROM " + table); err != nil {
+			return err
+		}
+	}
+	if _, err := tx.Exec("INSERT INTO meta (key, value) VALUES ('updated_at', ?), ('since', ?)", d.UpdatedAt.Format(time.RFC3339Nano), d.Since); err != nil {
+		return err
+	}
+	for i, project := range d.Projects {
+		pullRequests := project.PullRequests
+		project.PullRequests = nil
+		data, err := json.Marshal(project)
+		if err != nil {
+			return err
+		}
+		if _, err := tx.Exec("INSERT INTO projects (position, repo, data) VALUES (?, ?, ?)", i, project.Repo, data); err != nil {
+			return err
+		}
+		for j, pr := range pullRequests {
+			actions, _ := json.Marshal(pr.Actions)
+			failed, _ := json.Marshal(pr.FailedChecks)
+			ignored, _ := json.Marshal(pr.IgnoredChecks)
+			if _, err := tx.Exec(`INSERT INTO pull_requests (repo, position, url, number, title, state, created_at, merged_at, draft, ci, conflict, actions, action_key, failed_checks, ignored_checks)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				project.Repo, j, pr.URL, pr.Number, pr.Title, pr.State, pr.CreatedAt, pr.MergedAt, pr.Draft, pr.CI, pr.Conflict, actions, actionKey(pr.Actions), failed, ignored); err != nil {
+				return err
+			}
+		}
+	}
+	if _, err := tx.Exec(`DELETE FROM checked WHERE NOT EXISTS (
+		SELECT 1 FROM pull_requests p WHERE p.url = checked.url AND p.action_key = checked.actions AND p.action_key != '')`); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+// loadDashboard returns an empty dashboard when nothing is stored yet
+func (s *store) loadDashboard() (dashboard, error) {
+	var d dashboard
+	var updatedAt string
+	err := s.db.QueryRow("SELECT value FROM meta WHERE key = 'updated_at'").Scan(&updatedAt)
+	if errors.Is(err, sql.ErrNoRows) {
+		return dashboard{}, nil
+	}
+	if err != nil {
+		return dashboard{}, err
+	}
+	if d.UpdatedAt, err = time.Parse(time.RFC3339Nano, updatedAt); err != nil {
+		return dashboard{}, err
+	}
+	if err := s.db.QueryRow("SELECT value FROM meta WHERE key = 'since'").Scan(&d.Since); err != nil {
+		return dashboard{}, err
+	}
+
+	rows, err := s.db.Query("SELECT data FROM projects ORDER BY position")
+	if err != nil {
+		return dashboard{}, err
+	}
+	defer rows.Close()
+	index := map[string]int{}
+	for rows.Next() {
+		var data []byte
+		var project dashboardProject
+		if err := rows.Scan(&data); err != nil {
+			return dashboard{}, err
+		}
+		if err := json.Unmarshal(data, &project); err != nil {
+			return dashboard{}, err
+		}
+		project.PullRequests = []dashboardPullRequest{}
+		index[project.Repo] = len(d.Projects)
+		d.Projects = append(d.Projects, project)
+	}
+	if err := rows.Err(); err != nil {
+		return dashboard{}, err
+	}
+
+	prs, err := s.db.Query(`SELECT repo, url, number, title, state, created_at, merged_at, draft, ci, conflict, actions, failed_checks, ignored_checks
+		FROM pull_requests ORDER BY repo, position`)
+	if err != nil {
+		return dashboard{}, err
+	}
+	defer prs.Close()
+	for prs.Next() {
+		var repo string
+		var pr dashboardPullRequest
+		var actions, failed, ignored []byte
+		if err := prs.Scan(&repo, &pr.URL, &pr.Number, &pr.Title, &pr.State, &pr.CreatedAt, &pr.MergedAt, &pr.Draft, &pr.CI, &pr.Conflict, &actions, &failed, &ignored); err != nil {
+			return dashboard{}, err
+		}
+		for _, field := range []struct {
+			data []byte
+			out  *[]string
+		}{{actions, &pr.Actions}, {failed, &pr.FailedChecks}, {ignored, &pr.IgnoredChecks}} {
+			if err := json.Unmarshal(field.data, field.out); err != nil {
+				return dashboard{}, err
+			}
+		}
+		if i, ok := index[repo]; ok {
+			d.Projects[i].PullRequests = append(d.Projects[i].PullRequests, pr)
+		}
+	}
+	return d, prs.Err()
+}
+
+// check hides a "Needs action" item on the homepage until its actions change
+func (s *store) check(url string, actions []string) error {
+	_, err := s.db.Exec("INSERT OR IGNORE INTO checked (url, actions, checked_at) VALUES (?, ?, ?)", url, actionKey(actions), time.Now().UTC().Format(time.RFC3339))
+	return err
+}
+
+// checked are keys of checked items, the url and the action key joined by a space, the same as in the page
+func (s *store) checked() ([]string, error) {
+	rows, err := s.db.Query("SELECT url || ' ' || actions FROM checked ORDER BY url, actions")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	keys := []string{}
+	for rows.Next() {
+		var key string
+		if err := rows.Scan(&key); err != nil {
+			return nil, err
+		}
+		keys = append(keys, key)
+	}
+	return keys, rows.Err()
+}

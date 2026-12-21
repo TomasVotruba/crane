@@ -1262,7 +1262,11 @@
         "min_php": "8.1",
         "rector": null,
         "usage_score": null,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not open new pull-requests: same as symfony/symfony, changes that touch many lines make merging bug fixes up from older branches harder, and closure types are not public API",
+            "source": "https://github.com/twigphp/Twig/pull/5106#issuecomment-7911558934"
+        }
     },
     {
         "repo": "Dolibarr/dolibarr",

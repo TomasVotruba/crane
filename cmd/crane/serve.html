@@ -309,7 +309,7 @@ function overviewView(projects) {
 	return [
 		el('div', { class: 'tiles' },
 			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before'),
-			tile('Waiting for maintainers', waiting.length, 'passing CI, nothing to do', 'green'),
+			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open'),
 			tile('Merged in total', merged, (merged + closed ? Math.round(100 * merged / (merged + closed)) + '% accepted ' : '') + 'since ' + data.since.slice(5))),
 		el('div', { class: 'overview' },
 			el('div', {},

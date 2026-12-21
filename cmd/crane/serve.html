@@ -195,6 +195,12 @@ function daysAgo(date) {
 	const days = Math.floor((Date.now() - Date.parse(date)) / (24 * 60 * 60 * 1000));
 	return days < 1 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago';
 }
+// mergedAgo shows hours below 48 hours, then days
+function mergedAgo(date) {
+	if (!date) return '-';
+	const hours = Math.floor((Date.now() - Date.parse(date)) / (60 * 60 * 1000));
+	return hours < 48 ? hours + ' h ago' : Math.floor(hours / 24) + ' days ago';
+}
 const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1) : 'overview';
 const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.length > 0);
 // isGreen is an open pull-request, not a draft, with passing CI; failing reports are ignored, the same as in "Needs action" on the homepage
@@ -341,7 +347,9 @@ const nextColumns = [
 	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
 ];
 // the homepage shows the hungry projects with fewer columns
-const overviewHungryColumns = columns.filter((column) => ['repo', 'merged', 'last_merged_at', 'merged_prs_30d'].includes(column.key));
+const overviewHungryColumns = columns
+	.filter((column) => ['repo', 'merged', 'last_merged_at', 'merged_prs_30d'].includes(column.key))
+	.map((column) => column.key === 'last_merged_at' ? { ...column, show: (p) => mergedAgo(p.last_merged_at) } : column);
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
 
 function compare(a, b) {

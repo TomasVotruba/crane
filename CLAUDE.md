@@ -113,6 +113,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 
 - Read the project's entry in `preferences.json` first and never apply its skipped rules or upgrade its skipped packages.
 - Always check the CI of our open pull-requests. If Rector is failing there, apply the diff from its CI log to the code and push it right away, without asking. Do not run Rector locally.
+- To rebase pull-requests, run `./rebase-prs.sh TomasVotruba` first - GitHub rebases every one behind its base branch without a clone, skipping conflicts, `no_rebase`, `merge_only` and codeigniter4 (needs SSH signed commits). Rebase by hand only what it lists as `conflict` or `failed`. A `failed` with "without `workflow` scope" is not a conflict - run `gh auth refresh -s workflow` and the script again.
 
 - One small step per pull-request: one level raised by a few points, one prepared set, or one skipped rule removed.
 - Apply a single rule to the whole project in one pull-request. Never split one rule into more pull-requests by directory, file name or size, e.g. "bridges A-I" and "bridges J-Z".

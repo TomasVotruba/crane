@@ -73,10 +73,14 @@
 	.tile .number { display: flex; align-items: center; gap: 16px; }
 	.spark { flex: 0 1 66.67%; min-width: 0; margin-left: auto; height: auto; overflow: visible; }
 	.spark text { fill: var(--muted); font-size: 10px; text-anchor: middle; font-variant-numeric: tabular-nums; }
-	.spark path { fill: none; stroke: var(--link); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-	.spark .dot { fill: var(--link); stroke: var(--bg); stroke-width: 2; }
+	.spark path { fill: none; stroke: var(--spark, var(--link)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+	.spark .dot { fill: var(--spark, var(--link)); stroke: var(--bg); stroke-width: 2; }
 	.spark .hit { fill: transparent; }
 	.spark g:hover .dot { r: 5; }
+	.spark .today .dot { r: 4.5; }
+	.spark.purple { --spark: var(--purple); }
+	.spark.green { --spark: var(--green); }
+	.spark .today text { fill: var(--text); font-weight: 700; font-size: 12px; }
 	.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 16px; align-items: start; }
 	.overview .box > p { margin: 0; padding: 10px 16px; }
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
@@ -310,7 +314,7 @@ function onDay(date, daysAgo = 0) {
 }
 
 // sparkline draws values oldest first, each with a dot and its number; hover a point for its label
-function sparkline(values, labels) {
+function sparkline(values, labels, color = '') {
 	const create = (tagName, attributes = {}) => {
 		const node = document.createElementNS('http://www.w3.org/2000/svg', tagName);
 		for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
@@ -319,7 +323,7 @@ function sparkline(values, labels) {
 	// room for the numbers above the dots and for the dots at the edges
 	const width = 240, height = 48, side = 8, above = 14, below = 4, top = Math.max(...values, 1);
 	const points = values.map((value, i) => [side + i * (width - 2 * side) / (values.length - 1), height - below - value / top * (height - above - below)]);
-	const svg = create('svg', { class: 'spark', viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': labels.map((label, i) => label + ': ' + values[i]).join(', ') });
+	const svg = create('svg', { class: 'spark ' + color, viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': labels.map((label, i) => label + ': ' + values[i]).join(', ') });
 	// curves bend halfway between the days, so the line never goes past a dot
 	const curve = points.map(([x, y], i) => {
 		if (i === 0) return `M${x},${y}`;
@@ -329,7 +333,8 @@ function sparkline(values, labels) {
 	}).join(' ');
 	svg.append(create('path', { d: curve }));
 	points.forEach(([x, y], i) => {
-		const group = create('g');
+		// the last point is today
+		const group = create('g', i === points.length - 1 ? { class: 'today' } : {});
 		const title = create('title');
 		title.textContent = labels[i] + ': ' + values[i];
 		const number = create('text', { x, y: y - 7 });
@@ -361,14 +366,14 @@ function overviewView(projects) {
 	const hungry = projects.filter(isHungry);
 	// trend counts pull-requests per day in the last 7 days, oldest first
 	const days = [6, 5, 4, 3, 2, 1, 0];
-	const trend = (date) => sparkline(
+	const trend = (date, color) => sparkline(
 		days.map((daysAgo) => count((pr) => onDay(date(pr), daysAgo))),
-		days.map((daysAgo) => { const day = new Date(); day.setDate(day.getDate() - daysAgo); return day.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); }));
+		days.map((daysAgo) => { const day = new Date(); day.setDate(day.getDate() - daysAgo); return day.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); }), color);
 
 	return [
 		el('div', { class: 'tiles' },
-			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before', '', trend((pr) => pr.merged_at)),
-			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at)),
+			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before', '', trend((pr) => pr.merged_at, 'purple')),
+			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at, 'green')),
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			el('div', {},

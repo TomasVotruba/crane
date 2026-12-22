@@ -1144,21 +1144,6 @@
         "config": null
     },
     {
-        "repo": "PHP-CS-Fixer/PHP-CS-Fixer",
-        "url": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer",
-        "snapshot": null,
-        "stars": 13582,
-        "merged_prs_30d": 49,
-        "min_php": "7.4",
-        "rector": null,
-        "usage_score": null,
-        "config": null,
-        "avoid": {
-            "reason": "do not open new pull-requests: syntax cleanups touch many files and conflict with many open pull-requests, maintainers apply them themselves once fewer are open",
-            "source": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/pull/10092"
-        }
-    },
-    {
         "repo": "Leantime/leantime",
         "url": "https://github.com/Leantime/leantime",
         "snapshot": {

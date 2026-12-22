@@ -18,6 +18,7 @@ func main() {
 			discoverCommand(),
 			exportCommand(),
 			serveCommand(),
+			rebasePrsCommand(),
 		},
 	}
 

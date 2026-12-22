@@ -27,9 +27,6 @@ Data in [`projects.json`](projects.json), source files in [`snapshots`](snapshot
 # build and start the local page in one step, same as make build + ./crane serve
 ./run.sh
 
-# rebase open pull-requests of an author on their target branch on GitHub, skip conflicts and no-rebase projects
-./rebase-prs.sh TomasVotruba
-
 make build
 
 # local clones and how many of my pull-requests to each are still open
@@ -37,6 +34,9 @@ make build
 
 # active PHP repositories not yet listed: 500+ stars, 30+ merged pull-requests in 30 days
 ./crane discover --stars 500 --merged 30
+
+# rebase open pull-requests of an author (TomasVotruba by default) on their target branch on GitHub, skip conflicts and no-rebase projects
+./crane rebase-prs
 
 # pull-requests as JSON, one file per project, published every 2 hours to the "data" branch for getrector.com/open-source-crane
 ./crane export

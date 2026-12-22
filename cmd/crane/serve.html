@@ -295,6 +295,13 @@ function inWeek(date, weeksAgo = 0) {
 	return days > weeksAgo * 7 && days <= (weeksAgo + 1) * 7;
 }
 
+// onDay is true for a date today in local time, or yesterday with daysAgo 1
+function onDay(date, daysAgo = 0) {
+	const day = new Date();
+	day.setDate(day.getDate() - daysAgo);
+	return Boolean(date) && new Date(date).toDateString() === day.toDateString();
+}
+
 function tile(title, number, note, tab) {
 	return el(tab ? 'a' : 'div', { class: 'tile', ...(tab ? { href: '#' + tab } : {}) }, title, el('strong', {}, number.toLocaleString()), el('span', { class: 'meta' }, note));
 }
@@ -317,6 +324,7 @@ function overviewView(projects) {
 	return [
 		el('div', { class: 'tiles' },
 			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before'),
+			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday'),
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			el('div', {},

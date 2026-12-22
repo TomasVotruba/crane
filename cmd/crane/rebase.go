@@ -26,6 +26,9 @@ var rebaseLabels = map[string]string{"conflict": "conflict - rebase by hand"}
 
 const progressBarWidth = 30
 
+// older pull-requests are left alone
+const rebaseCreatedSince = "2026-10-01"
+
 const authorPullRequestsQuery = `query($q: String!, $after: String) {
 	search(query: $q, type: ISSUE, first: 100, after: $after) {
 		pageInfo { hasNextPage endCursor }
@@ -145,7 +148,7 @@ func skipRebaseRepos(preferences map[string]map[string]json.RawMessage) map[stri
 
 func searchAuthorPullRequests(ctx context.Context, token, author string) ([]rebaseCandidate, error) {
 	var all []rebaseCandidate
-	variables := map[string]any{"q": "is:pr is:open archived:false author:" + author}
+	variables := map[string]any{"q": "is:pr is:open archived:false created:>=" + rebaseCreatedSince + " author:" + author}
 	for {
 		var out struct {
 			Search struct {

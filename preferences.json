@@ -64,7 +64,14 @@
             "branch": "edge",
             "reason": "never rebase or force-push pull-requests, it rewrites history and breaks what has been done before; to update a branch or resolve conflicts, merge the base branch into it with git merge edge and push normally",
             "source": "https://github.com/FreshRSS/FreshRSS/pull/9843#issuecomment-7887566835"
-        }
+        },
+        "skip_rules": [
+            {
+                "rule": "data-provider-array-items-newlined",
+                "reason": "keep short data provider arrays on one line, maintainers do not want excessive vertical scrolling",
+                "source": "https://github.com/FreshRSS/FreshRSS/pull/9891#pullrequestreview-6470465428"
+            }
+        ]
     },
     "glpi-project/glpi": {
         "no_new_prs": {

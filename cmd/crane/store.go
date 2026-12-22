@@ -81,7 +81,8 @@ func (s *store) saveDashboard(d dashboard) error {
 			return err
 		}
 	}
-	if _, err := tx.Exec("INSERT INTO meta (key, value) VALUES ('updated_at', ?), ('since', ?)", d.UpdatedAt.Format(time.RFC3339Nano), d.Since); err != nil {
+	if _, err := tx.Exec("INSERT INTO meta (key, value) VALUES ('updated_at', ?), ('full_at', ?), ('since', ?)",
+		d.UpdatedAt.Format(time.RFC3339Nano), d.FullAt.Format(time.RFC3339Nano), d.Since); err != nil {
 		return err
 	}
 	for i, project := range d.Projects {
@@ -128,6 +129,11 @@ func (s *store) loadDashboard() (dashboard, error) {
 	}
 	if err := s.db.QueryRow("SELECT value FROM meta WHERE key = 'since'").Scan(&d.Since); err != nil {
 		return dashboard{}, err
+	}
+	// missing in data saved before, then all pull-requests are read again
+	var fullAt string
+	if err := s.db.QueryRow("SELECT value FROM meta WHERE key = 'full_at'").Scan(&fullAt); err == nil {
+		d.FullAt, _ = time.Parse(time.RFC3339Nano, fullAt)
 	}
 
 	rows, err := s.db.Query("SELECT data FROM projects ORDER BY position")

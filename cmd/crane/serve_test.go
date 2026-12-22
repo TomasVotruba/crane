@@ -136,7 +136,7 @@ func getPage(handler http.Handler) *httptest.ResponseRecorder {
 }
 
 func TestAgentJSON(t *testing.T) {
-	handler := dashboardHandler(newDashboardCache(testStore(t), func(context.Context) (dashboard, error) {
+	handler := dashboardHandler(newDashboardCache(testStore(t), func(context.Context, dashboard) (dashboard, error) {
 		return dashboard{UpdatedAt: time.Now(), Projects: []dashboardProject{
 			{listedProject: listedProject{Repo: "a/one"}, PullRequests: []dashboardPullRequest{
 				{Number: 1, Actions: []string{"needs rebase"}},
@@ -188,7 +188,7 @@ func TestDashboardCache(t *testing.T) {
 	}
 	release := make(chan error)
 	loads := 0
-	cache := newDashboardCache(db, func(context.Context) (dashboard, error) {
+	cache := newDashboardCache(db, func(context.Context, dashboard) (dashboard, error) {
 		loads++
 		err := <-release
 		return dashboard{UpdatedAt: time.Now().UTC(), Since: "new"}, err
@@ -225,7 +225,7 @@ func TestDashboardCache(t *testing.T) {
 }
 
 func TestDashboardHandler(t *testing.T) {
-	handler := dashboardHandler(newDashboardCache(testStore(t), func(context.Context) (dashboard, error) {
+	handler := dashboardHandler(newDashboardCache(testStore(t), func(context.Context, dashboard) (dashboard, error) {
 		return dashboard{}, errors.New("rate limited")
 	}))
 	for path, want := range map[string]int{"/": http.StatusBadGateway, "/data.json": http.StatusBadGateway, "/unknown": http.StatusNotFound} {
@@ -237,5 +237,33 @@ func TestDashboardHandler(t *testing.T) {
 	}
 	if code := getPage(handler).Code; code != http.StatusOK {
 		t.Errorf("page works without data, got %d", code)
+	}
+}
+
+func TestPreviousPullRequests(t *testing.T) {
+	merged := "2026-12-20T10:00:00Z"
+	previous := dashboard{FullAt: time.Now(), Projects: []dashboardProject{
+		{listedProject: listedProject{Repo: "a/one"}, PullRequests: []dashboardPullRequest{
+			{Number: 2, URL: "https://github.com/a/one/pull/2", Title: "Merged", State: "merged", CreatedAt: "2026-12-19T10:00:00Z", MergedAt: &merged},
+			{Number: 1, URL: "https://github.com/a/one/pull/1", Title: "Old open", State: "open", CreatedAt: "2026-11-30T10:00:00Z"},
+		}},
+		{listedProject: listedProject{Repo: "gone/repo"}, PullRequests: []dashboardPullRequest{
+			{Number: 3, URL: "https://github.com/gone/repo/pull/3", State: "merged", CreatedAt: "2026-12-19T10:00:00Z"},
+		}},
+	}}
+
+	got, ok := previousPullRequests(previous, map[string]int{"a/one": 1})
+	if !ok || len(got) != 1 {
+		t.Fatalf("want only the merged one of a listed project, got %+v, %v", got, ok)
+	}
+	if got[0].State != "MERGED" || got[0].Repository.NameWithOwner != "a/one" || *got[0].MergedAt != merged {
+		t.Errorf("want the same values as from the search, got %+v", got[0])
+	}
+
+	if _, ok := previousPullRequests(previous, map[string]int{"a/one": 1, "b/new": 1}); ok {
+		t.Error("want all read again, when a listed project is new")
+	}
+	if _, ok := previousPullRequests(dashboard{Projects: previous.Projects}, map[string]int{"a/one": 1}); ok {
+		t.Error("want all read again, when they were never read at once")
 	}
 }

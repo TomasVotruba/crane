@@ -2426,6 +2426,17 @@
         "config": null
     },
     {
+        "repo": "smithy-lang/smithy-php",
+        "url": "https://github.com/smithy-lang/smithy-php",
+        "snapshot": null,
+        "stars": 4,
+        "merged_prs_30d": 76,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "wallabag/wallabag",
         "url": "https://github.com/wallabag/wallabag",
         "snapshot": {

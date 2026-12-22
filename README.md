@@ -35,7 +35,7 @@ make build
 # active PHP repositories not yet listed: 500+ stars, 30+ merged pull-requests in 30 days
 ./crane discover --stars 500 --merged 30
 
-# rebase open pull-requests of an author (TomasVotruba by default) on their target branch on GitHub, skip conflicts and no-rebase projects
+# rebase open pull-requests of an author (TomasVotruba by default) on their target branch on GitHub, skip conflicts and no-rebase projects, show progress, list results by project
 ./crane rebase-prs
 
 # pull-requests as JSON, one file per project, published every 2 hours to the "data" branch for getrector.com/open-source-crane

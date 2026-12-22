@@ -33,14 +33,15 @@ func TestPrintRebaseResults(t *testing.T) {
 	var out bytes.Buffer
 	printRebaseResults(&out, results, 4)
 
-	want := `== up-to-date: 1
-== rebased: 2
-  b/b  https://github.com/b/b/pull/1  1 commits behind main
-  b/b  https://github.com/b/b/pull/2  3 commits behind main
-== conflict - rebase by hand: 1
-  c/c  https://github.com/c/c/pull/3  
+	want := `a/a
+  = https://github.com/a/a/pull/1  up-to-date
+b/b
+  ✓ https://github.com/b/b/pull/1  rebased, 1 commits behind main
+  ✓ https://github.com/b/b/pull/2  rebased, 3 commits behind main
+c/c
+  ✗ https://github.com/c/c/pull/3  conflict - rebase by hand
 
-Rebased 2 of 4 open pull-requests in 1 projects
+Rebased 2 of 4 open pull-requests in 1 projects, 1 with a conflict
 `
 	if out.String() != want {
 		t.Fatalf("got:\n%s\nwant:\n%s", out.String(), want)

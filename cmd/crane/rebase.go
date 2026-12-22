@@ -11,7 +11,6 @@ import (
 	"sort"
 	"strings"
 	"sync"
-	"text/tabwriter"
 
 	"github.com/urfave/cli/v3"
 )
@@ -21,10 +20,11 @@ const defaultAuthor = "TomasVotruba"
 // codeigniter4 commits must carry my SSH signature, GitHub rebase drops it
 var alwaysSkipRebase = []string{"codeigniter4/CodeIgniter4"}
 
-// the list ends with what was rebased and what needs rebasing by hand
-var rebaseStatuses = []string{"up-to-date", "skipped", "failed", "rebased", "conflict"}
+var rebaseMarks = map[string]string{"rebased": "✓", "conflict": "✗", "up-to-date": "=", "skipped": "-", "failed": "!"}
 
-var rebaseHeadings = map[string]string{"conflict": "conflict - rebase by hand"}
+var rebaseLabels = map[string]string{"conflict": "conflict - rebase by hand"}
+
+const progressBarWidth = 30
 
 const authorPullRequestsQuery = `query($q: String!, $after: String) {
 	search(query: $q, type: ISSUE, first: 100, after: $after) {
@@ -86,6 +86,7 @@ func rebasePrsCommand() *cli.Command {
 			if err != nil {
 				return err
 			}
+			fmt.Fprintf(os.Stderr, "Searching open pull-requests by %s...\n", author)
 			candidates, err := searchAuthorPullRequests(ctx, token, author)
 			if err != nil {
 				return err
@@ -94,10 +95,14 @@ func rebasePrsCommand() *cli.Command {
 				fmt.Printf("No open pull-requests by %s\n", author)
 				return nil
 			}
+			fmt.Fprintf(os.Stderr, "Checking %d pull-requests...\n", len(candidates))
 
 			results := make([]rebaseResult, len(candidates))
 			sem := make(chan struct{}, runtime.NumCPU())
 			var wg sync.WaitGroup
+			var mu sync.Mutex
+			done := 0
+			printProgress(os.Stderr, 0, len(candidates), "")
 			for i, pr := range candidates {
 				wg.Add(1)
 				go func() {
@@ -105,9 +110,15 @@ func rebasePrsCommand() *cli.Command {
 					sem <- struct{}{}
 					defer func() { <-sem }()
 					results[i] = rebasePullRequest(ctx, token, pr, skip)
+
+					mu.Lock()
+					done++
+					printProgress(os.Stderr, done, len(candidates), rebaseMarks[results[i].Status]+" "+pr.URL)
+					mu.Unlock()
 				}()
 			}
 			wg.Wait()
+			fmt.Fprint(os.Stderr, "\r\033[K")
 
 			printRebaseResults(os.Stdout, results, len(candidates))
 			return nil
@@ -215,6 +226,14 @@ func behindBy(ctx context.Context, token, repo, base, head string) (int, error) 
 	return out.BehindBy, nil
 }
 
+// printProgress redraws one line with a bar, the count and the last finished pull-request
+func printProgress(w io.Writer, done, total int, last string) {
+	filled := progressBarWidth * done / total
+	bar := strings.Repeat("█", filled) + strings.Repeat("░", progressBarWidth-filled)
+	fmt.Fprintf(w, "\r\033[K[%s] %d/%d  %s", bar, done, total, last)
+}
+
+// printRebaseResults lists pull-requests one by one, grouped by project, with a mark of their status
 func printRebaseResults(w io.Writer, results []rebaseResult, total int) {
 	sort.Slice(results, func(a, b int) bool {
 		if results[a].Repo != results[b].Repo {
@@ -224,37 +243,32 @@ func printRebaseResults(w io.Writer, results []rebaseResult, total int) {
 	})
 
 	rebasedProjects := map[string]bool{}
-	rebased := 0
-	for _, status := range rebaseStatuses {
-		var rows []rebaseResult
-		for _, r := range results {
-			if r.Status == status {
-				rows = append(rows, r)
-			}
+	rebased, conflicts := 0, 0
+	width := 0
+	for _, r := range results {
+		width = max(width, len(r.URL))
+	}
+	for i, r := range results {
+		if i == 0 || results[i-1].Repo != r.Repo {
+			fmt.Fprintln(w, r.Repo)
 		}
-		if len(rows) == 0 {
-			continue
+		label := r.Status
+		if l, ok := rebaseLabels[r.Status]; ok {
+			label = l
 		}
-		heading := status
-		if h, ok := rebaseHeadings[status]; ok {
-			heading = h
+		if r.Note != "" {
+			label += ", " + r.Note
 		}
-		fmt.Fprintf(w, "== %s: %d\n", heading, len(rows))
-		if status == "rebased" {
-			rebased = len(rows)
-			for _, r := range rows {
-				rebasedProjects[r.Repo] = true
-			}
+		fmt.Fprintf(w, "  %s %-*s  %s\n", rebaseMarks[r.Status], width, r.URL, label)
+
+		switch r.Status {
+		case "rebased":
+			rebased++
+			rebasedProjects[r.Repo] = true
+		case "conflict":
+			conflicts++
 		}
-		if status == "up-to-date" {
-			continue
-		}
-		tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-		for _, r := range rows {
-			fmt.Fprintf(tw, "  %s\t%s\t%s\n", r.Repo, r.URL, r.Note)
-		}
-		tw.Flush()
 	}
 
-	fmt.Fprintf(w, "\nRebased %d of %d open pull-requests in %d projects\n", rebased, total, len(rebasedProjects))
+	fmt.Fprintf(w, "\nRebased %d of %d open pull-requests in %d projects, %d with a conflict\n", rebased, total, len(rebasedProjects), conflicts)
 }

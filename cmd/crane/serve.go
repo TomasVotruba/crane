@@ -28,6 +28,17 @@ const (
 	openWindowDays   = 21          // open pull-requests created before exportSince are included this many days back
 )
 
+// dashboardQuery has only what the dashboard shows, without the body and sizes of the export it loads faster
+const dashboardQuery = `query($q: String!, $after: String) {
+	search(type: ISSUE, query: $q, first: 100, after: $after) {
+		pageInfo { hasNextPage endCursor }
+		nodes { ... on PullRequest {
+			number url title state createdAt mergedAt
+			repository { nameWithOwner }
+		} }
+	}
+}`
+
 // review details are needed only for open pull-requests, the rest comes from the export query
 const openDetailsQuery = `query($q: String!, $after: String) {
 	search(type: ISSUE, query: $q, first: 50, after: $after) {
@@ -514,7 +525,7 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, mo
 	var allErr, openErr error
 	now := time.Now().UTC()
 	var wg sync.WaitGroup
-	wg.Go(func() { all, allErr = searchPullRequests(ctx, token, stars) })
+	wg.Go(func() { all, allErr = searchPullRequests(ctx, token, dashboardQuery, stars) })
 	wg.Go(func() { open, openErr = searchOpenPullRequests(ctx, token, projects, now) })
 	var monthly map[string]monthlyNumbers
 	var monthlyErr error

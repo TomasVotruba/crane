@@ -160,7 +160,7 @@ func exportCommand() *cli.Command {
 			if err != nil {
 				return err
 			}
-			nodes, err := searchPullRequests(ctx, token, stars)
+			nodes, err := searchPullRequests(ctx, token, exportQuery, stars)
 			if err != nil {
 				return err
 			}
@@ -247,7 +247,7 @@ func projectStars(path string) (map[string]int, error) {
 }
 
 // searchPullRequests finds all pull-requests to the repositories, in parallel batches
-func searchPullRequests(ctx context.Context, token string, stars map[string]int) ([]pullRequestNode, error) {
+func searchPullRequests(ctx context.Context, token, query string, stars map[string]int) ([]pullRequestNode, error) {
 	repos := make([]string, 0, len(stars))
 	for repo := range stars {
 		repos = append(repos, repo)
@@ -276,7 +276,7 @@ func searchPullRequests(ctx context.Context, token string, stars map[string]int)
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			results[i], errs[i] = searchPullRequestBatch(ctx, token, batch.created, batch.repos)
+			results[i], errs[i] = searchPullRequestBatch(ctx, token, query, batch.created, batch.repos)
 		}()
 	}
 	wg.Wait()
@@ -284,7 +284,7 @@ func searchPullRequests(ctx context.Context, token string, stars map[string]int)
 	return slices.Concat(results...), errors.Join(errs...)
 }
 
-func searchPullRequestBatch(ctx context.Context, token, created string, repos []string) ([]pullRequestNode, error) {
+func searchPullRequestBatch(ctx context.Context, token, query, created string, repos []string) ([]pullRequestNode, error) {
 	variables := map[string]any{
 		"q": fmt.Sprintf("is:pr author:%s created:%s repo:%s", exportAuthor, created, strings.Join(repos, " repo:")),
 	}
@@ -299,7 +299,7 @@ func searchPullRequestBatch(ctx context.Context, token, created string, repos []
 				Nodes []pullRequestNode `json:"nodes"`
 			} `json:"search"`
 		}
-		if err := graphql(ctx, token, exportQuery, variables, &out); err != nil {
+		if err := graphql(ctx, token, query, variables, &out); err != nil {
 			return nil, err
 		}
 		nodes = append(nodes, out.Search.Nodes...)

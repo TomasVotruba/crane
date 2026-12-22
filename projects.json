@@ -1320,6 +1320,17 @@
         "config": null
     },
     {
+        "repo": "flarum/framework",
+        "url": "https://github.com/flarum/framework",
+        "snapshot": null,
+        "stars": 6775,
+        "merged_prs_30d": 256,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "nWidart/laravel-modules",
         "url": "https://github.com/nWidart/laravel-modules",
         "snapshot": {
@@ -1434,6 +1445,17 @@
         "min_php": "8.1",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "kimai/kimai",
+        "url": "https://github.com/kimai/kimai",
+        "snapshot": null,
+        "stars": 5226,
+        "merged_prs_30d": 45,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -2423,6 +2445,17 @@
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "danog/php-advanced-json-rpc",
+        "url": "https://github.com/danog/php-advanced-json-rpc",
+        "snapshot": null,
+        "stars": 19,
+        "merged_prs_30d": 1,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {

@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"maps"
 	"net"
 	"net/http"
 	"os"
@@ -25,10 +24,8 @@ import (
 const (
 	dashboardTTL     = 5 * time.Minute
 	dashboardTimeout = 2 * time.Minute
-	refreshRetry     = time.Minute      // pause after a failed refresh
-	fullRefreshTTL   = time.Hour        // all pull-requests are read again, in between only the updated ones
-	updatedMargin    = 10 * time.Minute // the search index may lag behind
-	openWindowDays   = 21               // open pull-requests created before exportSince are included this many days back
+	refreshRetry     = time.Minute // pause after a failed refresh
+	openWindowDays   = 21          // open pull-requests created before exportSince are included this many days back
 )
 
 // dashboardQuery has only what the dashboard shows, without the body and sizes of the export it loads faster
@@ -219,7 +216,6 @@ type dashboardProject struct {
 
 type dashboard struct {
 	UpdatedAt time.Time          `json:"updated_at"`
-	FullAt    time.Time          `json:"full_at"` // when all pull-requests were read, not only the updated ones
 	Since     string             `json:"since"`
 	Projects  []dashboardProject `json:"projects"`
 	// set only in responses, when the data is shown before a refresh ends
@@ -259,8 +255,8 @@ func serveCommand() *cli.Command {
 			if err != nil {
 				return err
 			}
-			load := func(ctx context.Context, previous dashboard) (dashboard, error) {
-				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane", "monthly.json"), previous)
+			load := func(ctx context.Context) (dashboard, error) {
+				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane", "monthly.json"))
 			}
 			db, err := openStore(filepath.Join(cacheDir, "crane", "crane.db"))
 			if err != nil {
@@ -280,7 +276,7 @@ func serveCommand() *cli.Command {
 
 // dashboardCache keeps the last data in memory and in SQLite, so the page shows it at once, also after a restart
 type dashboardCache struct {
-	load  func(context.Context, dashboard) (dashboard, error)
+	load  func(context.Context) (dashboard, error)
 	store *store
 
 	mu        sync.Mutex
@@ -290,7 +286,7 @@ type dashboardCache struct {
 	refreshed chan struct{} // closed when the running refresh ends, nil when none runs
 }
 
-func newDashboardCache(store *store, load func(context.Context, dashboard) (dashboard, error)) *dashboardCache {
+func newDashboardCache(store *store, load func(context.Context) (dashboard, error)) *dashboardCache {
 	c := &dashboardCache{load: load, store: store}
 	// broken data only means there is nothing to show at once
 	current, err := store.loadDashboard()
@@ -310,12 +306,11 @@ func (c *dashboardCache) refresh() <-chan struct{} {
 	}
 	done := make(chan struct{})
 	c.refreshed = done
-	previous := c.current
 	go func() {
 		defer close(done)
 		ctx, cancel := context.WithTimeout(context.Background(), dashboardTimeout)
 		defer cancel()
-		loaded, err := c.load(ctx, previous)
+		loaded, err := c.load(ctx)
 		if err == nil {
 			if saveErr := c.store.saveDashboard(loaded); saveErr != nil {
 				fmt.Fprintln(os.Stderr, saveErr)
@@ -509,7 +504,7 @@ func newAgentSummary(d dashboard) agentSummary {
 	return summary
 }
 
-func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, monthlyPath string, previous dashboard) (dashboard, error) {
+func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, monthlyPath string) (dashboard, error) {
 	var projects []listedProject
 	if err := readJSON(projectsPath, &projects); err != nil {
 		return dashboard{}, err
@@ -526,12 +521,11 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, mo
 	}
 
 	var all []pullRequestNode
-	var fullAt time.Time
 	var open []openPullRequest
 	var allErr, openErr error
 	now := time.Now().UTC()
 	var wg sync.WaitGroup
-	wg.Go(func() { all, fullAt, allErr = loadAllPullRequests(ctx, token, stars, previous, now) })
+	wg.Go(func() { all, allErr = searchPullRequests(ctx, token, dashboardQuery, stars) })
 	wg.Go(func() { open, openErr = searchOpenPullRequests(ctx, token, projects, now) })
 	var monthly map[string]monthlyNumbers
 	var monthlyErr error
@@ -544,78 +538,7 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, mo
 	}
 
 	built, err := buildProjects(projects, preferences, all, open, now)
-	return dashboard{UpdatedAt: now, FullAt: fullAt, Since: exportSince, Projects: built}, err
-}
-
-// loadAllPullRequests reads all pull-requests once an hour, in between only those updated since the previous data
-func loadAllPullRequests(ctx context.Context, token string, stars map[string]int, previous dashboard, now time.Time) ([]pullRequestNode, time.Time, error) {
-	known, ok := previousPullRequests(previous, stars)
-	if !ok || now.Sub(previous.FullAt) > fullRefreshTTL {
-		all, err := searchPullRequests(ctx, token, dashboardQuery, stars)
-		return all, now, err
-	}
-
-	repos := slices.Sorted(maps.Keys(stars))
-	updated := previous.UpdatedAt.Add(-updatedMargin).UTC().Format(time.RFC3339)
-	batches := sinceBatches(repos)
-	results := make([][]pullRequestNode, len(batches))
-	errs := make([]error, len(batches))
-	sem := make(chan struct{}, parallel)
-	var wg sync.WaitGroup
-	for i, batch := range batches {
-		wg.Go(func() {
-			sem <- struct{}{}
-			defer func() { <-sem }()
-			// the created value is put after "created:" in the query, so the updated qualifier rides along
-			results[i], errs[i] = searchPullRequestBatch(ctx, token, dashboardQuery, ">="+batch.since+" updated:>="+updated, batch.repos)
-		})
-	}
-	wg.Wait()
-	if err := errors.Join(errs...); err != nil {
-		return nil, time.Time{}, err
-	}
-
-	index := map[string]int{}
-	for i, pr := range known {
-		index[pr.URL] = i
-	}
-	for _, pr := range slices.Concat(results...) {
-		if i, found := index[pr.URL]; found {
-			known[i] = pr
-			continue
-		}
-		index[pr.URL] = len(known)
-		known = append(known, pr)
-	}
-	return known, previous.FullAt, nil
-}
-
-// previousPullRequests are the pull-requests of the previous data, not ok when a listed project is missing there
-func previousPullRequests(previous dashboard, stars map[string]int) ([]pullRequestNode, bool) {
-	if previous.FullAt.IsZero() {
-		return nil, false
-	}
-	byRepo := map[string]dashboardProject{}
-	for _, project := range previous.Projects {
-		byRepo[project.Repo] = project
-	}
-	var nodes []pullRequestNode
-	for repo := range stars {
-		project, found := byRepo[repo]
-		if !found {
-			return nil, false
-		}
-		for _, pr := range project.PullRequests {
-			// open ones created before, from the open window, are not in the search of all
-			if pr.CreatedAt < sinceFor(repo) {
-				continue
-			}
-			node := pullRequestNode{Number: pr.Number, URL: pr.URL, Title: pr.Title, State: strings.ToUpper(pr.State), CreatedAt: pr.CreatedAt, MergedAt: pr.MergedAt}
-			node.Repository.NameWithOwner = repo
-			nodes = append(nodes, node)
-		}
-	}
-	return nodes, true
+	return dashboard{UpdatedAt: now, Since: exportSince, Projects: built}, err
 }
 
 func readJSON(path string, out any) error {

@@ -21,7 +21,10 @@ const defaultAuthor = "TomasVotruba"
 // codeigniter4 commits must carry my SSH signature, GitHub rebase drops it
 var alwaysSkipRebase = []string{"codeigniter4/CodeIgniter4"}
 
-var rebaseStatuses = []string{"rebased", "conflict", "failed", "skipped", "up-to-date"}
+// the list ends with what was rebased and what needs rebasing by hand
+var rebaseStatuses = []string{"up-to-date", "skipped", "failed", "rebased", "conflict"}
+
+var rebaseHeadings = map[string]string{"conflict": "conflict - rebase by hand"}
 
 const authorPullRequestsQuery = `query($q: String!, $after: String) {
 	search(query: $q, type: ISSUE, first: 100, after: $after) {
@@ -232,7 +235,11 @@ func printRebaseResults(w io.Writer, results []rebaseResult, total int) {
 		if len(rows) == 0 {
 			continue
 		}
-		fmt.Fprintf(w, "== %s: %d\n", status, len(rows))
+		heading := status
+		if h, ok := rebaseHeadings[status]; ok {
+			heading = h
+		}
+		fmt.Fprintf(w, "== %s: %d\n", heading, len(rows))
 		if status == "rebased" {
 			rebased = len(rows)
 			for _, r := range rows {

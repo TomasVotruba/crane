@@ -70,6 +70,12 @@
 	.tile { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
 	a.tile:hover { background: var(--soft); text-decoration: none; }
 	.tile strong { display: block; font-size: 28px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+	.tile .number { display: flex; align-items: center; gap: 16px; }
+	.spark { width: 120px; height: 36px; overflow: visible; }
+	.spark polyline { fill: none; stroke: var(--link); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+	.spark .dot { fill: var(--link); stroke: var(--bg); stroke-width: 2; }
+	.spark .hit { fill: transparent; }
+	.spark g:hover .dot { r: 5; }
 	.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 16px; align-items: start; }
 	.overview .box > p { margin: 0; padding: 10px 16px; }
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
@@ -302,8 +308,32 @@ function onDay(date, daysAgo = 0) {
 	return Boolean(date) && new Date(date).toDateString() === day.toDateString();
 }
 
-function tile(title, number, note, tab) {
-	return el(tab ? 'a' : 'div', { class: 'tile', ...(tab ? { href: '#' + tab } : {}) }, title, el('strong', {}, number.toLocaleString()), el('span', { class: 'meta' }, note));
+// sparkline draws values oldest first, the last one marked; hover a point for its label and value
+function sparkline(values, labels) {
+	const create = (tagName, attributes = {}) => {
+		const node = document.createElementNS('http://www.w3.org/2000/svg', tagName);
+		for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+		return node;
+	};
+	const width = 120, height = 36, top = Math.max(...values, 1);
+	const points = values.map((value, i) => [i * width / (values.length - 1), height - value / top * height]);
+	const svg = create('svg', { class: 'spark', viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': labels.map((label, i) => label + ': ' + values[i]).join(', ') });
+	svg.append(create('polyline', { points: points.map((point) => point.join(',')).join(' ') }));
+	points.forEach(([x, y], i) => {
+		const group = create('g');
+		const title = create('title');
+		title.textContent = labels[i] + ': ' + values[i];
+		group.append(title, create('circle', { class: 'hit', cx: x, cy: y, r: 9 }));
+		// only the last point is drawn, the others show on hover
+		group.append(create('circle', { class: 'dot', cx: x, cy: y, r: i === points.length - 1 ? 4 : 0 }));
+		svg.append(group);
+	});
+	return svg;
+}
+
+function tile(title, number, note, tab, chart = '') {
+	return el(tab ? 'a' : 'div', { class: 'tile', ...(tab ? { href: '#' + tab } : {}) }, title,
+		el('div', { class: 'number' }, el('strong', {}, number.toLocaleString()), chart), el('span', { class: 'meta' }, note));
 }
 
 function overviewBox(title, tab, total, rows, emptyText) {
@@ -320,11 +350,15 @@ function overviewView(projects) {
 	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
 	const attention = all.filter((pr) => pr.actions.length && !checked.has(checkKey(pr))).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
 	const hungry = projects.filter(isHungry);
+	// the last 7 days, oldest first, for the trend of opened pull-requests
+	const days = [6, 5, 4, 3, 2, 1, 0];
 
 	return [
 		el('div', { class: 'tiles' },
 			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before'),
-			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday'),
+			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', sparkline(
+				days.map((daysAgo) => count((pr) => onDay(pr.created_at, daysAgo))),
+				days.map((daysAgo) => { const day = new Date(); day.setDate(day.getDate() - daysAgo); return day.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); }))),
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			el('div', {},

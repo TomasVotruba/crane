@@ -407,7 +407,7 @@ function overviewView(projects) {
 			actionColumn('New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
 			actionColumn('Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.'),
 			el('div', {},
-				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 20) : [], 'No hungry projects.'))),
+				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 10) : [], 'No hungry projects.'))),
 	];
 }
 

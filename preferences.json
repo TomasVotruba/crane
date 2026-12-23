@@ -123,5 +123,24 @@
                 "source": "https://github.com/zircote/swagger-php/pull/2503#issuecomment-7858853292"
             }
         ]
+    },
+    "bagisto/bagisto": {
+        "skip_rules": [
+            {
+                "rule": "DeclareStrictTypesTestsRector",
+                "reason": "do not add declare(strict_types=1) - not adopted yet; if ever, maintainers will add it across the whole codebase in one go, not to tests or parts of it",
+                "source": "https://github.com/bagisto/bagisto/pull/11712"
+            },
+            {
+                "rule": "SafeDeclareStrictTypesRector",
+                "reason": "do not add declare(strict_types=1) - not adopted yet; if ever, maintainers will add it across the whole codebase in one go, not to tests or parts of it",
+                "source": "https://github.com/bagisto/bagisto/pull/11712"
+            },
+            {
+                "rule": "DeclareStrictTypesRector",
+                "reason": "do not add declare(strict_types=1) - not adopted yet; if ever, maintainers will add it across the whole codebase in one go, not to tests or parts of it",
+                "source": "https://github.com/bagisto/bagisto/pull/11712"
+            }
+        ]
     }
 }

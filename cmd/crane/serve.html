@@ -63,7 +63,8 @@
 	.pr .title > a { color: var(--text); font-size: 15px; font-weight: 600; }
 	.pr .title > a:hover { color: var(--link); }
 	.meta { color: var(--muted); font-size: 12px; }
-	.needs-action .meta .repo { font-size: 14px; }
+	.group { display: flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 600; }
+	.group .count { flex: 1; }
 	.check { padding: 0 6px; line-height: 20px; }
 	.details .box { margin: 8px 0; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -87,6 +88,7 @@
 	.overview h2 a { color: var(--link); font-weight: 400; }
 	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
 	.row + .row, .pr + .row, .row + .pr { border-top: 1px solid var(--line); }
+	h2 + .group { border-top: 0; }
 </style>
 </head>
 <body>
@@ -238,18 +240,35 @@ function ciIcon(pr) {
 
 const postChecked = (pr) => fetch('/checked', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: pr.url, actions: pr.actions }) });
 
-async function check(pr) {
-	checked.add(checkKey(pr));
+// check hides one item, or a whole project group, at once
+async function check(...prs) {
+	prs.forEach((pr) => checked.add(checkKey(pr)));
 	render();
-	try {
-		const response = await postChecked(pr);
-		if (!response.ok) throw new Error(await response.text());
-	} catch (error) {
-		checked.delete(checkKey(pr));
-		status.className = 'error';
-		status.textContent = 'Not checked: ' + error.message;
-		render();
-	}
+	const results = await Promise.all(prs.map(async (pr) => {
+		try {
+			const response = await postChecked(pr);
+			if (!response.ok) throw new Error(await response.text());
+		} catch (error) {
+			checked.delete(checkKey(pr));
+			return error;
+		}
+	}));
+	const error = results.find(Boolean);
+	if (!error) return;
+	status.className = 'error';
+	status.textContent = 'Not checked: ' + error.message;
+	render();
+}
+
+// actionGroups lists "Needs action" items by project, like GitHub notifications, the project with the most urgent item first
+function actionGroups(attention) {
+	const groups = new Map();
+	for (const pr of attention) groups.set(pr.repo, [...(groups.get(pr.repo) || []), pr]);
+	return [...groups].flatMap(([repo, prs]) => [
+		el('div', { class: 'group' }, icon('repo', 'muted'), link('https://github.com/' + repo, repo), el('span', { class: 'count muted' }, String(prs.length)),
+			el('button', { class: 'check', title: 'Check all of ' + repo, onclick: () => check(...prs) }, '✓')),
+		...prs.map((pr) => pullRequest({ ...pr, repo: '' }, check)),
+	]);
 }
 
 // moves items checked before the server kept them, from the browser to the server, once
@@ -377,7 +396,7 @@ function overviewView(projects) {
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			el('div', {},
-				overviewBox('Needs action', '', 0, attention.map((pr) => pullRequest(pr, check)), 'Nothing needs your action.')),
+				overviewBox('Needs action', '', 0, actionGroups(attention), 'Nothing needs your action.')),
 			el('div', {},
 				overviewBox('Hungry for a next pull-request', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 10) : [], 'No hungry projects.'))),
 	];

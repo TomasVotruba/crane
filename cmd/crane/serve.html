@@ -436,15 +436,13 @@ const columns = [
 	{ key: 'usage_score', label: 'Score', number: true },
 	{ key: 'stars', label: 'Stars', number: true },
 	{ key: 'min_php', label: 'PHP' },
+	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
 	{ key: 'phpstan_level', label: 'PHPStan', value: (p) => p.phpstan ? p.phpstan.level || '?' : '' },
 	{ key: 'baseline', label: 'Baseline', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.errors : null, title: () => 'errors ignored in the PHPStan baseline' },
 	{ key: 'fixability', label: 'Rector fixable', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability : null, show: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability + ' %' : '', title: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixable + ' of ' + p.phpstan.baseline.errors + ' baseline errors have a Rector rule' : '' },
 ];
 // open pull-requests and actions are always 0 there
-const nextColumns = [
-	...columns.filter((column) => !['action', 'open'].includes(column.key)),
-	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
-];
+const nextColumns = columns.filter((column) => !['action', 'open'].includes(column.key));
 // the homepage shows the hungry projects with fewer columns
 const overviewHungryColumns = columns
 	.filter((column) => ['repo', 'open', 'merged', 'karma', 'last_merged_at', 'merged_prs_30d'].includes(column.key))

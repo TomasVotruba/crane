@@ -422,7 +422,7 @@ const nextColumns = [
 ];
 // the homepage shows the hungry projects with fewer columns
 const overviewHungryColumns = columns
-	.filter((column) => ['repo', 'merged', 'last_merged_at', 'merged_prs_30d'].includes(column.key))
+	.filter((column) => ['repo', 'open', 'merged', 'last_merged_at', 'merged_prs_30d'].includes(column.key))
 	.map((column) => column.key === 'last_merged_at' ? { ...column, show: (p) => mergedAgo(p.last_merged_at) } : column);
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
 

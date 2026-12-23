@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/url"
 	"os"
@@ -23,11 +24,15 @@ var splitPackages = map[string]string{
 	"mautic/mautic":             "mautic/core-lib",
 }
 
+// exportRepository publishes "crane export" to its "data" branch
+const exportRepository = "TomasVotruba/crane"
+
 // monthlyNumbers are from the last 30 days; downloads are null for projects that are not on Packagist
 type monthlyNumbers struct {
-	MergedPRs int    `json:"merged_prs"`
-	Package   string `json:"package"`
-	Downloads *int   `json:"downloads"`
+	MergedPRs int       `json:"merged_prs"`
+	Package   string    `json:"package"`
+	Downloads *int      `json:"downloads"`
+	PHPStan   *usedTool `json:"phpstan"` // from the export, only for projects with a merged pull-request
 }
 
 type monthlyCache struct {
@@ -62,14 +67,16 @@ func fetchMonthly(ctx context.Context, token string, repos []string, now time.Ti
 		candidates[i].Repo = repo
 	}
 	var names map[string]string
-	var mergedErr, namesErr error
+	var phpstan map[string]*usedTool
+	var mergedErr, namesErr, phpstanErr error
 	var wg sync.WaitGroup
+	wg.Go(func() { phpstan, phpstanErr = fetchExportedPHPStan(ctx, token, repos) })
 	wg.Go(func() {
 		mergedErr = countMergedPullRequests(ctx, token, candidates, now.AddDate(0, 0, -30).Format(time.DateOnly))
 	})
 	wg.Go(func() { names, namesErr = fetchPackageNames(ctx, token, repos) })
 	wg.Wait()
-	if err := errors.Join(mergedErr, namesErr); err != nil {
+	if err := errors.Join(mergedErr, namesErr, phpstanErr); err != nil {
 		return nil, err
 	}
 
@@ -78,6 +85,7 @@ func fetchMonthly(ctx context.Context, token string, repos []string, now time.Ti
 	sem := make(chan struct{}, parallel)
 	for i, c := range candidates {
 		numbers[i].MergedPRs = c.Merged
+		numbers[i].PHPStan = phpstan[c.Repo]
 		name := names[c.Repo]
 		if name == "" {
 			continue
@@ -96,6 +104,51 @@ func fetchMonthly(ctx context.Context, token string, repos []string, now time.Ti
 	byRepo := map[string]monthlyNumbers{}
 	for i, repo := range repos {
 		byRepo[repo] = numbers[i]
+	}
+	return byRepo, errors.Join(errs...)
+}
+
+// fetchExportedPHPStan reads PHPStan of each project from its export file, left out when there is none
+func fetchExportedPHPStan(ctx context.Context, token string, repos []string) (map[string]*usedTool, error) {
+	owner, name, _ := strings.Cut(exportRepository, "/")
+	batches := slices.Collect(slices.Chunk(repos, batchSize))
+	errs := make([]error, len(batches))
+	found := make([]map[string]*usedTool, len(batches))
+	sem := make(chan struct{}, parallel)
+	var wg sync.WaitGroup
+	for i, batch := range batches {
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			var query strings.Builder
+			fmt.Fprintf(&query, "query { repository(owner: %q, name: %q) {", owner, name)
+			for j, repo := range batch {
+				fmt.Fprintf(&query, ` f%d: object(expression: %q) { ... on Blob { text } }`, j, "data:projects/"+projectFilename(repo))
+			}
+			query.WriteString(" } }")
+
+			var out struct {
+				Repository map[string]*struct {
+					Text string `json:"text"`
+				} `json:"repository"`
+			}
+			if errs[i] = graphql(ctx, token, query.String(), nil, &out); errs[i] != nil {
+				return
+			}
+			found[i] = map[string]*usedTool{}
+			for j, repo := range batch {
+				var project projectExport
+				if blob := out.Repository[fmt.Sprintf("f%d", j)]; blob != nil && json.Unmarshal([]byte(blob.Text), &project) == nil && project.Tools != nil {
+					found[i][repo] = project.Tools.PHPStan
+				}
+			}
+		})
+	}
+	wg.Wait()
+
+	byRepo := map[string]*usedTool{}
+	for _, batch := range found {
+		maps.Copy(byRepo, batch)
 	}
 	return byRepo, errors.Join(errs...)
 }
@@ -205,6 +258,7 @@ func addMonthly(projects []listedProject, monthly map[string]monthlyNumbers) {
 			projects[i].MergedPRs30d = numbers.MergedPRs
 			projects[i].Package = numbers.Package
 			projects[i].Downloads30d = numbers.Downloads
+			projects[i].PHPStan = numbers.PHPStan
 		}
 	}
 }

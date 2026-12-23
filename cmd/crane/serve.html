@@ -436,6 +436,9 @@ const columns = [
 	{ key: 'usage_score', label: 'Score', number: true },
 	{ key: 'stars', label: 'Stars', number: true },
 	{ key: 'min_php', label: 'PHP' },
+	{ key: 'phpstan_level', label: 'PHPStan', value: (p) => p.phpstan ? p.phpstan.level || '?' : '' },
+	{ key: 'baseline', label: 'Baseline', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.errors : null, title: () => 'errors ignored in the PHPStan baseline' },
+	{ key: 'fixability', label: 'Rector fixable', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability : null, show: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability + ' %' : '', title: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixable + ' of ' + p.phpstan.baseline.errors + ' baseline errors have a Rector rule' : '' },
 ];
 // open pull-requests and actions are always 0 there
 const nextColumns = [
@@ -485,9 +488,20 @@ function table(projects, columns, tab) {
 			...preferences(project),
 			el('p', {}, 'Karma ' + project.karma + ' of 5' + (project.karma <= 2 ? ' - open 1-2 small pull-requests first, never 5 or more' : '')),
 			project.avoid ? el('p', {}, 'avoid: ' + project.avoid.reason) : '',
+			...baselineFixes(project),
 			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map(pullRequest)) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
 	});
 	return el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
+}
+
+// PHPStan baseline errors grouped by the Rector rules that fix them
+function baselineFixes(project) {
+	const baseline = project.phpstan?.baseline;
+	if (!baseline) return [];
+	return [
+		el('p', {}, 'PHPStan level ' + (project.phpstan.level || '?') + ', baseline ' + baseline.errors.toLocaleString() + ' errors, ' + baseline.fixable.toLocaleString() + ' (' + baseline.fixability + ' %) fixable by Rector'),
+		...baseline.fixes.map((fix) => el('p', { class: 'muted' }, fix.identifier + ' - ' + fix.errors.toLocaleString() + ': ' + fix.rules.join(', '))),
+	];
 }
 
 function sortedTable(projects, columns, tab, limit) {

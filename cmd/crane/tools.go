@@ -20,6 +20,9 @@ type usedTool struct {
 	// installed version, or a composer constraint without a lock file; empty if unknown
 	Version string `json:"version"`
 	InCI    bool   `json:"in_ci"`
+	// PHPStan only: level from the config or CI, empty if unknown; nil baseline without one
+	Level    string           `json:"level,omitempty"`
+	Baseline *phpstanBaseline `json:"baseline,omitempty"`
 }
 
 type toolRule struct {
@@ -80,7 +83,11 @@ func detectTools(dir string) projectTools {
 		}
 		return &usedTool{Version: version, InCI: inCI}
 	}
-	return projectTools{Rector: detect(rectorRule), PHPStan: detect(phpstanRule)}
+	tools := projectTools{Rector: detect(rectorRule), PHPStan: detect(phpstanRule)}
+	if tools.PHPStan != nil {
+		tools.PHPStan.Level, tools.PHPStan.Baseline = detectPHPStanSetup(dir, ciCode+scripts)
+	}
+	return tools
 }
 
 // toolVersion skips tools that are only locked as a dependency of another tool, e.g. PHPStan by Rector

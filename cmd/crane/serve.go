@@ -232,6 +232,7 @@ type listedProject struct {
 	MergedPRs30d int             `json:"merged_prs_30d"`
 	Package      string          `json:"package"`       // on Packagist, not in projects.json
 	Downloads30d *int            `json:"downloads_30d"` // from Packagist, not in projects.json
+	PHPStan      *usedTool       `json:"phpstan"`       // from the export, not in projects.json
 	MinPHP       *string         `json:"min_php"`
 	Rector       json.RawMessage `json:"rector"`
 	UsageScore   *int            `json:"usage_score"`

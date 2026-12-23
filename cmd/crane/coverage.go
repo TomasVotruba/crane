@@ -108,7 +108,9 @@ func measureProject(ctx context.Context, token, repo string, branch liftedBranch
 		return projectMeasures{}, err
 	}
 
-	if known.TypeCoverage != nil && known.TypeCoverage.Now.Commit == head && known.Tools != nil && known.Dependencies != nil {
+	// PHPStan level and baseline were added later, measure again those without both
+	knownPHPStan := known.Tools != nil && (known.Tools.PHPStan == nil || known.Tools.PHPStan.Level != "" || known.Tools.PHPStan.Baseline != nil)
+	if known.TypeCoverage != nil && known.TypeCoverage.Now.Commit == head && knownPHPStan && known.Dependencies != nil {
 		measures := known.projectMeasures
 		measures.TypeCoverage = &typeCoverage{Start: start, Now: known.TypeCoverage.Now}
 		return measures, nil

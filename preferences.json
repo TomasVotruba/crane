@@ -153,5 +153,14 @@
             "reason": "do not add native param or return types to public or protected methods of classes that are not final - modules outside the repository extend them, and an untyped override then fails with a fatal error; private methods, final classes and functions are fine",
             "source": "https://github.com/openemr/openemr/pull/16754#pullrequestreview-6471595689"
         }
+    },
+    "grokability/snipe-it": {
+        "skip_rules": [
+            {
+                "rule": "SimplifyUselessVariableRector",
+                "reason": "keep variables assigned before return, they are used for readability",
+                "source": "https://github.com/grokability/snipe-it/pull/20346#issuecomment-7993827058"
+            }
+        ]
     }
 }

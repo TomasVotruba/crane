@@ -83,6 +83,11 @@
                 "rule": "LogicalToBooleanRector",
                 "reason": "keep defined('X') or define('X', ...), maintainers find it reads better than ||",
                 "source": "https://github.com/FreshRSS/FreshRSS/pull/9888#discussion_r5032151555"
+            },
+            {
+                "rule": "remove-overridden-assign-before-if-else",
+                "reason": "keep the initialisation before if/else, maintainers like the variable scope explicit when it is used outside the block it is set in",
+                "source": "https://github.com/FreshRSS/FreshRSS/pull/9892#discussion_r5025713831"
             }
         ]
     },

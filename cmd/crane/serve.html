@@ -225,9 +225,15 @@ const isGreen = (pr) => pr.state === 'open' && !pr.draft
 const green = (project) => project.pull_requests.filter(isGreen);
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
 const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
-// isHungry is a project that merged my pull-request recently and has none to review now, drafts do not count
-const isHungry = (project) => Date.now() - Date.parse(project.last_merged_at) <= hungryDays * 24 * 60 * 60 * 1000
-	&& project.open === drafts(project).length && !isPaused(project);
+const openToReview = (project) => project.open - drafts(project).length;
+// hungryProjects are 10 that merged my pull-request recently, fewest open to review first, drafts do not count; filled up from "Next PR"
+function hungryProjects(projects) {
+	const merged = projects.filter((project) => Date.now() - Date.parse(project.last_merged_at) <= hungryDays * 24 * 60 * 60 * 1000 && !isPaused(project))
+		.sort((a, b) => openToReview(a) - openToReview(b) || b.last_merged_at.localeCompare(a.last_merged_at));
+	const next = projects.filter((project) => canTakeNext(project) && !merged.includes(project))
+		.sort((a, b) => (b.last_merged_at || '').localeCompare(a.last_merged_at || '') || b.stars - a.stars);
+	return [...merged, ...next].slice(0, 10);
+}
 const canTakeNext = (project) => project.can_take_next;
 
 // ciIcon is the mark next to the title, the same as on GitHub
@@ -391,7 +397,7 @@ function overviewView(projects) {
 	// the same order as in actions, so maintainers waiting for my answer go first
 	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
 	const attention = all.filter((pr) => pr.actions.length && !checked.has(checkKey(pr))).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
-	const hungry = projects.filter(isHungry);
+	const hungry = hungryProjects(projects);
 	// trend counts pull-requests per day in the last 7 days, oldest first
 	const days = [6, 5, 4, 3, 2, 1, 0];
 	const trend = (date, color) => sparkline(
@@ -407,7 +413,7 @@ function overviewView(projects) {
 			actionColumn('New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
 			actionColumn('Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.'),
 			el('div', {},
-				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 10) : [], 'No hungry projects.'))),
+				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
 	];
 }
 

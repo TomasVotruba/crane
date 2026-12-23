@@ -82,12 +82,12 @@
 	.spark.purple { --spark: var(--purple); }
 	.spark.green { --spark: var(--green); }
 	.spark .today text { fill: var(--text); font-weight: 700; font-size: 12px; }
-	.overview { display: grid; grid-template-columns: 3fr 2fr; gap: 0 16px; align-items: start; }
+	.overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; align-items: start; }
 	@media (max-width: 900px) { .overview { grid-template-columns: 1fr; } }
 	.overview .box > p { margin: 0; padding: 10px 16px; }
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
 	.overview h2 a { color: var(--link); font-weight: 400; }
-	.overview > div:first-child h2 { font-size: 18px; }
+	.overview > div:not(:last-child) h2 { font-size: 18px; }
 	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
 	.row + .row, .pr + .row, .row + .pr { border-top: 1px solid var(--line); }
 	h2 + .group { border-top: 0; }
@@ -398,7 +398,9 @@ function overviewView(projects) {
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			el('div', {},
-				overviewBox('Needs action', '', 0, actionGroups(attention), 'Nothing needs your action.')),
+				overviewBox('New comment', '', 0, actionGroups(attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action)))), 'No new comments.')),
+			el('div', {},
+				overviewBox('Conflicts', '', 0, actionGroups(attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action)))), 'No conflicts or failing CI.')),
 			el('div', {},
 				overviewBox('Hungry for a next pull-request', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 10) : [], 'No hungry projects.'))),
 	];

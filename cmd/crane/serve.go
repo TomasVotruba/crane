@@ -210,6 +210,7 @@ type dashboardProject struct {
 	Merged       int                        `json:"merged"`
 	Open         int                        `json:"open"`
 	Closed       int                        `json:"closed"`
+	Karma        int                        `json:"karma"` // 1-5, see projectKarma
 	LastMergedAt string                     `json:"last_merged_at"`
 	PullRequests []dashboardPullRequest     `json:"pull_requests"`
 }
@@ -465,6 +466,7 @@ type agentNext struct {
 	Repo        string                     `json:"repo"`
 	Merged      int                        `json:"merged"`
 	Closed      int                        `json:"closed"`
+	Karma       int                        `json:"karma"`
 	UsageScore  *int                       `json:"usage_score"`
 	Downloads   *int                       `json:"downloads_30d"`
 	Preferences map[string]json.RawMessage `json:"preferences,omitempty"`
@@ -481,6 +483,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			"actions":           "needs rebase, CI failing, changes requested, new comment",
 			"ignored_checks":    "failing checks that only report on the code, nothing to fix",
 			"preferences":       "wishes of the maintainers, always follow them",
+			"karma":             "1-5, more and faster merged pull-requests is higher; at 1-2 open 1-2 small pull-requests first, never 5 or more",
 		},
 		NeedsAction: []agentProject{},
 		NextPR:      []agentNext{},
@@ -496,7 +499,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			summary.NeedsAction = append(summary.NeedsAction, agentProject{project.Repo, project.Preferences, actionable})
 		}
 		if project.CanTakeNext {
-			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Merged, project.Closed, project.UsageScore, project.Downloads30d, project.Preferences})
+			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Merged, project.Closed, project.Karma, project.UsageScore, project.Downloads30d, project.Preferences})
 		}
 	}
 	// projects with the most merged pull-requests first, the rest stays in the order of projects.json
@@ -739,6 +742,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 			}
 			paused = paused || now.Format("2006-01") < pause.Until
 		}
+		var mergeDays []float64
 		for _, pr := range project.PullRequests {
 			switch pr.State {
 			case "open":
@@ -747,11 +751,17 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 				project.Merged++
 				if pr.MergedAt != nil {
 					project.LastMergedAt = max(project.LastMergedAt, *pr.MergedAt)
+					created, createdErr := time.Parse(time.RFC3339, pr.CreatedAt)
+					merged, mergedErr := time.Parse(time.RFC3339, *pr.MergedAt)
+					if createdErr == nil && mergedErr == nil {
+						mergeDays = append(mergeDays, merged.Sub(created).Hours()/24)
+					}
 				}
 			default:
 				project.Closed++
 			}
 		}
+		project.Karma = projectKarma(project.Merged, mergeDays)
 		project.CanTakeNext = project.Open == 0 && !paused
 		sort.SliceStable(project.PullRequests, func(a, b int) bool {
 			return project.PullRequests[a].CreatedAt > project.PullRequests[b].CreatedAt
@@ -759,4 +769,33 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		built = append(built, project)
 	}
 	return built, nil
+}
+
+// projectKarma is 1-5: by merged pull-requests (0, under 10, under 30, 30+), +1 when the median merge
+// takes 3 days or less and 10+ are merged, -1 when it takes over 14 days
+func projectKarma(merged int, mergeDays []float64) int {
+	karma := 4
+	switch {
+	case merged == 0:
+		return 1
+	case merged < 10:
+		karma = 2
+	case merged < 30:
+		karma = 3
+	}
+	slices.Sort(mergeDays)
+	if len(mergeDays) == 0 {
+		return karma
+	}
+	median := mergeDays[len(mergeDays)/2]
+	if len(mergeDays)%2 == 0 {
+		median = (mergeDays[len(mergeDays)/2-1] + median) / 2
+	}
+	if median <= 3 && merged >= 10 {
+		karma++
+	}
+	if median > 14 {
+		karma--
+	}
+	return max(1, karma)
 }

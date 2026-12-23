@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 )
@@ -113,6 +114,9 @@ func TestBuildProjects(t *testing.T) {
 	if one.Merged != 1 || one.Open != 1 || one.Closed != 1 || one.LastMergedAt != mergedAt {
 		t.Errorf("unexpected counts: %+v", one)
 	}
+	if one.Karma != 2 || projects[1].Karma != 1 {
+		t.Errorf("want karma 2 for 1 merged and 1 without any, got %d and %d", one.Karma, projects[1].Karma)
+	}
 	if len(one.PullRequests) != 3 || one.PullRequests[0].URL != "open" || !one.PullRequests[0].Draft {
 		t.Errorf("want the open draft once and first, got %+v", one.PullRequests)
 	}
@@ -124,6 +128,27 @@ func TestBuildProjects(t *testing.T) {
 	}
 	if !build(time.Date(2027, 7, 1, 0, 0, 0, 0, time.UTC))[1].CanTakeNext {
 		t.Error("the pause ends in its until month")
+	}
+}
+
+func TestProjectKarma(t *testing.T) {
+	days := func(day float64, count int) []float64 { return slices.Repeat([]float64{day}, count) }
+	for _, test := range []struct {
+		merged int
+		days   []float64
+		want   int
+	}{
+		{0, nil, 1},
+		{5, days(1, 5), 2},
+		{5, days(20, 5), 1},
+		{15, days(5, 15), 3},
+		{15, days(1, 15), 4},
+		{40, days(2, 40), 5},
+		{40, days(30, 40), 3},
+	} {
+		if got := projectKarma(test.merged, test.days); got != test.want {
+			t.Errorf("projectKarma(%d, %v) = %d, want %d", test.merged, test.days[:min(1, len(test.days))], got, test.want)
+		}
 	}
 }
 

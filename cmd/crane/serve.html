@@ -427,6 +427,7 @@ const columns = [
 	{ key: 'open', label: 'My open', number: true },
 	{ key: 'merged', label: 'My merged', number: true },
 	{ key: 'closed', label: 'My closed', number: true },
+	{ key: 'karma', label: 'Karma', number: true },
 	{ key: 'last_merged_at', label: 'Last merge', show: (p) => day(p.last_merged_at) },
 	{ key: 'merged_prs_30d', label: 'Merged/month', number: true },
 	{ key: 'downloads_30d', label: 'Downloads / month', number: true, title: (p) => p.package },
@@ -441,7 +442,7 @@ const nextColumns = [
 ];
 // the homepage shows the hungry projects with fewer columns
 const overviewHungryColumns = columns
-	.filter((column) => ['repo', 'open', 'merged', 'last_merged_at', 'merged_prs_30d'].includes(column.key))
+	.filter((column) => ['repo', 'open', 'merged', 'karma', 'last_merged_at', 'merged_prs_30d'].includes(column.key))
 	.map((column) => column.key === 'last_merged_at' ? { ...column, show: (p) => mergedAgo(p.last_merged_at) } : column);
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
 

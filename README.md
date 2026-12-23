@@ -11,7 +11,7 @@ Maintainers rarely have time to lift their code themselves - they are busy with 
 - **The load** - popular open-source PHP projects, listed in [`projects.json`](projects.json)
 - **The height** - how much of Rector each project already uses, measured as a 0-10 usage score
 - **The lift** - one small, focused pull-request at a time: one level raised by a few points, one prepared set added, or one skipped rule removed
-- **The trust** - how well the project takes the lifts, measured as a 1-5 karma: more merged pull-requests and faster merges, higher karma
+- **The trust** - how well the project takes the lifts, measured as a 0-20 karma: more merged pull-requests and faster merges, higher karma
 - **Safe at every height** - each step passes the project's own Rector, coding standard and tests, so maintainers can merge it without fear
 
 No big-bang upgrades. Small steps that keep the load steady, until the project reaches the top.
@@ -22,9 +22,9 @@ Popular PHP projects (300+ stars) with active development (50+ merged pull-reque
 
 ## Karma
 
-Each project earns karma 1-5 from the pull-requests it merged: 1 without any, 2 under 10, 3 under 30, 4 for 30 or more; +1 when half of them merge within 3 days and 10+ are merged, -1 when they typically take over 14 days. It is shown in `./crane serve`.
+Each project earns karma 0-20 from the pull-requests it merged: 1 per 2 merged, up to 15; with 10+ merged, +5 when half of them merge within 1 day, +3 within 3 days, +1 within 7 days; -3 when they typically take over 14 days. It is shown in `./crane serve`.
 
-Low karma means a new or slow relationship, so the lift starts gently: at karma 1-2 only 1-2 small pull-requests at first, and never 5 or more open at once. As they get merged, karma grows and so can the pace.
+Low karma means a new or slow relationship, so the lift starts gently: at karma 0-5 only 1-2 small pull-requests at first, and never 5 or more open at once. As they get merged, karma grows and so can the pace.
 
 Data in [`projects.json`](projects.json), source files in [`snapshots`](snapshots).
 

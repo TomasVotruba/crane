@@ -210,7 +210,7 @@ type dashboardProject struct {
 	Merged       int                        `json:"merged"`
 	Open         int                        `json:"open"`
 	Closed       int                        `json:"closed"`
-	Karma        int                        `json:"karma"` // 1-5, see projectKarma
+	Karma        int                        `json:"karma"` // 0-20, see projectKarma
 	LastMergedAt string                     `json:"last_merged_at"`
 	PullRequests []dashboardPullRequest     `json:"pull_requests"`
 }
@@ -484,7 +484,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			"actions":           "needs rebase, CI failing, changes requested, new comment",
 			"ignored_checks":    "failing checks that only report on the code, nothing to fix",
 			"preferences":       "wishes of the maintainers, always follow them",
-			"karma":             "1-5, more and faster merged pull-requests is higher; at 1-2 open 1-2 small pull-requests first, never 5 or more",
+			"karma":             "0-20, more and faster merged pull-requests is higher; at 0-5 open 1-2 small pull-requests first, never 5 or more",
 		},
 		NeedsAction: []agentProject{},
 		NextPR:      []agentNext{},
@@ -772,18 +772,13 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 	return built, nil
 }
 
-// projectKarma is 1-5: by merged pull-requests (0, under 10, under 30, 30+), +1 when the median merge
-// takes 3 days or less and 10+ are merged, -1 when it takes over 14 days
+// projectKarma is 0-20: 1 per 2 merged pull-requests, up to 15; with 10+ merged, a median merge within 1 day adds 5,
+// within 3 days 3, within 7 days 1; over 14 days takes 3
 func projectKarma(merged int, mergeDays []float64) int {
-	karma := 4
-	switch {
-	case merged == 0:
-		return 1
-	case merged < 10:
-		karma = 2
-	case merged < 30:
-		karma = 3
+	if merged == 0 {
+		return 0
 	}
+	karma := min(15, (merged+1)/2)
 	slices.Sort(mergeDays)
 	if len(mergeDays) == 0 {
 		return karma
@@ -792,11 +787,16 @@ func projectKarma(merged int, mergeDays []float64) int {
 	if len(mergeDays)%2 == 0 {
 		median = (mergeDays[len(mergeDays)/2-1] + median) / 2
 	}
-	if median <= 3 && merged >= 10 {
+	switch {
+	case median > 14:
+		karma -= 3
+	case merged < 10:
+	case median <= 1:
+		karma += 5
+	case median <= 3:
+		karma += 3
+	case median <= 7:
 		karma++
 	}
-	if median > 14 {
-		karma--
-	}
-	return max(1, karma)
+	return min(20, max(0, karma))
 }

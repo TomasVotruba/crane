@@ -421,8 +421,8 @@ function overviewView(projects) {
 	];
 }
 
-// karma 1-5 from merged pull-requests and merge speed, see projectKarma in serve.go
-const karmaHint = (karma) => karma <= 2 ? 'low karma: open 1-2 small pull-requests first, never 5 or more' : 'karma ' + karma + ' of 5';
+// karma 0-20 from merged pull-requests and merge speed, see projectKarma in serve.go
+const karmaHint = (karma) => karma <= 5 ? 'low karma: open 1-2 small pull-requests first, never 5 or more' : 'karma ' + karma + ' of 20';
 const columns = [
 	{ key: 'repo', label: 'Project' },
 	{ key: 'action', label: 'Action', number: true, value: (p) => actionable(p).length },
@@ -484,7 +484,7 @@ function table(projects, columns, tab) {
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: columns.length },
 			el('p', {}, link('https://github.com/' + project.repo, 'Open on GitHub')),
 			...preferences(project),
-			el('p', {}, 'Karma ' + project.karma + ' of 5' + (project.karma <= 2 ? ' - open 1-2 small pull-requests first, never 5 or more' : '')),
+			el('p', {}, 'Karma ' + project.karma + ' of 20' + (project.karma <= 5 ? ' - open 1-2 small pull-requests first, never 5 or more' : '')),
 			project.avoid ? el('p', {}, 'avoid: ' + project.avoid.reason) : '',
 			...baselineFixes(project),
 			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map(pullRequest)) : el('p', { class: 'muted' }, 'No pull-requests yet')))];

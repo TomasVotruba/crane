@@ -226,13 +226,15 @@ const green = (project) => project.pull_requests.filter(isGreen);
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
 const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
 const openToReview = (project) => project.open - drafts(project).length;
-// hungryProjects are 10 that merged my pull-request recently, fewest open to review first, drafts do not count; filled up from "Next PR"
+// hungryProjects are 5 that merged my pull-request recently, fewest open to review first, drafts do not count, and 5 without any of mine, most stars first; filled up from the rest and "Next PR"
 function hungryProjects(projects) {
 	const merged = projects.filter((project) => Date.now() - Date.parse(project.last_merged_at) <= hungryDays * 24 * 60 * 60 * 1000 && !isPaused(project))
 		.sort((a, b) => openToReview(a) - openToReview(b) || b.last_merged_at.localeCompare(a.last_merged_at));
-	const next = projects.filter((project) => canTakeNext(project) && !merged.includes(project))
+	const never = projects.filter((project) => !project.pull_requests.length && !isPaused(project)).sort((a, b) => b.stars - a.stars);
+	const next = projects.filter((project) => canTakeNext(project) && project.pull_requests.length && !merged.includes(project))
 		.sort((a, b) => (b.last_merged_at || '').localeCompare(a.last_merged_at || '') || b.stars - a.stars);
-	return [...merged, ...next].slice(0, 10);
+	const top = [...merged.slice(0, 5), ...never.slice(0, 5)];
+	return [...top, ...[...merged, ...never, ...next].filter((project) => !top.includes(project))].slice(0, 10);
 }
 const canTakeNext = (project) => project.can_take_next;
 

@@ -89,6 +89,7 @@
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
 	.overview h2 a { color: var(--link); font-weight: 400; }
 	.overview h2 { font-size: 18px; }
+	.heading { display: flex; align-items: center; gap: 8px; }
 	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
 	.row + .row, .pr + .row, .row + .pr { border-top: 1px solid var(--line); }
 	h2 + .group, .group:first-child { border-top: 0; }
@@ -282,8 +283,9 @@ function actionGroups(attention) {
 }
 
 // actionColumn has its headline in one box, then one box per project
-function actionColumn(title, prs, emptyText) {
+function actionColumn(name, color, text, prs, emptyText) {
 	const groups = actionGroups(prs);
+	const title = el('span', { class: 'heading' }, icon(name, color), text);
 	return el('div', {}, groups.length ? el('section', { class: 'box' }, el('h2', {}, title)) : overviewBox(title, '', 0, [], emptyText), ...groups);
 }
 
@@ -412,8 +414,8 @@ function overviewView(projects) {
 			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at, 'green')),
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
-			actionColumn('New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
-			actionColumn('Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.'),
+			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
+			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.'),
 			el('div', {},
 				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
 	];

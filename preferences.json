@@ -78,6 +78,11 @@
                 ],
                 "reason": "keep array() there, it must match the syntax var_export() writes to config.php, so edits and references stay uniform",
                 "source": "https://github.com/FreshRSS/FreshRSS/pull/9889#issuecomment-7972195019"
+            },
+            {
+                "rule": "LogicalToBooleanRector",
+                "reason": "keep defined('X') or define('X', ...), maintainers find it reads better than ||",
+                "source": "https://github.com/FreshRSS/FreshRSS/pull/9888#discussion_r5032151555"
             }
         ]
     },

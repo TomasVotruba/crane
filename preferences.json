@@ -70,6 +70,14 @@
                 "rule": "data-provider-array-items-newlined",
                 "reason": "keep short data provider arrays on one line, maintainers do not want excessive vertical scrolling",
                 "source": "https://github.com/FreshRSS/FreshRSS/pull/9891#pullrequestreview-6470465428"
+            },
+            {
+                "rule": "ArraySyntaxFixer",
+                "files": [
+                    "config-user.default.php"
+                ],
+                "reason": "keep array() there, it must match the syntax var_export() writes to config.php, so edits and references stay uniform",
+                "source": "https://github.com/FreshRSS/FreshRSS/pull/9889#issuecomment-7972195019"
             }
         ]
     },

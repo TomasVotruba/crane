@@ -1546,7 +1546,11 @@
         "min_php": null,
         "rector": null,
         "usage_score": null,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not open new pull-requests: not much room left to raise, the remaining rewrites are harder to read for the maintainers",
+            "source": "https://github.com/OpnForm/OpnForm/pull/1593#issuecomment-7996098291"
+        }
     },
     {
         "repo": "wp-graphql/wp-graphql",

@@ -33,6 +33,8 @@ type monthlyNumbers struct {
 	Package   string    `json:"package"`
 	Downloads *int      `json:"downloads"`
 	PHPStan   *usedTool `json:"phpstan"` // from the export, only for projects with a merged pull-request
+	// median wall time of GitHub Actions on a pull-request commit, null without them
+	CIMinutes *float64 `json:"ci_minutes"`
 }
 
 type monthlyCache struct {
@@ -82,10 +84,19 @@ func fetchMonthly(ctx context.Context, token string, repos []string, now time.Ti
 
 	numbers := make([]monthlyNumbers, len(repos))
 	errs := make([]error, len(repos))
+	ciErrs := make([]error, len(repos))
 	sem := make(chan struct{}, parallel)
 	for i, c := range candidates {
 		numbers[i].MergedPRs = c.Merged
 		numbers[i].PHPStan = phpstan[c.Repo]
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			var err error
+			if numbers[i].CIMinutes, err = fetchCIMinutes(ctx, token, c.Repo); err != nil {
+				ciErrs[i] = err
+			}
+		})
 		name := names[c.Repo]
 		if name == "" {
 			continue
@@ -105,6 +116,8 @@ func fetchMonthly(ctx context.Context, token string, repos []string, now time.Ti
 	for i, repo := range repos {
 		byRepo[repo] = numbers[i]
 	}
+	// CI minutes are optional, a failure does not drop the other numbers
+	logMonthlyError(errors.Join(ciErrs...))
 	return byRepo, errors.Join(errs...)
 }
 
@@ -259,6 +272,7 @@ func addMonthly(projects []listedProject, monthly map[string]monthlyNumbers) {
 			projects[i].Package = numbers.Package
 			projects[i].Downloads30d = numbers.Downloads
 			projects[i].PHPStan = numbers.PHPStan
+			projects[i].CIMinutes = numbers.CIMinutes
 		}
 	}
 }

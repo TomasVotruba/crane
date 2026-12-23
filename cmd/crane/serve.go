@@ -233,6 +233,7 @@ type listedProject struct {
 	Package      string          `json:"package"`       // on Packagist, not in projects.json
 	Downloads30d *int            `json:"downloads_30d"` // from Packagist, not in projects.json
 	PHPStan      *usedTool       `json:"phpstan"`       // from the export, not in projects.json
+	CIMinutes    *float64        `json:"ci_minutes"`    // from GitHub Actions, not in projects.json
 	MinPHP       *string         `json:"min_php"`
 	Rector       json.RawMessage `json:"rector"`
 	UsageScore   *int            `json:"usage_score"`

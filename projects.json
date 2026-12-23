@@ -1099,23 +1099,6 @@
         "config": null
     },
     {
-        "repo": "phpstan/phpstan",
-        "url": "https://github.com/phpstan/phpstan",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "2.4.x",
-            "commit": "a0e0fabc939287d77acf90b445f8c984787d3a95",
-            "commit_date": "2026-12-03T18:21:02Z",
-            "files": "snapshots/phpstan/phpstan"
-        },
-        "stars": 14180,
-        "merged_prs_30d": 90,
-        "min_php": "7.4",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "PHPOffice/PhpSpreadsheet",
         "url": "https://github.com/PHPOffice/PhpSpreadsheet",
         "snapshot": null,

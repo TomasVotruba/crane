@@ -33,7 +33,7 @@ type monthlyNumbers struct {
 	Package   string    `json:"package"`
 	Downloads *int      `json:"downloads"`
 	PHPStan   *usedTool `json:"phpstan"` // from the export, only for projects with a merged pull-request
-	// median wall time of GitHub Actions on a pull-request commit, null without them
+	// median time of GitHub Actions on a pull-request commit, from job times, null without them
 	CIMinutes *float64 `json:"ci_minutes"`
 }
 

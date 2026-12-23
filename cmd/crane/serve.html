@@ -436,7 +436,7 @@ const columns = [
 	{ key: 'usage_score', label: 'Score', number: true },
 	{ key: 'stars', label: 'Stars', number: true },
 	{ key: 'min_php', label: 'PHP' },
-	{ key: 'ci_minutes', label: 'CI run mins', number: true, title: () => 'median wall time of GitHub Actions on a pull-request commit, of the newest 30' },
+	{ key: 'ci_minutes', label: 'CI run mins', number: true, title: () => 'median time of GitHub Actions on a pull-request commit, from job times of the 10 newest successful runs' },
 	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
 	{ key: 'phpstan_level', label: 'PHPStan', value: (p) => p.phpstan ? p.phpstan.level || '?' : '' },
 	{ key: 'baseline', label: 'Baseline', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.errors : null, title: () => 'errors ignored in the PHPStan baseline' },

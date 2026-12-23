@@ -162,7 +162,7 @@ const refresh = document.getElementById('refresh');
 
 let data = null;
 const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true }, overview: { key: 'last_merged_at', descending: true } };
-const hungryDays = 7;
+const hungryDays = 30;
 const expanded = new Set();
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
@@ -407,7 +407,7 @@ function overviewView(projects) {
 			actionColumn('New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
 			actionColumn('Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.'),
 			el('div', {},
-				overviewBox('Hungry for a next pull-request', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 10) : [], 'No hungry projects.'))),
+				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview', 20) : [], 'No hungry projects.'))),
 	];
 }
 
@@ -455,6 +455,8 @@ function table(projects, columns, tab) {
 	const rows = projects.flatMap((project) => {
 		const isOpen = expanded.has(project.repo);
 		const row = el('tr', {}, ...columns.map((column) => {
+			// the homepage links the project, without pull-requests to show
+			if (column.key === 'repo' && tab === 'overview') return el('td', {}, link('https://github.com/' + project.repo, project.repo));
 			if (column.key === 'repo') {
 				return el('td', {}, el('button', { class: 'toggle', 'aria-expanded': isOpen, onclick: () => {
 					isOpen ? expanded.delete(project.repo) : expanded.add(project.repo);

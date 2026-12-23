@@ -82,12 +82,12 @@
 	.spark.purple { --spark: var(--purple); }
 	.spark.green { --spark: var(--green); }
 	.spark .today text { fill: var(--text); font-weight: 700; font-size: 12px; }
-	.overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; align-items: start; }
+	.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
 	@media (max-width: 900px) { .overview { grid-template-columns: 1fr; } }
 	.overview .box > p { margin: 0; padding: 10px 16px; }
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
 	.overview h2 a { color: var(--link); font-weight: 400; }
-	.overview > div:not(:last-child) h2 { font-size: 18px; }
+	.overview h2 { font-size: 18px; }
 	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
 	.row + .row, .pr + .row, .row + .pr { border-top: 1px solid var(--line); }
 	h2 + .group { border-top: 0; }
@@ -288,7 +288,8 @@ function pullRequest(pr, onCheck = null) {
 	const state = states[name];
 	const failed = pr.failed_checks || [];
 	const checks = failed.slice(0, 3).join(', ') + (failed.length > 3 ? ' and ' + (failed.length - 3) + ' more' : '');
-	const labels = pr.actions.map((action) => label(actions[action].label, actions[action].color, actions[action].icon));
+	// on the homepage the column headline already names the action
+	const labels = onCheck ? [] : pr.actions.map((action) => label(actions[action].label, actions[action].color, actions[action].icon));
 	if (pr.conflict && !pr.actions.includes('needs rebase')) labels.push(label('Conflict, maintainers resolve it', 'muted', 'conflict'));
 	return el('div', { class: onCheck ? 'pr needs-action' : 'pr' },
 		icon(name, state.color, state.label),

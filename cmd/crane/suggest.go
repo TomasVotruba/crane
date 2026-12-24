@@ -175,7 +175,7 @@ func (s *suggester) scanOld(projects []dashboardProject) {
 // ref and its files go to a directory outside the clone, so agents working in the clone see no change.
 func scanClone(ctx context.Context, dir, repo, base, scanDir string) projectScan {
 	scan := projectScan{ScannedAt: time.Now().UTC(), Hits: []ruleHit{}}
-	files, err := exportBase(ctx, dir, repo, base, scanDir, &scan)
+	files, err := exportBase(ctx, dir, "https://github.com/"+repo+".git", base, scanDir, &scan)
 	if err == nil {
 		defer os.RemoveAll(files)
 		args := []string{"run", "--dry-run", "--table"}
@@ -194,9 +194,9 @@ func scanClone(ctx context.Context, dir, repo, base, scanDir string) projectScan
 
 const scanRef = "refs/crane/base"
 
-// exportBase fetches the base branch, the default one of the repository when none is given, and writes its files to
+// exportBase fetches the base branch from the url, the default one of the repository when none is given, and writes its files to
 // a new directory in scanDir; git archive would leave out the export-ignored tests
-func exportBase(ctx context.Context, dir, repo, base, scanDir string, scan *projectScan) (string, error) {
+func exportBase(ctx context.Context, dir, url, base, scanDir string, scan *projectScan) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, scanTimeout)
 	defer cancel()
 	git := func(env []string, args ...string) (string, error) {
@@ -209,14 +209,13 @@ func exportBase(ctx context.Context, dir, repo, base, scanDir string, scan *proj
 		return strings.TrimSpace(string(output)), nil
 	}
 
-	url := "https://github.com/" + repo + ".git"
 	if base == "" {
 		head, err := git(nil, "ls-remote", "--symref", url, "HEAD")
 		if err != nil {
 			return "", err
 		}
 		if base = defaultBranch(head); base == "" {
-			return "", errors.New("no default branch of " + repo)
+			return "", errors.New("no default branch of " + url)
 		}
 	}
 	scan.Branch = base
@@ -233,7 +232,7 @@ func exportBase(ctx context.Context, dir, repo, base, scanDir string, scan *proj
 	if err := os.MkdirAll(scanDir, 0o755); err != nil {
 		return "", err
 	}
-	files, err := os.MkdirTemp(scanDir, strings.ReplaceAll(repo, "/", "-")+"-")
+	files, err := os.MkdirTemp(scanDir, "base-")
 	if err != nil {
 		return "", err
 	}

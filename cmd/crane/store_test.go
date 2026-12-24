@@ -107,3 +107,48 @@ func TestCheckedHandler(t *testing.T) {
 		t.Errorf("want it stored, got %v", got)
 	}
 }
+
+func TestStoreAgentRuns(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "crane.db")
+	db, err := openStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if runs, err := db.agentRuns(); err != nil || len(runs) != 0 {
+		t.Fatalf("want no runs, got %v, %v", runs, err)
+	}
+
+	started := time.Date(2026, 12, 24, 10, 0, 0, 0, time.UTC)
+	first := agentRun{Repo: "a/one", Rule: "simplify-empty-check", Status: "running", StartedAt: started, Log: "/logs/first.log"}
+	second := agentRun{Repo: "b/two", Rule: "remove-useless-return-tag", Status: "running", StartedAt: started.Add(time.Minute), Log: "/logs/second.log"}
+	for _, run := range []*agentRun{&first, &second} {
+		if run.ID, err = db.addAgentRun(*run); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	finished := started.Add(10 * time.Minute)
+	first.Status, first.Link, first.Title, first.Body = "done", "https://github.com/a/one/compare/main...me:branch", "[php] Simplify", "Two\nlines"
+	first.FinishedAt = &finished
+	if err := db.finishAgentRun(first, finished); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := db.agentRuns(); err != nil || !reflect.DeepEqual(got, []agentRun{first, second}) {
+		t.Errorf("got %+v, %v,\nwant %+v", got, err, []agentRun{first, second})
+	}
+
+	// the next server finds the table with all its columns, and closes the run nobody finishes anymore
+	db.Close()
+	if db, err = openStore(path); err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	restarted := started.Add(time.Hour)
+	if err := db.failRunningRuns(restarted); err != nil {
+		t.Fatal(err)
+	}
+	second.Status, second.FinishedAt = "failed", &restarted
+	if got, err := db.agentRuns(); err != nil || !reflect.DeepEqual(got, []agentRun{first, second}) {
+		t.Errorf("got %+v, %v,\nwant %+v", got, err, []agentRun{first, second})
+	}
+}

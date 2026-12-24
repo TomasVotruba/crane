@@ -223,27 +223,39 @@ func countMergedPullRequests(ctx context.Context, token string, candidates []can
 
 // graphql posts a query and decodes its data into out
 func graphql(ctx context.Context, token, query string, variables map[string]any, out any) error {
-	body, err := json.Marshal(map[string]any{"query": query, "variables": variables})
+	data, messages, err := graphqlPartial(ctx, token, query, variables)
 	if err != nil {
 		return err
 	}
+	if len(messages) > 0 {
+		return fmt.Errorf("github: %s", messages[0])
+	}
+	return json.Unmarshal(data, out)
+}
+
+// graphqlPartial returns the data together with error messages, as aliased fields fail one by one
+func graphqlPartial(ctx context.Context, token, query string, variables map[string]any) (json.RawMessage, []string, error) {
+	body, err := json.Marshal(map[string]any{"query": query, "variables": variables})
+	if err != nil {
+		return nil, nil, err
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://api.github.com/graphql", bytes.NewReader(body))
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	data, err := io.ReadAll(resp.Body)
 	resp.Body.Close()
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("github responded %s: %s", resp.Status, data)
+		return nil, nil, fmt.Errorf("github responded %s: %s", resp.Status, data)
 	}
 
 	var envelope struct {
@@ -253,10 +265,11 @@ func graphql(ctx context.Context, token, query string, variables map[string]any,
 		} `json:"errors"`
 	}
 	if err := json.Unmarshal(data, &envelope); err != nil {
-		return err
+		return nil, nil, err
 	}
-	if len(envelope.Errors) > 0 {
-		return fmt.Errorf("github: %s", envelope.Errors[0].Message)
+	messages := make([]string, len(envelope.Errors))
+	for i, e := range envelope.Errors {
+		messages[i] = e.Message
 	}
-	return json.Unmarshal(envelope.Data, out)
+	return envelope.Data, messages, nil
 }

@@ -29,8 +29,8 @@ func TestRebasePullRequestKnownUpToDate(t *testing.T) {
 	pr := rebaseCandidate{URL: "https://github.com/a/a/pull/1"}
 	pr.Repository.NameWithOwner = "a/a"
 
-	// no token and no network: a known up-to-date pull-request needs no call
-	got := rebasePullRequest(context.Background(), "", pr, map[string]string{}, true)
+	// no token and no network: an up-to-date pull-request needs no call
+	got := rebasePullRequest(context.Background(), "", pr, map[string]string{}, 0)
 	if got.Status != "up-to-date" {
 		t.Fatalf("got %q, want up-to-date", got.Status)
 	}
@@ -58,5 +58,22 @@ Rebased 2 of 4 open pull-requests in 1 projects, 1 with a conflict
 `
 	if out.String() != want {
 		t.Fatalf("got:\n%s\nwant:\n%s", out.String(), want)
+	}
+}
+
+func TestCompareQuery(t *testing.T) {
+	pr := rebaseCandidate{Base: "4.x", Head: "types"}
+	pr.Repository.NameWithOwner = "doctrine/orm"
+	pr.HeadOwner.Login = "TomasVotruba"
+
+	query, variables := compareQuery([]rebaseCandidate{pr})
+	wantQuery := "query($o0: String!, $n0: String!, $b0: String!, $h0: String!) {\n" +
+		"p0: repository(owner: $o0, name: $n0) { ref(qualifiedName: $b0) { compare(headRef: $h0) { behindBy } } }\n}"
+	if query != wantQuery {
+		t.Fatalf("got:\n%s\nwant:\n%s", query, wantQuery)
+	}
+	wantVariables := map[string]any{"o0": "doctrine", "n0": "orm", "b0": "4.x", "h0": "TomasVotruba:types"}
+	if !reflect.DeepEqual(variables, wantVariables) {
+		t.Fatalf("got %v, want %v", variables, wantVariables)
 	}
 }

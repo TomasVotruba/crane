@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -29,6 +28,9 @@ var rebaseMarks = map[string]string{"rebased": "✓", "conflict": "✗", "up-to-
 var rebaseLabels = map[string]string{"conflict": "conflict - rebase by hand"}
 
 const progressBarWidth = 30
+
+// pull-requests compared in one GraphQL query, it costs 1 point
+const compareBatchSize = 50
 
 // older pull-requests are left alone
 const rebaseCreatedSince = "2026-10-01"
@@ -128,6 +130,20 @@ func rebasePrsCommand() *cli.Command {
 			}
 			fmt.Fprintf(os.Stderr, "Checking %d pull-requests...\n", len(candidates))
 
+			var toCompare []rebaseCandidate
+			for _, pr := range candidates {
+				_, skipped := skip[strings.ToLower(pr.Repository.NameWithOwner)]
+				if !skipped && pr.Mergeable != "CONFLICTING" && cached[pr.ID] != pr.commits() {
+					toCompare = append(toCompare, pr)
+				}
+			}
+			behind := behindCounts(ctx, token, toCompare)
+			for _, pr := range candidates {
+				if cached[pr.ID] == pr.commits() {
+					behind[pr.ID] = 0
+				}
+			}
+
 			results := make([]rebaseResult, len(candidates))
 			sem := make(chan struct{}, runtime.NumCPU())
 			var wg sync.WaitGroup
@@ -140,7 +156,11 @@ func rebasePrsCommand() *cli.Command {
 					defer wg.Done()
 					sem <- struct{}{}
 					defer func() { <-sem }()
-					results[i] = rebasePullRequest(ctx, token, pr, skip, cached[pr.ID] == pr.commits())
+					count, known := behind[pr.ID]
+					if !known {
+						count = -1
+					}
+					results[i] = rebasePullRequest(ctx, token, pr, skip, count)
 
 					mu.Lock()
 					done++
@@ -209,7 +229,8 @@ func searchAuthorPullRequests(ctx context.Context, token, author string) ([]reba
 	}
 }
 
-func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, skip map[string]string, knownUpToDate bool) rebaseResult {
+// rebasePullRequest rebases one behind its base by the given commits, -1 when unknown
+func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, skip map[string]string, behindCount int) rebaseResult {
 	result := rebaseResult{Repo: pr.Repository.NameWithOwner, URL: pr.URL}
 	if note, ok := skip[strings.ToLower(result.Repo)]; ok {
 		result.Status, result.Note = "skipped", note
@@ -219,18 +240,13 @@ func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, sk
 		result.Status = "conflict"
 		return result
 	}
-	if knownUpToDate {
+	if behindCount == 0 {
 		result.Status = "up-to-date"
 		return result
 	}
-
 	behind := "?"
-	if count, err := behindBy(ctx, token, result.Repo, pr.Base, pr.HeadOwner.Login+":"+pr.Head); err == nil {
-		if count == 0 {
-			result.Status = "up-to-date"
-			return result
-		}
-		behind = fmt.Sprint(count)
+	if behindCount > 0 {
+		behind = fmt.Sprint(behindCount)
 	}
 
 	var out json.RawMessage
@@ -246,30 +262,60 @@ func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, sk
 	return result
 }
 
-// behindBy counts commits of base missing in head
-func behindBy(ctx context.Context, token, repo, base, head string) (int, error) {
-	url := fmt.Sprintf("https://api.github.com/repos/%s/compare/%s...%s", repo, base, head)
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-	if err != nil {
-		return 0, err
+// behindCounts maps pull-request ids to commits of base missing in head, in batched GraphQL queries;
+// those GitHub cannot compare, e.g. with a deleted branch, are left out
+func behindCounts(ctx context.Context, token string, prs []rebaseCandidate) map[string]int {
+	counts := map[string]int{}
+	var mu sync.Mutex
+	sem := make(chan struct{}, parallel)
+	var wg sync.WaitGroup
+	for start := 0; start < len(prs); start += compareBatchSize {
+		batch := prs[start:min(start+compareBatchSize, len(prs))]
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			query, variables := compareQuery(batch)
+			data, _, err := graphqlPartial(ctx, token, query, variables)
+			if err != nil {
+				return
+			}
+			var out map[string]*struct {
+				Ref *struct {
+					Compare *struct {
+						BehindBy int `json:"behindBy"`
+					} `json:"compare"`
+				} `json:"ref"`
+			}
+			if json.Unmarshal(data, &out) != nil {
+				return
+			}
+			mu.Lock()
+			defer mu.Unlock()
+			for i, pr := range batch {
+				if node := out[fmt.Sprintf("p%d", i)]; node != nil && node.Ref != nil && node.Ref.Compare != nil {
+					counts[pr.ID] = node.Ref.Compare.BehindBy
+				}
+			}
+		})
 	}
-	req.Header.Set("Authorization", "Bearer "+token)
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return 0, err
+	wg.Wait()
+	return counts
+}
+
+// compareQuery compares the head of each pull-request with its base, one aliased field each
+func compareQuery(prs []rebaseCandidate) (string, map[string]any) {
+	var params, fields []string
+	variables := map[string]any{}
+	for i, pr := range prs {
+		owner, name, _ := strings.Cut(pr.Repository.NameWithOwner, "/")
+		variables[fmt.Sprintf("o%d", i)] = owner
+		variables[fmt.Sprintf("n%d", i)] = name
+		variables[fmt.Sprintf("b%d", i)] = pr.Base
+		variables[fmt.Sprintf("h%d", i)] = pr.HeadOwner.Login + ":" + pr.Head
+		params = append(params, fmt.Sprintf("$o%[1]d: String!, $n%[1]d: String!, $b%[1]d: String!, $h%[1]d: String!", i))
+		fields = append(fields, fmt.Sprintf("p%[1]d: repository(owner: $o%[1]d, name: $n%[1]d) { ref(qualifiedName: $b%[1]d) { compare(headRef: $h%[1]d) { behindBy } } }", i))
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		data, _ := io.ReadAll(resp.Body)
-		return 0, fmt.Errorf("github responded %s: %s", resp.Status, data)
-	}
-	var out struct {
-		BehindBy int `json:"behind_by"`
-	}
-	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
-		return 0, err
-	}
-	return out.BehindBy, nil
+	return "query(" + strings.Join(params, ", ") + ") {\n" + strings.Join(fields, "\n") + "\n}", variables
 }
 
 // printProgress redraws one line with a bar, the count and the last finished pull-request

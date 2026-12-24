@@ -38,6 +38,7 @@ var rustorSets = []string{"dead-code", "code-quality", "coding-style", "type-dec
 // whitespace or clash with the coding standard most projects have; names as ruleKey makes them
 var neverSuggested = map[string]bool{
 	"declarestricttypes":                  true,
+	"safedeclarestricttypes":              true,
 	"oneuseperline":                       true,
 	"dataproviderarrayitemsnewlined":      true,
 	"convertstatictoself":                 true,

@@ -68,3 +68,14 @@ func TestCIResultFinished(t *testing.T) {
 		}
 	}
 }
+
+func TestCIWithoutReports(t *testing.T) {
+	running := []check{{Name: "SonarCloud Code Analysis", Conclusion: "FAILURE"}, {Name: "Pest Tests"}}
+	if got := ciWithoutReports(running); got != "pending" {
+		t.Fatalf("got %s, want pending", got)
+	}
+	done := []check{{Name: "SonarCloud Code Analysis", Conclusion: "FAILURE"}, {Name: "Pest Tests", Conclusion: "SUCCESS"}}
+	if got := ciWithoutReports(done); got != "success" {
+		t.Fatalf("got %s, want success", got)
+	}
+}

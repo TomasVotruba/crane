@@ -215,6 +215,9 @@ func fetchCI(ctx context.Context, token string, urls []string, previous map[stri
 			result.FailedChecks, result.IgnoredChecks = old.FailedChecks, old.IgnoredChecks
 		} else if checks, err := fetchChecks(ctx, token, url); err == nil {
 			result.FailedChecks, result.IgnoredChecks = splitFailedChecks(checks)
+			if len(result.FailedChecks) == 0 && len(result.IgnoredChecks) > 0 {
+				result.CI = ciWithoutReports(checks)
+			}
 		}
 		results[url] = result
 	}
@@ -251,4 +254,14 @@ func waitHandler(watcher *ciWatcher) http.HandlerFunc {
 		slices.Sort(urls)
 		sendJSON(w, watcher.wait(r.Context(), slices.Compact(urls), waitTimeout))
 	}
+}
+
+// ciWithoutReports is the CI when only ignored reports failed: pending while another check runs
+func ciWithoutReports(checks []check) string {
+	for _, c := range checks {
+		if (c.Name != "" && c.Conclusion == "") || c.State == "PENDING" || c.State == "EXPECTED" {
+			return "pending"
+		}
+	}
+	return "success"
 }

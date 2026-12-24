@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"reflect"
 	"testing"
@@ -21,6 +22,17 @@ func TestSkipRebaseRepos(t *testing.T) {
 	}
 	if got := skipRebaseRepos(preferences); !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v, want %v", got, want)
+	}
+}
+
+func TestRebasePullRequestKnownUpToDate(t *testing.T) {
+	pr := rebaseCandidate{URL: "https://github.com/a/a/pull/1"}
+	pr.Repository.NameWithOwner = "a/a"
+
+	// no token and no network: a known up-to-date pull-request needs no call
+	got := rebasePullRequest(context.Background(), "", pr, map[string]string{}, true)
+	if got.Status != "up-to-date" {
+		t.Fatalf("got %q, want up-to-date", got.Status)
 	}
 }
 

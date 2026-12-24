@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"path/filepath"
 	"runtime"
 	"sort"
 	"strings"
@@ -36,7 +37,8 @@ const authorPullRequestsQuery = `query($q: String!, $after: String) {
 	search(query: $q, type: ISSUE, first: 100, after: $after) {
 		pageInfo { hasNextPage endCursor }
 		nodes { ... on PullRequest {
-			id url mergeable baseRefName headRefName
+			id url mergeable baseRefName headRefName headRefOid
+			baseRef { target { oid } }
 			repository { nameWithOwner }
 			headRepositoryOwner { login }
 		} }
@@ -48,17 +50,30 @@ const updateBranchMutation = `mutation($id: ID!) {
 }`
 
 type rebaseCandidate struct {
-	ID         string `json:"id"`
-	URL        string `json:"url"`
-	Mergeable  string `json:"mergeable"`
-	Base       string `json:"baseRefName"`
-	Head       string `json:"headRefName"`
+	ID        string `json:"id"`
+	URL       string `json:"url"`
+	Mergeable string `json:"mergeable"`
+	Base      string `json:"baseRefName"`
+	Head      string `json:"headRefName"`
+	HeadOid   string `json:"headRefOid"`
+	BaseRef   struct {
+		Target struct {
+			Oid string `json:"oid"`
+		} `json:"target"`
+	} `json:"baseRef"`
 	Repository struct {
 		NameWithOwner string `json:"nameWithOwner"`
 	} `json:"repository"`
 	HeadOwner struct {
 		Login string `json:"login"`
 	} `json:"headRepositoryOwner"`
+}
+
+// upToDate maps pull-request ids to "head base" commit pairs found up-to-date, so unchanged ones need no compare call
+type upToDate map[string]string
+
+func (pr rebaseCandidate) commits() string {
+	return pr.HeadOid + " " + pr.BaseRef.Target.Oid
 }
 
 type rebaseResult struct {
@@ -88,6 +103,16 @@ func rebasePrsCommand() *cli.Command {
 			}
 			skip := skipRebaseRepos(preferences)
 
+			cacheDir, err := os.UserCacheDir()
+			if err != nil {
+				return err
+			}
+			cachePath := filepath.Join(cacheDir, "crane", "rebase.json")
+			var cached upToDate
+			if err := readJSON(cachePath, &cached); err != nil {
+				cached = upToDate{} // missing or broken, compare again
+			}
+
 			token, err := githubToken()
 			if err != nil {
 				return err
@@ -115,7 +140,7 @@ func rebasePrsCommand() *cli.Command {
 					defer wg.Done()
 					sem <- struct{}{}
 					defer func() { <-sem }()
-					results[i] = rebasePullRequest(ctx, token, pr, skip)
+					results[i] = rebasePullRequest(ctx, token, pr, skip, cached[pr.ID] == pr.commits())
 
 					mu.Lock()
 					done++
@@ -125,6 +150,17 @@ func rebasePrsCommand() *cli.Command {
 			}
 			wg.Wait()
 			fmt.Fprint(os.Stderr, "\r\033[K")
+
+			// only open pull-requests are kept, so closed ones drop out
+			fresh := upToDate{}
+			for i, pr := range candidates {
+				if results[i].Status == "up-to-date" && pr.HeadOid != "" && pr.BaseRef.Target.Oid != "" {
+					fresh[pr.ID] = pr.commits()
+				}
+			}
+			if err := writeJSON(cachePath, fresh); err != nil {
+				return err
+			}
 
 			printRebaseResults(os.Stdout, results, len(candidates))
 			return nil
@@ -173,7 +209,7 @@ func searchAuthorPullRequests(ctx context.Context, token, author string) ([]reba
 	}
 }
 
-func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, skip map[string]string) rebaseResult {
+func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, skip map[string]string, knownUpToDate bool) rebaseResult {
 	result := rebaseResult{Repo: pr.Repository.NameWithOwner, URL: pr.URL}
 	if note, ok := skip[strings.ToLower(result.Repo)]; ok {
 		result.Status, result.Note = "skipped", note
@@ -181,6 +217,10 @@ func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, sk
 	}
 	if pr.Mergeable == "CONFLICTING" {
 		result.Status = "conflict"
+		return result
+	}
+	if knownUpToDate {
+		result.Status = "up-to-date"
 		return result
 	}
 

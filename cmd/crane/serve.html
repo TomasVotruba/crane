@@ -66,6 +66,7 @@
 	.group { display: flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 600; }
 	.group .count { flex: 1; }
 	.box > h2:only-child { border-bottom: 0; }
+	.copy { padding: 2px 10px; font-size: 12px; font-weight: 400; }
 	.check { padding: 4px 14px; font-size: 18px; line-height: 24px; min-width: 44px; }
 	.details .box { margin: 8px 0; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -282,10 +283,22 @@ function actionGroups(attention) {
 		...prs.map((pr) => pullRequest({ ...pr, repo: '' }, check))));
 }
 
+// copies the text, e.g. pull-request links with an instruction for an agent
+function copyButton(text) {
+	const button = el('button', { class: 'copy', title: 'Copy pull-request links with the instruction' }, 'Copy');
+	button.onclick = async () => {
+		await navigator.clipboard.writeText(text);
+		button.textContent = 'Copied';
+		setTimeout(() => (button.textContent = 'Copy'), 1500);
+	};
+	return button;
+}
+
 // actionColumn has its headline in one box, then one box per project
-function actionColumn(name, color, text, prs, emptyText) {
+function actionColumn(name, color, text, prs, emptyText, instruction = '') {
 	const groups = actionGroups(prs);
-	const title = el('span', { class: 'heading' }, icon(name, color), text);
+	const title = el('span', { class: 'heading' }, icon(name, color), text,
+		instruction && prs.length ? copyButton(prs.map((pr) => pr.url).join('\n') + '\n\n' + instruction) : '');
 	return el('div', {}, groups.length ? el('section', { class: 'box' }, el('h2', {}, title)) : overviewBox(title, '', 0, [], emptyText), ...groups);
 }
 
@@ -415,7 +428,7 @@ function overviewView(projects) {
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
-			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.'),
+			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.'),
 			el('div', {},
 				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
 	];

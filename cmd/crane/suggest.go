@@ -19,8 +19,10 @@ import (
 const (
 	suggestTTL      = 24 * time.Hour  // clones are scanned once a day
 	suggestLimit    = 20              // suggestions on the homepage
+	suggestECSEvery = 4               // every 4th suggestion is a fixer, 5 of 20
 	suggestMaxFiles = 150             // a bigger change is too much for one pull-request
 	scanTimeout     = 5 * time.Minute // for one tool on one clone
+	scanMemory      = "8589934592"    // 8 GB of address space for one tool, it fails above
 	maxAgents       = 4               // agents making a pull-request at the same time
 	rustorBinary    = "/var/www/rustor/target/release/rustor"
 	blinkBinary     = "/var/www/blink/bin/blink-linux-amd64"
@@ -198,7 +200,7 @@ func scanClone(ctx context.Context, dir string) projectScan {
 	blinkErr := os.WriteFile(config, []byte(blinkScanConfig), 0o644)
 	if blinkErr == nil {
 		var blinkOutput []byte
-		blinkOutput, blinkErr = scanTool(ctx, dir, blinkBinary, "--config", config, "--output-format", "json")
+		blinkOutput, blinkErr = scanTool(ctx, dir, blinkBinary, "--config", config, "--output-format", "json", "--no-diffs")
 		if blinkErr == nil {
 			var hits []ruleHit
 			hits, blinkErr = parseBlinkReport(blinkOutput)
@@ -215,7 +217,8 @@ func scanClone(ctx context.Context, dir string) projectScan {
 func scanTool(ctx context.Context, dir, binary string, args ...string) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(ctx, scanTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, binary, args...)
+	// blink took 57 GB on openemr, and the kernel killed the server with it
+	cmd := exec.CommandContext(ctx, "prlimit", append([]string{"--as=" + scanMemory, binary}, args...)...)
 	cmd.Dir = dir
 	output, err := cmd.Output()
 	var exit *exec.ExitError
@@ -301,14 +304,10 @@ func skippedRules(preferences map[string]json.RawMessage) map[string]bool {
 	return skipped
 }
 
-// bestHit is the rule with the most files up to suggestMaxFiles, or the smallest one above; Rector rules go first,
-// a fixer only when rustor found nothing
-func bestHit(hits []ruleHit, skip func(ruleHit) bool) *ruleHit {
+// bestHit is the rule of the kind with the most files up to suggestMaxFiles, or the smallest one above
+func bestHit(hits []ruleHit, kind string, skip func(ruleHit) bool) *ruleHit {
 	var best *ruleHit
 	better := func(hit, than ruleHit) bool {
-		if hit.Kind != than.Kind {
-			return hit.Kind == kindRector
-		}
 		if (hit.Files <= suggestMaxFiles) != (than.Files <= suggestMaxFiles) {
 			return hit.Files <= suggestMaxFiles
 		}
@@ -318,7 +317,7 @@ func bestHit(hits []ruleHit, skip func(ruleHit) bool) *ruleHit {
 		return hit.Files < than.Files
 	}
 	for _, hit := range hits {
-		if hit.Files == 0 || skip(hit) {
+		if hit.Kind != kind || hit.Files == 0 || skip(hit) {
 			continue
 		}
 		if best == nil || better(hit, *best) {
@@ -329,7 +328,9 @@ func bestHit(hits []ruleHit, skip func(ruleHit) bool) *ruleHit {
 }
 
 // pickSuggestions takes one rule per project: the highest karma first, then the highest share of merged pull-requests,
-// then the fewest open ones. Paused projects are left out, and those with karma 0-5 that already have 2 open.
+// then the fewest open ones. Every suggestECSEvery-th row is a fixer, the rest are Rector rules; a project without
+// a hit of the wanted kind gets the other one, and the next project catches up. Paused projects are left out, and
+// those with karma 0-5 that already have 2 open.
 func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, runs []agentRun) []suggestion {
 	lastRun := map[string]agentRun{}
 	made := map[string]bool{}
@@ -340,13 +341,17 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		}
 	}
 
-	suggestions := []suggestion{}
+	type candidate struct {
+		suggestion
+		rector, ecs *ruleHit
+	}
+	var candidates []candidate
 	for _, project := range projects {
 		scan, scanned := scans[project.Repo]
 		if !scanned || project.Paused || (project.Karma <= 5 && project.Open >= 2) {
 			continue
 		}
-		item := suggestion{Repo: project.Repo, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}
+		item := candidate{suggestion: suggestion{Repo: project.Repo, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}}
 		if run, found := lastRun[project.Repo]; found && run.Status == "running" {
 			// keep the row of the running agent, whatever the scan says now
 			item.Kind, item.Rule, item.Run = run.Kind, run.Rule, &run
@@ -355,32 +360,28 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 					item.Files = hit.Files
 				}
 			}
-			suggestions = append(suggestions, item)
+			candidates = append(candidates, item)
 			continue
 		}
 		skipped := skippedRules(project.Preferences)
-		hit := bestHit(scan.Hits, func(hit ruleHit) bool {
+		skip := func(hit ruleHit) bool {
 			key := ruleKey(hit.Rule)
 			return neverSuggested[key] || skipped[key] || made[project.Repo+" "+hit.Kind+" "+key]
-		})
-		if hit == nil {
-			continue
 		}
-		item.Kind, item.Rule, item.Files = hit.Kind, hit.Rule, hit.Files
-		if run, found := lastRun[project.Repo]; found && run.Status == "failed" && run.Kind == hit.Kind && run.Rule == hit.Rule {
-			item.Run = &run
+		item.rector, item.ecs = bestHit(scan.Hits, kindRector, skip), bestHit(scan.Hits, kindECS, skip)
+		if item.rector != nil || item.ecs != nil {
+			candidates = append(candidates, item)
 		}
-		suggestions = append(suggestions, item)
 	}
 
-	ratio := func(item suggestion) float64 {
+	ratio := func(item candidate) float64 {
 		if item.Merged+item.Closed == 0 {
 			return 0
 		}
 		return float64(item.Merged) / float64(item.Merged+item.Closed)
 	}
-	sort.SliceStable(suggestions, func(a, b int) bool {
-		first, second := suggestions[a], suggestions[b]
+	sort.SliceStable(candidates, func(a, b int) bool {
+		first, second := candidates[a], candidates[b]
 		if first.Karma != second.Karma {
 			return first.Karma > second.Karma
 		}
@@ -389,7 +390,26 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		}
 		return first.Open < second.Open
 	})
-	return suggestions[:min(suggestLimit, len(suggestions))]
+
+	suggestions := []suggestion{}
+	fixers := 0
+	for _, item := range candidates[:min(suggestLimit, len(candidates))] {
+		if item.Run == nil {
+			hit := item.rector
+			if item.ecs != nil && (hit == nil || (len(suggestions)+1)/suggestECSEvery > fixers) {
+				hit = item.ecs
+			}
+			item.Kind, item.Rule, item.Files = hit.Kind, hit.Rule, hit.Files
+			if run, found := lastRun[item.Repo]; found && run.Status == "failed" && run.Kind == hit.Kind && run.Rule == hit.Rule {
+				item.Run = &run
+			}
+		}
+		if item.Kind == kindECS {
+			fixers++
+		}
+		suggestions = append(suggestions, item.suggestion)
+	}
+	return suggestions
 }
 
 // suggestions starts a scan when the last one is old, and answers from the last one at once

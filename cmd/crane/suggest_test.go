@@ -85,11 +85,35 @@ func TestPickSuggestions(t *testing.T) {
 		"c/ratio remove-unused-variable-assign", // all merged beats 30 of 40
 		"b/high simplify-empty-check",           // the first rule is made already
 		"f/skip simplify-empty-check",           // the first rule is skipped by the maintainers
-		"g/fixer PhpdocLineSpanFixer",           // rustor found nothing, the biggest fixer clashes with most standards
+		"g/fixer PhpdocLineSpanFixer",           // the 4th row is a fixer, the biggest one clashes with most standards
 		"a/low simplify-empty-check",            // the agent still runs
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %q,\nwant %q", got, want)
+	}
+}
+
+func TestPickSuggestionsFixerShare(t *testing.T) {
+	var projects []dashboardProject
+	scans := map[string]projectScan{}
+	for i := range 30 {
+		repo := "owner/" + string(rune('a'+i))
+		projects = append(projects, dashboardProject{listedProject: listedProject{Repo: repo}, Karma: 30 - i})
+		scans[repo] = projectScan{Hits: []ruleHit{{kindRector, "simplify-empty-check", 12}, {kindECS, "PhpdocTrimFixer", 7}}}
+	}
+	// the 4th project has no fixer, so the 5th one gets it
+	scans["owner/d"] = projectScan{Hits: []ruleHit{{kindRector, "simplify-empty-check", 12}}}
+
+	items := pickSuggestions(projects, scans, nil)
+	var fixers []string
+	for _, item := range items {
+		if item.Kind == kindECS {
+			fixers = append(fixers, item.Repo)
+		}
+	}
+	want := []string{"owner/e", "owner/h", "owner/l", "owner/p", "owner/t"}
+	if len(items) != suggestLimit || !reflect.DeepEqual(fixers, want) {
+		t.Errorf("got %d suggestions with fixers in %v, want %v", len(items), fixers, want)
 	}
 }
 

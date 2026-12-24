@@ -171,7 +171,7 @@ func TestAgentJSON(t *testing.T) {
 			{listedProject: listedProject{Repo: "b/two"}, CanTakeNext: true},
 			{listedProject: listedProject{Repo: "c/three"}, CanTakeNext: true, Merged: 3},
 		}}, nil
-	}))
+	}), newSuggester(t.TempDir(), t.TempDir()))
 	get := func(path string, out any) int {
 		request := httptest.NewRequest(http.MethodGet, path, nil)
 		request.Header.Set("Accept", "*/*")
@@ -253,7 +253,7 @@ func TestDashboardCache(t *testing.T) {
 func TestDashboardHandler(t *testing.T) {
 	handler := dashboardHandler(newDashboardCache(testStore(t), func(context.Context) (dashboard, error) {
 		return dashboard{}, errors.New("rate limited")
-	}))
+	}), newSuggester(t.TempDir(), t.TempDir()))
 	for path, want := range map[string]int{"/": http.StatusBadGateway, "/data.json": http.StatusBadGateway, "/unknown": http.StatusNotFound} {
 		recorder := httptest.NewRecorder()
 		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))

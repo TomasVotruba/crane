@@ -207,6 +207,7 @@ type dashboardProject struct {
 	listedProject
 	Preferences  map[string]json.RawMessage `json:"preferences"`
 	CanTakeNext  bool                       `json:"can_take_next"` // no open pull-request and not paused by no_new_prs or avoid
+	Paused       bool                       `json:"paused"`        // by no_new_prs or avoid
 	Merged       int                        `json:"merged"`
 	Open         int                        `json:"open"`
 	Closed       int                        `json:"closed"`
@@ -223,6 +224,9 @@ type dashboard struct {
 	Refreshing   bool     `json:"refreshing,omitempty"`
 	RefreshError string   `json:"refresh_error,omitempty"`
 	Checked      []string `json:"checked,omitempty"` // "Needs action" items hidden on the homepage, the url and actionKey
+	// pull-requests to make next, see pickSuggestions
+	Suggestions []suggestion `json:"suggestions,omitempty"`
+	Scanning    bool         `json:"scanning,omitempty"` // clones are scanned for suggestions now
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -276,7 +280,7 @@ func serveCommand() *cli.Command {
 				return fetchCI(ctx, token, urls, previous)
 			})
 			go watcher.run(ctx, waitPoll)
-			mux := dashboardHandler(cache)
+			mux := dashboardHandler(cache, newSuggester(filepath.Join(cacheDir, "crane"), defaultClonesDir))
 			mux.HandleFunc("GET /wait", waitHandler(watcher))
 			return http.Serve(listener, mux)
 		},
@@ -380,7 +384,7 @@ func (c *dashboardCache) instant(ctx context.Context) (dashboard, error) {
 }
 
 // dashboardHandler serves the page to browsers and JSON to agents on the same address
-func dashboardHandler(cache *dashboardCache) *http.ServeMux {
+func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Vary", "Accept")
@@ -424,7 +428,33 @@ func dashboardHandler(cache *dashboardCache) *http.ServeMux {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
+		loaded.Suggestions, loaded.Scanning = suggester.suggestions(loaded.Projects)
 		sendJSON(w, loaded)
+	})
+	// starts an agent that makes the pull-request; JSON only, the same as below
+	mux.HandleFunc("POST /suggest", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Content-Type") != "application/json" {
+			http.Error(w, "send application/json", http.StatusUnsupportedMediaType)
+			return
+		}
+		var item struct {
+			Repo string `json:"repo"`
+			Kind string `json:"kind"`
+			Rule string `json:"rule"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
+			http.Error(w, "send repo, kind and rule", http.StatusBadRequest)
+			return
+		}
+		loaded, err := cache.instant(r.Context())
+		if err == nil {
+			err = suggester.start(loaded.Projects, item.Repo, item.Kind, item.Rule)
+		}
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusConflict)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
 	})
 	// JSON only, so other sites cannot post here without a preflight the server does not answer
 	mux.HandleFunc("POST /checked", func(w http.ResponseWriter, r *http.Request) {
@@ -770,6 +800,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 			}
 		}
 		project.Karma = projectKarma(project.Merged, mergeDays)
+		project.Paused = paused
 		project.CanTakeNext = project.Open == 0 && !paused
 		sort.SliceStable(project.PullRequests, func(a, b int) bool {
 			return project.PullRequests[a].CreatedAt > project.PullRequests[b].CreatedAt

@@ -168,6 +168,7 @@ const hungryDays = 30;
 const expanded = new Set();
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
+let suggestTimer = 0;
 const checkKey = (pr) => pr.url + ' ' + [...pr.actions].sort().join(',');
 
 // text is always set as text, never as HTML, as titles come from GitHub
@@ -431,7 +432,45 @@ function overviewView(projects) {
 			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.'),
 			el('div', {},
 				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
+		suggestionsBox((data.suggestions || []).filter((item) => projects.some((project) => project.repo === item.repo))),
 	];
+}
+
+// starts an agent that makes the pull-request, see "POST /suggest" in serve.go
+async function createPullRequest(item, button) {
+	button.disabled = true;
+	try {
+		const response = await fetch('/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repo: item.repo, kind: item.kind, rule: item.rule }) });
+		if (!response.ok) throw new Error(await response.text());
+		load(false);
+	} catch (error) {
+		status.className = 'error';
+		status.textContent = 'Agent not started: ' + error.message;
+		button.disabled = false;
+	}
+}
+
+// suggestionsBox are the next pull-requests to make, one rule per project, see pickSuggestions in suggest.go
+function suggestionsBox(items) {
+	const rows = items.map((item) => {
+		const running = item.run?.status === 'running';
+		const button = el('button', { title: 'An agent updates the clone, applies the rule and opens a draft pull-request' }, item.run ? 'Try again' : 'Create PR');
+		button.addEventListener('click', () => createPullRequest(item, button));
+		return el('tr', {},
+			el('td', {}, link('https://github.com/' + item.repo, item.repo)),
+			el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
+			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
+			el('td', { class: 'number' }, String(item.open)),
+			el('td', {}, label(item.kind === 'ecs' ? 'ECS' : 'Rector', item.kind === 'ecs' ? 'purple' : 'green'), ' ', item.rule),
+			el('td', { class: 'number', title: 'files changed in the last scan of the clone, on the branch ' + item.branch }, item.files.toLocaleString()),
+			el('td', {}, running
+				? el('span', { class: 'amber', title: item.run.log }, 'Agent runs, started ' + minutesAgo(item.run.started_at))
+				: button, item.run && !running ? el('span', { class: 'red', title: item.run.log }, ' failed, see the log') : ''));
+	});
+	const head = el('tr', {}, ...['Project', 'Karma', 'Merged', 'My open', 'Rule', 'Files', ''].map((text) => el('th', { class: ['Karma', 'Merged', 'My open', 'Files'].includes(text) ? 'number' : '' }, text)));
+	return el('section', { class: 'box' },
+		el('h2', {}, 'Suggested PRs', data.scanning ? el('span', { class: 'muted' }, ' · scanning clones...') : ''),
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The first scan runs.' : 'No suggestions.'));
 }
 
 // karma 0-20 from merged pull-requests and merge speed, see projectKarma in serve.go
@@ -567,6 +606,9 @@ async function load(fresh) {
 			status.textContent += ', refresh failed: ' + data.refresh_error;
 		}
 		if (await moveLocalChecked()) return load(false);
+		// show the scan and the agents as they go
+		clearTimeout(suggestTimer);
+		if (data.scanning || (data.suggestions || []).some((item) => item.run?.status === 'running')) suggestTimer = setTimeout(() => load(false), 15 * 1000);
 		render();
 	} catch (error) {
 		status.className = 'error';

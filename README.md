@@ -49,6 +49,7 @@ make build
 ./crane export
 
 # projects and my pull-requests in the browser, on http://127.0.0.1:8090; agents and curl get JSON there
+# the homepage suggests 20 next pull-requests from a daily rustor and blink scan of the clones; "Create PR" starts an agent that makes one
 ./crane serve
 
 # my pull-requests to listed projects, extra search qualifiers pass through

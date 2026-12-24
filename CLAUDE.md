@@ -128,6 +128,8 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 - Always pull the latest rustor and rebuild it before running: `git -C /var/www/rustor pull --ff-only`, then `cargo build --release` in `/var/www/rustor`.
 - Never run the PHP version of ECS. Always pass `--blink`, the Go engine: `vendor/bin/ecs check --blink --fix`.
 - Keep project clones in `/var/www/crane-repositories/<owner>/<repo>/`, one clone per project, reused across runs to save time. Never clone into a scratchpad or temp directory. Always clone with `--depth 5`. Before running rustor, update the clone to the latest base branch.
+- Always build pull-requests on the latest version of the project: `git fetch origin <base>` and branch from `origin/<base>`, never from the local checkout or another pull-request branch. Fetch again right before pushing and rebase if the base moved. Fast projects, e.g. LibreSign, merge several pull-requests a day, our own ones too, so a branch made from a stale clone conflicts at once.
+- When a rebase conflicts on lines a rule changed, take the base version of those files and run the rule again with rustor, instead of resolving hunk by hunk.
 - Do not change the Rector version or unrelated code in the same pull-request.
 - Every commit in every project is signed: global git config has SSH signing on (`gpg.format ssh`, `user.signingkey ~/.ssh/id_ed25519.pub`, `commit.gpgsign true`). Maintainers ask for it, e.g. https://github.com/PHPMailer/PHPMailer/pull/3437#issuecomment-8005011283. Rebases and amends must keep the signature.
 - craftcms: never rebase open pull-requests onto `5.x` or force-push them - it restarts the CI each time; maintainers resolve minor conflicts in the final merge. This overrides the global rebase rule.

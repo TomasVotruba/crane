@@ -69,6 +69,7 @@
 	.copy { padding: 2px 10px; font-size: 12px; font-weight: 400; }
 	.check { padding: 4px 14px; font-size: 18px; line-height: 24px; min-width: 44px; }
 	.details .box { margin: 8px 0; }
+	.log { margin: 0; max-height: 320px; overflow: auto; white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
 	.tile { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
 	a.tile:hover { background: var(--soft); text-decoration: none; }
@@ -169,6 +170,10 @@ const expanded = new Set();
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
 let suggestTimer = 0;
+// agent runs with the progress open, by id, and what the server said about them last
+const openLogs = new Set();
+const agentLogs = {};
+let logTimer = 0;
 const checkKey = (pr) => pr.url + ' ' + [...pr.actions].sort().join(',');
 
 // text is always set as text, never as HTML, as titles come from GitHub
@@ -443,7 +448,10 @@ async function createPullRequest(item, button) {
 	try {
 		const response = await fetch('/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repo: item.repo, rule: item.rule }) });
 		if (!response.ok) throw new Error(await response.text());
-		load(false);
+		// show the progress right away
+		openLogs.add((await response.json()).id);
+		await load(false);
+		refreshLogs();
 	} catch (error) {
 		status.className = 'error';
 		status.textContent = 'Agent not started: ' + error.message;
@@ -451,38 +459,77 @@ async function createPullRequest(item, button) {
 	}
 }
 
+function fillLog(panel, id) {
+	const log = agentLogs[id];
+	panel.textContent = log ? log.lines.join('\n\n') || 'The agent starts...' : 'Loading...';
+	panel.scrollTop = panel.scrollHeight;
+}
+
+// reads the progress of the open runs, every 3 seconds while one of them runs; see "GET /agent-log" in serve.go
+async function refreshLogs() {
+	clearTimeout(logTimer);
+	let running = false, finished = false;
+	await Promise.all([...openLogs].map(async (id) => {
+		const response = await fetch('/agent-log?id=' + id);
+		if (!response.ok) return;
+		const before = agentLogs[id]?.status;
+		agentLogs[id] = await response.json();
+		running ||= agentLogs[id].status === 'running';
+		finished ||= before === 'running' && agentLogs[id].status !== 'running';
+		document.querySelectorAll('[data-log="' + id + '"]').forEach((panel) => fillLog(panel, id));
+	}));
+	// the row gets its link or the next rule
+	if (finished) await load(false);
+	if (running) logTimer = setTimeout(refreshLogs, 3000);
+}
+
+function logToggle(run, text, color) {
+	const isOpen = openLogs.has(run.id);
+	return el('button', { class: 'toggle ' + color, 'aria-expanded': isOpen, title: run.log, onclick: () => {
+		isOpen ? openLogs.delete(run.id) : openLogs.add(run.id);
+		render();
+		refreshLogs();
+	} }, (isOpen ? '▾ ' : '▸ ') + text);
+}
+
+// logRows is the progress of the agent under its row, when open
+function logRows(run, columns) {
+	if (!run || !openLogs.has(run.id)) return [];
+	const panel = el('pre', { class: 'log', 'data-log': run.id });
+	fillLog(panel, run.id);
+	return [el('tr', { class: 'details' }, el('td', { colspan: columns }, panel))];
+}
+
 // agentRunsBox are the last 20 clicks on a suggestion, the newest first; the link opens the form of the new pull-request
 function agentRunsBox(runs) {
 	if (!runs.length) return '';
 	const colors = { running: 'amber', done: 'green', failed: 'red' };
-	const rows = [...runs].reverse().slice(0, 20).map((run) => el('tr', {},
+	const rows = [...runs].reverse().slice(0, 20).flatMap((run) => [el('tr', {},
 		el('td', {}, link('https://github.com/' + run.repo, run.repo)),
 		el('td', {}, run.rule),
-		el('td', { class: colors[run.status] }, run.status),
+		el('td', {}, logToggle(run, run.status, colors[run.status])),
 		el('td', { title: new Date(run.started_at).toLocaleString([], { hour12: false }) }, minutesAgo(run.started_at)),
-		el('td', {}, run.link ? link(run.link, 'Create PR') : ''),
-		el('td', { class: 'muted' }, run.log)));
-	const head = el('tr', {}, ...['Project', 'Rule', 'Status', 'Started', '', 'Log'].map((text) => el('th', {}, text)));
+		el('td', {}, run.link ? link(run.link, 'Create PR') : '')), ...logRows(run, 5)]);
+	const head = el('tr', {}, ...['Project', 'Rule', 'Progress', 'Started', ''].map((text) => el('th', {}, text)));
 	return el('section', { class: 'box' }, el('h2', {}, 'Agent runs'),
 		el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
 }
 
 // suggestionsBox are the next pull-requests to make, one rule per project, see pickSuggestions in suggest.go
 function suggestionsBox(items) {
-	const rows = items.map((item) => {
+	const rows = items.flatMap((item) => {
 		const running = item.run?.status === 'running';
 		const button = el('button', { title: 'An agent updates the clone, applies the rule and pushes the branch; the form of the new pull-request then opens in Chrome' }, item.run ? 'Try again' : 'Prepare PR');
 		button.addEventListener('click', () => createPullRequest(item, button));
-		return el('tr', {},
+		return [el('tr', {},
 			el('td', {}, link('https://github.com/' + item.repo, item.repo)),
 			el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
 			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
 			el('td', { class: 'number' }, String(item.open)),
 			el('td', {}, item.rule),
 			el('td', { class: 'number', title: 'files changed in the last scan of the latest ' + item.branch }, item.files.toLocaleString()),
-			el('td', {}, running
-				? el('span', { class: 'amber', title: item.run.log }, 'Agent runs, started ' + minutesAgo(item.run.started_at))
-				: button, item.run && !running ? el('span', { class: 'red', title: item.run.log }, ' failed, see the log') : ''));
+			el('td', {}, running ? '' : button, ' ', item.run ? logToggle(item.run, running ? 'agent runs, started ' + minutesAgo(item.run.started_at) : 'failed', running ? 'amber' : 'red') : '')),
+			...logRows(item.run, 7)];
 	});
 	const head = el('tr', {}, ...['Project', 'Karma', 'Merged', 'My open', 'Rule', 'Files', ''].map((text) => el('th', { class: ['Karma', 'Merged', 'My open', 'Files'].includes(text) ? 'number' : '' }, text)));
 	return el('section', { class: 'box' },

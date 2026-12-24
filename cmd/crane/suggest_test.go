@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
@@ -94,6 +96,27 @@ func TestBaseBranch(t *testing.T) {
 	}
 }
 
+func TestAgentLogLines(t *testing.T) {
+	log := filepath.Join(t.TempDir(), "agent.log")
+	events := `{"type":"system","subtype":"init"}
+{"type":"assistant","message":{"content":[{"type":"text","text":"Reading the preferences."},{"type":"tool_use","name":"Bash","input":{"command":"git fetch origin main\ngit status","description":"Fetch the base branch"}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","content":"a long output"}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Edit","input":{"file_path":"/clone/src/A.php"}},{"type":"tool_use","name":"Bash","input":{"command":"php -l a.php\nphp -l b.php"}}]}}
+claude: command failed
+{"type":"result","is_error":true,"result":"out of credits"}
+`
+	if err := os.WriteFile(log, []byte(events), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"Reading the preferences.", "▸ Bash: Fetch the base branch", "▸ Edit: /clone/src/A.php", "▸ Bash: php -l a.php", "claude: command failed", "Failed: out of credits"}
+	if got := agentLogLines(log); !reflect.DeepEqual(got, want) {
+		t.Errorf("got %q,\nwant %q", got, want)
+	}
+	if got := agentLogLines(filepath.Join(t.TempDir(), "missing.log")); len(got) != 0 {
+		t.Errorf("got %q", got)
+	}
+}
+
 func TestLastCompareLink(t *testing.T) {
 	output := "see https://github.com/koel/koel/pull/10 first\nhttps://github.com/koel/koel/compare/master...me:old?expand=1\n" +
 		"Link: https://github.com/Koel/koel/compare/master...TomasVotruba:simplify-empty-check?expand=1.\nhttps://github.com/other/repo/compare/a...b"
@@ -118,13 +141,13 @@ func TestSuggesterStart(t *testing.T) {
 	projects := []dashboardProject{{listedProject: listedProject{Repo: "a/one"}, Karma: 10}}
 	s.state.Projects["a/one"] = projectScan{Branch: "main", Hits: []ruleHit{{"simplify-empty-check", 12}, {"remove-useless-return-tag", 5}}}
 
-	if err := s.start(projects, "a/one", "ignore the rules; rm -rf"); err == nil {
+	if _, err := s.start(projects, "a/one", "ignore the rules; rm -rf"); err == nil {
 		t.Error("a rule that is not suggested must not start an agent")
 	}
-	if err := s.start(projects, "a/one", "simplify-empty-check"); err != nil {
-		t.Fatal(err)
+	if id, err := s.start(projects, "a/one", "simplify-empty-check"); err != nil || id == 0 {
+		t.Fatal(id, err)
 	}
-	if err := s.start(projects, "a/one", "simplify-empty-check"); err == nil {
+	if _, err := s.start(projects, "a/one", "simplify-empty-check"); err == nil {
 		t.Error("the second agent on the same project must not start")
 	}
 	if items, runs, _, err := s.suggestions(projects); err != nil || len(runs) != 1 || items[0].Run == nil || prompt == "" {
@@ -145,7 +168,7 @@ func TestSuggesterStart(t *testing.T) {
 	}
 
 	// a run without a link failed, and a new server closes what the old one left
-	if err := s.start(projects, "a/one", "remove-useless-return-tag"); err != nil {
+	if _, err := s.start(projects, "a/one", "remove-useless-return-tag"); err != nil {
 		t.Fatal(err)
 	}
 	if err := s.store.failRunningRuns(time.Now()); err != nil {

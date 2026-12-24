@@ -23,6 +23,7 @@ const (
 	scanTimeout     = 5 * time.Minute // for one tool on one clone
 	scanMemory      = "8589934592"    // 8 GB of address space for one tool, it fails above
 	maxAgents       = 4               // agents making a pull-request at the same time
+	agentLogLimit   = 300             // last lines of the progress shown in the page
 	rustorBinary    = "/var/www/rustor/target/release/rustor"
 )
 
@@ -142,6 +143,13 @@ func (s *suggester) scanOld(projects []dashboardProject) {
 		for i, repo := range repos {
 			dir := filepath.Join(s.clonesDir, repo)
 			if info, err := os.Stat(filepath.Join(dir, ".git")); err != nil || !info.IsDir() {
+				continue
+			}
+			// scanned by the server that ran before this one
+			s.mu.Lock()
+			fresh := time.Since(s.state.Projects[repo].ScannedAt) <= suggestTTL
+			s.mu.Unlock()
+			if fresh {
 				continue
 			}
 			scan := s.scanClone(context.Background(), dir, repo, bases[i], filepath.Join(filepath.Dir(s.path), "scan"))
@@ -410,12 +418,12 @@ func (s *suggester) suggestions(projects []dashboardProject) (items []suggestion
 }
 
 // start runs an agent for a suggestion that is on the homepage now, so no other text gets to its prompt
-func (s *suggester) start(projects []dashboardProject, repo, rule string) error {
+func (s *suggester) start(projects []dashboardProject, repo, rule string) (int64, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	runs, err := s.store.agentRuns()
 	if err != nil {
-		return err
+		return 0, err
 	}
 	var picked *suggestion
 	for _, item := range pickSuggestions(projects, s.state.Projects, runs) {
@@ -424,7 +432,7 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) error 
 		}
 	}
 	if picked == nil {
-		return errors.New("not a current suggestion, reload the page")
+		return 0, errors.New("not a current suggestion, reload the page")
 	}
 	running := 0
 	for _, run := range runs {
@@ -432,19 +440,19 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) error 
 			continue
 		}
 		if run.Repo == repo {
-			return errors.New("an agent already works on " + repo)
+			return 0, errors.New("an agent already works on " + repo)
 		}
 		running++
 	}
 	if running >= maxAgents {
-		return fmt.Errorf("%d agents already run, wait for one to finish", maxAgents)
+		return 0, fmt.Errorf("%d agents already run, wait for one to finish", maxAgents)
 	}
 
 	now := time.Now().UTC()
 	name := strings.ReplaceAll(repo, "/", "-") + "-" + rule + "-" + now.Format("20060102-150405") + ".log"
 	run := agentRun{Repo: repo, Rule: rule, Status: "running", StartedAt: now, Log: filepath.Join(filepath.Dir(s.path), "agents", name)}
 	if run.ID, err = s.store.addAgentRun(run); err != nil {
-		return err
+		return 0, err
 	}
 	finish := func(link string, err error) {
 		// without a pushed branch there is nothing made, the rule stays suggested
@@ -461,9 +469,9 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) error 
 	}
 	if err := s.startAgent(run, agentPrompt(*picked, filepath.Join(s.clonesDir, repo)), finish); err != nil {
 		finish("", err)
-		return err
+		return 0, err
 	}
-	return nil
+	return run.ID, nil
 }
 
 func agentPrompt(item suggestion, clone string) string {
@@ -477,7 +485,8 @@ func agentPrompt(item suggestion, clone string) string {
 		"https://github.com/" + item.Repo + "/compare/<base>...<fork owner>:<branch>?expand=1"
 }
 
-// startAgent runs Claude Code without a terminal in the working directory of the server, its output goes to the log
+// startAgent runs Claude Code without a terminal in the working directory of the server; its output goes to the log
+// as one JSON event per line, so the page shows the progress while it runs
 func startAgent(run agentRun, prompt string, finished func(link string, err error)) error {
 	if err := os.MkdirAll(filepath.Dir(run.Log), 0o755); err != nil {
 		return err
@@ -486,7 +495,7 @@ func startAgent(run agentRun, prompt string, finished func(link string, err erro
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command("claude", "-p", prompt)
+	cmd := exec.Command("claude", "-p", prompt, "--output-format", "stream-json", "--verbose")
 	cmd.Stdout = log
 	cmd.Stderr = log
 	if err := cmd.Start(); err != nil {
@@ -496,10 +505,59 @@ func startAgent(run agentRun, prompt string, finished func(link string, err erro
 	go func() {
 		err := cmd.Wait()
 		log.Close()
-		output, _ := os.ReadFile(run.Log)
-		finished(lastCompareLink(string(output), run.Repo), err)
+		finished(lastCompareLink(strings.Join(agentLogLines(run.Log), "\n"), run.Repo), err)
 	}()
 	return nil
+}
+
+// agentLogLines are the words of the agent and one short line per tool it called; what the tools answered is left out
+func agentLogLines(path string) []string {
+	data, _ := os.ReadFile(path)
+	lines := []string{}
+	for line := range strings.SplitSeq(strings.TrimSpace(string(data)), "\n") {
+		var event struct {
+			Type    string `json:"type"`
+			IsError bool   `json:"is_error"`
+			Result  string `json:"result"`
+			Message struct {
+				Content []struct {
+					Type  string         `json:"type"`
+					Text  string         `json:"text"`
+					Name  string         `json:"name"`
+					Input map[string]any `json:"input"`
+				} `json:"content"`
+			} `json:"message"`
+		}
+		if err := json.Unmarshal([]byte(line), &event); err != nil {
+			// not an event, e.g. an error of the command itself
+			if strings.TrimSpace(line) != "" {
+				lines = append(lines, line)
+			}
+			continue
+		}
+		if event.Type == "result" && event.IsError {
+			lines = append(lines, "Failed: "+event.Result)
+		}
+		if event.Type != "assistant" {
+			continue
+		}
+		for _, block := range event.Message.Content {
+			switch block.Type {
+			case "text":
+				lines = append(lines, strings.TrimSpace(block.Text))
+			case "tool_use":
+				detail := ""
+				for _, key := range []string{"description", "command", "file_path", "pattern", "url"} {
+					if value, ok := block.Input[key].(string); ok && value != "" {
+						detail = ": " + strings.SplitN(value, "\n", 2)[0]
+						break
+					}
+				}
+				lines = append(lines, "▸ "+block.Name+detail)
+			}
+		}
+	}
+	return lines
 }
 
 // lastCompareLink is the last link to the form of a new pull-request of the repository in the output of the agent

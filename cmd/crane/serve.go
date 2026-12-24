@@ -450,14 +450,31 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			return
 		}
 		loaded, err := cache.instant(r.Context())
+		var id int64
 		if err == nil {
-			err = suggester.start(loaded.Projects, item.Repo, item.Rule)
+			id, err = suggester.start(loaded.Projects, item.Repo, item.Rule)
 		}
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusConflict)
 			return
 		}
-		w.WriteHeader(http.StatusNoContent)
+		sendJSON(w, map[string]int64{"id": id})
+	})
+	// what the agent of one run said and did so far
+	mux.HandleFunc("GET /agent-log", func(w http.ResponseWriter, r *http.Request) {
+		runs, err := cache.store.agentRuns()
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		for _, run := range runs {
+			if strconv.FormatInt(run.ID, 10) == r.URL.Query().Get("id") {
+				lines := agentLogLines(run.Log)
+				sendJSON(w, map[string]any{"status": run.Status, "lines": lines[max(0, len(lines)-agentLogLimit):]})
+				return
+			}
+		}
+		http.Error(w, "no such run", http.StatusNotFound)
 	})
 	// JSON only, so other sites cannot post here without a preflight the server does not answer
 	mux.HandleFunc("POST /checked", func(w http.ResponseWriter, r *http.Request) {

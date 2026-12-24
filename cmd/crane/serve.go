@@ -272,7 +272,13 @@ func serveCommand() *cli.Command {
 				return err
 			}
 			fmt.Printf("Open http://%s\n", listener.Addr())
-			return http.Serve(listener, dashboardHandler(cache))
+			watcher := newCIWatcher(func(ctx context.Context, urls []string, previous map[string]ciResult) (map[string]ciResult, error) {
+				return fetchCI(ctx, token, urls, previous)
+			})
+			go watcher.run(ctx, waitPoll)
+			mux := dashboardHandler(cache)
+			mux.HandleFunc("GET /wait", waitHandler(watcher))
+			return http.Serve(listener, mux)
 		},
 	}
 }
@@ -374,7 +380,7 @@ func (c *dashboardCache) instant(ctx context.Context) (dashboard, error) {
 }
 
 // dashboardHandler serves the page to browsers and JSON to agents on the same address
-func dashboardHandler(cache *dashboardCache) http.Handler {
+func dashboardHandler(cache *dashboardCache) *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Vary", "Accept")

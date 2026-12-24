@@ -23,13 +23,18 @@
         }
     },
     "craftcms/cms": {
+        "base_branch": {
+            "branch": "6.x",
+            "reason": "all pull-requests go to 6.x, the development branch for the next major, not to the stable 5.x",
+            "source": "decided by Tomas Votruba on 2026-12-24"
+        },
         "bc_break_branch": {
             "branch": "6.x",
             "reason": "BC breaking changes, e.g. return types added to public methods of non-final classes, go to 6.x",
             "source": "https://github.com/craftcms/cms/pull/21577"
         },
         "no_rebase": {
-            "reason": "Do not keep rebasing onto 5.x or force-pushing - it restarts the CI each time; maintainers resolve minor conflicts in the final merge. Rebase only when asked.",
+            "reason": "Do not keep rebasing onto the base branch or force-pushing - it restarts the CI each time; maintainers resolve minor conflicts in the final merge. Rebase only when asked.",
             "source": "https://github.com/craftcms/cms/pull/21588#issuecomment-7565602950"
         }
     },

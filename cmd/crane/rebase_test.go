@@ -13,10 +13,11 @@ func TestSkipRebaseRepos(t *testing.T) {
 		"FreshRSS/FreshRSS": {"merge_only": json.RawMessage(`{"branch":"edge"}`)},
 		"laravel/framework": {"no_rebase": json.RawMessage(`null`), "base_branch": json.RawMessage(`"13.x"`)},
 	}
-	want := map[string]bool{
-		"codeigniter4/codeigniter4": true,
-		"craftcms/cms":              true,
-		"freshrss/freshrss":         true,
+	want := map[string]string{
+		"codeigniter4/codeigniter4": "commits must carry my SSH signature, GitHub rebase drops it",
+		"sebastianbergmann/phpunit": "maintainer asked to stop updating pull-requests, see https://github.com/sebastianbergmann/phpunit/pull/7267#issuecomment-8022211186",
+		"craftcms/cms":              "no rebase preference",
+		"freshrss/freshrss":         "no rebase preference",
 	}
 	if got := skipRebaseRepos(preferences); !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v, want %v", got, want)

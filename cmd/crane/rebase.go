@@ -17,8 +17,11 @@ import (
 
 const defaultAuthor = "TomasVotruba"
 
-// codeigniter4 commits must carry my SSH signature, GitHub rebase drops it
-var alwaysSkipRebase = []string{"codeigniter4/CodeIgniter4"}
+// repositories never rebased, with the note shown on their skipped pull-requests
+var alwaysSkipRebase = map[string]string{
+	"codeigniter4/CodeIgniter4": "commits must carry my SSH signature, GitHub rebase drops it",
+	"sebastianbergmann/phpunit": "maintainer asked to stop updating pull-requests, see https://github.com/sebastianbergmann/phpunit/pull/7267#issuecomment-8022211186",
+}
 
 var rebaseMarks = map[string]string{"rebased": "✓", "conflict": "✗", "up-to-date": "=", "skipped": "-", "failed": "!"}
 
@@ -129,17 +132,17 @@ func rebasePrsCommand() *cli.Command {
 	}
 }
 
-// skipRebaseRepos lists repositories with no_rebase or merge_only preference, lowercased
-func skipRebaseRepos(preferences map[string]map[string]json.RawMessage) map[string]bool {
-	skip := map[string]bool{}
-	for _, repo := range alwaysSkipRebase {
-		skip[strings.ToLower(repo)] = true
+// skipRebaseRepos maps lowercased repositories never rebased or with no_rebase or merge_only preference to the skip note
+func skipRebaseRepos(preferences map[string]map[string]json.RawMessage) map[string]string {
+	skip := map[string]string{}
+	for repo, note := range alwaysSkipRebase {
+		skip[strings.ToLower(repo)] = note
 	}
 	for repo, prefs := range preferences {
 		for _, key := range []string{"no_rebase", "merge_only"} {
 			value := strings.TrimSpace(string(prefs[key]))
 			if value != "" && value != "null" && value != "false" {
-				skip[strings.ToLower(repo)] = true
+				skip[strings.ToLower(repo)] = "no rebase preference"
 			}
 		}
 	}
@@ -170,10 +173,10 @@ func searchAuthorPullRequests(ctx context.Context, token, author string) ([]reba
 	}
 }
 
-func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, skip map[string]bool) rebaseResult {
+func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, skip map[string]string) rebaseResult {
 	result := rebaseResult{Repo: pr.Repository.NameWithOwner, URL: pr.URL}
-	if skip[strings.ToLower(result.Repo)] {
-		result.Status, result.Note = "skipped", "no rebase preference"
+	if note, ok := skip[strings.ToLower(result.Repo)]; ok {
+		result.Status, result.Note = "skipped", note
 		return result
 	}
 	if pr.Mergeable == "CONFLICTING" {

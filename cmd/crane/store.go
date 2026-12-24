@@ -65,6 +65,13 @@ func openStore(path string) (*store, error) {
 		db.Close()
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
+	// columns added after the table was made; they are there already on every start but the first one
+	for _, column := range []string{"title", "body"} {
+		if _, err := db.Exec("ALTER TABLE agent_runs ADD COLUMN " + column + " TEXT NOT NULL DEFAULT ''"); err != nil && !strings.Contains(err.Error(), "duplicate column") {
+			db.Close()
+			return nil, fmt.Errorf("%s: %w", path, err)
+		}
+	}
 	return &store{db: db}, nil
 }
 
@@ -224,8 +231,9 @@ func (s *store) addAgentRun(run agentRun) (int64, error) {
 	return result.LastInsertId()
 }
 
-func (s *store) finishAgentRun(id int64, status, link string, finishedAt time.Time) error {
-	_, err := s.db.Exec("UPDATE agent_runs SET status = ?, link = ?, finished_at = ? WHERE id = ?", status, link, finishedAt.Format(time.RFC3339), id)
+func (s *store) finishAgentRun(run agentRun, finishedAt time.Time) error {
+	_, err := s.db.Exec("UPDATE agent_runs SET status = ?, link = ?, title = ?, body = ?, finished_at = ? WHERE id = ?",
+		run.Status, run.Link, run.Title, run.Body, finishedAt.Format(time.RFC3339), run.ID)
 	return err
 }
 
@@ -237,7 +245,7 @@ func (s *store) failRunningRuns(finishedAt time.Time) error {
 
 // agentRuns are all runs, the oldest first
 func (s *store) agentRuns() ([]agentRun, error) {
-	rows, err := s.db.Query("SELECT id, repo, rule, status, started_at, finished_at, link, log FROM agent_runs ORDER BY id")
+	rows, err := s.db.Query("SELECT id, repo, rule, status, started_at, finished_at, link, title, body, log FROM agent_runs ORDER BY id")
 	if err != nil {
 		return nil, err
 	}
@@ -247,7 +255,7 @@ func (s *store) agentRuns() ([]agentRun, error) {
 		var run agentRun
 		var startedAt string
 		var finishedAt *string
-		if err := rows.Scan(&run.ID, &run.Repo, &run.Rule, &run.Status, &startedAt, &finishedAt, &run.Link, &run.Log); err != nil {
+		if err := rows.Scan(&run.ID, &run.Repo, &run.Rule, &run.Status, &startedAt, &finishedAt, &run.Link, &run.Title, &run.Body, &run.Log); err != nil {
 			return nil, err
 		}
 		if run.StartedAt, err = time.Parse(time.RFC3339, startedAt); err != nil {

@@ -1,10 +1,12 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -63,7 +65,9 @@ type agentRun struct {
 	Status     string     `json:"status"` // running, done, failed
 	StartedAt  time.Time  `json:"started_at"`
 	FinishedAt *time.Time `json:"finished_at,omitempty"`
-	Link       string     `json:"link,omitempty"` // opens the form of a new pull-request with the pushed branch
+	Link       string     `json:"link,omitempty"` // opens the form of a new pull-request with the pushed branch, title and description filled in
+	Title      string     `json:"title,omitempty"`
+	Body       string     `json:"body,omitempty"`
 	Log        string     `json:"log"`
 }
 
@@ -92,8 +96,9 @@ type suggester struct {
 	store     *store // keeps the agent runs
 	// replaced in tests
 	scanClone  func(ctx context.Context, dir, repo, base, scanDir string) projectScan
-	startAgent func(run agentRun, prompt string, finished func(link string, err error)) error
+	startAgent func(run agentRun, prompt string, finished func(output string, err error)) error
 	openLink   func(link string)
+	notify     func(title, text string)
 
 	mu       sync.Mutex
 	state    suggestState
@@ -101,7 +106,7 @@ type suggester struct {
 }
 
 func newSuggester(cacheDir, clonesDir string, store *store) *suggester {
-	s := &suggester{path: filepath.Join(cacheDir, "suggest.json"), clonesDir: clonesDir, store: store, scanClone: scanClone, startAgent: startAgent, openLink: openInChrome}
+	s := &suggester{path: filepath.Join(cacheDir, "suggest.json"), clonesDir: clonesDir, store: store, scanClone: scanClone, startAgent: startAgent, openLink: openInChrome, notify: notifyDesktop}
 	// a missing or broken file only means the clones are scanned again
 	_ = readJSON(s.path, &s.state)
 	if s.state.Projects == nil {
@@ -454,17 +459,21 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) (int64
 	if run.ID, err = s.store.addAgentRun(run); err != nil {
 		return 0, err
 	}
-	finish := func(link string, err error) {
+	finish := func(output string, err error) {
 		// without a pushed branch there is nothing made, the rule stays suggested
-		status := "done"
-		if err != nil || link == "" {
-			status = "failed"
+		run.Status = "done"
+		run.Title, run.Body, run.Link = agentResult(output, repo)
+		if err != nil || run.Link == "" {
+			run.Status = "failed"
 		}
-		if err := s.store.finishAgentRun(run.ID, status, link, time.Now().UTC()); err != nil {
+		if err := s.store.finishAgentRun(run, time.Now().UTC()); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 		}
-		if status == "done" {
-			s.openLink(link)
+		if run.Status == "done" {
+			s.openLink(run.Link)
+			s.notify("Pull-request to "+repo+" is ready", cmp.Or(run.Title, rule))
+		} else {
+			s.notify("Agent on "+repo+" failed", rule)
 		}
 	}
 	if err := s.startAgent(run, agentPrompt(*picked, filepath.Join(s.clonesDir, repo)), finish); err != nil {
@@ -481,13 +490,15 @@ func agentPrompt(item suggestion, clone string) string {
 		"Follow \"Pull-requests to listed projects\" in CLAUDE.md and the memory notes of this project: read its preferences and karma on http://127.0.0.1:8090/?repo=" + item.Repo +
 		", and my open and merged pull-requests there - stop when one already covers this rule. Work in the clone on a new branch from the latest base branch, review every hunk, run the checks its CI runs and push the branch to my fork.\n\n" +
 		"Never run `gh pr create` and do not open a browser. Nobody answers questions here. When something blocks the work, stop and say why. " +
-		"End with the title for the pull-request, its description, and on the last line the link that opens the form of a new pull-request with the pushed branch: " +
-		"https://github.com/" + item.Repo + "/compare/<base>...<fork owner>:<branch>?expand=1"
+		"End with exactly these lines, the markers as they are, without any formatting around them:\n\n" +
+		"PR-TITLE: <title of the pull-request>\nPR-BODY:\n<its description in Markdown, on as many lines as needed>\n" +
+		"PR-LINK: https://github.com/" + item.Repo + "/compare/<base>...<fork owner>:<branch>?expand=1\n\n" +
+		"The link opens the form of a new pull-request with the pushed branch."
 }
 
 // startAgent runs Claude Code without a terminal in the working directory of the server; its output goes to the log
 // as one JSON event per line, so the page shows the progress while it runs
-func startAgent(run agentRun, prompt string, finished func(link string, err error)) error {
+func startAgent(run agentRun, prompt string, finished func(output string, err error)) error {
 	if err := os.MkdirAll(filepath.Dir(run.Log), 0o755); err != nil {
 		return err
 	}
@@ -505,7 +516,7 @@ func startAgent(run agentRun, prompt string, finished func(link string, err erro
 	go func() {
 		err := cmd.Wait()
 		log.Close()
-		finished(lastCompareLink(strings.Join(agentLogLines(run.Log), "\n"), run.Repo), err)
+		finished(strings.Join(agentLogLines(run.Log), "\n"), err)
 	}()
 	return nil
 }
@@ -560,6 +571,36 @@ func agentLogLines(path string) []string {
 	return lines
 }
 
+const maxLinkBody = 6000 // a longer description does not fit into the link, it stays in the page to copy
+
+// agentResult reads the last PR-TITLE, PR-BODY and PR-LINK the agent wrote; the title and the description go to
+// the link too, so the form on GitHub opens filled in
+func agentResult(output, repo string) (title, body, link string) {
+	link = lastCompareLink(output, repo)
+	if at := strings.LastIndex(output, "PR-TITLE:"); at >= 0 {
+		rest := output[at+len("PR-TITLE:"):]
+		title, rest, _ = strings.Cut(rest, "\n")
+		title = strings.Trim(strings.TrimSpace(title), "`*")
+		if _, after, found := strings.Cut(rest, "PR-BODY:"); found {
+			body, _, _ = strings.Cut(after, "PR-LINK:")
+			body = strings.TrimSpace(body)
+		}
+	}
+	if link == "" {
+		return title, body, ""
+	}
+	if !strings.Contains(link, "?") {
+		link += "?expand=1"
+	}
+	if title != "" {
+		link += "&title=" + url.QueryEscape(title)
+	}
+	if body != "" && len(body) <= maxLinkBody {
+		link += "&body=" + url.QueryEscape(body)
+	}
+	return title, body, link
+}
+
 // lastCompareLink is the last link to the form of a new pull-request of the repository in the output of the agent
 func lastCompareLink(output, repo string) string {
 	links := regexp.MustCompile(`(?i)https://github\.com/`+regexp.QuoteMeta(repo)+`/compare/[^\s<>"'`+"`"+`)\]]+`).FindAllString(output, -1)
@@ -573,5 +614,12 @@ func lastCompareLink(output, repo string) string {
 func openInChrome(link string) {
 	if err := exec.Command("google-chrome", link).Start(); err != nil {
 		fmt.Fprintln(os.Stderr, "opening", link+":", err)
+	}
+}
+
+// notifyDesktop tells me an agent finished, so the page does not have to stay open
+func notifyDesktop(title, text string) {
+	if err := exec.Command("notify-send", "--app-name", "crane", title, text).Start(); err != nil {
+		fmt.Fprintln(os.Stderr, "notify-send:", err)
 	}
 }

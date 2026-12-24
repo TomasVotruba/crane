@@ -132,12 +132,14 @@ func TestLastCompareLink(t *testing.T) {
 func TestSuggesterStart(t *testing.T) {
 	s := newSuggester(t.TempDir(), t.TempDir(), testStore(t))
 	var prompt, opened string
+	var notes []string
 	var finish func(string, error)
 	s.startAgent = func(_ agentRun, text string, finished func(string, error)) error {
 		prompt, finish = text, finished
 		return nil
 	}
 	s.openLink = func(link string) { opened = link }
+	s.notify = func(title, text string) { notes = append(notes, title+": "+text) }
 	projects := []dashboardProject{{listedProject: listedProject{Repo: "a/one"}, Karma: 10}}
 	s.state.Projects["a/one"] = projectScan{Branch: "main", Hits: []ruleHit{{"simplify-empty-check", 12}, {"remove-useless-return-tag", 5}}}
 
@@ -154,13 +156,13 @@ func TestSuggesterStart(t *testing.T) {
 		t.Errorf("got %v, %v, %v and prompt %q", items, runs, err, prompt)
 	}
 
-	const link = "https://github.com/a/one/compare/main...me:simplify-empty-check?expand=1"
-	finish(link, nil)
+	const link = "https://github.com/a/one/compare/main...me:simplify-empty-check?expand=1&title=%5Bphp%5D+Simplify+empty+checks&body=Applies+%60SimplifyEmptyCheckRector%60.%0A%0A12+files."
+	finish("Pushed.\n\nPR-TITLE: [php] Simplify empty checks\nPR-BODY:\nApplies `SimplifyEmptyCheckRector`.\n\n12 files.\nPR-LINK: https://github.com/a/one/compare/main...me:simplify-empty-check?expand=1", nil)
 	items, runs, _, err := s.suggestions(projects)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if run := runs[0]; run.Status != "done" || run.Link != link || run.FinishedAt == nil || opened != link {
+	if run := runs[0]; run.Status != "done" || run.Link != link || run.Title != "[php] Simplify empty checks" || run.Body != "Applies `SimplifyEmptyCheckRector`.\n\n12 files." || run.FinishedAt == nil || opened != link {
 		t.Errorf("got %+v, opened %q", run, opened)
 	}
 	if len(items) != 1 || items[0].Rule != "remove-useless-return-tag" {
@@ -176,5 +178,15 @@ func TestSuggesterStart(t *testing.T) {
 	}
 	if items, _, _, _ := s.suggestions(projects); items[0].Run == nil || items[0].Run.Status != "failed" || opened != link {
 		t.Errorf("got %+v", items[0])
+	}
+
+	// an agent that stopped without a branch
+	if _, err := s.start(projects, "a/one", "remove-useless-return-tag"); err != nil {
+		t.Fatal(err)
+	}
+	finish("Blocked by the code freeze.", nil)
+	want := []string{"Pull-request to a/one is ready: [php] Simplify empty checks", "Agent on a/one failed: remove-useless-return-tag"}
+	if !reflect.DeepEqual(notes, want) {
+		t.Errorf("got %q, want %q", notes, want)
 	}
 }

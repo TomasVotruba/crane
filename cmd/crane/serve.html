@@ -497,7 +497,9 @@ function logRows(run, columns) {
 	if (!run || !openLogs.has(run.id)) return [];
 	const panel = el('pre', { class: 'log', 'data-log': run.id });
 	fillLog(panel, run.id);
-	return [el('tr', { class: 'details' }, el('td', { colspan: columns }, panel))];
+	// the title and the description the agent wrote, the same as in the form the link opens
+	const result = run.title ? [el('p', {}, el('strong', {}, run.title), ' ', run.link ? link(run.link, 'Create PR') : ''), el('pre', { class: 'log' }, run.body || ''), el('p', { class: 'muted' }, 'Progress')] : [];
+	return [el('tr', { class: 'details' }, el('td', { colspan: columns }, ...result, panel))];
 }
 
 // agentRunsBox are the last 20 clicks on a suggestion, the newest first; the link opens the form of the new pull-request
@@ -506,7 +508,7 @@ function agentRunsBox(runs) {
 	const colors = { running: 'amber', done: 'green', failed: 'red' };
 	const rows = [...runs].reverse().slice(0, 20).flatMap((run) => [el('tr', {},
 		el('td', {}, link('https://github.com/' + run.repo, run.repo)),
-		el('td', {}, run.rule),
+		el('td', {}, run.rule, run.title ? el('div', { class: 'muted' }, run.title) : ''),
 		el('td', {}, logToggle(run, run.status, colors[run.status])),
 		el('td', { title: new Date(run.started_at).toLocaleString([], { hour12: false }) }, minutesAgo(run.started_at)),
 		el('td', {}, run.link ? link(run.link, 'Create PR') : '')), ...logRows(run, 5)]);

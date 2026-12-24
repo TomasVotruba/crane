@@ -167,5 +167,12 @@
                 "source": "https://github.com/grokability/snipe-it/pull/20346#issuecomment-7993827058"
             }
         ]
+    },
+    "opnsense/core": {
+        "no_new_prs": {
+            "until": "2027-02",
+            "reason": "code freeze before the 27.1 release, no new pull-requests until the end of January 2027",
+            "source": "https://github.com/opnsense/core/pull/11519#issuecomment-8036448392"
+        }
     }
 }

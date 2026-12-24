@@ -85,7 +85,7 @@ func TestStoreChecked(t *testing.T) {
 
 func TestCheckedHandler(t *testing.T) {
 	db := testStore(t)
-	handler := dashboardHandler(newDashboardCache(db, nil), newSuggester(t.TempDir(), t.TempDir()))
+	handler := dashboardHandler(newDashboardCache(db, nil), newSuggester(t.TempDir(), t.TempDir(), db))
 	post := func(contentType, body string) int {
 		request := httptest.NewRequest(http.MethodPost, "/checked", strings.NewReader(body))
 		request.Header.Set("Content-Type", contentType)

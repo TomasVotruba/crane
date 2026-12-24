@@ -226,7 +226,8 @@ type dashboard struct {
 	Checked      []string `json:"checked,omitempty"` // "Needs action" items hidden on the homepage, the url and actionKey
 	// pull-requests to make next, see pickSuggestions
 	Suggestions []suggestion `json:"suggestions,omitempty"`
-	Scanning    bool         `json:"scanning,omitempty"` // clones are scanned for suggestions now
+	Scanning    bool         `json:"scanning,omitempty"`   // clones are scanned for suggestions now
+	AgentRuns   []agentRun   `json:"agent_runs,omitempty"` // every click on a suggestion, the oldest first
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -280,7 +281,7 @@ func serveCommand() *cli.Command {
 				return fetchCI(ctx, token, urls, previous)
 			})
 			go watcher.run(ctx, waitPoll)
-			mux := dashboardHandler(cache, newSuggester(filepath.Join(cacheDir, "crane"), defaultClonesDir))
+			mux := dashboardHandler(cache, newSuggester(filepath.Join(cacheDir, "crane"), defaultClonesDir, db))
 			mux.HandleFunc("GET /wait", waitHandler(watcher))
 			return http.Serve(listener, mux)
 		},
@@ -428,10 +429,13 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		loaded.Suggestions, loaded.Scanning = suggester.suggestions(loaded.Projects)
+		if loaded.Suggestions, loaded.AgentRuns, loaded.Scanning, err = suggester.suggestions(loaded.Projects); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		sendJSON(w, loaded)
 	})
-	// starts an agent that makes the pull-request; JSON only, the same as below
+	// starts an agent that prepares the pull-request; JSON only, the same as below
 	mux.HandleFunc("POST /suggest", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Content-Type") != "application/json" {
 			http.Error(w, "send application/json", http.StatusUnsupportedMediaType)
@@ -439,16 +443,15 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 		}
 		var item struct {
 			Repo string `json:"repo"`
-			Kind string `json:"kind"`
 			Rule string `json:"rule"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
-			http.Error(w, "send repo, kind and rule", http.StatusBadRequest)
+			http.Error(w, "send repo and rule", http.StatusBadRequest)
 			return
 		}
 		loaded, err := cache.instant(r.Context())
 		if err == nil {
-			err = suggester.start(loaded.Projects, item.Repo, item.Kind, item.Rule)
+			err = suggester.start(loaded.Projects, item.Repo, item.Rule)
 		}
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusConflict)

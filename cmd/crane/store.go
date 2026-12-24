@@ -35,10 +35,20 @@ CREATE TABLE IF NOT EXISTS pull_requests (
 	ignored_checks TEXT NOT NULL,
 	PRIMARY KEY (repo, position)
 );
+CREATE TABLE IF NOT EXISTS agent_runs (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	repo TEXT NOT NULL,
+	rule TEXT NOT NULL,
+	status TEXT NOT NULL,
+	started_at TEXT NOT NULL,
+	finished_at TEXT,
+	link TEXT NOT NULL DEFAULT '',
+	log TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS checked (url TEXT NOT NULL, actions TEXT NOT NULL, checked_at TEXT NOT NULL, PRIMARY KEY (url, actions));
 `
 
-// store keeps the dashboard and the checked "Needs action" items in SQLite
+// store keeps the dashboard, the checked "Needs action" items and the agent runs in SQLite
 type store struct {
 	db *sql.DB
 }
@@ -203,4 +213,54 @@ func (s *store) checked() ([]string, error) {
 		keys = append(keys, key)
 	}
 	return keys, rows.Err()
+}
+
+func (s *store) addAgentRun(run agentRun) (int64, error) {
+	result, err := s.db.Exec("INSERT INTO agent_runs (repo, rule, status, started_at, log) VALUES (?, ?, ?, ?, ?)",
+		run.Repo, run.Rule, run.Status, run.StartedAt.Format(time.RFC3339), run.Log)
+	if err != nil {
+		return 0, err
+	}
+	return result.LastInsertId()
+}
+
+func (s *store) finishAgentRun(id int64, status, link string, finishedAt time.Time) error {
+	_, err := s.db.Exec("UPDATE agent_runs SET status = ?, link = ?, finished_at = ? WHERE id = ?", status, link, finishedAt.Format(time.RFC3339), id)
+	return err
+}
+
+// failRunningRuns closes the runs a stopped server left behind
+func (s *store) failRunningRuns(finishedAt time.Time) error {
+	_, err := s.db.Exec("UPDATE agent_runs SET status = 'failed', finished_at = ? WHERE status = 'running'", finishedAt.Format(time.RFC3339))
+	return err
+}
+
+// agentRuns are all runs, the oldest first
+func (s *store) agentRuns() ([]agentRun, error) {
+	rows, err := s.db.Query("SELECT id, repo, rule, status, started_at, finished_at, link, log FROM agent_runs ORDER BY id")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	runs := []agentRun{}
+	for rows.Next() {
+		var run agentRun
+		var startedAt string
+		var finishedAt *string
+		if err := rows.Scan(&run.ID, &run.Repo, &run.Rule, &run.Status, &startedAt, &finishedAt, &run.Link, &run.Log); err != nil {
+			return nil, err
+		}
+		if run.StartedAt, err = time.Parse(time.RFC3339, startedAt); err != nil {
+			return nil, err
+		}
+		if finishedAt != nil {
+			finished, err := time.Parse(time.RFC3339, *finishedAt)
+			if err != nil {
+				return nil, err
+			}
+			run.FinishedAt = &finished
+		}
+		runs = append(runs, run)
+	}
+	return runs, rows.Err()
 }

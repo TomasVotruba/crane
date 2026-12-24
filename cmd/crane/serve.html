@@ -433,14 +433,15 @@ function overviewView(projects) {
 			el('div', {},
 				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
 		suggestionsBox((data.suggestions || []).filter((item) => projects.some((project) => project.repo === item.repo))),
+		agentRunsBox((data.agent_runs || []).filter((run) => projects.some((project) => project.repo === run.repo))),
 	];
 }
 
-// starts an agent that makes the pull-request, see "POST /suggest" in serve.go
+// starts an agent that prepares the pull-request, see "POST /suggest" in serve.go
 async function createPullRequest(item, button) {
 	button.disabled = true;
 	try {
-		const response = await fetch('/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repo: item.repo, kind: item.kind, rule: item.rule }) });
+		const response = await fetch('/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repo: item.repo, rule: item.rule }) });
 		if (!response.ok) throw new Error(await response.text());
 		load(false);
 	} catch (error) {
@@ -450,18 +451,34 @@ async function createPullRequest(item, button) {
 	}
 }
 
+// agentRunsBox are the last 20 clicks on a suggestion, the newest first; the link opens the form of the new pull-request
+function agentRunsBox(runs) {
+	if (!runs.length) return '';
+	const colors = { running: 'amber', done: 'green', failed: 'red' };
+	const rows = [...runs].reverse().slice(0, 20).map((run) => el('tr', {},
+		el('td', {}, link('https://github.com/' + run.repo, run.repo)),
+		el('td', {}, run.rule),
+		el('td', { class: colors[run.status] }, run.status),
+		el('td', { title: new Date(run.started_at).toLocaleString([], { hour12: false }) }, minutesAgo(run.started_at)),
+		el('td', {}, run.link ? link(run.link, 'Create PR') : ''),
+		el('td', { class: 'muted' }, run.log)));
+	const head = el('tr', {}, ...['Project', 'Rule', 'Status', 'Started', '', 'Log'].map((text) => el('th', {}, text)));
+	return el('section', { class: 'box' }, el('h2', {}, 'Agent runs'),
+		el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
+}
+
 // suggestionsBox are the next pull-requests to make, one rule per project, see pickSuggestions in suggest.go
 function suggestionsBox(items) {
 	const rows = items.map((item) => {
 		const running = item.run?.status === 'running';
-		const button = el('button', { title: 'An agent updates the clone, applies the rule and opens a draft pull-request' }, item.run ? 'Try again' : 'Create PR');
+		const button = el('button', { title: 'An agent updates the clone, applies the rule and pushes the branch; the form of the new pull-request then opens in Chrome' }, item.run ? 'Try again' : 'Prepare PR');
 		button.addEventListener('click', () => createPullRequest(item, button));
 		return el('tr', {},
 			el('td', {}, link('https://github.com/' + item.repo, item.repo)),
 			el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
 			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
 			el('td', { class: 'number' }, String(item.open)),
-			el('td', {}, label(item.kind === 'ecs' ? 'ECS' : 'Rector', item.kind === 'ecs' ? 'purple' : 'green'), ' ', item.rule),
+			el('td', {}, item.rule),
 			el('td', { class: 'number', title: 'files changed in the last scan of the clone, on the branch ' + item.branch }, item.files.toLocaleString()),
 			el('td', {}, running
 				? el('span', { class: 'amber', title: item.run.log }, 'Agent runs, started ' + minutesAgo(item.run.started_at))

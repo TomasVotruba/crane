@@ -47,7 +47,8 @@ type ruleHit struct {
 }
 
 type projectScan struct {
-	Branch    string    `json:"branch"` // the clone is scanned as it is, on this branch
+	Branch    string    `json:"branch"` // the base branch, fetched right before the scan
+	Commit    string    `json:"commit"`
 	ScannedAt time.Time `json:"scanned_at"`
 	Hits      []ruleHit `json:"hits"`
 	Error     string    `json:"error,omitempty"`
@@ -89,7 +90,7 @@ type suggester struct {
 	clonesDir string
 	store     *store // keeps the agent runs
 	// replaced in tests
-	scanClone  func(ctx context.Context, dir string) projectScan
+	scanClone  func(ctx context.Context, dir, repo, base, scanDir string) projectScan
 	startAgent func(run agentRun, prompt string, finished func(link string, err error)) error
 	openLink   func(link string)
 
@@ -131,18 +132,19 @@ func (s *suggester) scanOld(projects []dashboardProject) {
 		return
 	}
 	s.scanning = true
+	bases := make([]string, len(projects))
 	repos := make([]string, len(projects))
 	for i, project := range projects {
-		repos[i] = project.Repo
+		repos[i], bases[i] = project.Repo, baseBranch(project.Preferences)
 	}
 	go func() {
 		// one clone after another, as rustor uses all cores
-		for _, repo := range repos {
+		for i, repo := range repos {
 			dir := filepath.Join(s.clonesDir, repo)
 			if info, err := os.Stat(filepath.Join(dir, ".git")); err != nil || !info.IsDir() {
 				continue
 			}
-			scan := s.scanClone(context.Background(), dir)
+			scan := s.scanClone(context.Background(), dir, repo, bases[i], filepath.Join(filepath.Dir(s.path), "scan"))
 			s.mu.Lock()
 			s.state.Projects[repo] = scan
 			s.save()
@@ -156,23 +158,102 @@ func (s *suggester) scanOld(projects []dashboardProject) {
 	}()
 }
 
-// scanClone reads what rustor would change, the files stay as they are
-func scanClone(ctx context.Context, dir string) projectScan {
+// scanClone reads what rustor would change on the latest base branch of the project. The branch is fetched to its own
+// ref and its files go to a directory outside the clone, so agents working in the clone see no change.
+func scanClone(ctx context.Context, dir, repo, base, scanDir string) projectScan {
 	scan := projectScan{ScannedAt: time.Now().UTC(), Hits: []ruleHit{}}
-	if branch, err := exec.Command("git", "-C", dir, "branch", "--show-current").Output(); err == nil {
-		scan.Branch = strings.TrimSpace(string(branch))
+	files, err := exportBase(ctx, dir, repo, base, scanDir, &scan)
+	if err == nil {
+		defer os.RemoveAll(files)
+		args := []string{"run", "--dry-run", "--table"}
+		for _, set := range rustorSets {
+			args = append(args, "--set", set)
+		}
+		var output []byte
+		output, err = scanTool(ctx, files, rustorBinary, append(args, ".")...)
+		scan.Hits = append(scan.Hits, parseRustorTable(output)...)
 	}
-
-	args := []string{"run", "--dry-run", "--table"}
-	for _, set := range rustorSets {
-		args = append(args, "--set", set)
-	}
-	output, err := scanTool(ctx, dir, rustorBinary, append(args, ".")...)
-	scan.Hits = append(scan.Hits, parseRustorTable(output)...)
 	if err != nil {
 		scan.Error = err.Error()
 	}
 	return scan
+}
+
+const scanRef = "refs/crane/base"
+
+// exportBase fetches the base branch, the default one of the repository when none is given, and writes its files to
+// a new directory in scanDir; git archive would leave out the export-ignored tests
+func exportBase(ctx context.Context, dir, repo, base, scanDir string, scan *projectScan) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, scanTimeout)
+	defer cancel()
+	git := func(env []string, args ...string) (string, error) {
+		cmd := exec.CommandContext(ctx, "git", append([]string{"-C", dir}, args...)...)
+		cmd.Env = append(os.Environ(), env...)
+		output, err := cmd.CombinedOutput()
+		if err != nil {
+			return "", fmt.Errorf("git %s: %w: %s", args[0], err, strings.TrimSpace(string(output)))
+		}
+		return strings.TrimSpace(string(output)), nil
+	}
+
+	url := "https://github.com/" + repo + ".git"
+	if base == "" {
+		head, err := git(nil, "ls-remote", "--symref", url, "HEAD")
+		if err != nil {
+			return "", err
+		}
+		if base = defaultBranch(head); base == "" {
+			return "", errors.New("no default branch of " + repo)
+		}
+	}
+	scan.Branch = base
+	// no --depth, it would cut the history the branches in the clone stand on
+	if _, err := git(nil, "fetch", "--no-tags", url, "+refs/heads/"+base+":"+scanRef); err != nil {
+		return "", err
+	}
+	commit, err := git(nil, "rev-parse", scanRef)
+	if err != nil {
+		return "", err
+	}
+	scan.Commit = commit
+
+	if err := os.MkdirAll(scanDir, 0o755); err != nil {
+		return "", err
+	}
+	files, err := os.MkdirTemp(scanDir, strings.ReplaceAll(repo, "/", "-")+"-")
+	if err != nil {
+		return "", err
+	}
+	// an index of its own, the one of the clone belongs to whoever works there
+	index := []string{"GIT_INDEX_FILE=" + files + ".index"}
+	defer os.Remove(files + ".index")
+	if _, err = git(index, "read-tree", scanRef); err == nil {
+		_, err = git(index, "checkout-index", "--all", "--prefix="+files+"/")
+	}
+	if err != nil {
+		os.RemoveAll(files)
+		return "", err
+	}
+	return files, nil
+}
+
+// defaultBranch reads "ref: refs/heads/main\tHEAD" of git ls-remote --symref
+func defaultBranch(output string) string {
+	for line := range strings.SplitSeq(output, "\n") {
+		if name, found := strings.CutPrefix(strings.TrimSuffix(line, "\tHEAD"), "ref: refs/heads/"); found {
+			return name
+		}
+	}
+	return ""
+}
+
+// baseBranch is the branch the maintainers want pull-requests on, empty for the default one
+func baseBranch(preferences map[string]json.RawMessage) string {
+	var base struct {
+		Branch string `json:"branch"`
+	}
+	_ = json.Unmarshal(preferences["base_branch"], &base)
+	return base.Branch
 }
 
 // scanTool returns the standard output; an error code only says there is something to change
@@ -388,7 +469,7 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) error 
 func agentPrompt(item suggestion, clone string) string {
 	return "Prepare one pull-request to " + item.Repo + ", the same way as by hand, but do not open it - I open it myself. " +
 		"Apply only the Rector rule `" + item.Rule + "` with rustor (`rustor run --rule " + item.Rule + "`).\n\n" +
-		"The last scan of the clone " + clone + " found " + strconv.Itoa(item.Files) + " files to change, on the branch `" + item.Branch + "`, which can be old.\n\n" +
+		"The last scan found " + strconv.Itoa(item.Files) + " files to change on the base branch `" + item.Branch + "`, up to a day ago; the clone is " + clone + ".\n\n" +
 		"Follow \"Pull-requests to listed projects\" in CLAUDE.md and the memory notes of this project: read its preferences and karma on http://127.0.0.1:8090/?repo=" + item.Repo +
 		", and my open and merged pull-requests there - stop when one already covers this rule. Work in the clone on a new branch from the latest base branch, review every hunk, run the checks its CI runs and push the branch to my fork.\n\n" +
 		"Never run `gh pr create` and do not open a browser. Nobody answers questions here. When something blocks the work, stop and say why. " +

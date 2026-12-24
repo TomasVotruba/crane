@@ -479,7 +479,7 @@ function suggestionsBox(items) {
 			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
 			el('td', { class: 'number' }, String(item.open)),
 			el('td', {}, item.rule),
-			el('td', { class: 'number', title: 'files changed in the last scan of the clone, on the branch ' + item.branch }, item.files.toLocaleString()),
+			el('td', { class: 'number', title: 'files changed in the last scan of the latest ' + item.branch }, item.files.toLocaleString()),
 			el('td', {}, running
 				? el('span', { class: 'amber', title: item.run.log }, 'Agent runs, started ' + minutesAgo(item.run.started_at))
 				: button, item.run && !running ? el('span', { class: 'red', title: item.run.log }, ' failed, see the log') : ''));

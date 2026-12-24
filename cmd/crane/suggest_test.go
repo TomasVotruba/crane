@@ -75,6 +75,25 @@ func TestPickSuggestions(t *testing.T) {
 	}
 }
 
+func TestDefaultBranch(t *testing.T) {
+	if got := defaultBranch("ref: refs/heads/5.x\tHEAD\ne1b219ada68592834aac78d75b689f73ee6e34ce\tHEAD"); got != "5.x" {
+		t.Errorf("got %q", got)
+	}
+	if got := defaultBranch("fatal: repository not found"); got != "" {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestBaseBranch(t *testing.T) {
+	preferences := map[string]json.RawMessage{"base_branch": json.RawMessage(`{"branch": "6.x", "reason": "next major"}`)}
+	if got := baseBranch(preferences); got != "6.x" {
+		t.Errorf("got %q", got)
+	}
+	if got := baseBranch(nil); got != "" {
+		t.Errorf("got %q", got)
+	}
+}
+
 func TestLastCompareLink(t *testing.T) {
 	output := "see https://github.com/koel/koel/pull/10 first\nhttps://github.com/koel/koel/compare/master...me:old?expand=1\n" +
 		"Link: https://github.com/Koel/koel/compare/master...TomasVotruba:simplify-empty-check?expand=1.\nhttps://github.com/other/repo/compare/a...b"

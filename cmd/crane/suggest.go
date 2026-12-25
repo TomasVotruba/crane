@@ -21,7 +21,7 @@ import (
 
 const (
 	suggestTTL      = 24 * time.Hour  // clones are scanned once a day
-	suggestLimit    = 20              // suggestions in each of the 2 tables on the homepage
+	suggestLimit    = 10              // suggestions in each of the 2 tables on the homepage
 	scanVersion     = 2               // raised when a scan finds more, older scans are thrown away
 	suggestMaxFiles = 150             // a bigger change is too much for one pull-request
 	easyMinFiles    = 5               // fewer files of an easy step are leftovers of an older pull-request

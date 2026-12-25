@@ -520,14 +520,19 @@ function agentRunsBox(runs) {
 // suggestionsBox are the next pull-requests to make, one per project, see pickSuggestions in suggest.go;
 // projects without my pull-request have a table of their own, as their karma and counts are all 0
 function suggestionsBox(items, firstTime) {
-	const numbers = firstTime ? ['Stars'] : ['Karma', 'Merged', 'My open'];
+	const numbers = firstTime ? ['Stars', 'Downloads / month'] : ['Downloads / month', 'Karma', 'Merged', 'My open'];
+	const downloads = (item) => {
+		const project = data.projects.find((project) => project.repo === item.repo);
+		return el('td', { class: 'number', title: project?.package || 'not on Packagist' }, project?.downloads_30d == null ? '' : project.downloads_30d.toLocaleString());
+	};
 	const rows = items.flatMap((item) => {
 		const running = item.run?.status === 'running';
 		const button = el('button', { title: 'An agent updates the clone, makes the change and pushes the branch; the form of the new pull-request then opens in Chrome' }, item.run ? 'Try again' : 'Prepare PR');
 		button.addEventListener('click', () => createPullRequest(item, button));
 		return [el('tr', {},
 			el('td', {}, link('https://github.com/' + item.repo, item.repo)),
-			...(firstTime ? [el('td', { class: 'number' }, item.stars.toLocaleString())] : [
+			...(firstTime ? [el('td', { class: 'number' }, item.stars.toLocaleString()), downloads(item)] : [
+				downloads(item),
 				el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
 				el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
 				el('td', { class: 'number' }, String(item.open))]),

@@ -20,19 +20,18 @@ import (
 )
 
 const (
-	suggestTTL       = 24 * time.Hour  // clones are scanned once a day
-	suggestLimit     = 10              // suggestions in each of the 2 tables on the homepage
-	scanVersion      = 3               // raised when a scan finds more, older scans are thrown away
-	suggestMaxFiles  = 150             // a bigger change is too much for one pull-request
-	fatBaselineLimit = 10              // projects in the "Fat baselines" tab
-	hungryDays       = 30              // a project that merged my pull-request in these days wants more
-	suggestMinFiles  = 30              // a smaller change is not worth a pull-request, or is a leftover of an older one
-	scanTimeout      = 5 * time.Minute // for one tool on one clone
-	cloneTimeout     = 10 * time.Minute
-	scanMemory       = "8589934592" // 8 GB of address space for one tool, it fails above
-	maxAgents        = 4            // agents making a pull-request at the same time
-	agentLogLimit    = 300          // last lines of the progress shown in the page
-	rustorBinary     = "/var/www/rustor/target/release/rustor"
+	suggestTTL      = 24 * time.Hour  // clones are scanned once a day
+	suggestLimit    = 10              // suggestions in each of the 2 tables on the homepage
+	scanVersion     = 3               // raised when a scan finds more, older scans are thrown away
+	suggestMaxFiles = 150             // a bigger change is too much for one pull-request
+	hungryDays      = 30              // a project that merged my pull-request in these days wants more
+	suggestMinFiles = 30              // a smaller change is not worth a pull-request, or is a leftover of an older one
+	scanTimeout     = 5 * time.Minute // for one tool on one clone
+	cloneTimeout    = 10 * time.Minute
+	scanMemory      = "8589934592" // 8 GB of address space for one tool, it fails above
+	maxAgents       = 4            // agents making a pull-request at the same time
+	agentLogLimit   = 300          // last lines of the progress shown in the page
+	rustorBinary    = "/var/www/rustor/target/release/rustor"
 )
 
 // rustorSets are scanned together, one table of rules for all of them
@@ -133,9 +132,15 @@ type suggester struct {
 	openLink   func(link string)
 	notify     func(title, text string)
 
-	mu       sync.Mutex
-	state    suggestState
-	scanning bool
+	baselinesPath string // of the file with baselineScans
+
+	mu sync.Mutex
+	// see scanBaselines
+	baselineScans    map[string]baselineScan
+	baselinesAt      time.Time
+	readingBaselines bool
+	state            suggestState
+	scanning         bool
 }
 
 func newSuggester(cacheDir, clonesDir string, store *store) *suggester {
@@ -145,6 +150,8 @@ func newSuggester(cacheDir, clonesDir string, store *store) *suggester {
 	if s.state.Projects == nil || s.state.Version != scanVersion {
 		s.state = suggestState{Version: scanVersion, Projects: map[string]projectScan{}}
 	}
+	s.baselinesPath = filepath.Join(cacheDir, "baselines.json")
+	_ = readJSON(s.baselinesPath, &s.baselineScans)
 	// agents do not outlive the server
 	if err := store.failRunningRuns(time.Now().UTC()); err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -281,6 +288,11 @@ func exportBase(ctx context.Context, dir, url, base, scanDir string, scan *proje
 	}
 	scan.Commit = commit
 
+	return exportTree(ctx, dir, scanDir, nil)
+}
+
+// exportTree writes the files of scanRef to a new directory in scanDir, all of them or those to keep
+func exportTree(ctx context.Context, dir, scanDir string, keep func(path string) bool) (string, error) {
 	if err := os.MkdirAll(scanDir, 0o755); err != nil {
 		return "", err
 	}
@@ -289,10 +301,33 @@ func exportBase(ctx context.Context, dir, url, base, scanDir string, scan *proje
 		return "", err
 	}
 	// an index of its own, the one of the clone belongs to whoever works there
-	index := []string{"GIT_INDEX_FILE=" + files + ".index"}
-	defer os.Remove(files + ".index")
-	if _, err = git(index, "read-tree", scanRef); err == nil {
-		_, err = git(index, "checkout-index", "--all", "--prefix="+files+"/")
+	index := files + ".index"
+	defer os.Remove(index)
+	git := func(input string, args ...string) (string, error) {
+		cmd := exec.CommandContext(ctx, "git", append([]string{"-C", dir}, args...)...)
+		cmd.Env = append(os.Environ(), "GIT_INDEX_FILE="+index)
+		cmd.Stdin = strings.NewReader(input)
+		output, err := cmd.CombinedOutput()
+		if err != nil {
+			return "", fmt.Errorf("git %s: %w: %s", args[0], err, strings.TrimSpace(string(output)))
+		}
+		return string(output), nil
+	}
+	if _, err = git("", "read-tree", scanRef); err == nil {
+		if keep == nil {
+			_, err = git("", "checkout-index", "--all", "--prefix="+files+"/")
+		} else {
+			var paths string
+			if paths, err = git("", "ls-files", "-z"); err == nil {
+				var kept strings.Builder
+				for path := range strings.SplitSeq(paths, "\x00") {
+					if path != "" && keep(path) {
+						kept.WriteString(path + "\x00")
+					}
+				}
+				_, err = git(kept.String(), "checkout-index", "-z", "--stdin", "--prefix="+files+"/")
+			}
+		}
 	}
 	if err != nil {
 		os.RemoveAll(files)
@@ -557,30 +592,30 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 	return append(suggestions, contributed[:min(suggestLimit, len(contributed))]...)
 }
 
-// fatBaseline is a project that ignores many PHPStan errors, on the commit of the last scan
-type fatBaseline struct {
-	Repo       string   `json:"repo"`
-	Errors     int      `json:"errors"`     // ignored in the baseline
-	Fixability int      `json:"fixability"` // those a Rector rule fixes, 0-100 %
-	Level      string   `json:"level"`      // empty if unknown
-	Extensions []string `json:"extensions"`
-}
-
-// baselines are the fatBaselineLimit listed projects with the most ignored PHPStan errors
+// baselines are the projects with the most ignored PHPStan errors, see scanBaselines; the clones are read again in
+// the background when the last read is older than baselineTTL
 func (s *suggester) baselines(projects []dashboardProject) []fatBaseline {
+	listed := make([]listedProject, len(projects))
+	for i, project := range projects {
+		listed[i] = project.listedProject
+	}
+	repos := mostStars(listed)
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	fat := []fatBaseline{}
-	for _, project := range projects {
-		scan := s.state.Projects[project.Repo]
-		if scan.Tools == nil || scan.Tools.PHPStan == nil || scan.Tools.PHPStan.Baseline == nil || scan.Tools.PHPStan.Baseline.Errors == 0 {
-			continue
-		}
-		phpstan := scan.Tools.PHPStan
-		fat = append(fat, fatBaseline{Repo: project.Repo, Errors: phpstan.Baseline.Errors, Fixability: phpstan.Baseline.Fixability, Level: phpstan.Level, Extensions: append([]string{}, phpstan.Extensions...)})
+	if !s.readingBaselines && time.Since(s.baselinesAt) > baselineTTL && len(repos) > 0 {
+		s.readingBaselines = true
+		known := s.baselineScans
+		go func() {
+			scans, _ := scanBaselines(context.Background(), s.clonesDir, filepath.Join(filepath.Dir(s.path), "scan"), repos, known)
+			if err := writeJSON(s.baselinesPath, scans); err != nil {
+				fmt.Fprintln(os.Stderr, "saving baselines:", err)
+			}
+			s.mu.Lock()
+			s.baselineScans, s.baselinesAt, s.readingBaselines = scans, time.Now(), false
+			s.mu.Unlock()
+		}()
 	}
-	sort.SliceStable(fat, func(a, b int) bool { return fat[a].Errors > fat[b].Errors })
-	return fat[:min(fatBaselineLimit, len(fat))]
+	return fatBaselines(repos, s.baselineScans)
 }
 
 // suggestions starts a scan when the last one is old, and answers from the last one at once, with all agent runs

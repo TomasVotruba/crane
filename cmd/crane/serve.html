@@ -635,8 +635,8 @@ function baselinesBox(projects) {
 		el('td', { class: 'number', title: item.extensions.join(', ') }, String(item.extensions.length))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
 	return el('section', { class: 'box' },
-		el('h2', {}, 'Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 10 on the latest base branch', data.scanning ? ' · scanning clones...' : '')),
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No baselines.'));
+		el('h2', {}, 'Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 30 of the 100 projects with the most stars, on the latest base branch')),
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No baselines read yet, reload in a moment.'));
 }
 
 function render() {

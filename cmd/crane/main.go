@@ -15,6 +15,7 @@ func main() {
 		Usage: "lift popular PHP projects with Rector, one small pull-request at a time",
 		Commands: []*cli.Command{
 			reposCommand(),
+			baselinesCommand(),
 			discoverCommand(),
 			exportCommand(),
 			serveCommand(),

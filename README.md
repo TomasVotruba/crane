@@ -39,6 +39,9 @@ make build
 # local clones and how many of my pull-requests to each are still open
 ./crane repos
 
+# 30 projects with the most errors ignored in the PHPStan baseline, their PHPStan level and extensions, read from the local clones
+./crane baselines
+
 # active PHP repositories not yet listed: 500+ stars, 30+ merged pull-requests in 30 days
 ./crane discover --stars 500 --merged 30
 
@@ -49,7 +52,6 @@ make build
 ./crane export
 
 # projects and my pull-requests in the browser, on http://127.0.0.1:8090; agents and curl get JSON there
-# the homepage also lists 10 projects with the most errors ignored in the PHPStan baseline
 # the homepage suggests next pull-requests from a daily rustor scan of the clones, first ones for new projects and easy steps first; "Prepare PR" starts an agent that pushes the branch and opens the form of the new pull-request in Chrome
 ./crane serve
 

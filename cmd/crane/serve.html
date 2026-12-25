@@ -439,6 +439,7 @@ function overviewView(projects) {
 				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		agentRunsBox((data.agent_runs || []).filter((run) => projects.some((project) => project.repo === run.repo))),
+		...baselinesView(projects),
 	];
 }
 

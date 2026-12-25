@@ -27,7 +27,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 
 ## Data
 
-`projects.json` - 124 projects, snapshot from 2026-12-04. Removed on 2026-12-17, with their snapshots: 11 with fewer than 30 merged pull-requests in 30 days, and 18 with fewer than 500 stars - `nextcloud/richdocuments` and `canyongbs/advisingapp` stay below 500 stars, as they have my pull-requests. Removed on 2026-12-18: `livewire/livewire` and `drush-ops/drush`, with 20 or fewer merged pull-requests in 30 days. Added on 2026-12-20 by hand: `doctrine/orm` and `doctrine/dbal`, with 20 or fewer merged pull-requests in 30 days, as they have my pull-requests. Added on 2026-12-22 by hand, as they have my merged pull-requests: `smithy-lang/smithy-php` with 4 stars, `danog/php-advanced-json-rpc` with 19 stars and 1 merged pull-request in 30 days, `kimai/kimai` with 45 merged pull-requests in 30 days, and `flarum/framework`, taken off the not listed ones. Removed on 2026-12-22: `PHP-CS-Fixer/PHP-CS-Fixer`, moved to the not listed ones. Removed on 2026-12-23: `phpstan/phpstan`, with its snapshot, moved to the not listed ones. Added on 2026-12-10 from `crane discover`, 16 are not measured yet, same as the 2 from doctrine and the 4 added on 2026-12-22: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
+`projects.json` - 125 projects, snapshot from 2026-12-04. Removed on 2026-12-17, with their snapshots: 11 with fewer than 30 merged pull-requests in 30 days, and 18 with fewer than 500 stars - `nextcloud/richdocuments` and `canyongbs/advisingapp` stay below 500 stars, as they have my pull-requests. Removed on 2026-12-18: `livewire/livewire` and `drush-ops/drush`, with 20 or fewer merged pull-requests in 30 days. Added on 2026-12-20 by hand: `doctrine/orm` and `doctrine/dbal`, with 20 or fewer merged pull-requests in 30 days, as they have my pull-requests. Added on 2026-12-22 by hand, as they have my merged pull-requests: `smithy-lang/smithy-php` with 4 stars, `danog/php-advanced-json-rpc` with 19 stars and 1 merged pull-request in 30 days, `kimai/kimai` with 45 merged pull-requests in 30 days, and `flarum/framework`, taken off the not listed ones. Removed on 2026-12-22: `PHP-CS-Fixer/PHP-CS-Fixer`, moved to the not listed ones. Removed on 2026-12-23: `phpstan/phpstan`, with its snapshot, moved to the not listed ones. Added on 2026-12-25 by hand: `moodle/moodle`, not measured, only to mark it `avoid`. Added on 2026-12-10 from `crane discover`, 16 are not measured yet, same as the 2 from doctrine and the 4 added on 2026-12-22: their `snapshot`, `usage_score` and `config` are `null`; `stars` and `merged_prs_30d` come from `crane discover`, `min_php` and `rector` from their default branch.
 
 | Key | Meaning |
 |---|---|
@@ -44,7 +44,7 @@ All use the GitHub GraphQL search, authenticated with `GITHUB_TOKEN` or `gh auth
 | `rector.locked` | `rector/rector` version from `composer.lock`, if the lock file is committed |
 | `rector.rector_laravel` | `driftingly/rector-laravel` is required |
 | `usage_score` | 0-10, see "Usage score" below; 0 without root `rector.php`; `null` when not measured yet |
-| `avoid` | optional; do not open new pull-requests there, with the `reason` and its `source`; already open ones can be finished |
+| `avoid` | optional; do not open new pull-requests there, with the `reason` and its `source`, `null` when there is no link; already open ones can be finished |
 | `config` | values parsed from root `rector.php`; `null` if there is none |
 | `config.php_sets` | `withPhpSets()` or `LevelSetList` target; `auto` = read from `composer.json` |
 | `config.prepared_sets` | enabled `withPreparedSets()` flags |
@@ -114,6 +114,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 
 ## Pull-requests to listed projects
 
+- Avoid all Moodle repositories - `moodle/moodle`, plugins and forks, listed or not: they rarely accept changes. Never open pull-requests there or add them as candidates.
 - Read the project's entry in `preferences.json` first and never apply its skipped rules or upgrade its skipped packages.
 - Wait for CI only with `curl -s "http://127.0.0.1:8090/wait?pr=<url>&pr=<url>"`, all pull-requests in one call; never poll GitHub with `gh pr checks --watch`, `gh run watch` or `sleep` loops around `gh` - they share the 5,000 calls an hour with every agent. Read the job log with `gh` only once `/wait` reports a failed check.
 - Always check the CI of our open pull-requests. If Rector is failing there, apply the diff from its CI log to the code and push it right away, without asking. Do not run Rector locally.

@@ -213,6 +213,25 @@
         "config": null
     },
     {
+        "repo": "moodle/moodle",
+        "url": "https://github.com/moodle/moodle",
+        "snapshot": null,
+        "stars": 7740,
+        "merged_prs_30d": 0,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute, nor to any other Moodle repository: changes are rarely accepted",
+            "source": null
+        }
+    },
+    {
         "repo": "humhub/humhub",
         "url": "https://github.com/humhub/humhub",
         "snapshot": {

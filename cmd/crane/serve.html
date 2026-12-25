@@ -131,7 +131,7 @@
 <main id="view"></main>
 
 <script>
-const tabs = { overview: 'Overview', green: 'Green', projects: 'Projects', next: 'Next PR', baselines: 'Fat baselines' };
+const tabs = { overview: 'Overview', green: 'Green', projects: 'Projects' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -164,7 +164,7 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-const sorts = { projects: { key: 'open', descending: true }, next: { key: 'merged', descending: true }, overview: { key: 'last_merged_at', descending: true } };
+const sorts = { projects: { key: 'open', descending: true }, overview: { key: 'last_merged_at', descending: true } };
 const hungryDays = 30;
 const expanded = new Set();
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
@@ -234,7 +234,7 @@ const green = (project) => project.pull_requests.filter(isGreen);
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
 const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
 const openToReview = (project) => project.open - drafts(project).length;
-// hungryProjects are 5 that merged my pull-request recently, fewest open to review first, drafts do not count, and 5 without any of mine, most stars first; filled up from the rest and "Next PR"
+// hungryProjects are 5 that merged my pull-request recently, fewest open to review first, drafts do not count, and 5 without any of mine, most stars first; filled up from the rest and those without an open one
 function hungryProjects(projects) {
 	const merged = projects.filter((project) => Date.now() - Date.parse(project.last_merged_at) <= hungryDays * 24 * 60 * 60 * 1000 && !isPaused(project))
 		.sort((a, b) => openToReview(a) - openToReview(b) || b.last_merged_at.localeCompare(a.last_merged_at));
@@ -438,8 +438,8 @@ function overviewView(projects) {
 			el('div', {},
 				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
+		baselinesBox(projects),
 		agentRunsBox((data.agent_runs || []).filter((run) => projects.some((project) => project.repo === run.repo))),
-		...baselinesView(projects),
 	];
 }
 
@@ -570,7 +570,6 @@ const columns = [
 	{ key: 'fixability', label: 'Rector fixable', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability : null, show: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability + ' %' : '', title: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixable + ' of ' + p.phpstan.baseline.errors + ' baseline errors have a Rector rule' : '' },
 ];
 // open pull-requests and actions are always 0 there
-const nextColumns = columns.filter((column) => !['action', 'open'].includes(column.key));
 // the homepage shows the hungry projects with fewer columns
 const overviewHungryColumns = columns
 	.filter((column) => ['repo', 'open', 'merged', 'karma', 'last_merged_at', 'merged_prs_30d'].includes(column.key))
@@ -643,10 +642,9 @@ function sortedTable(projects, columns, tab, limit) {
 }
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
-const nextView = (projects) => sortedTable(projects.filter(canTakeNext), nextColumns, 'next');
 
-// baselinesView are the projects with the most errors ignored in the PHPStan baseline, see baselines in suggest.go
-function baselinesView(projects) {
+// baselinesBox are the projects with the most errors ignored in the PHPStan baseline, see baselines in suggest.go
+function baselinesBox(projects) {
 	const numbers = ['Ignored errors', 'Rector fixable', 'Level', 'Extensions'];
 	const rows = (data.baselines || []).filter((item) => projects.some((project) => project.repo === item.repo)).map((item) => el('tr', {},
 		el('td', {}, link('https://github.com/' + item.repo, item.repo)),
@@ -655,9 +653,9 @@ function baselinesView(projects) {
 		el('td', { class: 'number' }, item.level || '?'),
 		el('td', { class: 'number', title: item.extensions.join(', ') }, String(item.extensions.length))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return [el('section', { class: 'box' },
+	return el('section', { class: 'box' },
 		el('h2', {}, 'Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 10 on the latest base branch', data.scanning ? ' · scanning clones...' : '')),
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No baselines.'))];
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No baselines.'));
 }
 
 function render() {
@@ -666,14 +664,13 @@ function render() {
 	const counts = {
 		green: data.projects.reduce((sum, project) => sum + green(project).length, 0),
 		projects: data.projects.length,
-		next: data.projects.filter(canTakeNext).length,
 	};
 	document.getElementById('tabs').replaceChildren(...Object.entries(tabs).flatMap(([key, label]) =>
 		[el('button', { 'aria-current': key === tab, onclick: () => { location.hash = key; } }, key in counts ? label + ' ' + counts[key] : label), ' ']));
 
 	const needle = filter.value.trim().toLowerCase();
 	const projects = data.projects.filter((project) => project.repo.toLowerCase().includes(needle));
-	view.replaceChildren(...{ overview: overviewView, green: greenView, projects: projectsView, next: nextView, baselines: baselinesView }[tab](projects));
+	view.replaceChildren(...{ overview: overviewView, green: greenView, projects: projectsView }[tab](projects));
 }
 
 async function load(fresh) {

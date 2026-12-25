@@ -41,6 +41,7 @@ var rustorSets = []string{"dead-code", "code-quality", "coding-style", "type-dec
 var neverSuggested = map[string]bool{
 	"declarestricttypes":                 true,
 	"safedeclarestricttypes":             true,
+	"declarestricttypestests":            true,
 	"oneuseperline":                      true,
 	"dataproviderarrayitemsnewlined":     true,
 	"convertstatictoself":                true,

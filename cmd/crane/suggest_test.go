@@ -605,3 +605,33 @@ func TestBaselines(t *testing.T) {
 		t.Errorf("got %+v", got)
 	}
 }
+
+func TestPickHungryFirst(t *testing.T) {
+	daysAgo := func(days int) string { return time.Now().UTC().AddDate(0, 0, -days).Format(time.RFC3339) }
+	project := func(repo string, karma, open int, lastMerged string, drafts int) dashboardProject {
+		project := dashboardProject{listedProject: listedProject{Repo: repo}, Karma: karma, Merged: 20, Open: open, LastMergedAt: lastMerged}
+		for range drafts {
+			project.PullRequests = append(project.PullRequests, dashboardPullRequest{State: "open", Draft: true})
+		}
+		return project
+	}
+	projects := []dashboardProject{
+		project("a/old", 20, 0, daysAgo(45), 0),
+		project("b/recent", 8, 3, daysAgo(20), 0),
+		project("c/drafts", 8, 4, daysAgo(10), 4),
+		project("d/karma", 12, 9, daysAgo(2), 0),
+		project("e/latest", 8, 3, daysAgo(1), 0),
+	}
+	scans := map[string]projectScan{}
+	for _, project := range projects {
+		scans[project.Repo] = projectScan{Hits: []ruleHit{{"simplify-empty-check", 40}}}
+	}
+	var got []string
+	for _, item := range pickSuggestions(projects, scans, nil) {
+		got = append(got, item.Repo)
+	}
+	// merged in the last 30 days first: karma, then the fewest waiting for a review, then the last merge
+	if want := []string{"d/karma", "c/drafts", "e/latest", "b/recent", "a/old"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}

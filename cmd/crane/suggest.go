@@ -25,6 +25,7 @@ const (
 	scanVersion      = 3               // raised when a scan finds more, older scans are thrown away
 	suggestMaxFiles  = 150             // a bigger change is too much for one pull-request
 	fatBaselineLimit = 10              // projects in the "Fat baselines" tab
+	hungryDays       = 30              // a project that merged my pull-request in these days wants more
 	suggestMinFiles  = 30              // a smaller change is not worth a pull-request, or is a leftover of an older one
 	scanTimeout      = 5 * time.Minute // for one tool on one clone
 	cloneTimeout     = 10 * time.Minute
@@ -96,19 +97,22 @@ type agentRun struct {
 
 // suggestion is a pull-request to make: one rule in one project
 type suggestion struct {
-	Repo      string    `json:"repo"`
-	Rule      string    `json:"rule"`            // a rule, the name of an easy step or phpstanStep
-	Rules     []string  `json:"rules,omitempty"` // to apply with rustor, none for phpstanStep
-	Files     int       `json:"files"`
-	FirstTime bool      `json:"first_time"` // no pull-request of mine there yet
-	Stars     int       `json:"stars"`
-	step      int       // index in easySteps, higher for the rest
-	Karma     int       `json:"karma"`
-	Merged    int       `json:"merged"`
-	Closed    int       `json:"closed"`
-	Open      int       `json:"open"`
-	Branch    string    `json:"branch"`
-	Run       *agentRun `json:"run,omitempty"` // the last click, when it still runs or failed
+	Repo      string   `json:"repo"`
+	Rule      string   `json:"rule"`            // a rule, the name of an easy step or phpstanStep
+	Rules     []string `json:"rules,omitempty"` // to apply with rustor, none for phpstanStep
+	Files     int      `json:"files"`
+	FirstTime bool     `json:"first_time"` // no pull-request of mine there yet
+	Stars     int      `json:"stars"`
+	step      int      // index in easySteps, higher for the rest
+	// of mine; projects that merged one in the last hungryDays go first
+	LastMergedAt string    `json:"last_merged_at"`
+	toReview     int       // open ones that are not drafts
+	Karma        int       `json:"karma"`
+	Merged       int       `json:"merged"`
+	Closed       int       `json:"closed"`
+	Open         int       `json:"open"`
+	Branch       string    `json:"branch"`
+	Run          *agentRun `json:"run,omitempty"` // the last click, when it still runs or failed
 }
 
 // suggestState is kept in ~/.cache/crane/suggest.json
@@ -434,8 +438,9 @@ func needsPHPStan(project dashboardProject, scan projectScan) bool {
 
 // pickSuggestions takes one pull-request per project: the first of easySteps the scan has suggestMinFiles for, then phpstanStep,
 // then the rule bestHit picks. Projects without any pull-request of mine go first, the easiest step and the most stars
-// first; then the rest: the highest karma first, then the highest share of merged pull-requests, then the fewest open
-// ones; suggestLimit of each. Paused projects are left out, and those with karma 0-5 that already have 2 open.
+// first; then the rest: those that merged my pull-request in the last hungryDays, then the highest karma, then the
+// highest share of merged pull-requests, then the fewest open ones that are not drafts, then the last merge;
+// suggestLimit of each. Paused projects are left out, and those with karma 0-5 that already have 2 open.
 // The runs are the oldest first.
 func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, runs []agentRun) []suggestion {
 	lastRun := map[string]agentRun{}
@@ -461,6 +466,12 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		}
 		item := suggestion{Repo: project.Repo, Stars: project.Stars, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}
 		item.FirstTime = project.Merged+project.Closed+project.Open == 0
+		item.LastMergedAt, item.toReview = project.LastMergedAt, project.Open
+		for _, pr := range project.PullRequests {
+			if pr.State == "open" && pr.Draft {
+				item.toReview--
+			}
+		}
 		item.step = len(easySteps) + 1
 
 		skipped := skippedRules(project.Preferences)
@@ -525,15 +536,22 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		}
 		return float64(item.Merged) / float64(item.Merged+item.Closed)
 	}
+	hungrySince := time.Now().UTC().AddDate(0, 0, -hungryDays).Format(time.RFC3339)
 	sort.SliceStable(contributed, func(a, b int) bool {
 		first, second := contributed[a], contributed[b]
+		if (first.LastMergedAt >= hungrySince) != (second.LastMergedAt >= hungrySince) {
+			return first.LastMergedAt >= hungrySince
+		}
 		if first.Karma != second.Karma {
 			return first.Karma > second.Karma
 		}
 		if ratio(first) != ratio(second) {
 			return ratio(first) > ratio(second)
 		}
-		return first.Open < second.Open
+		if first.toReview != second.toReview {
+			return first.toReview < second.toReview
+		}
+		return first.LastMergedAt > second.LastMergedAt
 	})
 	suggestions := append([]suggestion{}, firstTime[:min(suggestLimit, len(firstTime))]...)
 	return append(suggestions, contributed[:min(suggestLimit, len(contributed))]...)

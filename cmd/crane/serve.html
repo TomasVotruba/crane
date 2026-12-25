@@ -85,7 +85,7 @@
 	.spark.purple { --spark: var(--purple); }
 	.spark.green { --spark: var(--green); }
 	.spark .today text { fill: var(--text); font-weight: 700; font-size: 12px; }
-	.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
+	.overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
 	@media (max-width: 900px) { .overview { grid-template-columns: 1fr; } }
 	.overview .box > p { margin: 0; padding: 10px 16px; }
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
@@ -164,8 +164,7 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-const sorts = { projects: { key: 'open', descending: true }, overview: { key: 'last_merged_at', descending: true } };
-const hungryDays = 30;
+const sorts = { projects: { key: 'open', descending: true } };
 const expanded = new Set();
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
@@ -233,18 +232,6 @@ const isGreen = (pr) => pr.state === 'open' && !pr.draft
 const green = (project) => project.pull_requests.filter(isGreen);
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
 const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
-const openToReview = (project) => project.open - drafts(project).length;
-// hungryProjects are 5 that merged my pull-request recently, fewest open to review first, drafts do not count, and 5 without any of mine, most stars first; filled up from the rest and those without an open one
-function hungryProjects(projects) {
-	const merged = projects.filter((project) => Date.now() - Date.parse(project.last_merged_at) <= hungryDays * 24 * 60 * 60 * 1000 && !isPaused(project))
-		.sort((a, b) => openToReview(a) - openToReview(b) || b.last_merged_at.localeCompare(a.last_merged_at));
-	const never = projects.filter((project) => !project.pull_requests.length && !isPaused(project)).sort((a, b) => b.stars - a.stars);
-	const next = projects.filter((project) => canTakeNext(project) && project.pull_requests.length && !merged.includes(project))
-		.sort((a, b) => (b.last_merged_at || '').localeCompare(a.last_merged_at || '') || b.stars - a.stars);
-	const top = [...merged.slice(0, 5), ...never.slice(0, 5)];
-	return [...top, ...[...merged, ...never, ...next].filter((project) => !top.includes(project))].slice(0, 10);
-}
-const canTakeNext = (project) => project.can_take_next;
 
 // ciIcon is the mark next to the title, the same as on GitHub
 function ciIcon(pr) {
@@ -420,7 +407,6 @@ function overviewView(projects) {
 	// the same order as in actions, so maintainers waiting for my answer go first
 	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
 	const attention = all.filter((pr) => pr.actions.length && !checked.has(checkKey(pr))).sort((a, b) => priority(a) - priority(b) || oldestFirst(a, b));
-	const hungry = hungryProjects(projects);
 	// trend counts pull-requests per day in the last 7 days, oldest first
 	const days = [6, 5, 4, 3, 2, 1, 0];
 	const trend = (date, color) => sparkline(
@@ -434,9 +420,7 @@ function overviewView(projects) {
 			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
 		el('div', { class: 'overview' },
 			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
-			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.'),
-			el('div', {},
-				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
+			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.')),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		baselinesBox(projects),
 		agentRunsBox((data.agent_runs || []).filter((run) => projects.some((project) => project.repo === run.repo))),
@@ -521,7 +505,7 @@ function agentRunsBox(runs) {
 // suggestionsBox are the next pull-requests to make, one per project, see pickSuggestions in suggest.go;
 // projects without my pull-request have a table of their own, as their karma and counts are all 0
 function suggestionsBox(items, firstTime) {
-	const numbers = firstTime ? ['Stars', 'Downloads / month'] : ['Downloads / month', 'Karma', 'Merged', 'My open'];
+	const numbers = firstTime ? ['Stars', 'Downloads / month'] : ['Downloads / month', 'Karma', 'Merged', 'My open', 'Last merged'];
 	const downloads = (item) => {
 		const project = data.projects.find((project) => project.repo === item.repo);
 		return el('td', { class: 'number', title: project?.package || 'not on Packagist' }, project?.downloads_30d == null ? '' : project.downloads_30d.toLocaleString());
@@ -536,7 +520,8 @@ function suggestionsBox(items, firstTime) {
 				downloads(item),
 				el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
 				el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
-				el('td', { class: 'number' }, String(item.open))]),
+				el('td', { class: 'number' }, String(item.open)),
+				el('td', { class: 'number', title: 'my last merged pull-request' }, item.last_merged_at ? mergedAgo(item.last_merged_at) : '')]),
 			el('td', { title: (item.rules || []).join(', ') }, item.rule),
 			el('td', { class: 'number', title: 'most files one rule changes in the last scan of the latest ' + item.branch }, item.rules ? item.files.toLocaleString() : ''),
 			el('td', {}, running ? '' : button, ' ', item.run ? logToggle(item.run, running ? 'agent runs, started ' + minutesAgo(item.run.started_at) : 'failed', running ? 'amber' : 'red') : '')),
@@ -570,10 +555,6 @@ const columns = [
 	{ key: 'fixability', label: 'Rector fixable', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability : null, show: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability + ' %' : '', title: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixable + ' of ' + p.phpstan.baseline.errors + ' baseline errors have a Rector rule' : '' },
 ];
 // open pull-requests and actions are always 0 there
-// the homepage shows the hungry projects with fewer columns
-const overviewHungryColumns = columns
-	.filter((column) => ['repo', 'open', 'merged', 'karma', 'last_merged_at', 'merged_prs_30d'].includes(column.key))
-	.map((column) => column.key === 'last_merged_at' ? { ...column, show: (p) => mergedAgo(p.last_merged_at) } : column);
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
 
 function compare(a, b) {

@@ -20,6 +20,7 @@ const monthlyTTL = 24 * time.Hour // the numbers move slowly
 // splitPackages are the main packages of projects published on Packagist only in parts, or under another name
 var splitPackages = map[string]string{
 	"codeigniter4/CodeIgniter4": "codeigniter4/framework",
+	"lunarphp/lunar":            "lunarphp/core",
 	"mautic/mautic":             "mautic/core-lib",
 }
 

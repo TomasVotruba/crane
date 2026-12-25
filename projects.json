@@ -1566,6 +1566,27 @@
         "config": null
     },
     {
+        "repo": "lunarphp/lunar",
+        "url": "https://github.com/lunarphp/lunar",
+        "snapshot": {
+            "measured_at": "2026-12-04",
+            "branch": "1.x",
+            "commit": "a5d58a77727b7558fbf9163fbcfe25605319fa96",
+            "commit_date": "2026-11-23T13:20:05Z",
+            "files": "snapshots/lunarphp/lunar"
+        },
+        "stars": 3787,
+        "merged_prs_30d": 116,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": 0,
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: pull-requests can only be opened by collaborators",
+            "source": "https://github.com/lunarphp/lunar/blob/1.x/CONTRIBUTING.md"
+        }
+    },
+    {
         "repo": "danog/MadelineProto",
         "url": "https://github.com/danog/MadelineProto",
         "snapshot": {

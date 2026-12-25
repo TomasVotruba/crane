@@ -1775,7 +1775,11 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: every method keeps a full docblock with @param and @return, also next to native types, and the maintainer asked not to send more automated pull-requests",
+            "source": "https://github.com/FOGProject/fogproject/pull/3794#issuecomment-8064905597"
+        }
     },
     {
         "repo": "trypostit/trypost",

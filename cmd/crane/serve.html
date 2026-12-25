@@ -416,8 +416,7 @@ function overviewView(projects) {
 	return [
 		el('div', { class: 'tiles' },
 			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before', '', trend((pr) => pr.merged_at, 'purple')),
-			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at, 'green')),
-			tile('Conflicts', count((pr) => pr.state === 'open' && pr.conflict), 'of ' + count((pr) => pr.state === 'open') + ' open')),
+			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at, 'green'))),
 		el('div', { class: 'overview' },
 			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
 			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.')),

@@ -422,6 +422,7 @@ function overviewView(projects) {
 			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.')),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		baselinesBox(projects),
+		slowestCIBox(projects),
 		agentRunsBox((data.agent_runs || []).filter((run) => projects.some((project) => project.repo === run.repo))),
 	];
 }
@@ -643,6 +644,20 @@ function baselinesBox(projects) {
 	return el('section', { class: 'box' },
 		el('h2', {}, 'Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 30 of the 100 projects with the most stars, on the latest base branch')),
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No baselines read yet, reload in a moment.'));
+}
+
+// slowestCIBox are the projects with the longest CI on a pull-request commit, see ci.go
+function slowestCIBox(projects) {
+	const numbers = ['CI run mins', 'My merged', 'My open'];
+	const rows = projects.filter((project) => project.ci_minutes).sort((a, b) => b.ci_minutes - a.ci_minutes).slice(0, 15).map((project) => el('tr', {},
+		el('td', {}, link('https://github.com/' + project.repo + '/actions', project.repo)),
+		el('td', { class: 'number' }, project.ci_minutes.toFixed(1)),
+		el('td', { class: 'number' }, String(project.merged)),
+		el('td', { class: 'number' }, String(project.open))));
+	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
+	return el('section', { class: 'box' },
+		el('h2', {}, 'Slowest CI', el('span', { class: 'muted' }, ' · top 15, median minutes of GitHub Actions on a pull-request commit, from the 10 newest successful runs')),
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No CI times read yet, reload in a moment.'));
 }
 
 function render() {

@@ -1117,7 +1117,7 @@
         "usage_score": 0,
         "config": null,
         "avoid": {
-            "reason": "do not open new pull-requests: small refactorings are not a good fit for the maintainer now, might be reconsidered after Christmas 2026",
+            "reason": "do not contribute: pull-requests with small refactorings are not accepted, the maintainer does not like this kind of change",
             "source": "https://github.com/grokability/snipe-it/pull/20346#issuecomment-7993827058"
         }
     },

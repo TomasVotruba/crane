@@ -33,7 +33,7 @@ const dashboardQuery = `query($q: String!, $after: String) {
 	search(type: ISSUE, query: $q, first: 100, after: $after) {
 		pageInfo { hasNextPage endCursor }
 		nodes { ... on PullRequest {
-			number url title state createdAt mergedAt
+			number url title state createdAt mergedAt headRefName
 			repository { nameWithOwner }
 		} }
 	}
@@ -44,7 +44,7 @@ const openDetailsQuery = `query($q: String!, $after: String) {
 	search(type: ISSUE, query: $q, first: 50, after: $after) {
 		pageInfo { hasNextPage endCursor }
 		nodes { ... on PullRequest {
-			number url title state createdAt isDraft mergeable
+			number url title state createdAt isDraft mergeable headRefName
 			repository { nameWithOwner }
 			comments(last: 20) { nodes { createdAt author { login __typename } } }
 			reviews(last: 20) { nodes { state body submittedAt author { login __typename } } }
@@ -191,6 +191,7 @@ type dashboardPullRequest struct {
 	Number    int      `json:"number"`
 	URL       string   `json:"url"`
 	Title     string   `json:"title"`
+	Branch    string   `json:"branch"`
 	State     string   `json:"state"`
 	CreatedAt string   `json:"created_at"`
 	MergedAt  *string  `json:"merged_at"`
@@ -435,6 +436,7 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
+		addPullRequests(loaded.AgentRuns, loaded.Projects)
 		loaded.Baselines = suggester.baselines(loaded.Projects)
 		sendJSON(w, loaded)
 	})
@@ -771,7 +773,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		_, noRebase := preferences[pr.Repository.NameWithOwner]["no_rebase"]
 		seen[pr.URL] = true
 		byRepo[repo] = append(byRepo[repo], dashboardPullRequest{
-			Number: pr.Number, URL: pr.URL, Title: pr.Title, State: "open", CreatedAt: pr.CreatedAt,
+			Number: pr.Number, URL: pr.URL, Title: pr.Title, Branch: pr.HeadRefName, State: "open", CreatedAt: pr.CreatedAt,
 			Draft: pr.IsDraft, CI: pr.ci(), Conflict: pr.Mergeable == "CONFLICTING", Actions: pr.actions(noRebase),
 			FailedChecks: pr.failedChecks, IgnoredChecks: pr.ignoredChecks,
 		})
@@ -782,7 +784,7 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		}
 		repo := strings.ToLower(pr.Repository.NameWithOwner)
 		byRepo[repo] = append(byRepo[repo], dashboardPullRequest{
-			Number: pr.Number, URL: pr.URL, Title: pr.Title, State: strings.ToLower(pr.State),
+			Number: pr.Number, URL: pr.URL, Title: pr.Title, Branch: pr.HeadRefName, State: strings.ToLower(pr.State),
 			CreatedAt: pr.CreatedAt, MergedAt: pr.MergedAt, Actions: []string{},
 		})
 	}

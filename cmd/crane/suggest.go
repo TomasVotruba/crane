@@ -92,6 +92,8 @@ type agentRun struct {
 	Title      string     `json:"title,omitempty"`
 	Body       string     `json:"body,omitempty"`
 	Log        string     `json:"log"`
+	// opened from the pushed branch, set only in responses, see addPullRequests
+	PullRequest *dashboardPullRequest `json:"pull_request,omitempty"`
 }
 
 // suggestion is a pull-request to make: one rule in one project
@@ -825,6 +827,38 @@ func lastCompareLink(output, repo string) string {
 		return ""
 	}
 	return strings.TrimRight(links[len(links)-1], ".,")
+}
+
+// addPullRequests finds the pull-request opened from the branch of each run; older ones from a branch of the same name do not count
+func addPullRequests(runs []agentRun, projects []dashboardProject) {
+	for i, run := range runs {
+		branch := linkBranch(run.Link)
+		if branch == "" {
+			continue
+		}
+		for _, project := range projects {
+			if project.Repo != run.Repo {
+				continue
+			}
+			// newest first
+			for _, pr := range project.PullRequests {
+				if pr.Branch == branch && pr.CreatedAt >= run.StartedAt.UTC().Format(time.RFC3339) {
+					runs[i].PullRequest = &pr
+					break
+				}
+			}
+		}
+	}
+}
+
+// linkBranch is the pushed branch in a link to the form of a new pull-request, "/compare/<base>...<owner>:<branch>"
+func linkBranch(link string) string {
+	parsed, err := url.Parse(link)
+	if err != nil {
+		return ""
+	}
+	_, head, _ := strings.Cut(parsed.Path, "...")
+	return head[strings.LastIndex(head, ":")+1:]
 }
 
 // openInChrome shows the form of the new pull-request, the rest is up to me

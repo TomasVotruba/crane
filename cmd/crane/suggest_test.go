@@ -617,3 +617,30 @@ func TestPickHungryFirst(t *testing.T) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 }
+
+func TestAddPullRequests(t *testing.T) {
+	started := time.Date(2026, 12, 25, 11, 0, 0, 0, time.UTC)
+	const compare = "https://github.com/a/one/compare/main...me:"
+	runs := []agentRun{
+		{Repo: "a/one", StartedAt: started, Link: compare + "chore/tags?expand=1&title=a%3A+b"},
+		{Repo: "a/one", StartedAt: started, Link: compare + "reused?expand=1"},
+		{Repo: "a/one", StartedAt: started, Link: compare + "not-opened?expand=1"},
+		{Repo: "a/one", StartedAt: started},
+	}
+	addPullRequests(runs, []dashboardProject{
+		{listedProject: listedProject{Repo: "b/two"}, PullRequests: []dashboardPullRequest{{Number: 9, Branch: "not-opened", CreatedAt: "2026-12-25T12:00:00Z"}}},
+		{listedProject: listedProject{Repo: "a/one"}, PullRequests: []dashboardPullRequest{
+			{Number: 3, CreatedAt: "2026-12-25T12:00:00Z"},
+			{Number: 2, Branch: "chore/tags", CreatedAt: "2026-12-25T12:00:00Z"},
+			{Number: 1, Branch: "reused", CreatedAt: "2026-12-20T12:00:00Z"},
+		}},
+	})
+	if runs[0].PullRequest == nil || runs[0].PullRequest.Number != 2 {
+		t.Errorf("want #2, got %+v", runs[0].PullRequest)
+	}
+	for _, run := range runs[1:] {
+		if run.PullRequest != nil {
+			t.Errorf("%q: want none, got %+v", run.Link, run.PullRequest)
+		}
+	}
+}

@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS pull_requests (
 	url TEXT NOT NULL,
 	number INTEGER NOT NULL,
 	title TEXT NOT NULL,
+	branch TEXT NOT NULL DEFAULT '',
 	state TEXT NOT NULL,
 	created_at TEXT NOT NULL,
 	merged_at TEXT,
@@ -66,8 +67,8 @@ func openStore(path string) (*store, error) {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	// columns added after the table was made; they are there already on every start but the first one
-	for _, column := range []string{"title", "body"} {
-		if _, err := db.Exec("ALTER TABLE agent_runs ADD COLUMN " + column + " TEXT NOT NULL DEFAULT ''"); err != nil && !strings.Contains(err.Error(), "duplicate column") {
+	for _, column := range []string{"agent_runs ADD COLUMN title", "agent_runs ADD COLUMN body", "pull_requests ADD COLUMN branch"} {
+		if _, err := db.Exec("ALTER TABLE " + column + " TEXT NOT NULL DEFAULT ''"); err != nil && !strings.Contains(err.Error(), "duplicate column") {
 			db.Close()
 			return nil, fmt.Errorf("%s: %w", path, err)
 		}
@@ -115,9 +116,9 @@ func (s *store) saveDashboard(d dashboard) error {
 			actions, _ := json.Marshal(pr.Actions)
 			failed, _ := json.Marshal(pr.FailedChecks)
 			ignored, _ := json.Marshal(pr.IgnoredChecks)
-			if _, err := tx.Exec(`INSERT INTO pull_requests (repo, position, url, number, title, state, created_at, merged_at, draft, ci, conflict, actions, action_key, failed_checks, ignored_checks)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				project.Repo, j, pr.URL, pr.Number, pr.Title, pr.State, pr.CreatedAt, pr.MergedAt, pr.Draft, pr.CI, pr.Conflict, actions, actionKey(pr.Actions), failed, ignored); err != nil {
+			if _, err := tx.Exec(`INSERT INTO pull_requests (repo, position, url, number, title, branch, state, created_at, merged_at, draft, ci, conflict, actions, action_key, failed_checks, ignored_checks)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				project.Repo, j, pr.URL, pr.Number, pr.Title, pr.Branch, pr.State, pr.CreatedAt, pr.MergedAt, pr.Draft, pr.CI, pr.Conflict, actions, actionKey(pr.Actions), failed, ignored); err != nil {
 				return err
 			}
 		}
@@ -170,7 +171,7 @@ func (s *store) loadDashboard() (dashboard, error) {
 		return dashboard{}, err
 	}
 
-	prs, err := s.db.Query(`SELECT repo, url, number, title, state, created_at, merged_at, draft, ci, conflict, actions, failed_checks, ignored_checks
+	prs, err := s.db.Query(`SELECT repo, url, number, title, branch, state, created_at, merged_at, draft, ci, conflict, actions, failed_checks, ignored_checks
 		FROM pull_requests ORDER BY repo, position`)
 	if err != nil {
 		return dashboard{}, err
@@ -180,7 +181,7 @@ func (s *store) loadDashboard() (dashboard, error) {
 		var repo string
 		var pr dashboardPullRequest
 		var actions, failed, ignored []byte
-		if err := prs.Scan(&repo, &pr.URL, &pr.Number, &pr.Title, &pr.State, &pr.CreatedAt, &pr.MergedAt, &pr.Draft, &pr.CI, &pr.Conflict, &actions, &failed, &ignored); err != nil {
+		if err := prs.Scan(&repo, &pr.URL, &pr.Number, &pr.Title, &pr.Branch, &pr.State, &pr.CreatedAt, &pr.MergedAt, &pr.Draft, &pr.CI, &pr.Conflict, &actions, &failed, &ignored); err != nil {
 			return dashboard{}, err
 		}
 		for _, field := range []struct {

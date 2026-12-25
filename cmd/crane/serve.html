@@ -477,17 +477,24 @@ function logToggle(run, text, color) {
 	} }, (isOpen ? '▾ ' : '▸ ') + text);
 }
 
+// runLink is the pull-request of the run, or the form of a new one until it is opened
+function runLink(run) {
+	const pr = run.pull_request;
+	if (pr) return link(pr.url, '#' + pr.number + ' ' + (pr.draft ? 'draft' : pr.state));
+	return run.link ? link(run.link, 'Create PR') : '';
+}
+
 // logRows is the progress of the agent under its row, when open
 function logRows(run, columns) {
 	if (!run || !openLogs.has(run.id)) return [];
 	const panel = el('pre', { class: 'log', 'data-log': run.id });
 	fillLog(panel, run.id);
 	// the title and the description the agent wrote, the same as in the form the link opens
-	const result = run.title ? [el('p', {}, el('strong', {}, run.title), ' ', run.link ? link(run.link, 'Create PR') : ''), el('pre', { class: 'log' }, run.body || ''), el('p', { class: 'muted' }, 'Progress')] : [];
+	const result = run.title ? [el('p', {}, el('strong', {}, run.title), ' ', runLink(run)), el('pre', { class: 'log' }, run.body || ''), el('p', { class: 'muted' }, 'Progress')] : [];
 	return [el('tr', { class: 'details' }, el('td', { colspan: columns }, ...result, panel))];
 }
 
-// agentRunsBox are the last 20 clicks on a suggestion, the newest first; the link opens the form of the new pull-request
+// agentRunsBox are the last 20 clicks on a suggestion, the newest first; the link goes to the pull-request, or to the form of a new one
 function agentRunsBox(runs) {
 	if (!runs.length) return '';
 	const colors = { running: 'amber', done: 'green', failed: 'red' };
@@ -496,7 +503,7 @@ function agentRunsBox(runs) {
 		el('td', {}, run.rule, run.title ? el('div', { class: 'muted' }, run.title) : ''),
 		el('td', {}, logToggle(run, run.status, colors[run.status])),
 		el('td', { title: new Date(run.started_at).toLocaleString([], { hour12: false }) }, minutesAgo(run.started_at)),
-		el('td', {}, run.link ? link(run.link, 'Create PR') : '')), ...logRows(run, 5)]);
+		el('td', {}, runLink(run))), ...logRows(run, 5)]);
 	const head = el('tr', {}, ...['Project', 'Rule', 'Progress', 'Started', ''].map((text) => el('th', {}, text)));
 	return el('section', { class: 'box' }, el('h2', {}, 'Agent runs'),
 		el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));

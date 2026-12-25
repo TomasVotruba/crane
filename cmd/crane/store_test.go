@@ -31,7 +31,7 @@ func TestStoreDashboard(t *testing.T) {
 	stars := 7
 	want := dashboard{UpdatedAt: time.Date(2026, 12, 21, 8, 0, 0, 5, time.UTC), Since: "2026-12-03", Projects: []dashboardProject{
 		{listedProject: listedProject{Repo: "b/two", Stars: 10, UsageScore: &stars}, Merged: 1, LastMergedAt: merged, PullRequests: []dashboardPullRequest{
-			{Number: 2, URL: "https://github.com/b/two/pull/2", Title: "Second", State: "merged", CreatedAt: "2026-12-19", MergedAt: &merged, Actions: []string{}},
+			{Number: 2, URL: "https://github.com/b/two/pull/2", Title: "Second", Branch: "second", State: "merged", CreatedAt: "2026-12-19", MergedAt: &merged, Actions: []string{}},
 			{Number: 1, URL: "https://github.com/b/two/pull/1", Title: "First", State: "open", Draft: true, CI: "failure", Conflict: true,
 				Actions: []string{"needs rebase", "CI failing"}, FailedChecks: []string{"tests"}, IgnoredChecks: []string{"coverage"}},
 		}},

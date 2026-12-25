@@ -100,6 +100,7 @@ type pullRequestNode struct {
 	ChangedFiles int     `json:"changedFiles"`
 	BaseRefName  string  `json:"baseRefName"`
 	BaseRefOid   string  `json:"baseRefOid"`
+	HeadRefName  string  `json:"headRefName"`
 	Repository   struct {
 		NameWithOwner string `json:"nameWithOwner"`
 	} `json:"repository"`

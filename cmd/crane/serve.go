@@ -228,6 +228,8 @@ type dashboard struct {
 	Suggestions []suggestion `json:"suggestions,omitempty"`
 	Scanning    bool         `json:"scanning,omitempty"`   // clones are scanned for suggestions now
 	AgentRuns   []agentRun   `json:"agent_runs,omitempty"` // every click on a suggestion, the oldest first
+	// projects with the most errors ignored in the PHPStan baseline, from the same scan as the suggestions
+	Baselines []fatBaseline `json:"baselines,omitempty"`
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -433,6 +435,7 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
+		loaded.Baselines = suggester.baselines(loaded.Projects)
 		sendJSON(w, loaded)
 	})
 	// starts an agent that prepares the pull-request; JSON only, the same as below

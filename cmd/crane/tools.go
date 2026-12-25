@@ -23,6 +23,8 @@ type usedTool struct {
 	// PHPStan only: level from the config or CI, empty if unknown; nil baseline without one
 	Level    string           `json:"level,omitempty"`
 	Baseline *phpstanBaseline `json:"baseline,omitempty"`
+	// PHPStan only: direct dependencies that extend it, a-z
+	Extensions []string `json:"extensions,omitempty"`
 }
 
 type toolRule struct {
@@ -52,6 +54,10 @@ var (
 	rectorRule  = newToolRule("rector", "rector/rector", `^(rector/rector|driftingly/rector-laravel)$`, `^\.?rector(\.dist)?\.php$`)
 	phpstanRule = newToolRule("phpstan", "phpstan/phpstan", `^(phpstan/phpstan|larastan/larastan|nunomaduro/larastan|mglaman/phpstan-drupal)$`, `^phpstan.*\.neon(\.dist)?$`)
 
+	phpstanExtensionRegex = regexp.MustCompile(`phpstan|larastan`)
+	// PHPStan itself and what only installs or feeds it
+	phpstanOwnPackages = map[string]bool{"phpstan/phpstan": true, "phpstan/phpstan-src": true, "phpstan/extension-installer": true, "phpstan/phpdoc-parser": true}
+
 	composerCallRegex = regexp.MustCompile(`\bcomposer((?:\s+(?:run-script|run|-\S+))*)\s+([\w:.-]+)`)
 	scriptCallRegex   = regexp.MustCompile(`(?m)^@([\w:.-]+)`)
 	makeCallRegex     = regexp.MustCompile(`\bmake((?:\s+-\S+)*)\s+([\w.-]+)`)
@@ -68,6 +74,7 @@ type composerProject struct {
 	Scripts    map[string]json.RawMessage `json:"scripts"`
 	raw        string
 	locked     map[string]string
+	types      map[string]string // of locked packages, e.g. phpstan-extension
 }
 
 func detectTools(dir string) projectTools {
@@ -86,8 +93,27 @@ func detectTools(dir string) projectTools {
 	tools := projectTools{Rector: detect(rectorRule), PHPStan: detect(phpstanRule)}
 	if tools.PHPStan != nil {
 		tools.PHPStan.Level, tools.PHPStan.Baseline = detectPHPStanSetup(dir, ciCode+scripts)
+		tools.PHPStan.Extensions = phpstanExtensions(projects)
 	}
 	return tools
+}
+
+// phpstanExtensions are direct dependencies of the type "phpstan-extension" in the lock file, or with phpstan in the
+// name, as not every extension has the type and not every project commits the lock file
+func phpstanExtensions(projects []composerProject) []string {
+	var extensions []string
+	for _, project := range projects {
+		for _, required := range []map[string]string{project.Require, project.RequireDev} {
+			for name := range required {
+				byName := phpstanExtensionRegex.MatchString(name) && !phpstanOwnPackages[name]
+				if (byName || project.types[name] == "phpstan-extension") && !slices.Contains(extensions, name) {
+					extensions = append(extensions, name)
+				}
+			}
+		}
+	}
+	slices.Sort(extensions)
+	return extensions
 }
 
 // toolVersion skips tools that are only locked as a dependency of another tool, e.g. PHPStan by Rector
@@ -132,11 +158,11 @@ func composerProjects(dir string) []composerProject {
 	for _, pattern := range []string{"composer.json", "*/composer.json", "vendor-bin/*/composer.json", "tools/*/composer.json"} {
 		paths, _ := filepath.Glob(filepath.Join(dir, pattern))
 		for _, path := range paths {
-			project := composerProject{raw: readText(path), locked: map[string]string{}}
+			project := composerProject{raw: readText(path), locked: map[string]string{}, types: map[string]string{}}
 			if json.Unmarshal([]byte(project.raw), &project) != nil {
 				continue
 			}
-			type lockedPackage struct{ Name, Version string }
+			type lockedPackage struct{ Name, Version, Type string }
 			var lock struct {
 				Packages    []lockedPackage `json:"packages"`
 				PackagesDev []lockedPackage `json:"packages-dev"`
@@ -144,6 +170,7 @@ func composerProjects(dir string) []composerProject {
 			if json.Unmarshal([]byte(readText(strings.TrimSuffix(path, ".json")+".lock")), &lock) == nil {
 				for _, locked := range slices.Concat(lock.Packages, lock.PackagesDev) {
 					project.locked[locked.Name] = locked.Version
+					project.types[locked.Name] = locked.Type
 				}
 			}
 			projects = append(projects, project)

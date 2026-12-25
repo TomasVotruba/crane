@@ -20,17 +20,18 @@ import (
 )
 
 const (
-	suggestTTL      = 24 * time.Hour  // clones are scanned once a day
-	suggestLimit    = 10              // suggestions in each of the 2 tables on the homepage
-	scanVersion     = 2               // raised when a scan finds more, older scans are thrown away
-	suggestMaxFiles = 150             // a bigger change is too much for one pull-request
-	suggestMinFiles = 30              // a smaller change is not worth a pull-request, or is a leftover of an older one
-	scanTimeout     = 5 * time.Minute // for one tool on one clone
-	cloneTimeout    = 10 * time.Minute
-	scanMemory      = "8589934592" // 8 GB of address space for one tool, it fails above
-	maxAgents       = 4            // agents making a pull-request at the same time
-	agentLogLimit   = 300          // last lines of the progress shown in the page
-	rustorBinary    = "/var/www/rustor/target/release/rustor"
+	suggestTTL       = 24 * time.Hour  // clones are scanned once a day
+	suggestLimit     = 10              // suggestions in each of the 2 tables on the homepage
+	scanVersion      = 3               // raised when a scan finds more, older scans are thrown away
+	suggestMaxFiles  = 150             // a bigger change is too much for one pull-request
+	fatBaselineLimit = 10              // projects in the "Fat baselines" tab
+	suggestMinFiles  = 30              // a smaller change is not worth a pull-request, or is a leftover of an older one
+	scanTimeout      = 5 * time.Minute // for one tool on one clone
+	cloneTimeout     = 10 * time.Minute
+	scanMemory       = "8589934592" // 8 GB of address space for one tool, it fails above
+	maxAgents        = 4            // agents making a pull-request at the same time
+	agentLogLimit    = 300          // last lines of the progress shown in the page
+	rustorBinary     = "/var/www/rustor/target/release/rustor"
 )
 
 // rustorSets are scanned together, one table of rules for all of them
@@ -536,6 +537,32 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 	})
 	suggestions := append([]suggestion{}, firstTime[:min(suggestLimit, len(firstTime))]...)
 	return append(suggestions, contributed[:min(suggestLimit, len(contributed))]...)
+}
+
+// fatBaseline is a project that ignores many PHPStan errors, on the commit of the last scan
+type fatBaseline struct {
+	Repo       string   `json:"repo"`
+	Errors     int      `json:"errors"`     // ignored in the baseline
+	Fixability int      `json:"fixability"` // those a Rector rule fixes, 0-100 %
+	Level      string   `json:"level"`      // empty if unknown
+	Extensions []string `json:"extensions"`
+}
+
+// baselines are the fatBaselineLimit listed projects with the most ignored PHPStan errors
+func (s *suggester) baselines(projects []dashboardProject) []fatBaseline {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	fat := []fatBaseline{}
+	for _, project := range projects {
+		scan := s.state.Projects[project.Repo]
+		if scan.Tools == nil || scan.Tools.PHPStan == nil || scan.Tools.PHPStan.Baseline == nil || scan.Tools.PHPStan.Baseline.Errors == 0 {
+			continue
+		}
+		phpstan := scan.Tools.PHPStan
+		fat = append(fat, fatBaseline{Repo: project.Repo, Errors: phpstan.Baseline.Errors, Fixability: phpstan.Baseline.Fixability, Level: phpstan.Level, Extensions: append([]string{}, phpstan.Extensions...)})
+	}
+	sort.SliceStable(fat, func(a, b int) bool { return fat[a].Errors > fat[b].Errors })
+	return fat[:min(fatBaselineLimit, len(fat))]
 }
 
 // suggestions starts a scan when the last one is old, and answers from the last one at once, with all agent runs

@@ -131,7 +131,7 @@
 <main id="view"></main>
 
 <script>
-const tabs = { overview: 'Overview', green: 'Green', projects: 'Projects', next: 'Next PR' };
+const tabs = { overview: 'Overview', green: 'Green', projects: 'Projects', next: 'Next PR', baselines: 'Fat baselines' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -644,6 +644,21 @@ function sortedTable(projects, columns, tab, limit) {
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
 const nextView = (projects) => sortedTable(projects.filter(canTakeNext), nextColumns, 'next');
 
+// baselinesView are the projects with the most errors ignored in the PHPStan baseline, see baselines in suggest.go
+function baselinesView(projects) {
+	const numbers = ['Ignored errors', 'Rector fixable', 'Level', 'Extensions'];
+	const rows = (data.baselines || []).filter((item) => projects.some((project) => project.repo === item.repo)).map((item) => el('tr', {},
+		el('td', {}, link('https://github.com/' + item.repo, item.repo)),
+		el('td', { class: 'number' }, item.errors.toLocaleString()),
+		el('td', { class: 'number', title: 'ignored errors a Rector rule fixes' }, item.fixability + ' %'),
+		el('td', { class: 'number' }, item.level || '?'),
+		el('td', { class: 'number', title: item.extensions.join(', ') }, String(item.extensions.length))));
+	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
+	return [el('section', { class: 'box' },
+		el('h2', {}, 'Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 10 on the latest base branch', data.scanning ? ' · scanning clones...' : '')),
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No baselines.'))];
+}
+
 function render() {
 	if (!data) return;
 	const tab = currentTab();
@@ -657,7 +672,7 @@ function render() {
 
 	const needle = filter.value.trim().toLowerCase();
 	const projects = data.projects.filter((project) => project.repo.toLowerCase().includes(needle));
-	view.replaceChildren(...{ overview: overviewView, green: greenView, projects: projectsView, next: nextView }[tab](projects));
+	view.replaceChildren(...{ overview: overviewView, green: greenView, projects: projectsView, next: nextView, baselines: baselinesView }[tab](projects));
 }
 
 async function load(fresh) {

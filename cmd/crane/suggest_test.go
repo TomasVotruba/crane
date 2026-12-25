@@ -587,3 +587,21 @@ func TestSuggestHandler(t *testing.T) {
 		t.Errorf("got %d, %+v", code, progress)
 	}
 }
+
+func TestBaselines(t *testing.T) {
+	s := newSuggester(t.TempDir(), t.TempDir(), testStore(t))
+	var projects []dashboardProject
+	for i := range 12 {
+		repo := fmt.Sprintf("a/project-%d", i)
+		projects = append(projects, dashboardProject{listedProject: listedProject{Repo: repo}})
+		s.state.Projects[repo] = projectScan{Tools: &projectTools{PHPStan: &usedTool{Level: "5", Baseline: &phpstanBaseline{Errors: i * 100, Fixability: 40}, Extensions: []string{"phpstan/phpstan-strict-rules"}}}}
+	}
+	s.state.Projects["a/project-3"] = projectScan{Tools: &projectTools{PHPStan: &usedTool{Level: "8"}}}
+	s.state.Projects["b/removed"] = projectScan{Tools: &projectTools{PHPStan: &usedTool{Baseline: &phpstanBaseline{Errors: 99999}}}}
+
+	got := s.baselines(projects)
+	// the most errors first; not without a baseline, with an empty one or a project not listed anymore
+	if len(got) != 10 || got[0].Repo != "a/project-11" || got[0].Errors != 1100 || got[0].Level != "5" || got[0].Fixability != 40 || len(got[0].Extensions) != 1 || got[9].Repo != "a/project-1" {
+		t.Errorf("got %+v", got)
+	}
+}

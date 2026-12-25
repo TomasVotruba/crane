@@ -21,7 +21,18 @@ func TestDetectTools(t *testing.T) {
 				"composer.lock":            `{"packages-dev": [{"name": "rector/rector", "version": "2.9.4"}, {"name": "phpstan/phpstan", "version": "2.4.0"}]}`,
 				".github/workflows/ci.yml": "jobs:\n  phpstan:\n    key: cache-rector\n    # run: vendor/bin/rector\n    run: vendor/bin/phpstan analyse\n",
 			},
-			want: projectTools{Rector: &usedTool{Version: "2.9.4"}, PHPStan: &usedTool{Version: "2.4.0", InCI: true}},
+			want: projectTools{Rector: &usedTool{Version: "2.9.4"}, PHPStan: &usedTool{Version: "2.4.0", InCI: true, Extensions: []string{"larastan/larastan"}}},
+		},
+		"PHPStan extensions by type and by name": {
+			files: map[string]string{
+				"composer.json": `{"require": {"phpstan/phpdoc-parser": "^2.0"}, "require-dev": {"phpstan/phpstan": "^2.1", "phpstan/extension-installer": "^1.4",
+					"phpstan/phpstan-strict-rules": "^2.0", "tomasvotruba/type-coverage": "^2.0", "shipmonk/phpstan-rules": "^4.0", "phpunit/phpunit": "^12.0"}}`,
+				"composer.lock": `{"packages-dev": [{"name": "phpstan/phpstan", "version": "2.1.0"}, {"name": "tomasvotruba/type-coverage", "version": "2.0.0", "type": "phpstan-extension"},
+					{"name": "phpstan/phpstan-strict-rules", "version": "2.0.0", "type": "phpstan-extension"}, {"name": "phpunit/phpunit", "version": "12.0.0", "type": "library"},
+					{"name": "phpstan/phpstan-phpunit", "version": "2.0.0", "type": "phpstan-extension"}]}`,
+			},
+			// not the one locked only as a dependency of another package
+			want: projectTools{PHPStan: &usedTool{Version: "2.1.0", Extensions: []string{"phpstan/phpstan-strict-rules", "shipmonk/phpstan-rules", "tomasvotruba/type-coverage"}}},
 		},
 		"PHPStan installed only by Rector": {
 			files: map[string]string{

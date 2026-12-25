@@ -315,10 +315,10 @@ func TestPickEasySteps(t *testing.T) {
 		"b/docblocks": {Hits: tags},
 		"c/phpstan":   {Hits: []ruleHit{{"simplify-empty-check", 90}}, Tools: used(nil)},
 		"d/known":     {Hits: tags},
-		"e/other":     {Hits: []ruleHit{{"simplify-empty-check", 90}, {"remove-useless-var-tag", 0}}, Tools: used(&usedTool{InCI: true, Level: "5"})},
+		"e/other":     {Hits: []ruleHit{{"simplify-empty-check", 90}, {"remove-useless-var-tag", 4}}, Tools: used(&usedTool{InCI: true, Level: "5"})}, // too few files for a step
 		"f/closed":    {Hits: []ruleHit{{"simplify-empty-check", 3}}, Tools: used(nil)},
-		"g/skips":     {Hits: []ruleHit{{"remove-useless-param-tag", 12}, {"remove-useless-comments", 4}}},
-		"h/comments":  {Hits: []ruleHit{{"remove-useless-comments", 4}, {"add-closure-void-return-type", 60}}},
+		"g/skips":     {Hits: []ruleHit{{"remove-useless-param-tag", 12}, {"remove-useless-comments", 5}}},
+		"h/comments":  {Hits: []ruleHit{{"remove-useless-comments", 5}, {"add-closure-void-return-type", 60}}},
 		"i/level":     {Hits: []ruleHit{{"simplify-empty-check", 90}}, Tools: used(&usedTool{InCI: true, Level: "0"})},
 	}
 	runs := []agentRun{{Repo: "d/known", Rule: "dead docblocks", Status: "done"}}
@@ -334,8 +334,8 @@ func TestPickEasySteps(t *testing.T) {
 	want := []string{
 		// projects without my pull-request first: the easiest step, then the most stars
 		"first b/docblocks: dead docblocks [remove-useless-param-tag remove-useless-return-tag] 30",
-		"first g/skips: useless comments [remove-useless-comments] 4", // the only docblock rule found is skipped there
-		"first h/comments: useless comments [remove-useless-comments] 4",
+		"first g/skips: useless comments [remove-useless-comments] 5", // the only docblock rule found is skipped there
+		"first h/comments: useless comments [remove-useless-comments] 5",
 		"first a/void: void on closures [add-closure-void-return-type] 7",
 		"first c/phpstan: PHPStan level 1 in CI [] 0",                   // not used yet
 		"first i/level: PHPStan level 1 in CI [] 0",                     // on level 0

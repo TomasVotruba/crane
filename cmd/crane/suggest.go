@@ -24,6 +24,7 @@ const (
 	suggestLimit    = 20              // suggestions in each of the 2 tables on the homepage
 	scanVersion     = 2               // raised when a scan finds more, older scans are thrown away
 	suggestMaxFiles = 150             // a bigger change is too much for one pull-request
+	easyMinFiles    = 5               // fewer files of an easy step are leftovers of an older pull-request
 	scanTimeout     = 5 * time.Minute // for one tool on one clone
 	cloneTimeout    = 10 * time.Minute
 	scanMemory      = "8589934592" // 8 GB of address space for one tool, it fails above
@@ -429,7 +430,7 @@ func needsPHPStan(project dashboardProject, scan projectScan) bool {
 	return !phpstan.InCI || phpstan.Level == "0"
 }
 
-// pickSuggestions takes one pull-request per project: the first of easySteps the scan has files for, then phpstanStep,
+// pickSuggestions takes one pull-request per project: the first of easySteps the scan has easyMinFiles for, then phpstanStep,
 // then the rule bestHit picks. Projects without any pull-request of mine go first, the easiest step and the most stars
 // first; then the rest: the highest karma first, then the highest share of merged pull-requests, then the fewest open
 // ones; suggestLimit of each. Paused projects are left out, and those with karma 0-5 that already have 2 open.
@@ -475,7 +476,7 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 				continue
 			}
 			rules, files := stepHits(step, scan.Hits, skip)
-			if running || (len(rules) > 0 && !taken(step.Name)) {
+			if running || (files >= easyMinFiles && !taken(step.Name)) {
 				item.Rule, item.Rules, item.Files, item.step = step.Name, rules, files, i
 				break
 			}

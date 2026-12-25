@@ -11,6 +11,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -20,12 +21,14 @@ import (
 
 const (
 	suggestTTL      = 24 * time.Hour  // clones are scanned once a day
-	suggestLimit    = 20              // suggestions on the homepage
+	suggestLimit    = 20              // suggestions in each of the 2 tables on the homepage
+	scanVersion     = 2               // raised when a scan finds more, older scans are thrown away
 	suggestMaxFiles = 150             // a bigger change is too much for one pull-request
 	scanTimeout     = 5 * time.Minute // for one tool on one clone
-	scanMemory      = "8589934592"    // 8 GB of address space for one tool, it fails above
-	maxAgents       = 4               // agents making a pull-request at the same time
-	agentLogLimit   = 300             // last lines of the progress shown in the page
+	cloneTimeout    = 10 * time.Minute
+	scanMemory      = "8589934592" // 8 GB of address space for one tool, it fails above
+	maxAgents       = 4            // agents making a pull-request at the same time
+	agentLogLimit   = 300          // last lines of the progress shown in the page
 	rustorBinary    = "/var/www/rustor/target/release/rustor"
 )
 
@@ -43,6 +46,22 @@ var neverSuggested = map[string]bool{
 	"thiscallonstaticmethodtostaticcall": true,
 }
 
+// easyStep is a small change maintainers merge without a debate, made as one pull-request
+type easyStep struct {
+	Name  string
+	Rules []string
+}
+
+// easySteps go first, in this order, before any other rule of the scan
+var easySteps = []easyStep{
+	{"dead docblocks", []string{"remove-useless-param-tag", "remove-useless-return-tag", "remove-useless-var-tag"}},
+	{"useless comments", []string{"remove-useless-comments"}},
+	{"void on closures", []string{"add-closure-void-return-type"}},
+}
+
+// phpstanStep follows the easy steps, in projects that do not run PHPStan in CI, or run it on level 0
+const phpstanStep = "PHPStan level 1 in CI"
+
 // ruleHit is a rule and the files it would change in a clone
 type ruleHit struct {
 	Rule  string `json:"rule"`
@@ -50,11 +69,12 @@ type ruleHit struct {
 }
 
 type projectScan struct {
-	Branch    string    `json:"branch"` // the base branch, fetched right before the scan
-	Commit    string    `json:"commit"`
-	ScannedAt time.Time `json:"scanned_at"`
-	Hits      []ruleHit `json:"hits"`
-	Error     string    `json:"error,omitempty"`
+	Branch    string        `json:"branch"` // the base branch, fetched right before the scan
+	Commit    string        `json:"commit"`
+	ScannedAt time.Time     `json:"scanned_at"`
+	Hits      []ruleHit     `json:"hits"`
+	Tools     *projectTools `json:"tools,omitempty"` // on the scanned commit; nil when it was not read
+	Error     string        `json:"error,omitempty"`
 }
 
 // agentRun is one click on a suggestion, kept in the agent_runs table
@@ -73,19 +93,24 @@ type agentRun struct {
 
 // suggestion is a pull-request to make: one rule in one project
 type suggestion struct {
-	Repo   string    `json:"repo"`
-	Rule   string    `json:"rule"`
-	Files  int       `json:"files"`
-	Karma  int       `json:"karma"`
-	Merged int       `json:"merged"`
-	Closed int       `json:"closed"`
-	Open   int       `json:"open"`
-	Branch string    `json:"branch"`
-	Run    *agentRun `json:"run,omitempty"` // the last click, when it still runs or failed
+	Repo      string    `json:"repo"`
+	Rule      string    `json:"rule"`            // a rule, the name of an easy step or phpstanStep
+	Rules     []string  `json:"rules,omitempty"` // to apply with rustor, none for phpstanStep
+	Files     int       `json:"files"`
+	FirstTime bool      `json:"first_time"` // no pull-request of mine there yet
+	Stars     int       `json:"stars"`
+	step      int       // index in easySteps, higher for the rest
+	Karma     int       `json:"karma"`
+	Merged    int       `json:"merged"`
+	Closed    int       `json:"closed"`
+	Open      int       `json:"open"`
+	Branch    string    `json:"branch"`
+	Run       *agentRun `json:"run,omitempty"` // the last click, when it still runs or failed
 }
 
 // suggestState is kept in ~/.cache/crane/suggest.json
 type suggestState struct {
+	Version   int                    `json:"version"`
 	ScannedAt time.Time              `json:"scanned_at"`
 	Projects  map[string]projectScan `json:"projects"`
 }
@@ -96,6 +121,7 @@ type suggester struct {
 	store     *store // keeps the agent runs
 	// replaced in tests
 	scanClone  func(ctx context.Context, dir, repo, base, scanDir string) projectScan
+	cloneRepo  func(ctx context.Context, repo, dir string) error
 	startAgent func(run agentRun, prompt string, finished func(output string, err error)) error
 	openLink   func(link string)
 	notify     func(title, text string)
@@ -106,11 +132,11 @@ type suggester struct {
 }
 
 func newSuggester(cacheDir, clonesDir string, store *store) *suggester {
-	s := &suggester{path: filepath.Join(cacheDir, "suggest.json"), clonesDir: clonesDir, store: store, scanClone: scanClone, startAgent: startAgent, openLink: openInChrome, notify: notifyDesktop}
+	s := &suggester{path: filepath.Join(cacheDir, "suggest.json"), clonesDir: clonesDir, store: store, scanClone: scanClone, cloneRepo: cloneRepo, startAgent: startAgent, openLink: openInChrome, notify: notifyDesktop}
 	// a missing or broken file only means the clones are scanned again
 	_ = readJSON(s.path, &s.state)
-	if s.state.Projects == nil {
-		s.state.Projects = map[string]projectScan{}
+	if s.state.Projects == nil || s.state.Version != scanVersion {
+		s.state = suggestState{Version: scanVersion, Projects: map[string]projectScan{}}
 	}
 	// agents do not outlive the server
 	if err := store.failRunningRuns(time.Now().UTC()); err != nil {
@@ -140,15 +166,26 @@ func (s *suggester) scanOld(projects []dashboardProject) {
 	s.scanning = true
 	bases := make([]string, len(projects))
 	repos := make([]string, len(projects))
+	paused := make([]bool, len(projects))
 	for i, project := range projects {
-		repos[i], bases[i] = project.Repo, baseBranch(project.Preferences)
+		repos[i], bases[i], paused[i] = project.Repo, baseBranch(project.Preferences), project.Paused
 	}
 	go func() {
 		// one clone after another, as rustor uses all cores
 		for i, repo := range repos {
 			dir := filepath.Join(s.clonesDir, repo)
 			if info, err := os.Stat(filepath.Join(dir, ".git")); err != nil || !info.IsDir() {
-				continue
+				// worktrees have a file there; a paused project gets no suggestion, so no clone either
+				if !errors.Is(err, os.ErrNotExist) || paused[i] {
+					continue
+				}
+				ctx, cancel := context.WithTimeout(context.Background(), cloneTimeout)
+				err := s.cloneRepo(ctx, repo, dir)
+				cancel()
+				if err != nil {
+					fmt.Fprintln(os.Stderr, "cloning "+repo+":", err)
+					continue
+				}
 			}
 			// scanned by the server that ran before this one
 			s.mu.Lock()
@@ -182,6 +219,14 @@ func scanClone(ctx context.Context, dir, repo, base, scanDir string) projectScan
 		for _, set := range rustorSets {
 			args = append(args, "--set", set)
 		}
+		// not all of them are in the sets
+		for _, step := range easySteps {
+			for _, rule := range step.Rules {
+				args = append(args, "--rule", rule)
+			}
+		}
+		tools := detectTools(files)
+		scan.Tools = &tools
 		var output []byte
 		output, err = scanTool(ctx, files, rustorBinary, append(args, ".")...)
 		scan.Hits = append(scan.Hits, parseRustorTable(output)...)
@@ -268,6 +313,20 @@ func baseBranch(preferences map[string]json.RawMessage) string {
 	return base.Branch
 }
 
+// cloneRepo makes the clone of a project that has none yet, the same way as by hand
+func cloneRepo(ctx context.Context, repo, dir string) error {
+	if err := os.MkdirAll(filepath.Dir(dir), 0o755); err != nil {
+		return err
+	}
+	output, err := exec.CommandContext(ctx, "git", "clone", "--quiet", "--depth", "5", "https://github.com/"+repo+".git", dir).CombinedOutput()
+	if err != nil {
+		// no half clone, the next scan tries again
+		os.RemoveAll(dir)
+		return fmt.Errorf("%w: %s", err, strings.TrimSpace(string(output)))
+	}
+	return nil
+}
+
 // scanTool returns the standard output; an error code only says there is something to change
 func scanTool(ctx context.Context, dir, binary string, args ...string) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(ctx, scanTimeout)
@@ -345,8 +404,35 @@ func bestHit(hits []ruleHit, skip func(ruleHit) bool) *ruleHit {
 	return best
 }
 
-// pickSuggestions takes one rule per project: the highest karma first, then the highest share of merged pull-requests,
-// then the fewest open ones. Paused projects are left out, and those with karma 0-5 that already have 2 open.
+// stepHits are the rules of the step found by the scan, and the most files one of them changes
+func stepHits(step easyStep, hits []ruleHit, skip func(ruleHit) bool) (rules []string, files int) {
+	for _, hit := range hits {
+		if hit.Files == 0 || !slices.Contains(step.Rules, hit.Rule) || skip(hit) {
+			continue
+		}
+		rules = append(rules, hit.Rule)
+		files = max(files, hit.Files)
+	}
+	return rules, files
+}
+
+// needsPHPStan is false when the tools were not read, and when PHPStan would be a dependency the project does not want
+func needsPHPStan(project dashboardProject, scan projectScan) bool {
+	if scan.Tools == nil {
+		return false
+	}
+	phpstan := scan.Tools.PHPStan
+	if phpstan == nil {
+		_, declined := project.Preferences["no_new_dependencies"]
+		return !declined
+	}
+	return !phpstan.InCI || phpstan.Level == "0"
+}
+
+// pickSuggestions takes one pull-request per project: the first of easySteps the scan has files for, then phpstanStep,
+// then the rule bestHit picks. Projects without any pull-request of mine go first, the easiest step and the most stars
+// first; then the rest: the highest karma first, then the highest share of merged pull-requests, then the fewest open
+// ones; suggestLimit of each. Paused projects are left out, and those with karma 0-5 that already have 2 open.
 // The runs are the oldest first.
 func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, runs []agentRun) []suggestion {
 	lastRun := map[string]agentRun{}
@@ -357,48 +443,87 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 			made[run.Repo+" "+ruleKey(run.Rule)] = true
 		}
 	}
+	easyRule := map[string]bool{}
+	for _, step := range easySteps {
+		for _, rule := range step.Rules {
+			easyRule[rule] = true
+		}
+	}
 
-	suggestions := []suggestion{}
+	var firstTime, contributed []suggestion
 	for _, project := range projects {
 		scan, scanned := scans[project.Repo]
 		if !scanned || project.Paused || (project.Karma <= 5 && project.Open >= 2) {
 			continue
 		}
-		item := suggestion{Repo: project.Repo, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}
-		if run, found := lastRun[project.Repo]; found && run.Status == "running" {
-			// keep the row of the running agent, whatever the scan says now
-			item.Rule, item.Run = run.Rule, &run
-			for _, hit := range scan.Hits {
-				if hit.Rule == run.Rule {
-					item.Files = hit.Files
-				}
-			}
-			suggestions = append(suggestions, item)
-			continue
-		}
+		item := suggestion{Repo: project.Repo, Stars: project.Stars, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}
+		item.FirstTime = project.Merged+project.Closed+project.Open == 0
+		item.step = len(easySteps) + 1
+
 		skipped := skippedRules(project.Preferences)
-		hit := bestHit(scan.Hits, func(hit ruleHit) bool {
+		skip := func(hit ruleHit) bool {
 			key := ruleKey(hit.Rule)
-			return neverSuggested[key] || skipped[key] || made[project.Repo+" "+key]
-		})
-		if hit == nil {
+			return neverSuggested[key] || skipped[key]
+		}
+		taken := func(name string) bool { return made[project.Repo+" "+ruleKey(name)] }
+		// the running agent keeps its row, whatever the scan says now
+		run, found := lastRun[project.Repo]
+		running := found && run.Status == "running"
+
+		for i, step := range easySteps {
+			if running && step.Name != run.Rule {
+				continue
+			}
+			rules, files := stepHits(step, scan.Hits, skip)
+			if running || (len(rules) > 0 && !taken(step.Name)) {
+				item.Rule, item.Rules, item.Files, item.step = step.Name, rules, files, i
+				break
+			}
+		}
+		if item.Rule == "" && (running && run.Rule == phpstanStep || !running && needsPHPStan(project, scan) && !taken(phpstanStep)) {
+			item.Rule, item.step = phpstanStep, len(easySteps)
+		}
+		if item.Rule == "" {
+			hit := bestHit(scan.Hits, func(hit ruleHit) bool {
+				if running {
+					return hit.Rule != run.Rule
+				}
+				return skip(hit) || easyRule[hit.Rule] || taken(hit.Rule)
+			})
+			if hit != nil {
+				item.Rule, item.Rules, item.Files = hit.Rule, []string{hit.Rule}, hit.Files
+			} else if running {
+				item.Rule, item.Rules = run.Rule, []string{run.Rule}
+			}
+		}
+		if item.Rule == "" {
 			continue
 		}
-		item.Rule, item.Files = hit.Rule, hit.Files
-		if run, found := lastRun[project.Repo]; found && run.Status == "failed" && run.Rule == hit.Rule {
+		if found && run.Rule == item.Rule && (running || run.Status == "failed") {
 			item.Run = &run
 		}
-		suggestions = append(suggestions, item)
+		if item.FirstTime {
+			firstTime = append(firstTime, item)
+		} else {
+			contributed = append(contributed, item)
+		}
 	}
 
+	sort.SliceStable(firstTime, func(a, b int) bool {
+		first, second := firstTime[a], firstTime[b]
+		if first.step != second.step {
+			return first.step < second.step
+		}
+		return first.Stars > second.Stars
+	})
 	ratio := func(item suggestion) float64 {
 		if item.Merged+item.Closed == 0 {
 			return 0
 		}
 		return float64(item.Merged) / float64(item.Merged+item.Closed)
 	}
-	sort.SliceStable(suggestions, func(a, b int) bool {
-		first, second := suggestions[a], suggestions[b]
+	sort.SliceStable(contributed, func(a, b int) bool {
+		first, second := contributed[a], contributed[b]
 		if first.Karma != second.Karma {
 			return first.Karma > second.Karma
 		}
@@ -407,7 +532,8 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		}
 		return first.Open < second.Open
 	})
-	return suggestions[:min(suggestLimit, len(suggestions))]
+	suggestions := append([]suggestion{}, firstTime[:min(suggestLimit, len(firstTime))]...)
+	return append(suggestions, contributed[:min(suggestLimit, len(contributed))]...)
 }
 
 // suggestions starts a scan when the last one is old, and answers from the last one at once, with all agent runs
@@ -453,7 +579,7 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) (int64
 	}
 
 	now := time.Now().UTC()
-	name := strings.ReplaceAll(repo, "/", "-") + "-" + rule + "-" + now.Format("20060102-150405") + ".log"
+	name := strings.ReplaceAll(repo, "/", "-") + "-" + strings.ReplaceAll(rule, " ", "-") + "-" + now.Format("20060102-150405") + ".log"
 	run := agentRun{Repo: repo, Rule: rule, Status: "running", StartedAt: now, Log: filepath.Join(filepath.Dir(s.path), "agents", name)}
 	if run.ID, err = s.store.addAgentRun(run); err != nil {
 		return 0, err
@@ -483,11 +609,21 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) (int64
 }
 
 func agentPrompt(item suggestion, clone string) string {
+	task := "Make PHPStan run in the CI of the project on level 1, the same way as its other checks run there, and fix what it reports. " +
+		"Follow the memory notes about PHPStan pull-requests. When PHPStan already runs in CI on level 1 or higher, stop. " +
+		"The base branch is `" + item.Branch + "`; the clone is " + clone + "."
+	if len(item.Rules) > 0 {
+		task = "Apply only the Rector rule `" + item.Rules[0] + "` with rustor"
+		if len(item.Rules) > 1 {
+			task = "Apply only the Rector rules `" + strings.Join(item.Rules, "`, `") + "` with rustor, one commit per rule"
+		}
+		task += " (`rustor run --rule " + strings.Join(item.Rules, " --rule ") + "`).\n\n" +
+			"The last scan found up to " + strconv.Itoa(item.Files) + " files to change on the base branch `" + item.Branch + "`, up to a day ago; the clone is " + clone + "."
+	}
 	return "Prepare one pull-request to " + item.Repo + ", the same way as by hand, but do not open it - I open it myself. " +
-		"Apply only the Rector rule `" + item.Rule + "` with rustor (`rustor run --rule " + item.Rule + "`).\n\n" +
-		"The last scan found " + strconv.Itoa(item.Files) + " files to change on the base branch `" + item.Branch + "`, up to a day ago; the clone is " + clone + ".\n\n" +
+		task + "\n\n" +
 		"Follow \"Pull-requests to listed projects\" in CLAUDE.md and the memory notes of this project: read its preferences and karma on http://127.0.0.1:8090/?repo=" + item.Repo +
-		", and my open and merged pull-requests there - stop when one already covers this rule. Work in the clone on a new branch from the latest base branch, review every hunk, run the checks its CI runs and push the branch to my fork.\n\n" +
+		", and my open and merged pull-requests there - stop when one already covers this. Work in the clone on a new branch from the latest base branch, review every hunk, run the checks its CI runs and push the branch to my fork.\n\n" +
 		"Never run `gh pr create` and do not open a browser. Nobody answers questions here. When something blocks the work, stop and say why. " +
 		"End with exactly these lines, the markers as they are, without any formatting around them:\n\n" +
 		"PR-TITLE: <title of the pull-request>\nPR-BODY:\n<its description in Markdown, on as many lines as needed>\n" +

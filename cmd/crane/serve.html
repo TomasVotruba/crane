@@ -437,7 +437,7 @@ function overviewView(projects) {
 			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.'),
 			el('div', {},
 				overviewBox('Hungry for PRs', '', 0, hungry.length ? sortedTable(hungry, overviewHungryColumns, 'overview') : [], 'No hungry projects.'))),
-		suggestionsBox((data.suggestions || []).filter((item) => projects.some((project) => project.repo === item.repo))),
+		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		agentRunsBox((data.agent_runs || []).filter((run) => projects.some((project) => project.repo === run.repo))),
 	];
 }
@@ -517,26 +517,29 @@ function agentRunsBox(runs) {
 		el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
 }
 
-// suggestionsBox are the next pull-requests to make, one rule per project, see pickSuggestions in suggest.go
-function suggestionsBox(items) {
+// suggestionsBox are the next pull-requests to make, one per project, see pickSuggestions in suggest.go;
+// projects without my pull-request have a table of their own, as their karma and counts are all 0
+function suggestionsBox(items, firstTime) {
+	const numbers = firstTime ? ['Stars'] : ['Karma', 'Merged', 'My open'];
 	const rows = items.flatMap((item) => {
 		const running = item.run?.status === 'running';
-		const button = el('button', { title: 'An agent updates the clone, applies the rule and pushes the branch; the form of the new pull-request then opens in Chrome' }, item.run ? 'Try again' : 'Prepare PR');
+		const button = el('button', { title: 'An agent updates the clone, makes the change and pushes the branch; the form of the new pull-request then opens in Chrome' }, item.run ? 'Try again' : 'Prepare PR');
 		button.addEventListener('click', () => createPullRequest(item, button));
 		return [el('tr', {},
 			el('td', {}, link('https://github.com/' + item.repo, item.repo)),
-			el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
-			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
-			el('td', { class: 'number' }, String(item.open)),
-			el('td', {}, item.rule),
-			el('td', { class: 'number', title: 'files changed in the last scan of the latest ' + item.branch }, item.files.toLocaleString()),
+			...(firstTime ? [el('td', { class: 'number' }, item.stars.toLocaleString())] : [
+				el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
+				el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
+				el('td', { class: 'number' }, String(item.open))]),
+			el('td', { title: (item.rules || []).join(', ') }, item.rule),
+			el('td', { class: 'number', title: 'most files one rule changes in the last scan of the latest ' + item.branch }, item.rules ? item.files.toLocaleString() : ''),
 			el('td', {}, running ? '' : button, ' ', item.run ? logToggle(item.run, running ? 'agent runs, started ' + minutesAgo(item.run.started_at) : 'failed', running ? 'amber' : 'red') : '')),
-			...logRows(item.run, 7)];
+			...logRows(item.run, numbers.length + 4)];
 	});
-	const head = el('tr', {}, ...['Project', 'Karma', 'Merged', 'My open', 'Rule', 'Files', ''].map((text) => el('th', { class: ['Karma', 'Merged', 'My open', 'Files'].includes(text) ? 'number' : '' }, text)));
+	const head = el('tr', {}, ...['Project', ...numbers, 'Next step', 'Files', ''].map((text) => el('th', { class: [...numbers, 'Files'].includes(text) ? 'number' : '' }, text)));
 	return el('section', { class: 'box' },
-		el('h2', {}, 'Suggested PRs', data.scanning ? el('span', { class: 'muted' }, ' · scanning clones...') : ''),
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The first scan runs.' : 'No suggestions.'));
+		el('h2', {}, firstTime ? 'Suggested first PRs' : 'Suggested PRs', el('span', { class: 'muted' }, firstTime ? ' · projects without my pull-request' : ' · projects I contributed to', data.scanning ? ' · scanning clones...' : '')),
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No suggestions.'));
 }
 
 // karma 0-20 from merged pull-requests and merge speed, see projectKarma in serve.go

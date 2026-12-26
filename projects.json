@@ -2178,7 +2178,7 @@
         "usage_score": 0,
         "config": null,
         "avoid": {
-            "reason": "do not open new pull-requests: docblocks repeating native types are kept on purpose, as a quick checklist and as the source of the generated docs, and the maintainer does not see a benefit in this kind of cleanup",
+            "reason": "do not contribute: docblocks repeating native types are kept on purpose, as a quick checklist and as the source of the generated docs, and the maintainer does not see a benefit in this kind of cleanup",
             "source": "https://github.com/ClassicPress/ClassicPress/pull/2892#issuecomment-8105852948"
         }
     },

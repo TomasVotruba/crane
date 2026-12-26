@@ -102,6 +102,7 @@ type suggestion struct {
 	Rule      string   `json:"rule"`            // a rule, the name of an easy step or phpstanStep
 	Rules     []string `json:"rules,omitempty"` // to apply with rustor, none for phpstanStep
 	Files     int      `json:"files"`
+	Favorite  bool     `json:"favorite"`
 	FirstTime bool     `json:"first_time"` // no pull-request of mine there yet
 	Stars     int      `json:"stars"`
 	step      int      // index in easySteps, higher for the rest
@@ -477,7 +478,7 @@ func needsPHPStan(project dashboardProject, scan projectScan) bool {
 // then the rule bestHit picks. Projects without any pull-request of mine go first, the easiest step and the most stars
 // first; then the rest: those that merged my pull-request in the last hungryDays, then the highest karma, then the
 // highest share of merged pull-requests, then the fewest open ones that are not drafts, then the last merge;
-// suggestLimit of each. Paused projects are left out, and those with karma 0-5 that already have 2 open.
+// suggestLimit of each. Favorites go before both, all of them. Paused projects are left out, and those with karma 0-5 that already have 2 open.
 // The runs are the oldest first.
 func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, runs []agentRun) []suggestion {
 	lastRun := map[string]agentRun{}
@@ -495,13 +496,13 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		}
 	}
 
-	var firstTime, contributed []suggestion
+	var favorites, firstTime, contributed []suggestion
 	for _, project := range projects {
 		scan, scanned := scans[project.Repo]
 		if !scanned || project.Paused || (project.Karma <= 5 && project.Open >= 2) {
 			continue
 		}
-		item := suggestion{Repo: project.Repo, Stars: project.Stars, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}
+		item := suggestion{Repo: project.Repo, Favorite: project.Favorite, Stars: project.Stars, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}
 		item.FirstTime = project.Merged+project.Closed+project.Open == 0
 		item.LastMergedAt, item.toReview = project.LastMergedAt, project.Open
 		for _, pr := range project.PullRequests {
@@ -553,7 +554,9 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		if found && run.Rule == item.Rule && (running || run.Status == "failed") {
 			item.Run = &run
 		}
-		if item.FirstTime {
+		if item.Favorite {
+			favorites = append(favorites, item)
+		} else if item.FirstTime {
 			firstTime = append(firstTime, item)
 		} else {
 			contributed = append(contributed, item)
@@ -590,7 +593,8 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		}
 		return first.LastMergedAt > second.LastMergedAt
 	})
-	suggestions := append([]suggestion{}, firstTime[:min(suggestLimit, len(firstTime))]...)
+	suggestions := append([]suggestion{}, favorites...)
+	suggestions = append(suggestions, firstTime[:min(suggestLimit, len(firstTime))]...)
 	return append(suggestions, contributed[:min(suggestLimit, len(contributed))]...)
 }
 

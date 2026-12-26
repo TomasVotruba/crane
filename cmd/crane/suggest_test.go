@@ -11,6 +11,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -642,5 +643,20 @@ func TestAddPullRequests(t *testing.T) {
 		if run.PullRequest != nil {
 			t.Errorf("%q: want none, got %+v", run.Link, run.PullRequest)
 		}
+	}
+}
+
+func TestPickFavoritesFirst(t *testing.T) {
+	projects := []dashboardProject{}
+	scans := map[string]projectScan{}
+	for i := range suggestLimit + 5 {
+		repo := "a/" + strconv.Itoa(i)
+		// the last ones would not fit into the limit
+		projects = append(projects, dashboardProject{listedProject: listedProject{Repo: repo, Stars: 100 - i}, Favorite: i >= suggestLimit+3})
+		scans[repo] = projectScan{Hits: []ruleHit{{"simplify-empty-check", 50}}}
+	}
+	got := pickSuggestions(projects, scans, nil)
+	if len(got) != suggestLimit+2 || !got[0].Favorite || !got[1].Favorite || got[2].Favorite {
+		t.Errorf("want 2 favorites above the limit, first, got %+v", got)
 	}
 }

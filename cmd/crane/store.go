@@ -47,9 +47,10 @@ CREATE TABLE IF NOT EXISTS agent_runs (
 	log TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS checked (url TEXT NOT NULL, actions TEXT NOT NULL, checked_at TEXT NOT NULL, PRIMARY KEY (url, actions));
+CREATE TABLE IF NOT EXISTS favorites (repo TEXT PRIMARY KEY);
 `
 
-// store keeps the dashboard, the checked "Needs action" items and the agent runs in SQLite
+// store keeps the dashboard, the checked "Needs action" items, the favorite projects and the agent runs in SQLite
 type store struct {
 	db *sql.DB
 }
@@ -221,6 +222,33 @@ func (s *store) checked() ([]string, error) {
 		keys = append(keys, key)
 	}
 	return keys, rows.Err()
+}
+
+// setFavorite adds or removes the star of a project
+func (s *store) setFavorite(repo string, favorite bool) error {
+	query := "DELETE FROM favorites WHERE repo = ?"
+	if favorite {
+		query = "INSERT OR IGNORE INTO favorites (repo) VALUES (?)"
+	}
+	_, err := s.db.Exec(query, repo)
+	return err
+}
+
+func (s *store) favorites() (map[string]bool, error) {
+	rows, err := s.db.Query("SELECT repo FROM favorites")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	repos := map[string]bool{}
+	for rows.Next() {
+		var repo string
+		if err := rows.Scan(&repo); err != nil {
+			return nil, err
+		}
+		repos[repo] = true
+	}
+	return repos, rows.Err()
 }
 
 func (s *store) addAgentRun(run agentRun) (int64, error) {

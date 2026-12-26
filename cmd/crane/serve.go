@@ -209,6 +209,7 @@ type dashboardProject struct {
 	Preferences  map[string]json.RawMessage `json:"preferences"`
 	CanTakeNext  bool                       `json:"can_take_next"` // no open pull-request and not paused by no_new_prs or avoid
 	Paused       bool                       `json:"paused"`        // by no_new_prs or avoid
+	Favorite     bool                       `json:"favorite"`      // starred on the page, set only in responses
 	Merged       int                        `json:"merged"`
 	Open         int                        `json:"open"`
 	Closed       int                        `json:"closed"`
@@ -352,7 +353,7 @@ func (c *dashboardCache) latest(ctx context.Context, fresh bool) (dashboard, err
 	current := c.current
 	c.mu.Unlock()
 	if !fresh && time.Since(current.UpdatedAt) <= dashboardTTL {
-		return current, nil
+		return c.withFavorites(current)
 	}
 	select {
 	case <-c.refresh():
@@ -361,7 +362,23 @@ func (c *dashboardCache) latest(ctx context.Context, fresh bool) (dashboard, err
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.current, c.lastErr
+	if c.lastErr != nil {
+		return c.current, c.lastErr
+	}
+	return c.withFavorites(c.current)
+}
+
+// withFavorites marks the starred projects in a copy, as the cached ones are shared
+func (c *dashboardCache) withFavorites(d dashboard) (dashboard, error) {
+	favorites, err := c.store.favorites()
+	if err != nil {
+		return dashboard{}, err
+	}
+	d.Projects = slices.Clone(d.Projects)
+	for i := range d.Projects {
+		d.Projects[i].Favorite = favorites[d.Projects[i].Repo]
+	}
+	return d, nil
 }
 
 // instant returns the last data at once and refreshes old ones in the background
@@ -384,7 +401,7 @@ func (c *dashboardCache) instant(ctx context.Context) (dashboard, error) {
 	if c.lastErr != nil {
 		current.RefreshError = c.lastErr.Error()
 	}
-	return current, nil
+	return c.withFavorites(current)
 }
 
 // dashboardHandler serves the page to browsers and JSON to agents on the same address
@@ -501,6 +518,35 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
+	// adds or removes the star of a listed project; JSON only, the same as above
+	mux.HandleFunc("POST /favorite", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Content-Type") != "application/json" {
+			http.Error(w, "send application/json", http.StatusUnsupportedMediaType)
+			return
+		}
+		var item struct {
+			Repo     string `json:"repo"`
+			Favorite *bool  `json:"favorite"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&item); err != nil || item.Repo == "" || item.Favorite == nil {
+			http.Error(w, "send repo and favorite", http.StatusBadRequest)
+			return
+		}
+		loaded, err := cache.instant(r.Context())
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadGateway)
+			return
+		}
+		if !slices.ContainsFunc(loaded.Projects, func(project dashboardProject) bool { return project.Repo == item.Repo }) {
+			http.Error(w, item.Repo+" is not in projects.json", http.StatusNotFound)
+			return
+		}
+		if err := cache.store.setFavorite(item.Repo, *item.Favorite); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
 	return mux
 }
 
@@ -527,6 +573,7 @@ type agentProject struct {
 
 type agentNext struct {
 	Repo        string                     `json:"repo"`
+	Favorite    bool                       `json:"favorite"`
 	Merged      int                        `json:"merged"`
 	Closed      int                        `json:"closed"`
 	Karma       int                        `json:"karma"`
@@ -546,6 +593,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			"actions":           "needs rebase, CI failing, changes requested, new comment",
 			"ignored_checks":    "failing checks that only report on the code, nothing to fix",
 			"preferences":       "wishes of the maintainers, always follow them",
+			"favorite":          "starred by me, contribute there more often",
 			"karma":             "0-20, more and faster merged pull-requests is higher; at 0-5 open 1-2 small pull-requests first, never 5 or more",
 		},
 		NeedsAction: []agentProject{},
@@ -562,11 +610,17 @@ func newAgentSummary(d dashboard) agentSummary {
 			summary.NeedsAction = append(summary.NeedsAction, agentProject{project.Repo, project.Preferences, actionable})
 		}
 		if project.CanTakeNext {
-			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Merged, project.Closed, project.Karma, project.UsageScore, project.Downloads30d, project.Preferences})
+			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Favorite, project.Merged, project.Closed, project.Karma, project.UsageScore, project.Downloads30d, project.Preferences})
 		}
 	}
-	// projects with the most merged pull-requests first, the rest stays in the order of projects.json
-	sort.SliceStable(summary.NextPR, func(a, b int) bool { return summary.NextPR[a].Merged > summary.NextPR[b].Merged })
+	// favorites first, then projects with the most merged pull-requests, the rest stays in the order of projects.json
+	sort.SliceStable(summary.NextPR, func(a, b int) bool {
+		first, second := summary.NextPR[a], summary.NextPR[b]
+		if first.Favorite != second.Favorite {
+			return first.Favorite
+		}
+		return first.Merged > second.Merged
+	})
 	return summary
 }
 

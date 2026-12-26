@@ -152,3 +152,55 @@ func TestStoreAgentRuns(t *testing.T) {
 		t.Errorf("got %+v, %v,\nwant %+v", got, err, []agentRun{first, second})
 	}
 }
+
+func TestFavorites(t *testing.T) {
+	db := testStore(t)
+	if err := db.saveDashboard(dashboard{UpdatedAt: time.Now(), Projects: []dashboardProject{
+		{listedProject: listedProject{Repo: "a/one"}, CanTakeNext: true, Merged: 5},
+		{listedProject: listedProject{Repo: "b/two"}, CanTakeNext: true},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	cache := newDashboardCache(db, nil)
+	handler := dashboardHandler(cache, newSuggester(t.TempDir(), t.TempDir(), db))
+	post := func(contentType, body string) int {
+		request := httptest.NewRequest(http.MethodPost, "/favorite", strings.NewReader(body))
+		request.Header.Set("Content-Type", contentType)
+		recorder := httptest.NewRecorder()
+		handler.ServeHTTP(recorder, request)
+		return recorder.Code
+	}
+	next := func() []agentNext {
+		t.Helper()
+		loaded, err := cache.latest(t.Context(), false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return newAgentSummary(loaded).NextPR
+	}
+
+	for _, test := range []struct {
+		contentType, body string
+		want              int
+	}{
+		{"text/plain", `{"repo":"b/two","favorite":true}`, http.StatusUnsupportedMediaType},
+		{"application/json", `{"repo":"b/two"}`, http.StatusBadRequest},
+		{"application/json", `{"repo":"not/listed","favorite":true}`, http.StatusNotFound},
+		{"application/json", `{"repo":"b/two","favorite":true}`, http.StatusNoContent},
+		{"application/json", `{"repo":"b/two","favorite":true}`, http.StatusNoContent},
+	} {
+		if got := post(test.contentType, test.body); got != test.want {
+			t.Errorf("%s: got %d, want %d", test.body, got, test.want)
+		}
+	}
+	if got := next(); got[0].Repo != "b/two" || !got[0].Favorite || got[1].Favorite {
+		t.Errorf("want the favorite first, got %+v", got)
+	}
+
+	if got := post("application/json", `{"repo":"b/two","favorite":false}`); got != http.StatusNoContent {
+		t.Errorf("removing: got %d", got)
+	}
+	if got := next(); got[0].Repo != "a/one" || got[1].Favorite {
+		t.Errorf("want no favorite, got %+v", got)
+	}
+}

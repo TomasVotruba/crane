@@ -2002,7 +2002,11 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: pull-requests are not accepted, our first one was closed and locked without a comment",
+            "source": "https://github.com/ppy/osu-web/pull/13613"
+        }
     },
     {
         "repo": "whisper-money/whisper-money",

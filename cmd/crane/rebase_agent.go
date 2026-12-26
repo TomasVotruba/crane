@@ -80,7 +80,8 @@ func rebasePrompt(urls []string, clonesDir string) string {
 	return "Resolve the conflicts of these pull-requests of mine and rebase each on the latest version of its target branch:\n\n" +
 		strings.Join(urls, "\n") + "\n\n" +
 		"Follow \"Pull-requests to listed projects\" in CLAUDE.md, preferences.json and the memory notes of this project; " +
-		"where a project has `merge_only`, merge the base branch instead and never force-push, where it has `no_rebase`, leave the pull-request alone. " +
+		"where a project has `merge_only`, merge the base branch instead and never force-push, where it has `no_rebase`, leave the pull-request alone; " +
+		"where it has `no_rebase_files`, list the conflicting files first with `git merge-tree --write-tree --name-only` and leave the pull-request alone when all of them are in `files`. " +
 		"The clones are in " + clonesDir + "/<owner>/<repo>. Other agents may work there, so use a worktree of your own for each pull-request and remove it afterwards, unless the notes say otherwise for the project. " +
 		"Keep the changes of the pull-request and of the base branch, review the result against the old diff, and push with `--force-with-lease` only to the branch of the pull-request.\n\n" +
 		"Do not open, close, merge or comment on any pull-request and do not open a browser. Nobody answers questions here. " +

@@ -179,5 +179,12 @@
             "reason": "code freeze before the 27.1 release, no new pull-requests until the end of January 2027",
             "source": "https://github.com/opnsense/core/pull/11519#issuecomment-8036448392"
         }
+    },
+    "PHPOffice/PhpSpreadsheet": {
+        "no_rebase_files": {
+            "files": ["CHANGELOG.md"],
+            "reason": "do not rebase a pull-request when CHANGELOG.md is its only conflicting file, it conflicts again with every merge; rebase only when at least one more file conflicts",
+            "source": "decided by Tomas Votruba on 2026-12-26"
+        }
     }
 }

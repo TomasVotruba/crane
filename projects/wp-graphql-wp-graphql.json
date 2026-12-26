@@ -1,0 +1,20 @@
+{
+    "repository": "wp-graphql/wp-graphql",
+    "stars": 3798,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4877,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4877",
+            "title": "chore: remove docblock tags that only repeat native types",
+            "state": "open",
+            "created_at": "2026-12-25T11:32:21Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 618,
+            "changed_files": 86,
+            "rules": []
+        }
+    ]
+}

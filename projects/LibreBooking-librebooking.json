@@ -1,0 +1,20 @@
+{
+    "repository": "LibreBooking/librebooking",
+    "stars": 858,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "LibreBooking/librebooking",
+            "number": 2284,
+            "url": "https://github.com/LibreBooking/librebooking/pull/2284",
+            "title": "refactor: remove docblock tags that repeat native types",
+            "state": "open",
+            "created_at": "2026-12-25T12:20:48Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 1159,
+            "changed_files": 263,
+            "rules": []
+        }
+    ]
+}

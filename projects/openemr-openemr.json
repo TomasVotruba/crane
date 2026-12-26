@@ -1,0 +1,1015 @@
+{
+    "repository": "openemr/openemr",
+    "stars": 5652,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "28d0d7d0518c4c1f156045dbda1cdd7f02549867",
+            "typed": 56431,
+            "total": 107179
+        },
+        "now": {
+            "commit": "f04463f1e82894591669a96bf494eb39c3277233",
+            "typed": 68735,
+            "total": 117549
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "10",
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules",
+                "shipmonk/phpstan-baseline-per-identifier"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 118,
+        "median_age_days": 41,
+        "bumps": [
+            {
+                "name": "aranyasen/hl7",
+                "from": "3.2.2",
+                "to": "4.0.5",
+                "major": true
+            },
+            {
+                "name": "digitickets/lalit",
+                "from": "3.4.2",
+                "to": "4.0.0",
+                "major": true
+            },
+            {
+                "name": "giggsey/libphonenumber-for-php",
+                "from": "9.0.45",
+                "to": "9.0.46",
+                "major": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.1",
+                "to": "8.8.1",
+                "major": true
+            },
+            {
+                "name": "guzzlehttp/psr7",
+                "from": "2.13.8",
+                "to": "3.8.0",
+                "major": true
+            },
+            {
+                "name": "laminas/laminas-filter",
+                "from": "2.43.1",
+                "to": "3.5.2",
+                "major": true
+            },
+            {
+                "name": "laminas/laminas-i18n",
+                "from": "2.33.0",
+                "to": "3.1.0",
+                "major": true
+            },
+            {
+                "name": "laminas/laminas-servicemanager",
+                "from": "3.25.0",
+                "to": "4.6.0",
+                "major": true
+            },
+            {
+                "name": "laminas/laminas-view",
+                "from": "2.45.0",
+                "to": "3.2.0",
+                "major": true
+            },
+            {
+                "name": "league/oauth2-server",
+                "from": "8.5.5",
+                "to": "9.5.0",
+                "major": true
+            },
+            {
+                "name": "maglnet/composer-require-checker",
+                "from": "4.17.0",
+                "to": "4.25.0",
+                "major": false
+            },
+            {
+                "name": "php-http/discovery",
+                "from": "1.21.0",
+                "to": "1.22.0",
+                "major": false
+            },
+            {
+                "name": "phpmailer/phpmailer",
+                "from": "6.12.0",
+                "to": "7.5.0",
+                "major": true
+            },
+            {
+                "name": "phpseclib/phpseclib",
+                "from": "3.0.59",
+                "to": "4.0.5",
+                "major": true
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false
+            },
+            {
+                "name": "phpunit/php-code-coverage",
+                "from": "12.5.10",
+                "to": "14.7.2",
+                "major": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "12.5.50",
+                "to": "12.5.51",
+                "major": false
+            },
+            {
+                "name": "psr/container",
+                "from": "1.1.2",
+                "to": "2.0.2",
+                "major": true
+            },
+            {
+                "name": "psr/http-message",
+                "from": "1.1",
+                "to": "2.0",
+                "major": true
+            },
+            {
+                "name": "smarty/smarty",
+                "from": "4.6.1",
+                "to": "5.9.5",
+                "major": true
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "16.6.1",
+                "to": "24.0.0",
+                "major": true
+            },
+            {
+                "name": "symfony/cache",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/config",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/console",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/dependency-injection",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/event-dispatcher",
+                "from": "7.4.17",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/filesystem",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/finder",
+                "from": "7.4.27",
+                "to": "8.0.14",
+                "major": true
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "7.4.27",
+                "to": "8.0.16",
+                "major": true
+            },
+            {
+                "name": "symfony/http-foundation",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/http-kernel",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/mime",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/process",
+                "from": "7.4.27",
+                "to": "8.0.13",
+                "major": true
+            },
+            {
+                "name": "symfony/psr-http-message-bridge",
+                "from": "7.4.27",
+                "to": "8.0.8",
+                "major": true
+            },
+            {
+                "name": "symfony/routing",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "symfony/yaml",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true
+            },
+            {
+                "name": "tecnickcom/tc-lib-barcode",
+                "from": "2.18.0",
+                "to": "2.18.1",
+                "major": false
+            },
+            {
+                "name": "twig/twig",
+                "from": "3.31.1",
+                "to": "3.32.1",
+                "major": false
+            },
+            {
+                "name": "webmozart/assert",
+                "from": "1.12.1",
+                "to": "2.6.0",
+                "major": true
+            },
+            {
+                "name": "zircote/swagger-php",
+                "from": "6.20.4",
+                "to": "7.16.0",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "openemr/openemr",
+            "number": 16763,
+            "url": "https://github.com/openemr/openemr/pull/16763",
+            "title": "refactor(types): add never return type to closures that always throw",
+            "state": "merged",
+            "created_at": "2026-12-22T22:40:05Z",
+            "merged_at": "2026-12-23T01:59:07Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16760,
+            "url": "https://github.com/openemr/openemr/pull/16760",
+            "title": "refactor: wrap dynamic member names in curly braces",
+            "state": "merged",
+            "created_at": "2026-12-22T22:33:00Z",
+            "merged_at": "2026-12-23T01:58:43Z",
+            "additions": 50,
+            "deletions": 50,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16759,
+            "url": "https://github.com/openemr/openemr/pull/16759",
+            "title": "refactor: make private properties readonly where only the constructor assigns them",
+            "state": "merged",
+            "created_at": "2026-12-22T22:22:12Z",
+            "merged_at": "2026-12-23T02:05:01Z",
+            "additions": 46,
+            "deletions": 46,
+            "changed_files": 42,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16758,
+            "url": "https://github.com/openemr/openemr/pull/16758",
+            "title": "refactor: restore null default on nullable static property",
+            "state": "merged",
+            "created_at": "2026-12-22T22:20:25Z",
+            "merged_at": "2026-12-23T01:57:19Z",
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16757,
+            "url": "https://github.com/openemr/openemr/pull/16757",
+            "title": "refactor: add explicit visibility to static properties, simplify boolean ternaries",
+            "state": "merged",
+            "created_at": "2026-12-22T22:20:22Z",
+            "merged_at": "2026-12-23T02:01:43Z",
+            "additions": 7,
+            "deletions": 7,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16756,
+            "url": "https://github.com/openemr/openemr/pull/16756",
+            "title": "refactor: use spaceship operator in registry sort",
+            "state": "merged",
+            "created_at": "2026-12-22T22:20:19Z",
+            "merged_at": "2026-12-23T01:52:43Z",
+            "additions": 1,
+            "deletions": 4,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16755,
+            "url": "https://github.com/openemr/openemr/pull/16755",
+            "title": "refactor: remove dead code, useless param tags and always-true conditions",
+            "state": "merged",
+            "created_at": "2026-12-22T22:20:17Z",
+            "merged_at": "2026-12-23T14:36:04Z",
+            "additions": 47,
+            "deletions": 193,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16754,
+            "url": "https://github.com/openemr/openemr/pull/16754",
+            "title": "refactor(types): add never, class and array return types",
+            "state": "merged",
+            "created_at": "2026-12-22T22:20:14Z",
+            "merged_at": "2026-12-23T14:08:11Z",
+            "additions": 23,
+            "deletions": 107,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 12,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16581,
+            "url": "https://github.com/openemr/openemr/pull/16581",
+            "title": "test(phpunit): update PHPUnit from 11.5 to 12.5",
+            "state": "merged",
+            "created_at": "2026-12-20T00:36:38Z",
+            "merged_at": "2026-12-22T01:52:50Z",
+            "additions": 408,
+            "deletions": 456,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16495,
+            "url": "https://github.com/openemr/openemr/pull/16495",
+            "title": "refactor: remove useless else after return, exit, throw and continue",
+            "state": "merged",
+            "created_at": "2026-12-17T21:40:43Z",
+            "merged_at": "2026-12-18T17:02:58Z",
+            "additions": 1889,
+            "deletions": 1881,
+            "changed_files": 205,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16494,
+            "url": "https://github.com/openemr/openemr/pull/16494",
+            "title": "style: add missing space at the start of single-line comments",
+            "state": "merged",
+            "created_at": "2026-12-17T21:40:27Z",
+            "merged_at": "2026-12-18T17:40:59Z",
+            "additions": 2806,
+            "deletions": 2806,
+            "changed_files": 406,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16493,
+            "url": "https://github.com/openemr/openemr/pull/16493",
+            "title": "style: remove blank lines at docblock edges",
+            "state": "merged",
+            "created_at": "2026-12-17T21:40:19Z",
+            "merged_at": "2026-12-18T17:25:34Z",
+            "additions": 0,
+            "deletions": 82,
+            "changed_files": 63,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16492,
+            "url": "https://github.com/openemr/openemr/pull/16492",
+            "title": "style: remove useless default comments",
+            "state": "merged",
+            "created_at": "2026-12-17T21:40:13Z",
+            "merged_at": "2026-12-18T16:54:25Z",
+            "additions": 1,
+            "deletions": 606,
+            "changed_files": 263,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16441,
+            "url": "https://github.com/openemr/openemr/pull/16441",
+            "title": "refactor(types): add setUp() property types and narrow return types",
+            "state": "merged",
+            "created_at": "2026-12-16T23:34:12Z",
+            "merged_at": "2026-12-17T15:22:55Z",
+            "additions": 74,
+            "deletions": 343,
+            "changed_files": 42,
+            "rules": [
+                "TypedPropertyFromStrictSetUpRector",
+                "TypedPropertyFromDocblockSetUpDefinedRector",
+                "NarrowObjectReturnTypeRector",
+                "AddParamTypeBasedOnPHPUnitDataProviderRector",
+                "KnownMagicClassMethodTypeRector",
+                "AddReturnTypeDeclarationFromYieldsRector"
+            ],
+            "added_types": {
+                "property": 13,
+                "return": 1,
+                "param": 10,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16440,
+            "url": "https://github.com/openemr/openemr/pull/16440",
+            "title": "refactor(rector): enable privatization, Doctrine and Symfony code quality sets",
+            "state": "merged",
+            "created_at": "2026-12-16T23:34:05Z",
+            "merged_at": "2026-12-17T15:19:20Z",
+            "additions": 144,
+            "deletions": 128,
+            "changed_files": 34,
+            "rules": [
+                "EventSubscriberMethodReturnVoidRector",
+                "AssertSameResponseCodeWithDebugContentsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16439,
+            "url": "https://github.com/openemr/openemr/pull/16439",
+            "title": "refactor(types): add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-16T23:33:59Z",
+            "merged_at": "2026-12-17T14:28:22Z",
+            "additions": 256,
+            "deletions": 236,
+            "changed_files": 49,
+            "rules": [
+                "ClosureReturnTypeRector",
+                "AddClosureNeverReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 216
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16438,
+            "url": "https://github.com/openemr/openemr/pull/16438",
+            "title": "refactor(types): add param types to private methods",
+            "state": "merged",
+            "created_at": "2026-12-16T23:33:54Z",
+            "merged_at": "2026-12-17T19:13:16Z",
+            "additions": 430,
+            "deletions": 1999,
+            "changed_files": 99,
+            "rules": [
+                "AddMethodCallBasedStrictParamTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 218,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16437,
+            "url": "https://github.com/openemr/openemr/pull/16437",
+            "title": "refactor(rector): enable type declaration, privatization, Doctrine and Symfony sets",
+            "state": "closed",
+            "created_at": "2026-12-16T23:13:01Z",
+            "merged_at": null,
+            "additions": 1419,
+            "deletions": 3012,
+            "changed_files": 280,
+            "rules": [
+                "TypedPropertyFromStrictConstructorRector",
+                "AssertSameResponseCodeWithDebugContentsRector",
+                "EventSubscriberMethodReturnVoidRector"
+            ]
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16392,
+            "url": "https://github.com/openemr/openemr/pull/16392",
+            "title": "refactor: use $array[] = instead of array_push() with a single value",
+            "state": "merged",
+            "created_at": "2026-12-16T02:24:11Z",
+            "merged_at": "2026-12-16T14:00:41Z",
+            "additions": 389,
+            "deletions": 410,
+            "changed_files": 140,
+            "rules": [
+                "ChangeArrayPushToArrayAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16391,
+            "url": "https://github.com/openemr/openemr/pull/16391",
+            "title": "refactor: add void return type to private methods",
+            "state": "merged",
+            "created_at": "2026-12-16T02:24:04Z",
+            "merged_at": "2026-12-16T14:31:21Z",
+            "additions": 101,
+            "deletions": 577,
+            "changed_files": 57,
+            "rules": [
+                "AddVoidReturnTypeWhereNoReturnRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 100,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16390,
+            "url": "https://github.com/openemr/openemr/pull/16390",
+            "title": "refactor: add object types to private properties",
+            "state": "merged",
+            "created_at": "2026-12-16T02:23:57Z",
+            "merged_at": "2026-12-16T14:22:22Z",
+            "additions": 217,
+            "deletions": 1653,
+            "changed_files": 116,
+            "rules": [
+                "TypedPropertyFromAssignsRector"
+            ],
+            "added_types": {
+                "property": 142,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16389,
+            "url": "https://github.com/openemr/openemr/pull/16389",
+            "title": "refactor: remove @param and @return tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-16T02:23:50Z",
+            "merged_at": "2026-12-16T14:00:30Z",
+            "additions": 0,
+            "deletions": 3542,
+            "changed_files": 361,
+            "rules": [
+                "RemoveUselessParamTagRector",
+                "RemoveUselessReturnTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16388,
+            "url": "https://github.com/openemr/openemr/pull/16388",
+            "title": "refactor: return expression directly instead of via a single-use variable",
+            "state": "closed",
+            "created_at": "2026-12-16T02:23:43Z",
+            "merged_at": null,
+            "additions": 421,
+            "deletions": 919,
+            "changed_files": 200,
+            "rules": [
+                "SimplifyUselessVariableRector"
+            ]
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16387,
+            "url": "https://github.com/openemr/openemr/pull/16387",
+            "title": "test: make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-16T02:23:37Z",
+            "merged_at": "2026-12-16T14:00:36Z",
+            "additions": 930,
+            "deletions": 932,
+            "changed_files": 914,
+            "rules": [
+                "FinalizeTestCaseClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16122,
+            "url": "https://github.com/openemr/openemr/pull/16122",
+            "title": "chore(rector): register RemoveNullPropertyInitializationRector",
+            "state": "merged",
+            "created_at": "2026-12-10T22:53:00Z",
+            "merged_at": "2026-12-15T20:00:34Z",
+            "additions": 12,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": [
+                "RemoveNullPropertyInitializationRector",
+                "RemoveUselessParamTagRector",
+                "RemoveUselessReturnTagRector",
+                "RemoveMixedDocblockOverruledByNativeTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16056,
+            "url": "https://github.com/openemr/openemr/pull/16056",
+            "title": "refactor: remove redundant checks and property defaults",
+            "state": "merged",
+            "created_at": "2026-12-09T10:45:10Z",
+            "merged_at": "2026-12-15T20:17:34Z",
+            "additions": 12,
+            "deletions": 21,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16055,
+            "url": "https://github.com/openemr/openemr/pull/16055",
+            "title": "refactor: use in_array() instead of repeated comparisons and array_search()",
+            "state": "merged",
+            "created_at": "2026-12-09T10:45:07Z",
+            "merged_at": "2026-12-15T20:00:40Z",
+            "additions": 50,
+            "deletions": 59,
+            "changed_files": 40,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16012,
+            "url": "https://github.com/openemr/openemr/pull/16012",
+            "title": "refactor: add return types based on returned expression",
+            "state": "merged",
+            "created_at": "2026-12-08T10:52:41Z",
+            "merged_at": "2026-12-15T20:59:50Z",
+            "additions": 83,
+            "deletions": 172,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 28,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16011,
+            "url": "https://github.com/openemr/openemr/pull/16011",
+            "title": "style: remove method docblock descriptions that repeat the method name",
+            "state": "merged",
+            "created_at": "2026-12-08T10:31:04Z",
+            "merged_at": "2026-12-08T13:38:45Z",
+            "additions": 0,
+            "deletions": 129,
+            "changed_files": 39,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16009,
+            "url": "https://github.com/openemr/openemr/pull/16009",
+            "title": "style: remove empty first line in docblocks",
+            "state": "merged",
+            "created_at": "2026-12-08T10:10:18Z",
+            "merged_at": "2026-12-08T13:37:32Z",
+            "additions": 0,
+            "deletions": 70,
+            "changed_files": 54,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16008,
+            "url": "https://github.com/openemr/openemr/pull/16008",
+            "title": "refactor: remove mixed @param and @return tags where a native type is declared",
+            "state": "merged",
+            "created_at": "2026-12-08T10:10:15Z",
+            "merged_at": "2026-12-08T13:36:27Z",
+            "additions": 0,
+            "deletions": 80,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16007,
+            "url": "https://github.com/openemr/openemr/pull/16007",
+            "title": "refactor: remove @param tags that repeat the native parameter type",
+            "state": "merged",
+            "created_at": "2026-12-08T10:10:12Z",
+            "merged_at": "2026-12-08T13:34:21Z",
+            "additions": 0,
+            "deletions": 652,
+            "changed_files": 99,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 16006,
+            "url": "https://github.com/openemr/openemr/pull/16006",
+            "title": "refactor: remove @return tags that repeat the native return type",
+            "state": "merged",
+            "created_at": "2026-12-08T10:10:09Z",
+            "merged_at": "2026-12-08T13:32:09Z",
+            "additions": 0,
+            "deletions": 688,
+            "changed_files": 146,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 15925,
+            "url": "https://github.com/openemr/openemr/pull/15925",
+            "title": "refactor: remove redundant empty and count checks before foreach",
+            "state": "merged",
+            "created_at": "2026-12-06T23:09:01Z",
+            "merged_at": "2026-12-14T20:36:03Z",
+            "additions": 3389,
+            "deletions": 6509,
+            "changed_files": 399,
+            "rules": [
+                "RemoveUnusedNonEmptyArrayBeforeForeachRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 15924,
+            "url": "https://github.com/openemr/openemr/pull/15924",
+            "title": "refactor: remove redundant null default from untyped properties",
+            "state": "merged",
+            "created_at": "2026-12-06T22:55:16Z",
+            "merged_at": "2026-12-07T01:20:25Z",
+            "additions": 4725,
+            "deletions": 4725,
+            "changed_files": 951,
+            "rules": [
+                "RemoveNullPropertyInitializationRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 15911,
+            "url": "https://github.com/openemr/openemr/pull/15911",
+            "title": "test(phpunit): use local variables for properties only used in setUp()",
+            "state": "merged",
+            "created_at": "2026-12-06T19:09:27Z",
+            "merged_at": "2026-12-06T22:09:48Z",
+            "additions": 118,
+            "deletions": 520,
+            "changed_files": 63,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openemr/openemr",
+            "number": 15874,
+            "url": "https://github.com/openemr/openemr/pull/15874",
+            "title": "test(phpunit): use specific PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-06T00:22:54Z",
+            "merged_at": "2026-12-06T13:54:37Z",
+            "additions": 61,
+            "deletions": 64,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

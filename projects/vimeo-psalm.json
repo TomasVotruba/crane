@@ -1,0 +1,125 @@
+{
+    "repository": "vimeo/psalm",
+    "stars": 5941,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "04851168ab26adc41b9a4d573ac8994373755998",
+            "typed": 139837,
+            "total": 150711
+        },
+        "now": {
+            "commit": "06ab392eb8589a109bb1583b982753689ce87061",
+            "typed": 143828,
+            "total": 155001
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "pull_requests": [
+        {
+            "repository": "vimeo/psalm",
+            "number": 18387,
+            "url": "https://github.com/vimeo/psalm/pull/18387",
+            "title": "[types] Use native static return type instead of @return static with self",
+            "state": "open",
+            "created_at": "2026-12-24T18:43:44Z",
+            "merged_at": null,
+            "additions": 31,
+            "deletions": 110,
+            "changed_files": 21,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18370,
+            "url": "https://github.com/vimeo/psalm/pull/18370",
+            "title": "[php] Make final classes readonly, readonly private properties and str_contains()",
+            "state": "merged",
+            "created_at": "2026-12-24T13:54:36Z",
+            "merged_at": "2026-12-24T15:12:39Z",
+            "additions": 379,
+            "deletions": 371,
+            "changed_files": 94,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18369,
+            "url": "https://github.com/vimeo/psalm/pull/18369",
+            "title": "[code-quality] Compare arrays explicitly to []",
+            "state": "merged",
+            "created_at": "2026-12-24T13:54:33Z",
+            "merged_at": "2026-12-25T11:45:01Z",
+            "additions": 325,
+            "deletions": 323,
+            "changed_files": 121,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18368,
+            "url": "https://github.com/vimeo/psalm/pull/18368",
+            "title": "[dead-code] Remove @return and @param tags that repeat the native type",
+            "state": "open",
+            "created_at": "2026-12-24T13:54:30Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 4,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18315,
+            "url": "https://github.com/vimeo/psalm/pull/18315",
+            "title": "[dead-code] Remove unused params, default arguments, a duplicated case and docblocks that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-24T00:45:00Z",
+            "merged_at": "2026-12-24T12:05:09Z",
+            "additions": 3,
+            "deletions": 14,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18314,
+            "url": "https://github.com/vimeo/psalm/pull/18314",
+            "title": "[types] Add return and param types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-24T00:44:57Z",
+            "merged_at": "2026-12-24T12:04:55Z",
+            "additions": 25,
+            "deletions": 21,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 22
+            }
+        }
+    ]
+}

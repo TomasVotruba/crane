@@ -1,0 +1,624 @@
+{
+    "repository": "phpseclib/phpseclib",
+    "stars": 5611,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "9bc8844a4a88989dc722b4175cd3bdac43e5bd30",
+            "typed": 5984,
+            "total": 6342
+        },
+        "now": {
+            "commit": "05b44abd14a07832f5db74fc85e7d1f842491590",
+            "typed": 6553,
+            "total": 6568
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "6",
+            "extensions": [
+                "phpstan/phpstan-phpunit"
+            ]
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2653,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2653",
+            "title": "[4.0] Remove comments that only repeat the element name",
+            "state": "merged",
+            "created_at": "2026-12-25T20:43:06Z",
+            "merged_at": "2026-12-25T21:52:09Z",
+            "additions": 1,
+            "deletions": 640,
+            "changed_files": 63,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2598,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2598",
+            "title": "[4.0] Use strict array_search() where types are known",
+            "state": "merged",
+            "created_at": "2026-12-22T22:51:56Z",
+            "merged_at": "2026-12-23T03:54:06Z",
+            "additions": 7,
+            "deletions": 7,
+            "changed_files": 5,
+            "rules": [
+                "StrictArraySearchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2597,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2597",
+            "title": "[4.0] Use self:: instead of static:: in final classes",
+            "state": "merged",
+            "created_at": "2026-12-22T22:47:19Z",
+            "merged_at": "2026-12-23T17:39:34Z",
+            "additions": 3,
+            "deletions": 3,
+            "changed_files": 2,
+            "rules": [
+                "ConvertStaticToSelfRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2593,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2593",
+            "title": "[4.0] Use in_array() for repeated not equal comparisons",
+            "state": "merged",
+            "created_at": "2026-12-22T22:12:28Z",
+            "merged_at": "2026-12-23T04:28:02Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": [
+                "RepeatedAndNotEqualToNotInArrayRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2592,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2592",
+            "title": "[4.0] Use strict in_array() where types are known",
+            "state": "merged",
+            "created_at": "2026-12-22T22:12:03Z",
+            "merged_at": "2026-12-23T04:08:57Z",
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 7,
+            "rules": [
+                "StrictInArrayRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2591,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2591",
+            "title": "[4.0] Fix getComment() on created keys and default nullable properties to null",
+            "state": "merged",
+            "created_at": "2026-12-22T22:03:08Z",
+            "merged_at": "2026-12-23T19:59:43Z",
+            "additions": 53,
+            "deletions": 24,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2590,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2590",
+            "title": "[4.0] Add Rector with the rules of the merged pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-22T22:03:05Z",
+            "merged_at": "2026-12-23T21:15:01Z",
+            "additions": 177,
+            "deletions": 31,
+            "changed_files": 26,
+            "rules": [
+                "DeclareStrictTypesTestsRector",
+                "AssertEqualsToSameRector",
+                "FinalizeTestCaseClassRector",
+                "UseIdenticalOverEqualWithSameTypeRector",
+                "CombinedAssignRector",
+                "SimplifyEmptyCheckOnEmptyArrayRector",
+                "SingularSwitchToIfRector",
+                "ConvertStaticToSelfRector",
+                "StrlenZeroToIdenticalEmptyStringRector",
+                "RepeatedAndNotEqualToNotInArrayRector",
+                "SimplifyArraySearchRector",
+                "SimplifyIfReturnBoolRector",
+                "IssetOnPropertyObjectToPropertyExistsRector",
+                "StrictInArrayRector",
+                "StrictArraySearchRector",
+                "WrapVariableVariableNameInCurlyBracesRector",
+                "ThisCallOnStaticMethodToStaticCallRector",
+                "ClosureFromCallableToFirstClassCallableRector",
+                "ClassOnObjectRector",
+                "StrStartsWithRector",
+                "PrivatizeFinalClassMethodRector",
+                "AddArrowFunctionReturnTypeRector",
+                "AddClosureParamTypeForArrayMapRector",
+                "RemoveUselessReturnTagRector",
+                "RemoveUselessParamTagRector",
+                "RemoveUselessVarTagRector",
+                "RecastingRemovalRector",
+                "RemoveUnusedVariableAssignRector",
+                "RemoveDuplicatedCaseInSwitchRector",
+                "AddMethodCallBasedStrictParamTypeRector",
+                "TypedPropertyFromAssignsRector",
+                "MergePhpstanDocTagIntoNativeRector",
+                "AddReturnDocblockForScalarArrayFromAssignsRector",
+                "AddReturnDocblockForCommonObjectDenominatorRector",
+                "DocblockGetterReturnArrayFromPropertyDocblockVarRector",
+                "SimplifyUselessVariableRector",
+                "SimplifyQuoteEscapeRector"
+            ],
+            "added_types": {
+                "property": 5,
+                "return": 0,
+                "param": 3,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2589,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2589",
+            "title": "[solid] Use double quotes instead of escaping single quotes",
+            "state": "merged",
+            "created_at": "2026-12-22T21:53:14Z",
+            "merged_at": "2026-12-23T04:38:24Z",
+            "additions": 30,
+            "deletions": 30,
+            "changed_files": 16,
+            "rules": [
+                "SimplifyQuoteEscapeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2588,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2588",
+            "title": "[4.0] Return directly instead of assigning to a variable first",
+            "state": "merged",
+            "created_at": "2026-12-22T21:49:16Z",
+            "merged_at": "2026-12-23T04:19:18Z",
+            "additions": 29,
+            "deletions": 82,
+            "changed_files": 18,
+            "rules": [
+                "SimplifyUselessVariableRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2587,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2587",
+            "title": "[4.0] Add types to private test methods and array return docblocks",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:55Z",
+            "merged_at": "2026-12-23T16:34:53Z",
+            "additions": 43,
+            "deletions": 7,
+            "changed_files": 12,
+            "rules": [
+                "AddMethodCallBasedStrictParamTypeRector",
+                "TypedPropertyFromAssignsRector",
+                "MergePhpstanDocTagIntoNativeRector",
+                "AddReturnDocblockForScalarArrayFromAssignsRector",
+                "AddReturnDocblockForCommonObjectDenominatorRector",
+                "DocblockGetterReturnArrayFromPropertyDocblockVarRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 7,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2584,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2584",
+            "title": "[4.0] Use newer PHP syntax and functions",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:53Z",
+            "merged_at": "2026-12-23T18:14:26Z",
+            "additions": 29,
+            "deletions": 28,
+            "changed_files": 13,
+            "rules": [
+                "WrapVariableVariableNameInCurlyBracesRector",
+                "ThisCallOnStaticMethodToStaticCallRector",
+                "ClosureFromCallableToFirstClassCallableRector",
+                "ClassOnObjectRector",
+                "StrStartsWithRector",
+                "PrivatizeFinalClassMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2585,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2585",
+            "title": "[4.0] Add return and param types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:53Z",
+            "merged_at": "2026-12-23T17:59:45Z",
+            "additions": 24,
+            "deletions": 23,
+            "changed_files": 14,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector",
+                "AddClosureParamTypeForArrayMapRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 32
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2586,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2586",
+            "title": "[4.0] Remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:53Z",
+            "merged_at": "2026-12-22T23:44:32Z",
+            "additions": 2,
+            "deletions": 23,
+            "changed_files": 11,
+            "rules": [
+                "RemoveUselessReturnTagRector",
+                "RemoveUselessParamTagRector",
+                "RemoveUselessVarTagRector",
+                "RecastingRemovalRector",
+                "RemoveUnusedVariableAssignRector",
+                "RemoveDuplicatedCaseInSwitchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2580,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2580",
+            "title": "[4.0] Tests: declare strict types and use assertSame()",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:46Z",
+            "merged_at": "2026-12-23T03:32:27Z",
+            "additions": 73,
+            "deletions": 59,
+            "changed_files": 22,
+            "rules": [
+                "DeclareStrictTypesTestsRector",
+                "AssertEqualsToSameRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2581,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2581",
+            "title": "[4.0] Make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:46Z",
+            "merged_at": "2026-12-23T18:56:23Z",
+            "additions": 67,
+            "deletions": 67,
+            "changed_files": 65,
+            "rules": [
+                "FinalizeTestCaseClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2582,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2582",
+            "title": "[4.0] Use identical comparison where both sides have the same type",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:46Z",
+            "merged_at": "2026-12-23T03:18:24Z",
+            "additions": 32,
+            "deletions": 32,
+            "changed_files": 15,
+            "rules": [
+                "UseIdenticalOverEqualWithSameTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2583,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2583",
+            "title": "[4.0] Code quality cleanups",
+            "state": "merged",
+            "created_at": "2026-12-22T21:41:46Z",
+            "merged_at": "2026-12-23T18:41:41Z",
+            "additions": 137,
+            "deletions": 147,
+            "changed_files": 32,
+            "rules": [
+                "CombinedAssignRector",
+                "SimplifyEmptyCheckOnEmptyArrayRector",
+                "SingularSwitchToIfRector",
+                "StrlenZeroToIdenticalEmptyStringRector",
+                "SimplifyArraySearchRector",
+                "SimplifyIfReturnBoolRector",
+                "IssetOnPropertyObjectToPropertyExistsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2535,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2535",
+            "title": "[master] Replace compact() with explicit arrays",
+            "state": "closed",
+            "created_at": "2026-12-20T18:25:53Z",
+            "merged_at": null,
+            "additions": 9,
+            "deletions": 9,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2534,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2534",
+            "title": "[4.0] Replace compact() with explicit arrays",
+            "state": "merged",
+            "created_at": "2026-12-20T18:25:51Z",
+            "merged_at": "2026-12-20T23:39:24Z",
+            "additions": 198,
+            "deletions": 47,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2533,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2533",
+            "title": "[master] Add return types to closures",
+            "state": "closed",
+            "created_at": "2026-12-20T18:25:47Z",
+            "merged_at": null,
+            "additions": 47,
+            "deletions": 47,
+            "changed_files": 21,
+            "rules": []
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2532,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2532",
+            "title": "[4.0] Add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-20T18:25:44Z",
+            "merged_at": "2026-12-20T21:10:56Z",
+            "additions": 58,
+            "deletions": 58,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 56
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2522,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2522",
+            "title": "[master] Keep previous exceptions when throwing a new one",
+            "state": "closed",
+            "created_at": "2026-12-20T14:45:17Z",
+            "merged_at": null,
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 4,
+            "rules": []
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2521,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2521",
+            "title": "[4.0] Keep previous exceptions when throwing a new one + make use of get_debug_type()",
+            "state": "merged",
+            "created_at": "2026-12-20T14:45:15Z",
+            "merged_at": "2026-12-21T02:02:29Z",
+            "additions": 91,
+            "deletions": 71,
+            "changed_files": 42,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2520,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2520",
+            "title": "[master] Tests: add void return types and use assertSame()",
+            "state": "closed",
+            "created_at": "2026-12-20T14:45:11Z",
+            "merged_at": null,
+            "additions": 39,
+            "deletions": 39,
+            "changed_files": 13,
+            "rules": []
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2519,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2519",
+            "title": "[4.0] Tests: add void return types and use assertSame()",
+            "state": "merged",
+            "created_at": "2026-12-20T14:45:08Z",
+            "merged_at": "2026-12-20T20:26:19Z",
+            "additions": 98,
+            "deletions": 104,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 81,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2512,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2512",
+            "title": "[php 8.0] Use match instead of switch",
+            "state": "closed",
+            "created_at": "2026-12-18T22:13:20Z",
+            "merged_at": null,
+            "additions": 54,
+            "deletions": 106,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2511,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2511",
+            "title": "[4.0] Use PHP 8.1 features",
+            "state": "merged",
+            "created_at": "2026-12-18T21:56:29Z",
+            "merged_at": "2026-12-20T02:12:34Z",
+            "additions": 232,
+            "deletions": 363,
+            "changed_files": 88,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phpseclib/phpseclib",
+            "number": 2510,
+            "url": "https://github.com/phpseclib/phpseclib/pull/2510",
+            "title": "[4.0] Tests: use specific PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-18T21:56:23Z",
+            "merged_at": "2026-12-20T02:12:20Z",
+            "additions": 89,
+            "deletions": 89,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 3,
+                "closure": 0
+            }
+        }
+    ]
+}

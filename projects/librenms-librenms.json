@@ -1,0 +1,1098 @@
+{
+    "repository": "librenms/librenms",
+    "stars": 5052,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "1bd4b09d370f5845c8ca79efd81d849fa17b9f78",
+            "typed": 24688,
+            "total": 32816
+        },
+        "now": {
+            "commit": "963ba1b36f0f4e62eed710cb19237a723671ff66",
+            "typed": 29432,
+            "total": 34880
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.6",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "6"
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 45,
+        "median_age_days": 44,
+        "bumps": [
+            {
+                "name": "laravel/boost",
+                "from": "2.11.1",
+                "to": "2.11.2",
+                "major": false
+            },
+            {
+                "name": "laravel/framework",
+                "from": "13.48.0",
+                "to": "13.49.0",
+                "major": false
+            },
+            {
+                "name": "nesbot/carbon",
+                "from": "3.15.2",
+                "to": "3.16.1",
+                "major": false
+            },
+            {
+                "name": "nunomaduro/collision",
+                "from": "8.9.6",
+                "to": "8.10.0",
+                "major": false
+            },
+            {
+                "name": "predis/predis",
+                "from": "3.8.1",
+                "to": "3.8.2",
+                "major": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.6",
+                "to": "2.9.7",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-permission",
+                "from": "8.6.5",
+                "to": "8.6.7",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "librenms/librenms",
+            "number": 21849,
+            "url": "https://github.com/librenms/librenms/pull/21849",
+            "title": "[coding-style] Wrap dynamic property and method names in curly braces",
+            "state": "open",
+            "created_at": "2026-12-25T11:44:46Z",
+            "merged_at": null,
+            "additions": 70,
+            "deletions": 70,
+            "changed_files": 37,
+            "rules": []
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21797,
+            "url": "https://github.com/librenms/librenms/pull/21797",
+            "title": "[deps] Update composer dependencies",
+            "state": "merged",
+            "created_at": "2026-12-17T22:32:02Z",
+            "merged_at": "2026-12-22T05:45:24Z",
+            "additions": 617,
+            "deletions": 435,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 12
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21796,
+            "url": "https://github.com/librenms/librenms/pull/21796",
+            "title": "[coding-style] Use self instead of the class name",
+            "state": "merged",
+            "created_at": "2026-12-17T21:41:03Z",
+            "merged_at": "2026-12-19T23:36:18Z",
+            "additions": 72,
+            "deletions": 72,
+            "changed_files": 32,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21795,
+            "url": "https://github.com/librenms/librenms/pull/21795",
+            "title": "[docblocks] Remove method descriptions that repeat the method name",
+            "state": "merged",
+            "created_at": "2026-12-17T21:40:56Z",
+            "merged_at": "2026-12-22T05:43:05Z",
+            "additions": 0,
+            "deletions": 63,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21794,
+            "url": "https://github.com/librenms/librenms/pull/21794",
+            "title": "[docblocks] Remove useless default comments",
+            "state": "merged",
+            "created_at": "2026-12-17T21:40:50Z",
+            "merged_at": "2026-12-22T05:42:19Z",
+            "additions": 0,
+            "deletions": 37,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21786,
+            "url": "https://github.com/librenms/librenms/pull/21786",
+            "title": "[types] Add declare(strict_types=1) where it is safe",
+            "state": "merged",
+            "created_at": "2026-12-17T13:37:42Z",
+            "merged_at": "2026-12-23T09:54:44Z",
+            "additions": 922,
+            "deletions": 2,
+            "changed_files": 462,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21785,
+            "url": "https://github.com/librenms/librenms/pull/21785",
+            "title": "[code-quality] Compare known arrays with [] instead of empty()",
+            "state": "open",
+            "created_at": "2026-12-17T13:37:36Z",
+            "merged_at": null,
+            "additions": 128,
+            "deletions": 130,
+            "changed_files": 104,
+            "rules": [
+                "SimplifyEmptyCheckOnEmptyArrayRector"
+            ]
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21784,
+            "url": "https://github.com/librenms/librenms/pull/21784",
+            "title": "[coding-style] Use the same method visibility as the parent class",
+            "state": "open",
+            "created_at": "2026-12-17T13:37:29Z",
+            "merged_at": null,
+            "additions": 39,
+            "deletions": 41,
+            "changed_files": 25,
+            "rules": [
+                "MakeInheritedMethodVisibilitySameAsParentRector"
+            ]
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21783,
+            "url": "https://github.com/librenms/librenms/pull/21783",
+            "title": "[tests] Compare floats with delta",
+            "state": "open",
+            "created_at": "2026-12-17T13:37:22Z",
+            "merged_at": null,
+            "additions": 74,
+            "deletions": 76,
+            "changed_files": 30,
+            "rules": [
+                "AssertEqualsOrAssertSameFloatParameterToSpecificMethodsTypeRector"
+            ]
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21782,
+            "url": "https://github.com/librenms/librenms/pull/21782",
+            "title": "[tests] Cast nullable values in string contains asserts",
+            "state": "open",
+            "created_at": "2026-12-17T13:37:16Z",
+            "merged_at": null,
+            "additions": 275,
+            "deletions": 277,
+            "changed_files": 50,
+            "rules": [
+                "StringCastAssertStringContainsStringRector"
+            ]
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21781,
+            "url": "https://github.com/librenms/librenms/pull/21781",
+            "title": "[tests] Make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-17T13:37:10Z",
+            "merged_at": "2026-12-17T17:35:18Z",
+            "additions": 107,
+            "deletions": 109,
+            "changed_files": 108,
+            "rules": [
+                "FinalizeTestCaseClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21779,
+            "url": "https://github.com/librenms/librenms/pull/21779",
+            "title": "[rector] Enable prepared, composer-based and attributes sets",
+            "state": "merged",
+            "created_at": "2026-12-17T11:35:49Z",
+            "merged_at": "2026-12-17T13:01:56Z",
+            "additions": 157,
+            "deletions": 177,
+            "changed_files": 12,
+            "rules": [
+                "AbsolutizeRequireAndIncludePathRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 6
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21762,
+            "url": "https://github.com/librenms/librenms/pull/21762",
+            "title": "[types] Add property types to authorizers and install controllers",
+            "state": "merged",
+            "created_at": "2026-12-15T22:45:51Z",
+            "merged_at": "2026-12-17T04:48:37Z",
+            "additions": 28,
+            "deletions": 28,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 28,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21751,
+            "url": "https://github.com/librenms/librenms/pull/21751",
+            "title": "[types] Add strict types and known types",
+            "state": "merged",
+            "created_at": "2026-12-15T14:09:29Z",
+            "merged_at": "2026-12-17T04:49:29Z",
+            "additions": 21,
+            "deletions": 3,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21750,
+            "url": "https://github.com/librenms/librenms/pull/21750",
+            "title": "[code-quality] Small cleanups",
+            "state": "merged",
+            "created_at": "2026-12-15T14:09:22Z",
+            "merged_at": "2026-12-15T21:27:06Z",
+            "additions": 29,
+            "deletions": 26,
+            "changed_files": 7,
+            "rules": [
+                "SingularSwitchToIfRector",
+                "RemoveDuplicatedArrayKeyRector",
+                "AssertRegExpRector",
+                "ThrowWithPreviousExceptionRector",
+                "SortCallLikeNamedArgsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21749,
+            "url": "https://github.com/librenms/librenms/pull/21749",
+            "title": "[code-quality] Simplify boolean conditions",
+            "state": "merged",
+            "created_at": "2026-12-15T14:09:14Z",
+            "merged_at": "2026-12-16T01:52:54Z",
+            "additions": 51,
+            "deletions": 41,
+            "changed_files": 34,
+            "rules": [
+                "SimplifyEmptyCheckOnEmptyArrayRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21710,
+            "url": "https://github.com/librenms/librenms/pull/21710",
+            "title": "[code-quality] Simplify ternaries",
+            "state": "merged",
+            "created_at": "2026-12-12T20:38:17Z",
+            "merged_at": "2026-12-12T21:42:43Z",
+            "additions": 23,
+            "deletions": 17,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21709,
+            "url": "https://github.com/librenms/librenms/pull/21709",
+            "title": "[code-quality] Use in_array() and array assign",
+            "state": "merged",
+            "created_at": "2026-12-12T20:38:15Z",
+            "merged_at": "2026-12-17T04:52:04Z",
+            "additions": 60,
+            "deletions": 62,
+            "changed_files": 26,
+            "rules": [
+                "RepeatedOrEqualToInArrayRector",
+                "RepeatedAndNotEqualToNotInArrayRector",
+                "SingleInArrayToCompareRector",
+                "ChangeArrayPushToArrayAssignRector",
+                "CompactToVariablesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21708,
+            "url": "https://github.com/librenms/librenms/pull/21708",
+            "title": "[code-quality] Return values directly",
+            "state": "merged",
+            "created_at": "2026-12-12T20:38:13Z",
+            "merged_at": "2026-12-12T21:41:43Z",
+            "additions": 44,
+            "deletions": 84,
+            "changed_files": 15,
+            "rules": [
+                "SimplifyIfReturnBoolRector",
+                "ChangeIfElseValueAssignToEarlyReturnRector",
+                "ConsecutiveNullCompareReturnsToNullCoalesceQueueRector",
+                "ExplicitReturnNullRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 6,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21707,
+            "url": "https://github.com/librenms/librenms/pull/21707",
+            "title": "[code-quality] Compare arrays explicitly with []",
+            "state": "merged",
+            "created_at": "2026-12-12T20:24:54Z",
+            "merged_at": "2026-12-15T13:47:05Z",
+            "additions": 47,
+            "deletions": 47,
+            "changed_files": 36,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21693,
+            "url": "https://github.com/librenms/librenms/pull/21693",
+            "title": "[coding-style] Apply Rector coding style rules",
+            "state": "merged",
+            "created_at": "2026-12-11T23:02:52Z",
+            "merged_at": "2026-12-12T20:34:58Z",
+            "additions": 686,
+            "deletions": 610,
+            "changed_files": 178,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21692,
+            "url": "https://github.com/librenms/librenms/pull/21692",
+            "title": "[code-quality] Apply Rector code quality rules",
+            "state": "closed",
+            "created_at": "2026-12-11T23:02:45Z",
+            "merged_at": null,
+            "additions": 392,
+            "deletions": 384,
+            "changed_files": 95,
+            "rules": [
+                "IssetOnPropertyObjectToPropertyExistsRector",
+                "SafeDeclareStrictTypesRector",
+                "LocallyCalledStaticMethodToNonStaticRector",
+                "SortCallLikeNamedArgsRector",
+                "NegatedAndsToPositiveOrsRector",
+                "ThrowWithPreviousExceptionRector",
+                "ChangeArrayPushToArrayAssignRector",
+                "SimplifyConditionsRector",
+                "ExplicitReturnNullRector",
+                "CompactToVariablesRector"
+            ]
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21691,
+            "url": "https://github.com/librenms/librenms/pull/21691",
+            "title": "[docblock] Add array element types and narrow bool return tags",
+            "state": "merged",
+            "created_at": "2026-12-11T23:02:40Z",
+            "merged_at": "2026-12-12T18:30:32Z",
+            "additions": 47,
+            "deletions": 3,
+            "changed_files": 16,
+            "rules": [
+                "ClassMethodArrayDocblockParamFromLocalCallsRector",
+                "NarrowBoolDocblockReturnTypeRector",
+                "DocblockVarArrayFromPropertyDefaultsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21690,
+            "url": "https://github.com/librenms/librenms/pull/21690",
+            "title": "[types] Add native return types and callback param types",
+            "state": "merged",
+            "created_at": "2026-12-11T23:02:36Z",
+            "merged_at": "2026-12-12T18:23:05Z",
+            "additions": 28,
+            "deletions": 26,
+            "changed_files": 17,
+            "rules": [
+                "NumericReturnTypeFromStrictReturnsRector",
+                "AddArrowFunctionParamArrayWhereDimFetchRector",
+                "BoolReturnTypeFromBooleanConstAndStrictReturnsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 11,
+                "param": 1,
+                "closure": 7
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21689,
+            "url": "https://github.com/librenms/librenms/pull/21689",
+            "title": "[dead-code] Remove null defaults of constructor-assigned properties and redundant tags",
+            "state": "merged",
+            "created_at": "2026-12-11T23:02:31Z",
+            "merged_at": "2026-12-12T21:54:07Z",
+            "additions": 10,
+            "deletions": 8,
+            "changed_files": 5,
+            "rules": [
+                "RemoveDefaultValueFromAssignedPropertyRector",
+                "RemoveUselessVarTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21688,
+            "url": "https://github.com/librenms/librenms/pull/21688",
+            "title": "[php] Make a private property and a class readonly",
+            "state": "merged",
+            "created_at": "2026-12-11T23:02:27Z",
+            "merged_at": "2026-12-12T22:01:34Z",
+            "additions": 5,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": [
+                "ReadOnlyPropertyRector",
+                "ReadOnlyClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21674,
+            "url": "https://github.com/librenms/librenms/pull/21674",
+            "title": "[tests] Register PHPUnit rules in rector.php",
+            "state": "merged",
+            "created_at": "2026-12-11T09:55:09Z",
+            "merged_at": "2026-12-11T10:28:35Z",
+            "additions": 34,
+            "deletions": 22,
+            "changed_files": 9,
+            "rules": [
+                "AssertEqualsToSameRector",
+                "AssertComparisonToSpecificMethodRector",
+                "AssertSameBoolNullToSpecificMethodRector",
+                "DeclareStrictTypesTestsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21668,
+            "url": "https://github.com/librenms/librenms/pull/21668",
+            "title": "[rector] Register rules applied in recent pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-10T23:52:59Z",
+            "merged_at": "2026-12-11T21:19:41Z",
+            "additions": 121,
+            "deletions": 3,
+            "changed_files": 5,
+            "rules": [
+                "AddVoidReturnTypeWhereNoReturnRector",
+                "AddFunctionVoidReturnTypeWhereNoReturnRector",
+                "ReturnTypeFromStrictNativeCallRector",
+                "BoolReturnTypeFromBooleanStrictReturnsRector",
+                "BoolReturnTypeFromBooleanConstReturnsRector",
+                "ReturnTypeFromReturnNewRector",
+                "ReturnTypeFromStrictTypedCallRector",
+                "StringReturnTypeFromStrictStringReturnsRector",
+                "StringReturnTypeFromStrictScalarReturnsRector",
+                "ReturnTypeFromStrictTypedPropertyRector",
+                "ReturnTypeFromStrictFluentReturnRector",
+                "ReturnNullableTypeRector",
+                "NumericReturnTypeFromStrictScalarReturnsRector",
+                "ReturnTypeFromStrictTernaryRector",
+                "ReturnTypeFromReturnCastRector",
+                "ReturnUnionTypeRector",
+                "NarrowObjectReturnTypeRector",
+                "KnownMagicClassMethodTypeRector",
+                "AddParamTypeFromPropertyTypeRector",
+                "AddArrowFunctionReturnTypeRector",
+                "ClosureReturnTypeRector",
+                "ReturnTypeFromReturnDirectArrayRector",
+                "ReturnTypeFromStrictNewArrayRector",
+                "PrivateMethodReturnTypeFromStrictNewArrayRector",
+                "TypedPropertyFromAssignsRector",
+                "AddMethodCallBasedStrictParamTypeRector",
+                "AddArrayFunctionClosureParamTypeRector",
+                "AddReturnDocblockForCommonObjectDenominatorRector",
+                "AddReturnDocblockForArrayDimAssignedObjectRector",
+                "AddParamArrayDocblockFromDimFetchAccessRector",
+                "DocblockReturnArrayFromDirectArrayInstanceRector",
+                "AddReturnDocblockForJsonArrayRector",
+                "AddReturnDocblockForScalarArrayFromAssignsRector",
+                "RemoveVoidDocblockFromMagicMethodRector",
+                "RemoveUselessParamTagRector",
+                "RemoveUselessReturnTagRector",
+                "RecastingRemovalRector",
+                "RemoveConcatAutocastRector",
+                "RemoveNullArgOnNullDefaultParamRector",
+                "RemoveArgumentFromDefaultParentCallRector",
+                "RemoveUnusedPrivateMethodParameterRector",
+                "RemoveDuplicatedCaseInSwitchRector",
+                "RemoveNextSameValueConditionRector",
+                "SimplifyIfElseWithSameContentRector",
+                "SimplifyBoolIdenticalTrueRector",
+                "UnwrapSprintfOneArgumentRector",
+                "SimplifyUselessVariableRector",
+                "UseIdenticalOverEqualWithSameTypeRector",
+                "RemoveAlwaysElseRector",
+                "ExplicitNullableObjectInstanceRector",
+                "AssertEqualsToSameRector",
+                "AssertComparisonToSpecificMethodRector",
+                "AssertSameBoolNullToSpecificMethodRector",
+                "DeclareStrictTypesTestsRector",
+                "RemoveNullPropertyInitializationRector",
+                "RemoveUnusedVariableAssignRector",
+                "StrictArrayParamDimFetchRector",
+                "DocblockVarArrayFromPropertyDefaultsRector",
+                "DocblockGetterReturnArrayFromPropertyDocblockVarRector",
+                "FlipAssertRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21651,
+            "url": "https://github.com/librenms/librenms/pull/21651",
+            "title": "[types] Add void, bool, string and class return types to methods",
+            "state": "merged",
+            "created_at": "2026-12-09T23:57:17Z",
+            "merged_at": "2026-12-10T04:05:24Z",
+            "additions": 218,
+            "deletions": 234,
+            "changed_files": 103,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 212,
+                "param": 3,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21646,
+            "url": "https://github.com/librenms/librenms/pull/21646",
+            "title": "[dead-code] Remove redundant tags, unused test variables and dead casts",
+            "state": "merged",
+            "created_at": "2026-12-09T23:57:11Z",
+            "merged_at": "2026-12-10T01:01:06Z",
+            "additions": 22,
+            "deletions": 85,
+            "changed_files": 42,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21647,
+            "url": "https://github.com/librenms/librenms/pull/21647",
+            "title": "[php] Use PHP 8.4 new without parentheses and readonly private property",
+            "state": "merged",
+            "created_at": "2026-12-09T23:57:11Z",
+            "merged_at": "2026-12-10T00:57:57Z",
+            "additions": 11,
+            "deletions": 10,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21648,
+            "url": "https://github.com/librenms/librenms/pull/21648",
+            "title": "[docblock] Add array element types to @return, @param and @var",
+            "state": "merged",
+            "created_at": "2026-12-09T23:57:11Z",
+            "merged_at": "2026-12-10T18:17:46Z",
+            "additions": 739,
+            "deletions": 179,
+            "changed_files": 142,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21649,
+            "url": "https://github.com/librenms/librenms/pull/21649",
+            "title": "[types] Add array return types to methods",
+            "state": "merged",
+            "created_at": "2026-12-09T23:57:11Z",
+            "merged_at": "2026-12-10T04:02:02Z",
+            "additions": 379,
+            "deletions": 352,
+            "changed_files": 105,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 351,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21650,
+            "url": "https://github.com/librenms/librenms/pull/21650",
+            "title": "[types] Add arrow function and closure return types",
+            "state": "merged",
+            "created_at": "2026-12-09T23:57:11Z",
+            "merged_at": "2026-12-10T04:09:29Z",
+            "additions": 259,
+            "deletions": 257,
+            "changed_files": 160,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 259
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21642,
+            "url": "https://github.com/librenms/librenms/pull/21642",
+            "title": "[tests] Add declare(strict_types=1) to tests",
+            "state": "merged",
+            "created_at": "2026-12-09T23:08:48Z",
+            "merged_at": "2026-12-10T04:02:58Z",
+            "additions": 958,
+            "deletions": 4,
+            "changed_files": 477,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21643,
+            "url": "https://github.com/librenms/librenms/pull/21643",
+            "title": "[code-quality] Use identical comparison, remove else after return, add array return types",
+            "state": "merged",
+            "created_at": "2026-12-09T23:08:48Z",
+            "merged_at": "2026-12-10T18:57:36Z",
+            "additions": 475,
+            "deletions": 418,
+            "changed_files": 112,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21644,
+            "url": "https://github.com/librenms/librenms/pull/21644",
+            "title": "[php] Add declare(strict_types=1) where it is safe",
+            "state": "merged",
+            "created_at": "2026-12-09T23:08:48Z",
+            "merged_at": "2026-12-11T00:17:59Z",
+            "additions": 2136,
+            "deletions": 2,
+            "changed_files": 1067,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21645,
+            "url": "https://github.com/librenms/librenms/pull/21645",
+            "title": "[types] Use instanceof on nullable objects, add array return types to methods returning array literals",
+            "state": "merged",
+            "created_at": "2026-12-09T23:08:48Z",
+            "merged_at": "2026-12-10T04:00:08Z",
+            "additions": 302,
+            "deletions": 302,
+            "changed_files": 136,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 175,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21630,
+            "url": "https://github.com/librenms/librenms/pull/21630",
+            "title": "[tests] Use specific PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:42Z",
+            "merged_at": "2026-12-09T16:22:09Z",
+            "additions": 76,
+            "deletions": 76,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21629,
+            "url": "https://github.com/librenms/librenms/pull/21629",
+            "title": "[docblock] Remove tags that repeat native types in tests",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:39Z",
+            "merged_at": "2026-12-09T16:18:00Z",
+            "additions": 0,
+            "deletions": 8,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21628,
+            "url": "https://github.com/librenms/librenms/pull/21628",
+            "title": "[docblock] Remove tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:36Z",
+            "merged_at": "2026-12-09T16:17:34Z",
+            "additions": 0,
+            "deletions": 201,
+            "changed_files": 54,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21627,
+            "url": "https://github.com/librenms/librenms/pull/21627",
+            "title": "[php] Make classes with only readonly properties readonly",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:34Z",
+            "merged_at": "2026-12-11T05:21:41Z",
+            "additions": 120,
+            "deletions": 120,
+            "changed_files": 33,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21626,
+            "url": "https://github.com/librenms/librenms/pull/21626",
+            "title": "[types] Add native types to private properties and private method params",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:30Z",
+            "merged_at": "2026-12-09T19:16:13Z",
+            "additions": 87,
+            "deletions": 106,
+            "changed_files": 54,
+            "rules": [],
+            "added_types": {
+                "property": 51,
+                "return": 0,
+                "param": 50,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21625,
+            "url": "https://github.com/librenms/librenms/pull/21625",
+            "title": "[types] Add closure and arrow function types in includes, html, tests and the rest",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:27Z",
+            "merged_at": "2026-12-09T16:16:48Z",
+            "additions": 251,
+            "deletions": 251,
+            "changed_files": 101,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 261
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21624,
+            "url": "https://github.com/librenms/librenms/pull/21624",
+            "title": "[types] Add closure and arrow function types in LibreNMS",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:24Z",
+            "merged_at": "2026-12-09T19:41:52Z",
+            "additions": 232,
+            "deletions": 232,
+            "changed_files": 139,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 244
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21623,
+            "url": "https://github.com/librenms/librenms/pull/21623",
+            "title": "[types] Add closure and arrow function types in app",
+            "state": "merged",
+            "created_at": "2026-12-09T15:52:22Z",
+            "merged_at": "2026-12-09T16:12:53Z",
+            "additions": 259,
+            "deletions": 259,
+            "changed_files": 138,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 274
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21621,
+            "url": "https://github.com/librenms/librenms/pull/21621",
+            "title": "[dead-code] Remove dead casts, defaults, branches and variables",
+            "state": "merged",
+            "created_at": "2026-12-09T13:41:59Z",
+            "merged_at": "2026-12-09T14:27:45Z",
+            "additions": 87,
+            "deletions": 183,
+            "changed_files": 54,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21615,
+            "url": "https://github.com/librenms/librenms/pull/21615",
+            "title": "[docblock] Remove @param tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-08T23:10:28Z",
+            "merged_at": "2026-12-09T12:15:21Z",
+            "additions": 0,
+            "deletions": 604,
+            "changed_files": 267,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "librenms/librenms",
+            "number": 21614,
+            "url": "https://github.com/librenms/librenms/pull/21614",
+            "title": "[docblock] Remove @return tags that repeat native return types",
+            "state": "merged",
+            "created_at": "2026-12-08T23:10:17Z",
+            "merged_at": "2026-12-09T01:53:14Z",
+            "additions": 0,
+            "deletions": 1468,
+            "changed_files": 430,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,511 @@
+{
+    "repository": "OpnForm/OpnForm",
+    "stars": 4058,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "3d0c979c1c024793f49225290ee2eb0bf1c8fd7a",
+            "typed": 5985,
+            "total": 11622
+        },
+        "now": {
+            "commit": "2748e6059e86b545a4cc35d5368d0e192e5448fd",
+            "typed": 11290,
+            "total": 12298
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.3.38",
+        "total": 48,
+        "median_age_days": 44,
+        "bumps": [
+            {
+                "name": "aws/aws-sdk-php",
+                "from": "3.415.5",
+                "to": "3.415.6",
+                "major": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.1",
+                "to": "8.8.1",
+                "major": true
+            },
+            {
+                "name": "laravel/framework",
+                "from": "12.78.0",
+                "to": "13.49.0",
+                "major": true
+            },
+            {
+                "name": "pestphp/pest",
+                "from": "3.8.7",
+                "to": "4.7.8",
+                "major": true
+            },
+            {
+                "name": "pestphp/pest-plugin-laravel",
+                "from": "3.2.0",
+                "to": "4.1.0",
+                "major": true
+            },
+            {
+                "name": "propaganistas/laravel-disposable-email",
+                "from": "2.5.6",
+                "to": "3.0.2",
+                "major": true
+            },
+            {
+                "name": "spatie/laravel-sitemap",
+                "from": "7.4.0",
+                "to": "8.0.0",
+                "major": true
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "17.6.1",
+                "to": "24.0.0",
+                "major": true
+            },
+            {
+                "name": "vinkla/hashids",
+                "from": "13.0.0",
+                "to": "14.0.0",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1597,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1597",
+            "title": "Bump dependencies with new security advisories",
+            "state": "closed",
+            "created_at": "2026-12-23T10:09:17Z",
+            "merged_at": null,
+            "additions": 5,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1595,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1595",
+            "title": "[docblock] Remove @return tags that repeat native types in the rest of app",
+            "state": "merged",
+            "created_at": "2026-12-23T08:20:48Z",
+            "merged_at": "2026-12-23T14:29:13Z",
+            "additions": 34,
+            "deletions": 177,
+            "changed_files": 47,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1594,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1594",
+            "title": "[types] Add native types to array callback parameters read as arrays",
+            "state": "merged",
+            "created_at": "2026-12-23T08:20:41Z",
+            "merged_at": "2026-12-26T09:21:32Z",
+            "additions": 212,
+            "deletions": 19,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 7,
+                "closure": 26
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1593,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1593",
+            "title": "[code-quality] Return conditions directly, use ??=, .= and array literals",
+            "state": "closed",
+            "created_at": "2026-12-23T08:20:38Z",
+            "merged_at": null,
+            "additions": 111,
+            "deletions": 78,
+            "changed_files": 28,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1592,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1592",
+            "title": "[docblock] Remove @return void tags, check them with Pint",
+            "state": "closed",
+            "created_at": "2026-12-23T08:20:36Z",
+            "merged_at": null,
+            "additions": 18,
+            "deletions": 59,
+            "changed_files": 26,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1569,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1569",
+            "title": "[deps] Bump guzzlehttp/guzzle to 7.19.1 to fix the Composer audit",
+            "state": "closed",
+            "created_at": "2026-12-17T22:17:30Z",
+            "merged_at": null,
+            "additions": 16,
+            "deletions": 14,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1568,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1568",
+            "title": "[cs] Remove doubled empty lines, fix indentation of chained calls",
+            "state": "merged",
+            "created_at": "2026-12-17T22:00:48Z",
+            "merged_at": "2026-12-19T10:26:30Z",
+            "additions": 18,
+            "deletions": 61,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1567,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1567",
+            "title": "[cs] Use === null over is_null()",
+            "state": "merged",
+            "created_at": "2026-12-17T22:00:42Z",
+            "merged_at": "2026-12-19T10:41:48Z",
+            "additions": 49,
+            "deletions": 49,
+            "changed_files": 29,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1566,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1566",
+            "title": "[cs] Use single quotes for plain strings and explicit braces for variables",
+            "state": "merged",
+            "created_at": "2026-12-17T22:00:36Z",
+            "merged_at": "2026-12-19T10:41:55Z",
+            "additions": 177,
+            "deletions": 177,
+            "changed_files": 52,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1565,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1565",
+            "title": "[docblock] Use multi-line docblocks on methods, properties and constants",
+            "state": "closed",
+            "created_at": "2026-12-17T22:00:31Z",
+            "merged_at": null,
+            "additions": 303,
+            "deletions": 101,
+            "changed_files": 46,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1564,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1564",
+            "title": "[docblock] Remove descriptions that repeat the class or method name",
+            "state": "merged",
+            "created_at": "2026-12-17T22:00:24Z",
+            "merged_at": "2026-12-19T10:39:48Z",
+            "additions": 0,
+            "deletions": 47,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1559,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1559",
+            "title": "[ci] Add Rector with rules from recent pull-requests",
+            "state": "closed",
+            "created_at": "2026-12-15T20:17:06Z",
+            "merged_at": null,
+            "additions": 248,
+            "deletions": 188,
+            "changed_files": 65,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1554,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1554",
+            "title": "[types] Add private property types and remove unused private parameters",
+            "state": "merged",
+            "created_at": "2026-12-15T12:10:16Z",
+            "merged_at": "2026-12-15T16:34:42Z",
+            "additions": 172,
+            "deletions": 72,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 21,
+                "return": 5,
+                "param": 0,
+                "closure": 3
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1553,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1553",
+            "title": "[docblock] Remove @return tags that repeat native types in HTTP layer and providers",
+            "state": "merged",
+            "created_at": "2026-12-15T12:10:08Z",
+            "merged_at": "2026-12-15T16:34:42Z",
+            "additions": 29,
+            "deletions": 123,
+            "changed_files": 45,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1552,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1552",
+            "title": "[docblock] Remove @return tags that repeat native types in database",
+            "state": "merged",
+            "created_at": "2026-12-15T12:10:00Z",
+            "merged_at": "2026-12-15T16:34:42Z",
+            "additions": 28,
+            "deletions": 202,
+            "changed_files": 53,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1550,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1550",
+            "title": "[code-quality] Simplify conditions and returns",
+            "state": "merged",
+            "created_at": "2026-12-15T09:32:05Z",
+            "merged_at": "2026-12-15T16:34:42Z",
+            "additions": 284,
+            "deletions": 105,
+            "changed_files": 58,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 5,
+                "param": 5,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1549,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1549",
+            "title": "[code-quality] Use explicit instanceof checks on nullable objects",
+            "state": "closed",
+            "created_at": "2026-12-15T09:32:00Z",
+            "merged_at": null,
+            "additions": 65,
+            "deletions": 60,
+            "changed_files": 39,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1548,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1548",
+            "title": "[php] Use first-class callables, ::class, str_contains() and promoted properties",
+            "state": "merged",
+            "created_at": "2026-12-15T09:31:54Z",
+            "merged_at": "2026-12-15T16:34:42Z",
+            "additions": 80,
+            "deletions": 103,
+            "changed_files": 42,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1547,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1547",
+            "title": "[php] Use null coalescing operators and drop unused catch variables",
+            "state": "merged",
+            "created_at": "2026-12-15T09:31:48Z",
+            "merged_at": "2026-12-15T16:34:42Z",
+            "additions": 161,
+            "deletions": 115,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 8,
+                "param": 3,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1541,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1541",
+            "title": "[php] Add readonly classes, readonly properties and typed constants",
+            "state": "merged",
+            "created_at": "2026-12-12T20:45:38Z",
+            "merged_at": "2026-12-14T16:40:27Z",
+            "additions": 259,
+            "deletions": 259,
+            "changed_files": 110,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1540,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1540",
+            "title": "[types] Add return and parameter types to methods",
+            "state": "merged",
+            "created_at": "2026-12-12T20:45:36Z",
+            "merged_at": "2026-12-14T10:04:52Z",
+            "additions": 181,
+            "deletions": 186,
+            "changed_files": 86,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 150,
+                "param": 33,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1539,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1539",
+            "title": "[types] Add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-12T20:45:33Z",
+            "merged_at": "2026-12-14T16:40:49Z",
+            "additions": 3548,
+            "deletions": 3543,
+            "changed_files": 518,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 3542
+            }
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1515,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1515",
+            "title": "[docblock] Remove @var tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:18Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1514,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1514",
+            "title": "[docblock] Remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:15Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 61,
+            "changed_files": 20,
+            "rules": []
+        },
+        {
+            "repository": "OpnForm/OpnForm",
+            "number": 1513,
+            "url": "https://github.com/OpnForm/OpnForm/pull/1513",
+            "title": "[docblock] Remove @param, @return and @var tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-10T10:17:12Z",
+            "merged_at": "2026-12-12T11:04:16Z",
+            "additions": 4,
+            "deletions": 126,
+            "changed_files": 30,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

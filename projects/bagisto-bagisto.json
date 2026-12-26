@@ -1,0 +1,578 @@
+{
+    "repository": "bagisto/bagisto",
+    "stars": 28515,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e261fb10a69632fa3542d5acbb5b30897e4b6cdb",
+            "typed": 8537,
+            "total": 18207
+        },
+        "now": {
+            "commit": "4be81120c8b133a7732ff1cf1f28c74ea7b8d7e3",
+            "typed": 13297,
+            "total": 18285
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "5",
+            "baseline": {
+                "errors": 136,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 49,
+        "median_age_days": 67,
+        "bumps": [
+            {
+                "name": "bacon/bacon-qr-code",
+                "from": "2.0.8",
+                "to": "3.1.1",
+                "major": true
+            },
+            {
+                "name": "elasticsearch/elasticsearch",
+                "from": "8.19.0",
+                "to": "9.6.1",
+                "major": true
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.17.0",
+                "to": "8.8.1",
+                "major": true
+            },
+            {
+                "name": "intervention/image",
+                "from": "4.4.1",
+                "to": "4.4.4",
+                "major": false
+            },
+            {
+                "name": "kalnoy/nestedset",
+                "from": "7.0.0",
+                "to": "7.0.1",
+                "major": false
+            },
+            {
+                "name": "khaled.alshamaa/ar-php",
+                "from": "6.3.4",
+                "to": "7.5.0",
+                "major": true
+            },
+            {
+                "name": "laravel/ai",
+                "from": "0.7.2",
+                "to": "1.7.0",
+                "major": true
+            },
+            {
+                "name": "laravel/boost",
+                "from": "2.10.4",
+                "to": "2.11.2",
+                "major": false
+            },
+            {
+                "name": "laravel/cashier",
+                "from": "16.11.0",
+                "to": "16.12.0",
+                "major": false
+            },
+            {
+                "name": "laravel/framework",
+                "from": "13.44.1",
+                "to": "13.49.0",
+                "major": false
+            },
+            {
+                "name": "laravel/octane",
+                "from": "2.26.0",
+                "to": "2.28.0",
+                "major": false
+            },
+            {
+                "name": "laravel/pint",
+                "from": "1.32.3",
+                "to": "1.33.0",
+                "major": false
+            },
+            {
+                "name": "laravel/reverb",
+                "from": "1.14.0",
+                "to": "1.15.0",
+                "major": false
+            },
+            {
+                "name": "laravel/ui",
+                "from": "4.6.3",
+                "to": "4.6.4",
+                "major": false
+            },
+            {
+                "name": "maatwebsite/excel",
+                "from": "4.0.7",
+                "to": "4.0.8",
+                "major": false
+            },
+            {
+                "name": "mpdf/mpdf",
+                "from": "8.3.1",
+                "to": "8.3.2",
+                "major": false
+            },
+            {
+                "name": "nesbot/carbon",
+                "from": "3.15.2",
+                "to": "3.16.1",
+                "major": false
+            },
+            {
+                "name": "nunomaduro/collision",
+                "from": "8.9.6",
+                "to": "8.10.0",
+                "major": false
+            },
+            {
+                "name": "pestphp/pest",
+                "from": "5.3.7",
+                "to": "5.5.0",
+                "major": false
+            },
+            {
+                "name": "pragmarx/google2fa",
+                "from": "8.0.3",
+                "to": "9.1.0",
+                "major": true
+            },
+            {
+                "name": "predis/predis",
+                "from": "2.4.1",
+                "to": "3.8.2",
+                "major": true
+            },
+            {
+                "name": "razorpay/razorpay",
+                "from": "2.9.3",
+                "to": "2.9.4",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-responsecache",
+                "from": "8.7.0",
+                "to": "8.7.1",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-sitemap",
+                "from": "8.2.0",
+                "to": "8.2.2",
+                "major": false
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "17.6.1",
+                "to": "24.0.0",
+                "major": true
+            },
+            {
+                "name": "symfony/brevo-mailer",
+                "from": "7.4.22",
+                "to": "8.0.13",
+                "major": true
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "7.4.24",
+                "to": "8.0.16",
+                "major": true
+            },
+            {
+                "name": "web-token/jwt-framework",
+                "from": "4.2.8",
+                "to": "4.4.0",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11733,
+            "url": "https://github.com/bagisto/bagisto/pull/11733",
+            "title": "chore: add Rector with the rules applied so far",
+            "state": "open",
+            "created_at": "2026-12-24T23:22:36Z",
+            "merged_at": null,
+            "additions": 115,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11732,
+            "url": "https://github.com/bagisto/bagisto/pull/11732",
+            "title": "refactor: small code quality cleanups",
+            "state": "open",
+            "created_at": "2026-12-24T23:22:33Z",
+            "merged_at": null,
+            "additions": 12,
+            "deletions": 9,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11731,
+            "url": "https://github.com/bagisto/bagisto/pull/11731",
+            "title": "refactor: add native types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-24T23:22:31Z",
+            "merged_at": null,
+            "additions": 20,
+            "deletions": 20,
+            "changed_files": 15,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11730,
+            "url": "https://github.com/bagisto/bagisto/pull/11730",
+            "title": "refactor: use __DIR__ paths directly in config merges and route requires",
+            "state": "open",
+            "created_at": "2026-12-24T23:22:29Z",
+            "merged_at": null,
+            "additions": 38,
+            "deletions": 38,
+            "changed_files": 16,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11729,
+            "url": "https://github.com/bagisto/bagisto/pull/11729",
+            "title": "refactor: add array docblock tags for params, returns and properties",
+            "state": "open",
+            "created_at": "2026-12-24T23:22:27Z",
+            "merged_at": null,
+            "additions": 72,
+            "deletions": 1,
+            "changed_files": 27,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11715,
+            "url": "https://github.com/bagisto/bagisto/pull/11715",
+            "title": "refactor: remove duplicated array keys and always-true if",
+            "state": "closed",
+            "created_at": "2026-12-23T06:28:47Z",
+            "merged_at": null,
+            "additions": 5,
+            "deletions": 12,
+            "changed_files": 4,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11714,
+            "url": "https://github.com/bagisto/bagisto/pull/11714",
+            "title": "refactor: code quality and dead code cleanups",
+            "state": "merged",
+            "created_at": "2026-12-23T06:28:18Z",
+            "merged_at": "2026-12-23T12:38:55Z",
+            "additions": 325,
+            "deletions": 340,
+            "changed_files": 100,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11713,
+            "url": "https://github.com/bagisto/bagisto/pull/11713",
+            "title": "Remove unused exception variables in catch",
+            "state": "merged",
+            "created_at": "2026-12-22T22:37:37Z",
+            "merged_at": "2026-12-23T05:29:45Z",
+            "additions": 63,
+            "deletions": 63,
+            "changed_files": 51,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11712,
+            "url": "https://github.com/bagisto/bagisto/pull/11712",
+            "title": "refactor: add declare(strict_types=1) to tests",
+            "state": "closed",
+            "created_at": "2026-12-22T22:04:40Z",
+            "merged_at": null,
+            "additions": 82,
+            "deletions": 0,
+            "changed_files": 41,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11711,
+            "url": "https://github.com/bagisto/bagisto/pull/11711",
+            "title": "refactor: tidy up tests with return types, ??= and random_int()",
+            "state": "merged",
+            "created_at": "2026-12-22T22:04:37Z",
+            "merged_at": "2026-12-23T05:28:58Z",
+            "additions": 34,
+            "deletions": 36,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 6,
+                "param": 0,
+                "closure": 5
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11710,
+            "url": "https://github.com/bagisto/bagisto/pull/11710",
+            "title": "refactor: add native types to closures, private methods and private properties",
+            "state": "merged",
+            "created_at": "2026-12-22T22:04:35Z",
+            "merged_at": "2026-12-23T06:01:14Z",
+            "additions": 30,
+            "deletions": 44,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 7,
+                "return": 3,
+                "param": 5,
+                "closure": 12
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11709,
+            "url": "https://github.com/bagisto/bagisto/pull/11709",
+            "title": "refactor: remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-22T22:04:33Z",
+            "merged_at": "2026-12-23T05:27:29Z",
+            "additions": 14,
+            "deletions": 16,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11708,
+            "url": "https://github.com/bagisto/bagisto/pull/11708",
+            "title": "refactor: use ??=, catch without variable, typed constants and array_all()",
+            "state": "merged",
+            "created_at": "2026-12-22T22:04:30Z",
+            "merged_at": "2026-12-23T10:07:39Z",
+            "additions": 61,
+            "deletions": 127,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11707,
+            "url": "https://github.com/bagisto/bagisto/pull/11707",
+            "title": "refactor: use first-class callables, str_contains() and ::class",
+            "state": "merged",
+            "created_at": "2026-12-22T22:04:28Z",
+            "merged_at": "2026-12-23T06:00:39Z",
+            "additions": 74,
+            "deletions": 65,
+            "changed_files": 41,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11706,
+            "url": "https://github.com/bagisto/bagisto/pull/11706",
+            "title": "refactor: remove docblock tags that contradict native types",
+            "state": "merged",
+            "created_at": "2026-12-22T22:04:25Z",
+            "merged_at": "2026-12-23T05:18:30Z",
+            "additions": 0,
+            "deletions": 9,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11695,
+            "url": "https://github.com/bagisto/bagisto/pull/11695",
+            "title": "refactor: remove unused variables, foreach keys and private parameters",
+            "state": "merged",
+            "created_at": "2026-12-19T22:38:27Z",
+            "merged_at": "2026-12-21T10:07:31Z",
+            "additions": 19,
+            "deletions": 27,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11694,
+            "url": "https://github.com/bagisto/bagisto/pull/11694",
+            "title": "refactor: return expression directly instead of a one-time variable",
+            "state": "merged",
+            "created_at": "2026-12-19T22:38:24Z",
+            "merged_at": "2026-12-21T09:33:13Z",
+            "additions": 25,
+            "deletions": 75,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11693,
+            "url": "https://github.com/bagisto/bagisto/pull/11693",
+            "title": "refactor: remove @return void from constructors",
+            "state": "merged",
+            "created_at": "2026-12-19T22:38:22Z",
+            "merged_at": "2026-12-21T12:18:30Z",
+            "additions": 1,
+            "deletions": 433,
+            "changed_files": 226,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11692,
+            "url": "https://github.com/bagisto/bagisto/pull/11692",
+            "title": "refactor: remove dead code",
+            "state": "closed",
+            "created_at": "2026-12-19T22:31:56Z",
+            "merged_at": null,
+            "additions": 44,
+            "deletions": 537,
+            "changed_files": 240,
+            "rules": []
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11691,
+            "url": "https://github.com/bagisto/bagisto/pull/11691",
+            "title": "refactor: add return types to closures, migrations and private methods",
+            "state": "merged",
+            "created_at": "2026-12-19T22:31:49Z",
+            "merged_at": "2026-12-21T08:12:38Z",
+            "additions": 343,
+            "deletions": 812,
+            "changed_files": 190,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 240,
+                "param": 0,
+                "closure": 103
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11686,
+            "url": "https://github.com/bagisto/bagisto/pull/11686",
+            "title": "refactor: remove docblock tags and assigns that repeat native code",
+            "state": "merged",
+            "created_at": "2026-12-17T22:45:58Z",
+            "merged_at": "2026-12-19T15:43:05Z",
+            "additions": 11,
+            "deletions": 45,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "bagisto/bagisto",
+            "number": 11685,
+            "url": "https://github.com/bagisto/bagisto/pull/11685",
+            "title": "refactor: add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-17T22:45:56Z",
+            "merged_at": "2026-12-18T17:46:53Z",
+            "additions": 4306,
+            "deletions": 4306,
+            "changed_files": 785,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 4305
+            }
+        }
+    ]
+}

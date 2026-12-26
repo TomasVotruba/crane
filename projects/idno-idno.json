@@ -1,0 +1,20 @@
+{
+    "repository": "idno/idno",
+    "stars": 1128,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "idno/idno",
+            "number": 3569,
+            "url": "https://github.com/idno/idno/pull/3569",
+            "title": "[docblocks] Remove useless @param and @return tags",
+            "state": "open",
+            "created_at": "2026-12-25T20:30:07Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 240,
+            "changed_files": 51,
+            "rules": []
+        }
+    ]
+}

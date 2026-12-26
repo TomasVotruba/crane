@@ -1,0 +1,357 @@
+{
+    "repository": "FreshRSS/FreshRSS",
+    "stars": 16730,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "a163f1702262892272e00ae1192447c7103f0f59",
+            "typed": 5585,
+            "total": 7045
+        },
+        "now": {
+            "commit": "3df84ae1488577da6c44ca9bfa61aa64255fc1f8",
+            "typed": 5734,
+            "total": 7153
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "10",
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 6,
+        "median_age_days": 22,
+        "bumps": []
+    },
+    "pull_requests": [
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9924,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9924",
+            "title": "Add Rector with the rules already applied",
+            "state": "open",
+            "created_at": "2026-12-23T17:07:19Z",
+            "merged_at": null,
+            "additions": 142,
+            "deletions": 9,
+            "changed_files": 6,
+            "rules": []
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9914,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9914",
+            "title": "Use && instead of ternary with false",
+            "state": "merged",
+            "created_at": "2026-12-23T12:45:01Z",
+            "merged_at": "2026-12-23T13:43:54Z",
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9898,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9898",
+            "title": "Remove try/catch that only rethrows",
+            "state": "merged",
+            "created_at": "2026-12-23T00:10:33Z",
+            "merged_at": "2026-12-23T11:55:31Z",
+            "additions": 17,
+            "deletions": 21,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9897,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9897",
+            "title": "Return directly instead of assigning a variable first",
+            "state": "merged",
+            "created_at": "2026-12-22T23:39:52Z",
+            "merged_at": "2026-12-23T01:03:55Z",
+            "additions": 10,
+            "deletions": 25,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9896,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9896",
+            "title": "Remove docblock tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-22T23:39:40Z",
+            "merged_at": "2026-12-22T23:53:48Z",
+            "additions": 0,
+            "deletions": 10,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9894,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9894",
+            "title": "Merge @phpstan- tags into plain tags, add never and void return types",
+            "state": "merged",
+            "created_at": "2026-12-22T23:22:50Z",
+            "merged_at": "2026-12-22T23:52:34Z",
+            "additions": 19,
+            "deletions": 28,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9893,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9893",
+            "title": "Use self instead of own class name",
+            "state": "open",
+            "created_at": "2026-12-22T23:22:48Z",
+            "merged_at": null,
+            "additions": 143,
+            "deletions": 143,
+            "changed_files": 20,
+            "rules": []
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9892,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9892",
+            "title": "Remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-22T23:22:46Z",
+            "merged_at": "2026-12-26T00:12:48Z",
+            "additions": 11,
+            "deletions": 13,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9891,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9891",
+            "title": "Use createMock() in tests",
+            "state": "merged",
+            "created_at": "2026-12-22T23:22:44Z",
+            "merged_at": "2026-12-23T00:00:35Z",
+            "additions": 22,
+            "deletions": 50,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9890,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9890",
+            "title": "Use PHP 8.0 and 8.1 syntax where shorter",
+            "state": "open",
+            "created_at": "2026-12-22T23:22:41Z",
+            "merged_at": null,
+            "additions": 48,
+            "deletions": 65,
+            "changed_files": 19,
+            "rules": []
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9889,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9889",
+            "title": "Use short array syntax in config-user.default.php",
+            "state": "closed",
+            "created_at": "2026-12-22T23:22:39Z",
+            "merged_at": null,
+            "additions": 10,
+            "deletions": 10,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9888,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9888",
+            "title": "Use strict comparison where both sides have the same type",
+            "state": "open",
+            "created_at": "2026-12-22T23:22:37Z",
+            "merged_at": null,
+            "additions": 115,
+            "deletions": 135,
+            "changed_files": 38,
+            "rules": []
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9887,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9887",
+            "title": "Compare arrays to [] instead of empty()",
+            "state": "open",
+            "created_at": "2026-12-22T23:22:34Z",
+            "merged_at": null,
+            "additions": 64,
+            "deletions": 64,
+            "changed_files": 26,
+            "rules": []
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9886,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9886",
+            "title": "Remove else after early return",
+            "state": "closed",
+            "created_at": "2026-12-22T23:22:32Z",
+            "merged_at": null,
+            "additions": 462,
+            "deletions": 522,
+            "changed_files": 34,
+            "rules": []
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9854,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9854",
+            "title": "Add Tomas Votruba to CREDITS.md",
+            "state": "merged",
+            "created_at": "2026-12-20T13:45:48Z",
+            "merged_at": "2026-12-20T13:49:15Z",
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9845,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9845",
+            "title": "Use first-class callable syntax",
+            "state": "merged",
+            "created_at": "2026-12-19T23:35:05Z",
+            "merged_at": "2026-12-20T13:11:47Z",
+            "additions": 35,
+            "deletions": 35,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9844,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9844",
+            "title": "Add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-19T23:35:00Z",
+            "merged_at": "2026-12-20T13:12:27Z",
+            "additions": 41,
+            "deletions": 40,
+            "changed_files": 23,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 40
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9843,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9843",
+            "title": "Use null coalescing operators",
+            "state": "merged",
+            "created_at": "2026-12-19T23:34:55Z",
+            "merged_at": "2026-12-20T13:29:57Z",
+            "additions": 35,
+            "deletions": 83,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "FreshRSS/FreshRSS",
+            "number": 9840,
+            "url": "https://github.com/FreshRSS/FreshRSS/pull/9840",
+            "title": "Use ::class instead of get_class()",
+            "state": "merged",
+            "created_at": "2026-12-19T22:31:31Z",
+            "merged_at": "2026-12-19T23:31:47Z",
+            "additions": 3,
+            "deletions": 3,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

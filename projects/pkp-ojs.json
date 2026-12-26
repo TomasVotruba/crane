@@ -1,0 +1,20 @@
+{
+    "repository": "pkp/ojs",
+    "stars": 1063,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "pkp/ojs",
+            "number": 6333,
+            "url": "https://github.com/pkp/ojs/pull/6333",
+            "title": "Remove useless comments that only repeat the method name",
+            "state": "open",
+            "created_at": "2026-12-26T00:04:17Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 426,
+            "changed_files": 108,
+            "rules": []
+        }
+    ]
+}

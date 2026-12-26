@@ -1,0 +1,189 @@
+{
+    "repository": "zircote/swagger-php",
+    "stars": 5302,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "6c1411fe396adb0a303494351b169b2abf809874",
+            "typed": 8657,
+            "total": 9831
+        },
+        "now": {
+            "commit": "c7e4e0d2b258cbeccc2fad326a3d819f934196f3",
+            "typed": 8789,
+            "total": 9976
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "7"
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 14,
+        "median_age_days": 20,
+        "bumps": [
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2519,
+            "url": "https://github.com/zircote/swagger-php/pull/2519",
+            "title": "chore(Config): enable the phpunit narrow asserts, mock to stub and attributes sets",
+            "state": "closed",
+            "created_at": "2026-12-23T08:04:29Z",
+            "merged_at": null,
+            "additions": 3,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2518,
+            "url": "https://github.com/zircote/swagger-php/pull/2518",
+            "title": "refactor: use identical comparison and curly braces for variable names",
+            "state": "merged",
+            "created_at": "2026-12-23T07:50:24Z",
+            "merged_at": "2026-12-23T19:17:37Z",
+            "additions": 10,
+            "deletions": 7,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2517,
+            "url": "https://github.com/zircote/swagger-php/pull/2517",
+            "title": "chore(Config): enable the privatization, type declaration docblocks and rector preset sets",
+            "state": "merged",
+            "created_at": "2026-12-22T22:03:22Z",
+            "merged_at": "2026-12-23T01:08:19Z",
+            "additions": 71,
+            "deletions": 61,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2507,
+            "url": "https://github.com/zircote/swagger-php/pull/2507",
+            "title": "refactor(Console): use command constants for the exit codes",
+            "state": "merged",
+            "created_at": "2026-12-19T22:08:21Z",
+            "merged_at": "2026-12-20T00:22:26Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2506,
+            "url": "https://github.com/zircote/swagger-php/pull/2506",
+            "title": "chore(Config): drop the phpstan level 7 baseline",
+            "state": "merged",
+            "created_at": "2026-12-19T22:08:16Z",
+            "merged_at": "2026-12-23T21:08:53Z",
+            "additions": 18,
+            "deletions": 42,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2505,
+            "url": "https://github.com/zircote/swagger-php/pull/2505",
+            "title": "chore(Config): run rector on the rector and tools directories",
+            "state": "merged",
+            "created_at": "2026-12-19T22:08:12Z",
+            "merged_at": "2026-12-20T20:26:48Z",
+            "additions": 44,
+            "deletions": 33,
+            "changed_files": 20,
+            "rules": [
+                "StringClassNameToClassConstantRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2504,
+            "url": "https://github.com/zircote/swagger-php/pull/2504",
+            "title": "chore(Config): clean up the rector config",
+            "state": "merged",
+            "created_at": "2026-12-19T21:36:33Z",
+            "merged_at": "2026-12-22T01:00:14Z",
+            "additions": 19,
+            "deletions": 26,
+            "changed_files": 6,
+            "rules": [
+                "NewlineBeforeNewAssignSetRector",
+                "StringClassNameToClassConstantRector",
+                "ClassPropertyAssignToConstructorPromotionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "zircote/swagger-php",
+            "number": 2503,
+            "url": "https://github.com/zircote/swagger-php/pull/2503",
+            "title": "refactor: use self for the enclosing class name",
+            "state": "closed",
+            "created_at": "2026-12-19T00:21:12Z",
+            "merged_at": null,
+            "additions": 34,
+            "deletions": 34,
+            "changed_files": 13,
+            "rules": []
+        }
+    ]
+}

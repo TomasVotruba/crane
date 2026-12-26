@@ -1,0 +1,36 @@
+{
+    "repository": "woocommerce/woocommerce",
+    "stars": 10620,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "woocommerce/woocommerce",
+            "number": 72626,
+            "url": "https://github.com/woocommerce/woocommerce/pull/72626",
+            "title": "[tests] Use specific PHPUnit assertions so failing tests say what was expected",
+            "state": "open",
+            "created_at": "2026-12-24T00:06:03Z",
+            "merged_at": null,
+            "additions": 589,
+            "deletions": 589,
+            "changed_files": 129,
+            "rules": []
+        },
+        {
+            "repository": "woocommerce/woocommerce",
+            "number": 72625,
+            "url": "https://github.com/woocommerce/woocommerce/pull/72625",
+            "title": "[types] Declare void return types on private methods and closures that return nothing",
+            "state": "open",
+            "created_at": "2026-12-24T00:02:36Z",
+            "merged_at": null,
+            "additions": 263,
+            "deletions": 1058,
+            "changed_files": 112,
+            "rules": [
+                "AddVoidReturnTypeWhereNoReturnRector",
+                "AddClosureVoidReturnTypeWhereNoReturnRector"
+            ]
+        }
+    ]
+}

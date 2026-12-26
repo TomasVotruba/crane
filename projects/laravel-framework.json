@@ -1,0 +1,830 @@
+{
+    "repository": "laravel/framework",
+    "stars": 35375,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "c8f24c54fb5a54260286f0b02513212a1e0b4cd3",
+            "typed": 13526,
+            "total": 77645
+        },
+        "now": {
+            "commit": "140cabc12ca4dacf61c87e63390694dafa89ff8f",
+            "typed": 31970,
+            "total": 78189
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "1"
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 67,
+        "median_age_days": 23,
+        "bumps": [
+            {
+                "name": "symfony/mercure",
+                "from": "0.8.0",
+                "to": "0.10.0",
+                "major": true
+            },
+            {
+                "name": "voku/portable-ascii",
+                "from": "2.1.1",
+                "to": "3.1.1",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "laravel/framework",
+            "number": 63086,
+            "url": "https://github.com/laravel/framework/pull/63086",
+            "title": "[13.x] Add native types to closures in src",
+            "state": "closed",
+            "created_at": "2026-12-21T23:28:03Z",
+            "merged_at": null,
+            "additions": 26,
+            "deletions": 26,
+            "changed_files": 24,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 63080,
+            "url": "https://github.com/laravel/framework/pull/63080",
+            "title": "[13.x] Bump Rector to 2.9.7, enable dead code, type declaration and privatization sets",
+            "state": "merged",
+            "created_at": "2026-12-21T21:58:16Z",
+            "merged_at": "2026-12-23T15:39:27Z",
+            "additions": 1659,
+            "deletions": 1490,
+            "changed_files": 1063,
+            "rules": [
+                "ReturnTypeFromStrictTypedCallRector",
+                "FinalizeTestCaseClassRector",
+                "YieldDataProviderRector",
+                "RemoveUnusedPrivateMethodRector",
+                "RemoveUnusedPrivatePropertyRector"
+            ],
+            "added_types": {
+                "property": 115,
+                "return": 46,
+                "param": 16,
+                "closure": 67
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 63004,
+            "url": "https://github.com/laravel/framework/pull/63004",
+            "title": "[13.x] Remove dead code, add types to tests and simplify code",
+            "state": "merged",
+            "created_at": "2026-12-17T21:34:40Z",
+            "merged_at": "2026-12-18T15:30:37Z",
+            "additions": 1074,
+            "deletions": 1392,
+            "changed_files": 428,
+            "rules": [
+                "NarrowWideUnionReturnTypeRector",
+                "RemoveUnusedVariableAssignRector",
+                "IfToNullCoalescingAssignRector"
+            ],
+            "added_types": {
+                "property": 28,
+                "return": 419,
+                "param": 150,
+                "closure": 191
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62912,
+            "url": "https://github.com/laravel/framework/pull/62912",
+            "title": "[13.x] Use PHP 8.x features: first-class callables, self::class, readonly properties",
+            "state": "merged",
+            "created_at": "2026-12-12T10:34:26Z",
+            "merged_at": "2026-12-14T15:39:08Z",
+            "additions": 132,
+            "deletions": 144,
+            "changed_files": 59,
+            "rules": [
+                "ArrayToFirstClassCallableRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62887,
+            "url": "https://github.com/laravel/framework/pull/62887",
+            "title": "[13.x] Register Rector rules applied in recent pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-10T21:59:49Z",
+            "merged_at": "2026-12-21T15:29:47Z",
+            "additions": 939,
+            "deletions": 1471,
+            "changed_files": 314,
+            "rules": [
+                "GetDebugTypeRector",
+                "ThisCallOnStaticMethodToStaticCallRector",
+                "AddClosureNeverReturnTypeRector",
+                "NumericReturnTypeFromStrictScalarReturnsRector",
+                "AssertEqualsToSameRector",
+                "AssertIssetToSpecificMethodRector",
+                "AssertComparisonToSpecificMethodRector",
+                "AddInstanceofAssertForNullableInstanceRector",
+                "AssertEmptyNullableObjectToAssertInstanceofRector",
+                "NarrowUnusedSetUpDefinedPropertyRector",
+                "AddKeysExistsAssertForKeyUseRector",
+                "StringCastAssertStringContainsStringRector",
+                "ExpressionCreateMockToCreateStubRector",
+                "ClassPropertyAssignToConstructorPromotionRector",
+                "NoSetupWithParentCallOverrideRector",
+                "RandomFunctionRector",
+                "BinaryOpBetweenNumberAndStringRector",
+                "AddClosureVoidReturnTypeWhereNoReturnRector",
+                "ChangeSwitchToMatchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 294,
+                "param": 0,
+                "closure": 12
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62874,
+            "url": "https://github.com/laravel/framework/pull/62874",
+            "title": "[13.x] Add native types to private methods, closures and tests",
+            "state": "merged",
+            "created_at": "2026-12-10T00:14:56Z",
+            "merged_at": "2026-12-16T14:53:36Z",
+            "additions": 8952,
+            "deletions": 8939,
+            "changed_files": 833,
+            "rules": [
+                "AddMethodCallBasedStrictParamTypeRector",
+                "AddVoidReturnTypeWhereNoReturnRector",
+                "BoolReturnTypeFromBooleanConstReturnsRector",
+                "ReturnTypeFromReturnDirectArrayRector",
+                "StrictArrayParamDimFetchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 8472,
+                "param": 24,
+                "closure": 460
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62873,
+            "url": "https://github.com/laravel/framework/pull/62873",
+            "title": "[13.x] Add strict types to tests",
+            "state": "closed",
+            "created_at": "2026-12-09T20:42:50Z",
+            "merged_at": null,
+            "additions": 2073,
+            "deletions": 24,
+            "changed_files": 1024,
+            "rules": [
+                "DeclareStrictTypesTestsRector"
+            ]
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62869,
+            "url": "https://github.com/laravel/framework/pull/62869",
+            "title": "[13.x] Add void return type to test methods",
+            "state": "closed",
+            "created_at": "2026-12-09T16:46:13Z",
+            "merged_at": null,
+            "additions": 12683,
+            "deletions": 12683,
+            "changed_files": 909,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62868,
+            "url": "https://github.com/laravel/framework/pull/62868",
+            "title": "[13.x] Add return types to arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-09T16:45:34Z",
+            "merged_at": null,
+            "additions": 997,
+            "deletions": 997,
+            "changed_files": 215,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62867,
+            "url": "https://github.com/laravel/framework/pull/62867",
+            "title": "[13.x] Add return types to closures",
+            "state": "closed",
+            "created_at": "2026-12-09T16:45:23Z",
+            "merged_at": null,
+            "additions": 1784,
+            "deletions": 1784,
+            "changed_files": 255,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62866,
+            "url": "https://github.com/laravel/framework/pull/62866",
+            "title": "[13.x] Add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-09T16:45:13Z",
+            "merged_at": "2026-12-10T15:00:46Z",
+            "additions": 5862,
+            "deletions": 5847,
+            "changed_files": 660,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 5865
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62865,
+            "url": "https://github.com/laravel/framework/pull/62865",
+            "title": "[13.x] Add return types to test methods",
+            "state": "merged",
+            "created_at": "2026-12-09T16:41:41Z",
+            "merged_at": "2026-12-11T14:55:51Z",
+            "additions": 740,
+            "deletions": 724,
+            "changed_files": 355,
+            "rules": [
+                "ReturnNeverTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 711,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62852,
+            "url": "https://github.com/laravel/framework/pull/62852",
+            "title": "[13.x] Add native types, promote properties and use ::class constants",
+            "state": "merged",
+            "created_at": "2026-12-08T16:10:50Z",
+            "merged_at": "2026-12-09T15:57:52Z",
+            "additions": 1313,
+            "deletions": 1566,
+            "changed_files": 421,
+            "rules": [
+                "ClassPropertyAssignToConstructorPromotionRector",
+                "ClassOnObjectRector",
+                "TernaryToNullCoalescingRector"
+            ],
+            "added_types": {
+                "property": 3,
+                "return": 5,
+                "param": 0,
+                "closure": 1116
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62851,
+            "url": "https://github.com/laravel/framework/pull/62851",
+            "title": "[13.x] Enable constructor promotion rule in Rector",
+            "state": "closed",
+            "created_at": "2026-12-08T16:03:57Z",
+            "merged_at": null,
+            "additions": 165,
+            "deletions": 429,
+            "changed_files": 26,
+            "rules": [
+                "ClassPropertyAssignToConstructorPromotionRector"
+            ]
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62850,
+            "url": "https://github.com/laravel/framework/pull/62850",
+            "title": "[13.x] Add return types to closures",
+            "state": "closed",
+            "created_at": "2026-12-08T15:43:13Z",
+            "merged_at": null,
+            "additions": 299,
+            "deletions": 299,
+            "changed_files": 142,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62849,
+            "url": "https://github.com/laravel/framework/pull/62849",
+            "title": "[13.x] Add return types to arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-08T15:43:00Z",
+            "merged_at": null,
+            "additions": 316,
+            "deletions": 316,
+            "changed_files": 154,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62848,
+            "url": "https://github.com/laravel/framework/pull/62848",
+            "title": "[13.x] Add void return type to closures",
+            "state": "closed",
+            "created_at": "2026-12-08T15:42:51Z",
+            "merged_at": null,
+            "additions": 495,
+            "deletions": 495,
+            "changed_files": 217,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62847,
+            "url": "https://github.com/laravel/framework/pull/62847",
+            "title": "[13.x] Add never return type to closures and types to private methods",
+            "state": "closed",
+            "created_at": "2026-12-08T15:39:17Z",
+            "merged_at": null,
+            "additions": 12,
+            "deletions": 19,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62846,
+            "url": "https://github.com/laravel/framework/pull/62846",
+            "title": "[13.x] Use PHP 8.x syntax in small spots",
+            "state": "merged",
+            "created_at": "2026-12-08T15:37:24Z",
+            "merged_at": "2026-12-08T16:05:21Z",
+            "additions": 10,
+            "deletions": 10,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62845,
+            "url": "https://github.com/laravel/framework/pull/62845",
+            "title": "[13.x] Enable ::class on objects and null coalescing rules in Rector",
+            "state": "closed",
+            "created_at": "2026-12-08T15:36:42Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 5,
+            "changed_files": 2,
+            "rules": [
+                "ClassOnObjectRector",
+                "TernaryToNullCoalescingRector"
+            ]
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62844,
+            "url": "https://github.com/laravel/framework/pull/62844",
+            "title": "[13.x] Use null coalescing assignment operator",
+            "state": "merged",
+            "created_at": "2026-12-08T15:16:42Z",
+            "merged_at": "2026-12-08T15:20:12Z",
+            "additions": 71,
+            "deletions": 169,
+            "changed_files": 41,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62840,
+            "url": "https://github.com/laravel/framework/pull/62840",
+            "title": "[13.x] Use null coalescing operator instead of null-check ternaries",
+            "state": "merged",
+            "created_at": "2026-12-08T11:21:52Z",
+            "merged_at": "2026-12-08T14:54:48Z",
+            "additions": 24,
+            "deletions": 32,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62839,
+            "url": "https://github.com/laravel/framework/pull/62839",
+            "title": "[13.x] Use ::class on objects instead of get_class()",
+            "state": "merged",
+            "created_at": "2026-12-08T11:21:49Z",
+            "merged_at": "2026-12-08T14:55:02Z",
+            "additions": 219,
+            "deletions": 219,
+            "changed_files": 103,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62838,
+            "url": "https://github.com/laravel/framework/pull/62838",
+            "title": "[13.x] Promote constructor-assigned properties",
+            "state": "merged",
+            "created_at": "2026-12-08T11:21:45Z",
+            "merged_at": "2026-12-08T15:22:30Z",
+            "additions": 416,
+            "deletions": 1475,
+            "changed_files": 100,
+            "rules": [],
+            "added_types": {
+                "property": 3,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62836,
+            "url": "https://github.com/laravel/framework/pull/62836",
+            "title": "[13.x] Add bool, string and int return types to test doubles",
+            "state": "merged",
+            "created_at": "2026-12-08T10:52:27Z",
+            "merged_at": "2026-12-08T14:55:44Z",
+            "additions": 73,
+            "deletions": 73,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 73,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62831,
+            "url": "https://github.com/laravel/framework/pull/62831",
+            "title": "[13.x] Use ::class constants instead of class name strings",
+            "state": "closed",
+            "created_at": "2026-12-07T21:13:43Z",
+            "merged_at": null,
+            "additions": 35,
+            "deletions": 27,
+            "changed_files": 14,
+            "rules": []
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62827,
+            "url": "https://github.com/laravel/framework/pull/62827",
+            "title": "[13.x] Enable rules that remove `@param`, `@return` and `@var` tags duplicating native types",
+            "state": "merged",
+            "created_at": "2026-12-07T16:16:01Z",
+            "merged_at": "2026-12-08T15:05:55Z",
+            "additions": 6,
+            "deletions": 82,
+            "changed_files": 35,
+            "rules": [
+                "RemoveUselessParamTagRector",
+                "RemoveUselessReturnTagRector",
+                "RemoveUselessVarTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62826,
+            "url": "https://github.com/laravel/framework/pull/62826",
+            "title": "[dead-code] Remove @param tags that duplicate native types in Contracts",
+            "state": "merged",
+            "created_at": "2026-12-07T15:56:37Z",
+            "merged_at": "2026-12-07T16:31:15Z",
+            "additions": 0,
+            "deletions": 127,
+            "changed_files": 47,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62825,
+            "url": "https://github.com/laravel/framework/pull/62825",
+            "title": "[dead-code] Remove @param tags that duplicate native types in Mail, Validation, Auth, Testing and others",
+            "state": "merged",
+            "created_at": "2026-12-07T15:36:21Z",
+            "merged_at": "2026-12-07T15:46:41Z",
+            "additions": 0,
+            "deletions": 711,
+            "changed_files": 126,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62824,
+            "url": "https://github.com/laravel/framework/pull/62824",
+            "title": "[dead-code] Remove @param tags that duplicate native types in Queue, Bus, Console and Process",
+            "state": "merged",
+            "created_at": "2026-12-07T15:36:18Z",
+            "merged_at": "2026-12-07T15:46:35Z",
+            "additions": 0,
+            "deletions": 514,
+            "changed_files": 107,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62823,
+            "url": "https://github.com/laravel/framework/pull/62823",
+            "title": "[dead-code] Remove @param tags that duplicate native types in Routing, Http, Session, Cookie and View",
+            "state": "merged",
+            "created_at": "2026-12-07T15:35:44Z",
+            "merged_at": "2026-12-07T15:46:27Z",
+            "additions": 0,
+            "deletions": 546,
+            "changed_files": 113,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62822,
+            "url": "https://github.com/laravel/framework/pull/62822",
+            "title": "[dead-code] Remove @param tags that duplicate native types in Support, Cache and other core components",
+            "state": "merged",
+            "created_at": "2026-12-07T15:35:41Z",
+            "merged_at": "2026-12-07T15:52:56Z",
+            "additions": 1,
+            "deletions": 529,
+            "changed_files": 134,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62817,
+            "url": "https://github.com/laravel/framework/pull/62817",
+            "title": "[dead-code] Remove @param tags that duplicate native types in Foundation",
+            "state": "merged",
+            "created_at": "2026-12-07T14:42:49Z",
+            "merged_at": "2026-12-07T15:30:09Z",
+            "additions": 0,
+            "deletions": 554,
+            "changed_files": 100,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62816,
+            "url": "https://github.com/laravel/framework/pull/62816",
+            "title": "[dead-code] Remove @param tags that duplicate native types in Database",
+            "state": "merged",
+            "created_at": "2026-12-07T14:42:41Z",
+            "merged_at": "2026-12-07T15:29:33Z",
+            "additions": 0,
+            "deletions": 1223,
+            "changed_files": 131,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62815,
+            "url": "https://github.com/laravel/framework/pull/62815",
+            "title": "[dead-code] Remove @return tags that duplicate native return types in Support, Http, Queue and others",
+            "state": "merged",
+            "created_at": "2026-12-07T14:42:31Z",
+            "merged_at": "2026-12-07T15:24:33Z",
+            "additions": 0,
+            "deletions": 305,
+            "changed_files": 81,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62814,
+            "url": "https://github.com/laravel/framework/pull/62814",
+            "title": "[dead-code] Remove @return tags that duplicate native return types in Foundation, Testing, Database and others",
+            "state": "merged",
+            "created_at": "2026-12-07T14:42:23Z",
+            "merged_at": "2026-12-07T15:24:27Z",
+            "additions": 0,
+            "deletions": 324,
+            "changed_files": 91,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62813,
+            "url": "https://github.com/laravel/framework/pull/62813",
+            "title": "[dead-code] Remove @return tags that duplicate native return types in Cache and Redis",
+            "state": "merged",
+            "created_at": "2026-12-07T14:37:59Z",
+            "merged_at": "2026-12-07T15:24:21Z",
+            "additions": 0,
+            "deletions": 50,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62812,
+            "url": "https://github.com/laravel/framework/pull/62812",
+            "title": "[dead-code] Remove @return tags that duplicate native return types next to {@inheritdoc}",
+            "state": "merged",
+            "created_at": "2026-12-07T14:36:22Z",
+            "merged_at": "2026-12-07T15:24:16Z",
+            "additions": 0,
+            "deletions": 96,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62799,
+            "url": "https://github.com/laravel/framework/pull/62799",
+            "title": "[tests] Remove @return tags that duplicate native return types",
+            "state": "merged",
+            "created_at": "2026-12-06T23:12:38Z",
+            "merged_at": "2026-12-07T14:21:37Z",
+            "additions": 0,
+            "deletions": 116,
+            "changed_files": 43,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62798,
+            "url": "https://github.com/laravel/framework/pull/62798",
+            "title": "[tests] Remove @param tags that duplicate native types",
+            "state": "merged",
+            "created_at": "2026-12-06T23:12:33Z",
+            "merged_at": "2026-12-07T14:05:37Z",
+            "additions": 0,
+            "deletions": 30,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62797,
+            "url": "https://github.com/laravel/framework/pull/62797",
+            "title": "[tests] Put expected value first in assertions",
+            "state": "merged",
+            "created_at": "2026-12-06T21:21:03Z",
+            "merged_at": "2026-12-07T14:06:58Z",
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "laravel/framework",
+            "number": 62796,
+            "url": "https://github.com/laravel/framework/pull/62796",
+            "title": "[dead-code] Remove @var tags that duplicate native property types",
+            "state": "merged",
+            "created_at": "2026-12-06T21:20:40Z",
+            "merged_at": "2026-12-07T14:08:20Z",
+            "additions": 0,
+            "deletions": 56,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

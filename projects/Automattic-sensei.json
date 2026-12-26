@@ -1,0 +1,20 @@
+{
+    "repository": "Automattic/sensei",
+    "stars": 601,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Automattic/sensei",
+            "number": 8587,
+            "url": "https://github.com/Automattic/sensei/pull/8587",
+            "title": "Remove docblock tags that only repeat native types or parameter names",
+            "state": "open",
+            "created_at": "2026-12-25T20:30:41Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 864,
+            "changed_files": 198,
+            "rules": []
+        }
+    ]
+}

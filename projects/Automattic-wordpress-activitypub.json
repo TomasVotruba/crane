@@ -1,0 +1,20 @@
+{
+    "repository": "Automattic/wordpress-activitypub",
+    "stars": 583,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Automattic/wordpress-activitypub",
+            "number": 4319,
+            "url": "https://github.com/Automattic/wordpress-activitypub/pull/4319",
+            "title": "[docs] Remove @return tags that only repeat the native return type",
+            "state": "open",
+            "created_at": "2026-12-25T20:30:45Z",
+            "merged_at": null,
+            "additions": 3,
+            "deletions": 11,
+            "changed_files": 4,
+            "rules": []
+        }
+    ]
+}

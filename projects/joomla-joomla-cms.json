@@ -1,0 +1,20 @@
+{
+    "repository": "joomla/joomla-cms",
+    "stars": 5172,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "joomla/joomla-cms",
+            "number": 49176,
+            "url": "https://github.com/joomla/joomla-cms/pull/49176",
+            "title": "[6.3] Remove docblock tags that duplicate native types",
+            "state": "open",
+            "created_at": "2026-12-19T00:28:05Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 3751,
+            "changed_files": 772,
+            "rules": []
+        }
+    ]
+}

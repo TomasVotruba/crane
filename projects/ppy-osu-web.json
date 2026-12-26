@@ -1,0 +1,20 @@
+{
+    "repository": "ppy/osu-web",
+    "stars": 1173,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "ppy/osu-web",
+            "number": 13613,
+            "url": "https://github.com/ppy/osu-web/pull/13613",
+            "title": "[docs] Remove useless @param and @return tags that repeat native types",
+            "state": "open",
+            "created_at": "2026-12-25T19:04:07Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 235,
+            "changed_files": 27,
+            "rules": []
+        }
+    ]
+}

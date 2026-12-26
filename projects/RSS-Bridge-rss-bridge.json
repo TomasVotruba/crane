@@ -1,0 +1,1468 @@
+{
+    "repository": "RSS-Bridge/rss-bridge",
+    "stars": 9396,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "0863355ba440953bdd9d975edaf720e399cec42d",
+            "typed": 1048,
+            "total": 5219
+        },
+        "now": {
+            "commit": "8ab9d8b2d7feb30dbd5cd0266735ba25defa74ec",
+            "typed": 4307,
+            "total": 5187
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "5"
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 5,
+        "median_age_days": 21,
+        "bumps": [
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5333,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5333",
+            "title": "[types] Add param types to 330 method and function params",
+            "state": "merged",
+            "created_at": "2026-12-23T06:58:48Z",
+            "merged_at": "2026-12-24T00:05:40Z",
+            "additions": 309,
+            "deletions": 304,
+            "changed_files": 127,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 321,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5332,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5332",
+            "title": "[types] Add PHPStan type coverage with minimum on current values",
+            "state": "merged",
+            "created_at": "2026-12-23T06:53:08Z",
+            "merged_at": "2026-12-23T22:33:44Z",
+            "additions": 221,
+            "deletions": 2,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5331,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5331",
+            "title": "[types] Add return types to 13 closures",
+            "state": "closed",
+            "created_at": "2026-12-23T06:50:05Z",
+            "merged_at": null,
+            "additions": 15,
+            "deletions": 15,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5330,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5330",
+            "title": "[types] Add param and return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-23T06:49:34Z",
+            "merged_at": "2026-12-23T22:32:37Z",
+            "additions": 60,
+            "deletions": 60,
+            "changed_files": 35,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 85
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5329,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5329",
+            "title": "[types] Add property types to 22 properties",
+            "state": "merged",
+            "created_at": "2026-12-23T06:48:52Z",
+            "merged_at": "2026-12-23T22:31:10Z",
+            "additions": 23,
+            "deletions": 27,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 22,
+                "return": 0,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5328,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5328",
+            "title": "[types] Add return types to helpers and 54 bridge methods",
+            "state": "merged",
+            "created_at": "2026-12-23T06:35:13Z",
+            "merged_at": "2026-12-23T22:30:10Z",
+            "additions": 78,
+            "deletions": 80,
+            "changed_files": 44,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 62,
+                "param": 4,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5327,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5327",
+            "title": "[types] Add mixed, int and union return types to cache, config, input and header getters",
+            "state": "closed",
+            "created_at": "2026-12-23T06:33:44Z",
+            "merged_at": null,
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 12,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5326,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5326",
+            "title": "[types] Add return types to string and DOM helpers",
+            "state": "closed",
+            "created_at": "2026-12-23T06:31:45Z",
+            "merged_at": null,
+            "additions": 15,
+            "deletions": 15,
+            "changed_files": 6,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5325,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5325",
+            "title": "[types] Add return types to base-class methods and getters in lib",
+            "state": "merged",
+            "created_at": "2026-12-23T06:27:42Z",
+            "merged_at": "2026-12-23T22:29:14Z",
+            "additions": 32,
+            "deletions": 45,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 30,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5321,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5321",
+            "title": "[types] Add string return type to getIcon() and getDescription() of BridgeAbstract and all bridges",
+            "state": "merged",
+            "created_at": "2026-12-22T23:27:49Z",
+            "merged_at": "2026-12-23T01:12:47Z",
+            "additions": 91,
+            "deletions": 97,
+            "changed_files": 59,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 73,
+                "param": 5,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5320,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5320",
+            "title": "[types] Add return types to 31 methods with one known return type",
+            "state": "merged",
+            "created_at": "2026-12-22T23:21:58Z",
+            "merged_at": "2026-12-23T01:12:19Z",
+            "additions": 33,
+            "deletions": 46,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 31,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5319,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5319",
+            "title": "[types] Add string return type to getName() and getURI() of BridgeAbstract and all bridges",
+            "state": "merged",
+            "created_at": "2026-12-22T22:34:57Z",
+            "merged_at": "2026-12-23T01:13:17Z",
+            "additions": 73,
+            "deletions": 75,
+            "changed_files": 51,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 59,
+                "param": 5,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5318,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5318",
+            "title": "[types] Add types to 43 params, returns and properties from getInput() values",
+            "state": "merged",
+            "created_at": "2026-12-22T22:10:11Z",
+            "merged_at": "2026-12-22T22:30:42Z",
+            "additions": 39,
+            "deletions": 41,
+            "changed_files": 36,
+            "rules": [],
+            "added_types": {
+                "property": 3,
+                "return": 14,
+                "param": 26,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5317,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5317",
+            "title": "[types] Add types to 23 properties and 29 methods returning them",
+            "state": "merged",
+            "created_at": "2026-12-22T22:06:49Z",
+            "merged_at": "2026-12-22T23:10:22Z",
+            "additions": 52,
+            "deletions": 52,
+            "changed_files": 35,
+            "rules": [],
+            "added_types": {
+                "property": 23,
+                "return": 29,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5316,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5316",
+            "title": "[types] Add return types to 71 methods in bridges Patreon to Youtube",
+            "state": "merged",
+            "created_at": "2026-12-22T21:33:45Z",
+            "merged_at": "2026-12-22T22:28:49Z",
+            "additions": 71,
+            "deletions": 71,
+            "changed_files": 41,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 71,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5315,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5315",
+            "title": "[types] Add return types to 70 methods in bridges GBAtemp to ParuVenduImmo",
+            "state": "merged",
+            "created_at": "2026-12-22T21:33:39Z",
+            "merged_at": "2026-12-22T22:29:22Z",
+            "additions": 73,
+            "deletions": 73,
+            "changed_files": 48,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 70,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5314,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5314",
+            "title": "[types] Add return types to 71 methods in bridges AO3 to GameBanana",
+            "state": "merged",
+            "created_at": "2026-12-22T21:33:34Z",
+            "merged_at": "2026-12-22T22:29:52Z",
+            "additions": 74,
+            "deletions": 74,
+            "changed_files": 49,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 71,
+                "param": 3,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5313,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5313",
+            "title": "[types] Add param types to 16 params of protected methods in bridges",
+            "state": "merged",
+            "created_at": "2026-12-22T21:29:37Z",
+            "merged_at": "2026-12-22T22:27:59Z",
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 15,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5312,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5312",
+            "title": "[types] Add param types to 116 params of private methods and functions",
+            "state": "merged",
+            "created_at": "2026-12-22T15:59:07Z",
+            "merged_at": "2026-12-22T17:53:02Z",
+            "additions": 134,
+            "deletions": 134,
+            "changed_files": 49,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 111,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5310,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5310",
+            "title": "[rector] Bump Rector to 2.9.7, remove skips of fixed and deprecated rules",
+            "state": "merged",
+            "created_at": "2026-12-20T23:17:35Z",
+            "merged_at": "2026-12-21T01:27:12Z",
+            "additions": 7,
+            "deletions": 42,
+            "changed_files": 2,
+            "rules": [
+                "AddParamFromDimFetchKeyUseRector",
+                "StrictArrayParamDimFetchRector",
+                "RemoveDoubleAssignRector",
+                "ChangeSwitchToMatchRector",
+                "LocallyCalledStaticMethodToNonStaticRector",
+                "SensitiveHereNowDocRector",
+                "NewlineBetweenClassLikeStmtsRector",
+                "NewlineBeforeNewAssignSetRector",
+                "CatchExceptionNameMatchingTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5299,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5299",
+            "title": "[cs] Use @see over @link in docblocks",
+            "state": "closed",
+            "created_at": "2026-12-17T15:42:08Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5298,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5298",
+            "title": "[cs] Add space after ! operator, bridges J-Z and lib",
+            "state": "closed",
+            "created_at": "2026-12-17T15:42:05Z",
+            "merged_at": null,
+            "additions": 564,
+            "deletions": 564,
+            "changed_files": 171,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5297,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5297",
+            "title": "[cs] Add space after ! operator",
+            "state": "merged",
+            "created_at": "2026-12-17T15:42:02Z",
+            "merged_at": "2026-12-18T14:21:38Z",
+            "additions": 776,
+            "deletions": 776,
+            "changed_files": 270,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5296,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5296",
+            "title": "[cs] Separate class members by an empty line, bridges J-Z and lib",
+            "state": "closed",
+            "created_at": "2026-12-17T15:41:59Z",
+            "merged_at": null,
+            "additions": 1229,
+            "deletions": 7,
+            "changed_files": 306,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5295,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5295",
+            "title": "[cs] Separate class members by an empty line",
+            "state": "merged",
+            "created_at": "2026-12-17T15:41:55Z",
+            "merged_at": "2026-12-18T09:58:32Z",
+            "additions": 2349,
+            "deletions": 0,
+            "changed_files": 564,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5294,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5294",
+            "title": "[cs] Add trailing commas to multiline arrays",
+            "state": "merged",
+            "created_at": "2026-12-17T14:19:02Z",
+            "merged_at": "2026-12-17T15:15:13Z",
+            "additions": 1904,
+            "deletions": 1904,
+            "changed_files": 388,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5293,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5293",
+            "title": "[cs] Add space after // in comments",
+            "state": "merged",
+            "created_at": "2026-12-17T13:55:26Z",
+            "merged_at": "2026-12-17T21:55:53Z",
+            "additions": 271,
+            "deletions": 271,
+            "changed_files": 83,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5292,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5292",
+            "title": "[cs] Apply PSR-12 rules missed by phpcs",
+            "state": "merged",
+            "created_at": "2026-12-17T13:55:15Z",
+            "merged_at": "2026-12-17T20:28:07Z",
+            "additions": 488,
+            "deletions": 495,
+            "changed_files": 164,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5291,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5291",
+            "title": "[cs] Unify multiline arrays",
+            "state": "merged",
+            "created_at": "2026-12-17T13:55:09Z",
+            "merged_at": "2026-12-18T11:15:03Z",
+            "additions": 2503,
+            "deletions": 1938,
+            "changed_files": 190,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5290,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5290",
+            "title": "[cs] Use === null over is_null() and explicit variables in strings",
+            "state": "merged",
+            "created_at": "2026-12-17T13:55:01Z",
+            "merged_at": "2026-12-17T16:23:21Z",
+            "additions": 548,
+            "deletions": 548,
+            "changed_files": 176,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5289,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5289",
+            "title": "[cs] Unify spaces around casts and extra empty lines",
+            "state": "merged",
+            "created_at": "2026-12-17T13:54:54Z",
+            "merged_at": "2026-12-17T16:22:34Z",
+            "additions": 85,
+            "deletions": 124,
+            "changed_files": 69,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5288,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5288",
+            "title": "[cs] Remove needless parentheses and semicolons",
+            "state": "merged",
+            "created_at": "2026-12-17T13:54:48Z",
+            "merged_at": "2026-12-17T15:16:56Z",
+            "additions": 20,
+            "deletions": 22,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5287,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5287",
+            "title": "[cs] Clean up docblocks",
+            "state": "merged",
+            "created_at": "2026-12-17T13:54:41Z",
+            "merged_at": "2026-12-17T15:16:18Z",
+            "additions": 59,
+            "deletions": 98,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5286,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5286",
+            "title": "[lib] Update Parsedown from 1.7.4 to 1.8.0",
+            "state": "merged",
+            "created_at": "2026-12-17T13:39:00Z",
+            "merged_at": "2026-12-17T15:12:51Z",
+            "additions": 712,
+            "deletions": 429,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 11,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5285,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5285",
+            "title": "[rector] Remove outdated skips",
+            "state": "merged",
+            "created_at": "2026-12-17T13:28:26Z",
+            "merged_at": "2026-12-17T14:13:03Z",
+            "additions": 0,
+            "deletions": 11,
+            "changed_files": 1,
+            "rules": [
+                "InlineArrayReturnAssignRector",
+                "RemoveUnusedVariableAssignRector",
+                "RemoveUnusedPrivateMethodParameterRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5284,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5284",
+            "title": "[php] Raise minimum PHP version to 8.2",
+            "state": "merged",
+            "created_at": "2026-12-17T11:24:18Z",
+            "merged_at": "2026-12-17T11:55:53Z",
+            "additions": 534,
+            "deletions": 575,
+            "changed_files": 68,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5283,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5283",
+            "title": "[php] Raise minimum PHP version to 8.0",
+            "state": "merged",
+            "created_at": "2026-12-17T10:49:08Z",
+            "merged_at": "2026-12-17T11:19:31Z",
+            "additions": 303,
+            "deletions": 568,
+            "changed_files": 127,
+            "rules": [],
+            "added_types": {
+                "property": 6,
+                "return": 67,
+                "param": 0,
+                "closure": 7
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5282,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5282",
+            "title": "[php] Add symfony/polyfill-php80 and use str_contains() and str_starts_with()",
+            "state": "merged",
+            "created_at": "2026-12-17T10:48:29Z",
+            "merged_at": "2026-12-17T10:53:28Z",
+            "additions": 199,
+            "deletions": 107,
+            "changed_files": 66,
+            "rules": [
+                "StrContainsRector",
+                "MbStrContainsRector",
+                "StrStartsWithRector",
+                "GetDebugTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5281,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5281",
+            "title": "[ci] Bump dev dependencies to latest versions",
+            "state": "merged",
+            "created_at": "2026-12-17T10:44:08Z",
+            "merged_at": "2026-12-17T10:51:41Z",
+            "additions": 76,
+            "deletions": 46,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5279,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5279",
+            "title": "[ci] Raise PHPStan to level 5",
+            "state": "merged",
+            "created_at": "2026-12-16T22:09:31Z",
+            "merged_at": "2026-12-16T22:44:34Z",
+            "additions": 30,
+            "deletions": 32,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5278,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5278",
+            "title": "[ci] Raise PHPStan to level 4",
+            "state": "merged",
+            "created_at": "2026-12-16T12:10:36Z",
+            "merged_at": "2026-12-16T21:30:36Z",
+            "additions": 214,
+            "deletions": 397,
+            "changed_files": 77,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5277,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5277",
+            "title": "[ci] Raise PHPStan to level 3",
+            "state": "merged",
+            "created_at": "2026-12-16T12:03:07Z",
+            "merged_at": "2026-12-16T12:37:53Z",
+            "additions": 40,
+            "deletions": 46,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5276,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5276",
+            "title": "[rector] Enable coding-style and phpunit-code-quality sets",
+            "state": "merged",
+            "created_at": "2026-12-16T11:51:23Z",
+            "merged_at": "2026-12-16T12:35:26Z",
+            "additions": 158,
+            "deletions": 165,
+            "changed_files": 88,
+            "rules": [
+                "AssertEqualsToSameRector",
+                "StringCastAssertStringContainsStringRector",
+                "SimplifyQuoteEscapeRector",
+                "StrictInArrayRector",
+                "MakeInheritedMethodVisibilitySameAsParentRector",
+                "StrictArraySearchRector",
+                "NewlineBetweenClassLikeStmtsRector",
+                "NewlineBeforeNewAssignSetRector",
+                "CatchExceptionNameMatchingTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5275,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5275",
+            "title": "[rector] Detect composer-based sets automatically and import names",
+            "state": "merged",
+            "created_at": "2026-12-15T21:45:46Z",
+            "merged_at": "2026-12-16T09:46:59Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5274,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5274",
+            "title": "[ci] Add PHPStan on level 1",
+            "state": "merged",
+            "created_at": "2026-12-15T20:47:22Z",
+            "merged_at": "2026-12-16T09:08:14Z",
+            "additions": 161,
+            "deletions": 65,
+            "changed_files": 49,
+            "rules": [],
+            "added_types": {
+                "property": 17,
+                "return": 4,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5273,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5273",
+            "title": "[types] Enable type-declaration-docblocks set in Rector",
+            "state": "merged",
+            "created_at": "2026-12-15T20:44:35Z",
+            "merged_at": "2026-12-16T08:45:45Z",
+            "additions": 510,
+            "deletions": 8,
+            "changed_files": 94,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5272,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5272",
+            "title": "[privatization] Enable privatization set in Rector",
+            "state": "closed",
+            "created_at": "2026-12-15T12:57:10Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5271,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5271",
+            "title": "[php] Stop skipping ClosureToArrowFunctionRector",
+            "state": "closed",
+            "created_at": "2026-12-15T12:57:07Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 5,
+            "changed_files": 2,
+            "rules": [
+                "ClosureToArrowFunctionRector"
+            ]
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5270,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5270",
+            "title": "[rector] Remove outdated skips and enable privatization set",
+            "state": "merged",
+            "created_at": "2026-12-15T12:57:04Z",
+            "merged_at": "2026-12-15T14:04:03Z",
+            "additions": 9,
+            "deletions": 40,
+            "changed_files": 7,
+            "rules": [
+                "RemoveUnusedPrivateMethodRector",
+                "SimplifyMirrorAssignRector",
+                "ReplaceBlockToItsStmtsRector",
+                "SimplifyUselessVariableRector",
+                "ClosureToArrowFunctionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5269,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5269",
+            "title": "[code-quality] Use strict comparison in array_search()",
+            "state": "merged",
+            "created_at": "2026-12-15T12:57:01Z",
+            "merged_at": "2026-12-15T14:02:43Z",
+            "additions": 33,
+            "deletions": 26,
+            "changed_files": 16,
+            "rules": [
+                "StrictArraySearchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5267,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5267",
+            "title": "[tests] Make data providers static",
+            "state": "merged",
+            "created_at": "2026-12-15T09:28:56Z",
+            "merged_at": "2026-12-15T10:32:51Z",
+            "additions": 4,
+            "deletions": 3,
+            "changed_files": 4,
+            "rules": [
+                "StaticDataProviderClassMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5266,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5266",
+            "title": "[types] Stop skipping return type rules in base bridges",
+            "state": "merged",
+            "created_at": "2026-12-15T09:28:51Z",
+            "merged_at": "2026-12-15T10:32:12Z",
+            "additions": 28,
+            "deletions": 50,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 27,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5265,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5265",
+            "title": "[dead-code] Remove unused imports",
+            "state": "merged",
+            "created_at": "2026-12-15T09:28:42Z",
+            "merged_at": "2026-12-15T10:31:20Z",
+            "additions": 4,
+            "deletions": 10,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5264,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5264",
+            "title": "[tests] Enable PHPUnit code quality rules in Rector",
+            "state": "merged",
+            "created_at": "2026-12-15T09:28:36Z",
+            "merged_at": "2026-12-15T10:30:39Z",
+            "additions": 51,
+            "deletions": 32,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5262,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5262",
+            "title": "[types] Stop skipping AddVoidReturnTypeWhereNoReturnRector in lib and base bridges",
+            "state": "merged",
+            "created_at": "2026-12-13T16:21:24Z",
+            "merged_at": "2026-12-14T03:26:09Z",
+            "additions": 40,
+            "deletions": 42,
+            "changed_files": 17,
+            "rules": [
+                "AddVoidReturnTypeWhereNoReturnRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 39,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5261,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5261",
+            "title": "[types] Stop skipping ReturnTypeFromReturnDirectArrayRector in lib",
+            "state": "merged",
+            "created_at": "2026-12-13T16:20:55Z",
+            "merged_at": "2026-12-14T03:24:12Z",
+            "additions": 1,
+            "deletions": 5,
+            "changed_files": 2,
+            "rules": [
+                "ReturnTypeFromReturnDirectArrayRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5260,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5260",
+            "title": "[dead-code] Stop skipping RemoveUselessReturnTagRector",
+            "state": "merged",
+            "created_at": "2026-12-13T16:20:35Z",
+            "merged_at": "2026-12-14T03:23:25Z",
+            "additions": 0,
+            "deletions": 3,
+            "changed_files": 1,
+            "rules": [
+                "RemoveUselessReturnTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5259,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5259",
+            "title": "[tests] Enable composer-based PHPUnit sets in Rector",
+            "state": "merged",
+            "created_at": "2026-12-13T16:20:18Z",
+            "merged_at": "2026-12-14T03:23:01Z",
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5258,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5258",
+            "title": "[php] Enable PHP sets in Rector",
+            "state": "merged",
+            "created_at": "2026-12-13T16:20:06Z",
+            "merged_at": "2026-12-14T03:22:30Z",
+            "additions": 22,
+            "deletions": 39,
+            "changed_files": 16,
+            "rules": [
+                "ClosureToArrowFunctionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5256,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5256",
+            "title": "[dead-code] Remove useless @return void tags",
+            "state": "merged",
+            "created_at": "2026-12-11T22:28:50Z",
+            "merged_at": "2026-12-12T03:19:52Z",
+            "additions": 0,
+            "deletions": 7,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5255,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5255",
+            "title": "[dead-code] Remove unused private methods",
+            "state": "merged",
+            "created_at": "2026-12-11T22:28:48Z",
+            "merged_at": "2026-12-13T04:07:17Z",
+            "additions": 6,
+            "deletions": 607,
+            "changed_files": 10,
+            "rules": [
+                "RemoveUnusedPrivateMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5254,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5254",
+            "title": "[code-quality] Enable code-quality set in Rector",
+            "state": "merged",
+            "created_at": "2026-12-11T22:22:57Z",
+            "merged_at": "2026-12-13T08:43:18Z",
+            "additions": 810,
+            "deletions": 823,
+            "changed_files": 208,
+            "rules": [
+                "InlineArrayReturnAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5253,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5253",
+            "title": "[types] Enable type-declaration set in Rector",
+            "state": "merged",
+            "created_at": "2026-12-11T22:22:55Z",
+            "merged_at": "2026-12-13T15:43:29Z",
+            "additions": 906,
+            "deletions": 899,
+            "changed_files": 362,
+            "rules": [
+                "StrictArrayParamDimFetchRector",
+                "AddParamFromDimFetchKeyUseRector"
+            ],
+            "added_types": {
+                "property": 69,
+                "return": 556,
+                "param": 276,
+                "closure": 100
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5252,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5252",
+            "title": "[dead-code] Enable dead-code set in Rector",
+            "state": "merged",
+            "created_at": "2026-12-11T22:22:52Z",
+            "merged_at": "2026-12-12T02:57:59Z",
+            "additions": 119,
+            "deletions": 225,
+            "changed_files": 68,
+            "rules": [
+                "ReplaceBlockToItsStmtsRector",
+                "RemoveUnusedVariableAssignRector",
+                "SimplifyMirrorAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5251,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5251",
+            "title": "[dead-code] Remove unused assigns, params, properties and unreachable code",
+            "state": "merged",
+            "created_at": "2026-12-11T11:09:41Z",
+            "merged_at": "2026-12-11T11:20:56Z",
+            "additions": 50,
+            "deletions": 120,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5250,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5250",
+            "title": "[types] Add string, array and other return types",
+            "state": "merged",
+            "created_at": "2026-12-11T11:09:39Z",
+            "merged_at": "2026-12-11T11:21:45Z",
+            "additions": 111,
+            "deletions": 94,
+            "changed_files": 87,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 88,
+                "param": 0,
+                "closure": 5
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5249,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5249",
+            "title": "[types] Add void return type to methods without return",
+            "state": "merged",
+            "created_at": "2026-12-11T11:09:36Z",
+            "merged_at": "2026-12-11T11:23:08Z",
+            "additions": 450,
+            "deletions": 450,
+            "changed_files": 389,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 450,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5248,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5248",
+            "title": "[ci] Add Rector with rules from recent pull-requests + enable Rector in CI",
+            "state": "merged",
+            "created_at": "2026-12-11T09:42:54Z",
+            "merged_at": "2026-12-11T12:23:56Z",
+            "additions": 271,
+            "deletions": 3,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5247,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5247",
+            "title": "[dead-code] Remove unused foreach keys, variables, duplicated cases and unreachable breaks",
+            "state": "merged",
+            "created_at": "2026-12-11T09:07:01Z",
+            "merged_at": "2026-12-11T09:28:51Z",
+            "additions": 54,
+            "deletions": 147,
+            "changed_files": 67,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5246,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5246",
+            "title": "[php] Use arrow functions and null coalescing assignment",
+            "state": "merged",
+            "created_at": "2026-12-11T09:06:59Z",
+            "merged_at": "2026-12-11T09:30:29Z",
+            "additions": 218,
+            "deletions": 394,
+            "changed_files": 92,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 89
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5245,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5245",
+            "title": "[types] Add return types to private methods",
+            "state": "merged",
+            "created_at": "2026-12-11T09:06:56Z",
+            "merged_at": "2026-12-11T09:27:05Z",
+            "additions": 228,
+            "deletions": 228,
+            "changed_files": 109,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 226,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5244,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5244",
+            "title": "[types] Add void return type to collectData() in bridges A-E",
+            "state": "merged",
+            "created_at": "2026-12-11T09:06:53Z",
+            "merged_at": "2026-12-11T09:31:20Z",
+            "additions": 143,
+            "deletions": 143,
+            "changed_files": 143,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 143,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5242,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5242",
+            "title": "[docblock] Remove @var tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:18Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5241,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5241",
+            "title": "[docblock] Remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:15Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 19,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "RSS-Bridge/rss-bridge",
+            "number": 5240,
+            "url": "https://github.com/RSS-Bridge/rss-bridge/pull/5240",
+            "title": "[docblock] Remove @param, @return and @var tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-10T10:17:12Z",
+            "merged_at": "2026-12-11T07:05:19Z",
+            "additions": 0,
+            "deletions": 42,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

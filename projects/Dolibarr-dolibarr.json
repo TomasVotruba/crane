@@ -1,0 +1,71 @@
+{
+    "repository": "Dolibarr/dolibarr",
+    "stars": 7923,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "bf7d402f5047c95011c8b3ba8593e51a20358c9a",
+            "typed": 5819,
+            "total": 84434
+        },
+        "now": {
+            "commit": "9520ab4493302d4bfade3f1db42251bc393df03c",
+            "typed": 5819,
+            "total": 84471
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": false,
+            "level": "10",
+            "baseline": {
+                "errors": 24,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "Dolibarr/dolibarr",
+            "number": 44812,
+            "url": "https://github.com/Dolibarr/dolibarr/pull/44812",
+            "title": "QUAL Use specific PHPUnit asserts in tests",
+            "state": "merged",
+            "created_at": "2026-12-23T23:43:56Z",
+            "merged_at": "2026-12-24T12:33:50Z",
+            "additions": 35,
+            "deletions": 35,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Dolibarr/dolibarr",
+            "number": 44811,
+            "url": "https://github.com/Dolibarr/dolibarr/pull/44811",
+            "title": "QUAL Use null coalescing operator in fourn module - freeze exceptions only",
+            "state": "merged",
+            "created_at": "2026-12-23T23:43:54Z",
+            "merged_at": "2026-12-24T12:31:27Z",
+            "additions": 9,
+            "deletions": 9,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

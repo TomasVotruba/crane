@@ -1,0 +1,116 @@
+{
+    "repository": "sebastianbergmann/phpunit",
+    "stars": 20080,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "5300b39c92aaf9d0fcba0f0a59e9e9ff7fd82ca3",
+            "typed": 33984,
+            "total": 34279
+        },
+        "now": {
+            "commit": "826b2e382fba133c88aed936ac4262506a8a12a8",
+            "typed": 34697,
+            "total": 34994
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "10",
+            "extensions": [
+                "ergebnis/phpstan-rules",
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.5.12",
+        "total": 22,
+        "median_age_days": 85,
+        "bumps": [
+            {
+                "name": "staabm/side-effects-detector",
+                "from": "1.0.5",
+                "to": "1.0.6",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "sebastianbergmann/phpunit",
+            "number": 7281,
+            "url": "https://github.com/sebastianbergmann/phpunit/pull/7281",
+            "title": "Declare readonly properties and classes",
+            "state": "merged",
+            "created_at": "2026-12-23T17:46:42Z",
+            "merged_at": "2026-12-24T06:12:47Z",
+            "additions": 46,
+            "deletions": 46,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sebastianbergmann/phpunit",
+            "number": 7280,
+            "url": "https://github.com/sebastianbergmann/phpunit/pull/7280",
+            "title": "Use ::class instead of class name strings in tests",
+            "state": "merged",
+            "created_at": "2026-12-23T17:46:15Z",
+            "merged_at": "2026-12-24T06:12:45Z",
+            "additions": 9,
+            "deletions": 7,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "sebastianbergmann/phpunit",
+            "number": 7268,
+            "url": "https://github.com/sebastianbergmann/phpunit/pull/7268",
+            "title": "Add return types to arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-18T11:17:01Z",
+            "merged_at": null,
+            "additions": 31,
+            "deletions": 31,
+            "changed_files": 24,
+            "rules": []
+        },
+        {
+            "repository": "sebastianbergmann/phpunit",
+            "number": 7267,
+            "url": "https://github.com/sebastianbergmann/phpunit/pull/7267",
+            "title": "Use `array_any()` and `array_all()` instead of `foreach` loops",
+            "state": "merged",
+            "created_at": "2026-12-18T11:16:26Z",
+            "merged_at": "2026-12-24T06:13:13Z",
+            "additions": 27,
+            "deletions": 42,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 12
+            }
+        }
+    ]
+}

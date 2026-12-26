@@ -1,0 +1,59 @@
+{
+    "repository": "livewire/livewire",
+    "stars": 23582,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "livewire/livewire",
+            "number": 10979,
+            "url": "https://github.com/livewire/livewire/pull/10979",
+            "title": "[types] Add native types to closures, arrow functions and private members",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:08Z",
+            "merged_at": null,
+            "additions": 715,
+            "deletions": 715,
+            "changed_files": 204,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10976,
+            "url": "https://github.com/livewire/livewire/pull/10976",
+            "title": "[tests] Use specific PHPUnit asserts and strict types in tests",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:07Z",
+            "merged_at": null,
+            "additions": 596,
+            "deletions": 96,
+            "changed_files": 253,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10977,
+            "url": "https://github.com/livewire/livewire/pull/10977",
+            "title": "[dead-code] Remove unused variables, closure uses and direct return",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:07Z",
+            "merged_at": null,
+            "additions": 66,
+            "deletions": 111,
+            "changed_files": 42,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10978,
+            "url": "https://github.com/livewire/livewire/pull/10978",
+            "title": "[php] Use PHP 8.1 features",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:07Z",
+            "merged_at": null,
+            "additions": 1181,
+            "deletions": 1231,
+            "changed_files": 194,
+            "rules": []
+        }
+    ]
+}

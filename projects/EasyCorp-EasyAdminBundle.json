@@ -1,0 +1,627 @@
+{
+    "repository": "EasyCorp/EasyAdminBundle",
+    "stars": 4307,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f828f281581d54a3fceb13a79b532de5f80b41ec",
+            "typed": 14583,
+            "total": 15065
+        },
+        "now": {
+            "commit": "738cc79f707bbc22abd376d13a9febd00f1eb4a1",
+            "typed": 14860,
+            "total": 15092
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "^2.9",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "^2.0",
+            "in_ci": true,
+            "level": "6",
+            "baseline": {
+                "errors": 0,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 49,
+        "median_age_days": 8,
+        "bumps": []
+    },
+    "pull_requests": [
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8107,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8107",
+            "title": "[phpstan] Remove all ignores, specify generic types",
+            "state": "open",
+            "created_at": "2026-12-23T17:47:41Z",
+            "merged_at": null,
+            "additions": 197,
+            "deletions": 43,
+            "changed_files": 61,
+            "rules": []
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8106,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8106",
+            "title": "[rector] Enable coding style and type declaration docblocks sets instead of single rules",
+            "state": "closed",
+            "created_at": "2026-12-23T17:30:26Z",
+            "merged_at": null,
+            "additions": 16,
+            "deletions": 25,
+            "changed_files": 6,
+            "rules": [
+                "StringClassNameToClassConstantRector",
+                "ClassPropertyAssignToConstructorPromotionRector",
+                "AddKeysExistsAssertForKeyUseRector",
+                "ClassMethodArrayDocblockParamFromLocalCallsRector"
+            ]
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8105,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8105",
+            "title": "[rector] Enable coding style and docblocks sets, apply them to tests",
+            "state": "open",
+            "created_at": "2026-12-23T17:16:06Z",
+            "merged_at": null,
+            "additions": 69,
+            "deletions": 33,
+            "changed_files": 28,
+            "rules": []
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8100,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8100",
+            "title": "[ci] Fix Rector CI on 5.x",
+            "state": "merged",
+            "created_at": "2026-12-22T23:10:03Z",
+            "merged_at": "2026-12-23T10:55:38Z",
+            "additions": 51,
+            "deletions": 28,
+            "changed_files": 14,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8099,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8099",
+            "title": "[tests] Apply PHPUnit and code quality rules to tests",
+            "state": "closed",
+            "created_at": "2026-12-22T23:04:35Z",
+            "merged_at": null,
+            "additions": 146,
+            "deletions": 136,
+            "changed_files": 68,
+            "rules": []
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8098,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8098",
+            "title": "[types] Add closure param and return types, Traversable params of data mappers",
+            "state": "closed",
+            "created_at": "2026-12-22T23:04:33Z",
+            "merged_at": null,
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8097,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8097",
+            "title": "[rector] Enable PHP, attributes, composer-based and prepared sets",
+            "state": "merged",
+            "created_at": "2026-12-22T22:52:49Z",
+            "merged_at": "2026-12-23T15:12:02Z",
+            "additions": 259,
+            "deletions": 238,
+            "changed_files": 86,
+            "rules": [
+                "DeclareStrictTypesTestsRector",
+                "SafeDeclareStrictTypesRector",
+                "StringCastAssertStringContainsStringRector",
+                "EventSubscriberToAttributeRector",
+                "AuthorizationCheckerToAccessDecisionManagerInVoterRector",
+                "ConvertStaticToSelfRector",
+                "PreferPHPUnitThisCallRector",
+                "ExplicitNullableObjectInstanceRector",
+                "DirnameDirConcatStringToDirectStringPathRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 10,
+                "closure": 14
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8090,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8090",
+            "title": "[php] Use get_debug_type(), simpler quotes and a string cast in __toString()",
+            "state": "merged",
+            "created_at": "2026-12-22T15:48:44Z",
+            "merged_at": "2026-12-22T20:09:09Z",
+            "additions": 10,
+            "deletions": 10,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8089,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8089",
+            "title": "[tests] Use Stringable, simpler quotes and assert array keys exist",
+            "state": "merged",
+            "created_at": "2026-12-22T15:48:42Z",
+            "merged_at": "2026-12-22T21:27:43Z",
+            "additions": 57,
+            "deletions": 17,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8088,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8088",
+            "title": "[ci] Register Rector rules of recent pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-22T15:38:10Z",
+            "merged_at": "2026-12-22T21:18:59Z",
+            "additions": 59,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8087,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8087",
+            "title": "[tests] Add MockObject intersection types to mock properties",
+            "state": "merged",
+            "created_at": "2026-12-22T15:38:03Z",
+            "merged_at": "2026-12-22T21:08:58Z",
+            "additions": 33,
+            "deletions": 21,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8086,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8086",
+            "title": "[php] Use Stringable, get_debug_type() and simpler quotes",
+            "state": "closed",
+            "created_at": "2026-12-22T15:38:00Z",
+            "merged_at": null,
+            "additions": 68,
+            "deletions": 28,
+            "changed_files": 33,
+            "rules": []
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8085,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8085",
+            "title": "[types] Add strict types to type-safe files",
+            "state": "closed",
+            "created_at": "2026-12-22T15:37:58Z",
+            "merged_at": null,
+            "additions": 376,
+            "deletions": 0,
+            "changed_files": 188,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ]
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8084,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8084",
+            "title": "[cs] Put long constructor params on separate lines",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:50Z",
+            "merged_at": "2026-12-22T19:31:16Z",
+            "additions": 12,
+            "deletions": 4,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8082,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8082",
+            "title": "[types] Improve Collection and array docblocks",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:47Z",
+            "merged_at": "2026-12-22T19:30:35Z",
+            "additions": 27,
+            "deletions": 6,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8083,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8083",
+            "title": "[cs] Remove superfluous variable names from @var tags",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:47Z",
+            "merged_at": "2026-12-22T19:32:28Z",
+            "additions": 11,
+            "deletions": 11,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8080,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8080",
+            "title": "[cs] Use multiline docblocks for class elements",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:45Z",
+            "merged_at": "2026-12-22T21:02:18Z",
+            "additions": 335,
+            "deletions": 113,
+            "changed_files": 45,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8081,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8081",
+            "title": "[code-quality] Apply small code-quality rules",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:45Z",
+            "merged_at": "2026-12-22T21:18:31Z",
+            "additions": 40,
+            "deletions": 43,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8078,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8078",
+            "title": "[cleanup] Remove else after return and default parent argument",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:42Z",
+            "merged_at": "2026-12-22T20:23:59Z",
+            "additions": 4,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8079,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8079",
+            "title": "[cs] Put promoted properties on separate lines",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:42Z",
+            "merged_at": "2026-12-22T21:16:32Z",
+            "additions": 166,
+            "deletions": 102,
+            "changed_files": 52,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8077,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8077",
+            "title": "[tests] Clean up mocks and callbacks",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:40Z",
+            "merged_at": "2026-12-22T20:56:00Z",
+            "additions": 39,
+            "deletions": 38,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 20
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8076,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8076",
+            "title": "[php] Make protected properties of final classes private",
+            "state": "merged",
+            "created_at": "2026-12-22T15:37:37Z",
+            "merged_at": "2026-12-22T20:59:12Z",
+            "additions": 16,
+            "deletions": 18,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8073,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8073",
+            "title": "[types] Add return types to more closures",
+            "state": "merged",
+            "created_at": "2026-12-20T13:29:15Z",
+            "merged_at": "2026-12-20T16:30:15Z",
+            "additions": 48,
+            "deletions": 33,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 35
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8072,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8072",
+            "title": "[types] Improve array and return types in docblocks",
+            "state": "merged",
+            "created_at": "2026-12-20T13:28:40Z",
+            "merged_at": "2026-12-20T16:26:49Z",
+            "additions": 39,
+            "deletions": 12,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8071,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8071",
+            "title": "[tests] Use Doctrine Types constants in entities",
+            "state": "merged",
+            "created_at": "2026-12-20T13:28:34Z",
+            "merged_at": "2026-12-20T16:23:24Z",
+            "additions": 62,
+            "deletions": 51,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8070,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8070",
+            "title": "[tests] Make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-20T13:28:28Z",
+            "merged_at": "2026-12-20T16:13:21Z",
+            "additions": 429,
+            "deletions": 427,
+            "changed_files": 428,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8067,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8067",
+            "title": "[ci] Add Rector to keep PHP 8 syntax",
+            "state": "merged",
+            "created_at": "2026-12-19T21:14:11Z",
+            "merged_at": "2026-12-20T13:00:43Z",
+            "additions": 93,
+            "deletions": 25,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8066,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8066",
+            "title": "[php] Use readonly classes",
+            "state": "merged",
+            "created_at": "2026-12-19T21:14:06Z",
+            "merged_at": "2026-12-20T12:49:26Z",
+            "additions": 70,
+            "deletions": 70,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8065,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8065",
+            "title": "[tests] Use more specific PHPUnit methods",
+            "state": "merged",
+            "created_at": "2026-12-19T21:14:01Z",
+            "merged_at": "2026-12-20T12:43:47Z",
+            "additions": 61,
+            "deletions": 64,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8064,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8064",
+            "title": "[cleanup] Remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-19T21:13:56Z",
+            "merged_at": "2026-12-20T09:15:31Z",
+            "additions": 12,
+            "deletions": 53,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8063,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8063",
+            "title": "[types] Add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-19T21:13:51Z",
+            "merged_at": "2026-12-20T12:58:18Z",
+            "additions": 161,
+            "deletions": 159,
+            "changed_files": 69,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 5,
+                "param": 0,
+                "closure": 155
+            }
+        },
+        {
+            "repository": "EasyCorp/EasyAdminBundle",
+            "number": 8061,
+            "url": "https://github.com/EasyCorp/EasyAdminBundle/pull/8061",
+            "title": "[php] Use PHP 8 syntax",
+            "state": "merged",
+            "created_at": "2026-12-19T15:03:36Z",
+            "merged_at": "2026-12-19T19:52:05Z",
+            "additions": 93,
+            "deletions": 113,
+            "changed_files": 39,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

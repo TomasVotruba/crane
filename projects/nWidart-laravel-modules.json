@@ -1,0 +1,74 @@
+{
+    "repository": "nWidart/laravel-modules",
+    "stars": 6244,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "aa8f3d01226f23def88229a001a08bc1fcad7b0a",
+            "typed": 2665,
+            "total": 4951
+        },
+        "now": {
+            "commit": "bb070659cf9eceac49246bc77dc3c30a5088f202",
+            "typed": 2823,
+            "total": 4945
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": true,
+            "level": "6",
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 9,
+        "median_age_days": 21,
+        "bumps": []
+    },
+    "pull_requests": [
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2339,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2339",
+            "title": "refactor(types): add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-24T14:12:19Z",
+            "merged_at": "2026-12-25T08:44:10Z",
+            "additions": 169,
+            "deletions": 156,
+            "changed_files": 70,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 158
+            }
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2338,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2338",
+            "title": "refactor: remove unused private properties and variables",
+            "state": "merged",
+            "created_at": "2026-12-24T14:12:16Z",
+            "merged_at": "2026-12-25T08:39:52Z",
+            "additions": 4,
+            "deletions": 52,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

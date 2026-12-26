@@ -1,0 +1,372 @@
+{
+    "repository": "koel/koel",
+    "stars": 17365,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "daaaeb3ae088d6ef664e6a2b3578f6126983e8da",
+            "typed": 11671,
+            "total": 12595
+        },
+        "now": {
+            "commit": "de5d41469b145472ab0d67c53c0759de630de64b",
+            "typed": 11873,
+            "total": 12597
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.1.55",
+            "in_ci": true,
+            "level": "5",
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 53,
+        "median_age_days": 253,
+        "bumps": [
+            {
+                "name": "algolia/algoliasearch-client-php",
+                "from": "3.4.2",
+                "to": "4.13.0",
+                "major": true
+            },
+            {
+                "name": "brianium/paratest",
+                "from": "7.8.5",
+                "to": "7.20.0",
+                "major": false
+            },
+            {
+                "name": "carthage-software/mago",
+                "from": "1.29.0",
+                "to": "1.69.1",
+                "major": false
+            },
+            {
+                "name": "enshrined/svg-sanitize",
+                "from": "1.0.0",
+                "to": "1.1.1",
+                "major": false
+            },
+            {
+                "name": "ezyang/htmlpurifier",
+                "from": "4.19.0",
+                "to": "4.19.1",
+                "major": false
+            },
+            {
+                "name": "fileeye/mimemap",
+                "from": "2.2.5",
+                "to": "3.0.0",
+                "major": true
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.18.0",
+                "to": "8.8.1",
+                "major": true
+            },
+            {
+                "name": "intervention/image",
+                "from": "4.2.1",
+                "to": "4.4.4",
+                "major": false
+            },
+            {
+                "name": "james-heinrich/getid3",
+                "from": "1.9.28",
+                "to": "1.9.29",
+                "major": false
+            },
+            {
+                "name": "jaybizzle/crawler-detect",
+                "from": "1.3.11",
+                "to": "1.4.3",
+                "major": false
+            },
+            {
+                "name": "jwilsson/spotify-web-api-php",
+                "from": "5.7.1",
+                "to": "7.2.1",
+                "major": true
+            },
+            {
+                "name": "larastan/larastan",
+                "from": "3.9.6",
+                "to": "3.16.0",
+                "major": false
+            },
+            {
+                "name": "laravel/ai",
+                "from": "0.7.0",
+                "to": "1.7.0",
+                "major": true
+            },
+            {
+                "name": "laravel/boost",
+                "from": "2.10.3",
+                "to": "2.11.2",
+                "major": false
+            },
+            {
+                "name": "laravel/framework",
+                "from": "13.46.0",
+                "to": "13.49.0",
+                "major": false
+            },
+            {
+                "name": "laravel/helpers",
+                "from": "1.8.3",
+                "to": "1.10.0",
+                "major": false
+            },
+            {
+                "name": "laravel/nightwatch",
+                "from": "1.30.3",
+                "to": "1.30.7",
+                "major": false
+            },
+            {
+                "name": "laravel/passkeys",
+                "from": "0.2.1",
+                "to": "0.3.1",
+                "major": true
+            },
+            {
+                "name": "laravel/reverb",
+                "from": "1.12.0",
+                "to": "1.15.0",
+                "major": false
+            },
+            {
+                "name": "laravel/sanctum",
+                "from": "4.3.3",
+                "to": "4.5.0",
+                "major": false
+            },
+            {
+                "name": "laravel/scout",
+                "from": "11.9.0",
+                "to": "11.11.0",
+                "major": false
+            },
+            {
+                "name": "laravel/socialite",
+                "from": "5.30.0",
+                "to": "5.33.0",
+                "major": false
+            },
+            {
+                "name": "laravel/tinker",
+                "from": "3.0.2",
+                "to": "3.2.0",
+                "major": false
+            },
+            {
+                "name": "laravel/ui",
+                "from": "4.6.3",
+                "to": "4.6.4",
+                "major": false
+            },
+            {
+                "name": "league/flysystem-aws-s3-v3",
+                "from": "3.34.0",
+                "to": "3.35.3",
+                "major": false
+            },
+            {
+                "name": "league/flysystem-sftp-v3",
+                "from": "3.33.0",
+                "to": "3.36.0",
+                "major": false
+            },
+            {
+                "name": "mlocati/ip-lib",
+                "from": "1.22.0",
+                "to": "1.22.3",
+                "major": false
+            },
+            {
+                "name": "mockery/mockery",
+                "from": "1.6.12",
+                "to": "1.6.15",
+                "major": false
+            },
+            {
+                "name": "nunomaduro/collision",
+                "from": "8.9.4",
+                "to": "8.10.0",
+                "major": false
+            },
+            {
+                "name": "opcodesio/log-viewer",
+                "from": "3.24.0",
+                "to": "3.24.2",
+                "major": false
+            },
+            {
+                "name": "owen-it/laravel-auditing",
+                "from": "14.0.3",
+                "to": "14.0.8",
+                "major": false
+            },
+            {
+                "name": "phlak/semver",
+                "from": "5.0.0",
+                "to": "6.1.1",
+                "major": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "11.5.55",
+                "to": "12.5.51",
+                "major": true
+            },
+            {
+                "name": "predis/predis",
+                "from": "1.1.10",
+                "to": "3.8.2",
+                "major": true
+            },
+            {
+                "name": "pusher/pusher-php-server",
+                "from": "7.2.8",
+                "to": "7.3.0",
+                "major": false
+            },
+            {
+                "name": "saloonphp/laravel-plugin",
+                "from": "4.3.0",
+                "to": "5.0.2",
+                "major": true
+            },
+            {
+                "name": "saloonphp/saloon",
+                "from": "4.0.0",
+                "to": "4.5.3",
+                "major": false
+            },
+            {
+                "name": "sentry/sentry-laravel",
+                "from": "4.27.0",
+                "to": "4.32.0",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-permission",
+                "from": "6.25.0",
+                "to": "8.6.7",
+                "major": true
+            },
+            {
+                "name": "webmozart/assert",
+                "from": "1.12.1",
+                "to": "2.6.0",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "koel/koel",
+            "number": 3189,
+            "url": "https://github.com/koel/koel/pull/3189",
+            "title": "refactor: make properties and classes readonly",
+            "state": "merged",
+            "created_at": "2026-12-23T12:48:03Z",
+            "merged_at": "2026-12-23T18:09:27Z",
+            "additions": 33,
+            "deletions": 33,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "koel/koel",
+            "number": 3188,
+            "url": "https://github.com/koel/koel/pull/3188",
+            "title": "test: remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-23T12:45:58Z",
+            "merged_at": "2026-12-23T18:09:12Z",
+            "additions": 2,
+            "deletions": 5,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "koel/koel",
+            "number": 3187,
+            "url": "https://github.com/koel/koel/pull/3187",
+            "title": "refactor: use PHP 8.3 features",
+            "state": "merged",
+            "created_at": "2026-12-23T12:45:34Z",
+            "merged_at": "2026-12-23T18:09:19Z",
+            "additions": 37,
+            "deletions": 40,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "koel/koel",
+            "number": 3186,
+            "url": "https://github.com/koel/koel/pull/3186",
+            "title": "refactor: add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-23T12:43:49Z",
+            "merged_at": "2026-12-23T18:21:28Z",
+            "additions": 303,
+            "deletions": 231,
+            "changed_files": 119,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 199
+            }
+        },
+        {
+            "repository": "koel/koel",
+            "number": 3185,
+            "url": "https://github.com/koel/koel/pull/3185",
+            "title": "test: apply PHPUnit code quality rules",
+            "state": "merged",
+            "created_at": "2026-12-23T12:42:01Z",
+            "merged_at": "2026-12-23T18:09:05Z",
+            "additions": 29,
+            "deletions": 27,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

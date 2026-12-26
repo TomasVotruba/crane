@@ -1,0 +1,20 @@
+{
+    "repository": "Kunena/Kunena-Forum",
+    "stars": 1732,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10606,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10606",
+            "title": "[AI] [K7.1] Remove docblock tags that only repeat the native type",
+            "state": "open",
+            "created_at": "2026-12-25T21:13:41Z",
+            "merged_at": null,
+            "additions": 177,
+            "deletions": 2987,
+            "changed_files": 292,
+            "rules": []
+        }
+    ]
+}

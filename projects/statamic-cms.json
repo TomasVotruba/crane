@@ -1,0 +1,20 @@
+{
+    "repository": "statamic/cms",
+    "stars": 4924,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "statamic/cms",
+            "number": 16298,
+            "url": "https://github.com/statamic/cms/pull/16298",
+            "title": "[6.x] Remove unreachable code and unused private members",
+            "state": "open",
+            "created_at": "2026-12-24T00:42:42Z",
+            "merged_at": null,
+            "additions": 8,
+            "deletions": 80,
+            "changed_files": 20,
+            "rules": []
+        }
+    ]
+}

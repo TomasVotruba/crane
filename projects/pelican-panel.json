@@ -1,0 +1,20 @@
+{
+    "repository": "pelican/panel",
+    "stars": 2463,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "pelican/panel",
+            "number": 2934,
+            "url": "https://github.com/pelican/panel/pull/2934",
+            "title": "[comments] Remove useless comments",
+            "state": "open",
+            "created_at": "2026-12-26T00:08:20Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 218,
+            "changed_files": 73,
+            "rules": []
+        }
+    ]
+}

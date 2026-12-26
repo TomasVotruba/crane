@@ -1,0 +1,33 @@
+{
+    "repository": "mailcow/mailcow-dockerized",
+    "stars": 13914,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "mailcow/mailcow-dockerized",
+            "number": 7850,
+            "url": "https://github.com/mailcow/mailcow-dockerized/pull/7850",
+            "title": "[php] Use null coalescing operator instead of isset() ternaries",
+            "state": "open",
+            "created_at": "2026-12-24T00:11:22Z",
+            "merged_at": null,
+            "additions": 13,
+            "deletions": 13,
+            "changed_files": 6,
+            "rules": []
+        },
+        {
+            "repository": "mailcow/mailcow-dockerized",
+            "number": 7849,
+            "url": "https://github.com/mailcow/mailcow-dockerized/pull/7849",
+            "title": "[php] Use str_starts_with(), str_contains() and str_ends_with()",
+            "state": "open",
+            "created_at": "2026-12-24T00:11:19Z",
+            "merged_at": null,
+            "additions": 42,
+            "deletions": 42,
+            "changed_files": 18,
+            "rules": []
+        }
+    ]
+}

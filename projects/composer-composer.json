@@ -1,0 +1,232 @@
+{
+    "repository": "composer/composer",
+    "stars": 29597,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "515bf49fe2e17ce45171f992f33bff7c4ab912f3",
+            "typed": 10328,
+            "total": 13135
+        },
+        "now": {
+            "commit": "d188823570c1b64623d06a411133076d1ddf38d1",
+            "typed": 10437,
+            "total": 13159
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "1.12.33",
+            "in_ci": true,
+            "level": "8",
+            "baseline": {
+                "errors": 1335,
+                "fixable": 54,
+                "fixability": 4,
+                "fixes": [
+                    {
+                        "identifier": "function.strict",
+                        "errors": 52,
+                        "rules": [
+                            "StrictArraySearchRector"
+                        ]
+                    },
+                    {
+                        "identifier": "instanceof.alwaysTrue",
+                        "errors": 2,
+                        "rules": [
+                            "RemoveDeadInstanceOfRector"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "dependencies": {
+        "php": "7.2.5",
+        "total": 27,
+        "median_age_days": 211,
+        "bumps": [
+            {
+                "name": "composer/class-map-generator",
+                "from": "1.9.1",
+                "to": "1.9.2",
+                "major": false
+            },
+            {
+                "name": "composer/semver",
+                "from": "3.6.0",
+                "to": "3.6.2",
+                "major": false
+            },
+            {
+                "name": "composer/xdebug-handler",
+                "from": "3.1.0",
+                "to": "3.1.1",
+                "major": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "1.12.33",
+                "to": "1.12.34",
+                "major": false
+            },
+            {
+                "name": "seld/jsonlint",
+                "from": "1.12.3",
+                "to": "1.12.5",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "composer/composer",
+            "number": 13441,
+            "url": "https://github.com/composer/composer/pull/13441",
+            "title": "[dead-code] Remove unused code, casts and tags",
+            "state": "closed",
+            "created_at": "2026-12-22T00:09:57Z",
+            "merged_at": null,
+            "additions": 201,
+            "deletions": 254,
+            "changed_files": 81,
+            "rules": []
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13438,
+            "url": "https://github.com/composer/composer/pull/13438",
+            "title": "[tests] Assert array keys exist before reading them",
+            "state": "merged",
+            "created_at": "2026-12-21T22:59:15Z",
+            "merged_at": "2026-12-22T00:08:28Z",
+            "additions": 37,
+            "deletions": 0,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13437,
+            "url": "https://github.com/composer/composer/pull/13437",
+            "title": "[tests] Use more specific PHPUnit asserts and make test case classes final",
+            "state": "open",
+            "created_at": "2026-12-21T22:46:52Z",
+            "merged_at": null,
+            "additions": 371,
+            "deletions": 374,
+            "changed_files": 195,
+            "rules": []
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13436,
+            "url": "https://github.com/composer/composer/pull/13436",
+            "title": "[tests] Make test case classes final",
+            "state": "closed",
+            "created_at": "2026-12-21T22:46:48Z",
+            "merged_at": null,
+            "additions": 195,
+            "deletions": 195,
+            "changed_files": 195,
+            "rules": []
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13424,
+            "url": "https://github.com/composer/composer/pull/13424",
+            "title": "[tests] Pass values directly to with() instead of equalTo()",
+            "state": "merged",
+            "created_at": "2026-12-19T22:05:13Z",
+            "merged_at": "2026-12-21T22:41:34Z",
+            "additions": 41,
+            "deletions": 41,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13423,
+            "url": "https://github.com/composer/composer/pull/13423",
+            "title": "[tests] Use willReturn() instead of will($this->returnValue())",
+            "state": "merged",
+            "created_at": "2026-12-19T22:05:11Z",
+            "merged_at": "2026-12-21T22:34:20Z",
+            "additions": 439,
+            "deletions": 439,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13422,
+            "url": "https://github.com/composer/composer/pull/13422",
+            "title": "[tests] Use willReturnCallback() instead of will($this->returnCallback())",
+            "state": "merged",
+            "created_at": "2026-12-19T22:05:08Z",
+            "merged_at": "2026-12-21T22:34:09Z",
+            "additions": 80,
+            "deletions": 80,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13421,
+            "url": "https://github.com/composer/composer/pull/13421",
+            "title": "[types] Add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-19T22:02:53Z",
+            "merged_at": "2026-12-22T00:09:55Z",
+            "additions": 80,
+            "deletions": 78,
+            "changed_files": 43,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 78
+            }
+        },
+        {
+            "repository": "composer/composer",
+            "number": 13420,
+            "url": "https://github.com/composer/composer/pull/13420",
+            "title": "[tests] Simplify PHPUnit mocks and use more specific asserts",
+            "state": "closed",
+            "created_at": "2026-12-19T22:02:51Z",
+            "merged_at": null,
+            "additions": 1266,
+            "deletions": 1419,
+            "changed_files": 76,
+            "rules": []
+        }
+    ]
+}

@@ -1,0 +1,596 @@
+{
+    "repository": "opensourcepos/opensourcepos",
+    "stars": 4549,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "54b1df4bd6f797061080228e16db3e0726129a2f",
+            "typed": 4272,
+            "total": 5293
+        },
+        "now": {
+            "commit": "d663c61053ba8e6edf79975bbae012a4df8c56eb",
+            "typed": 5305,
+            "total": 6376
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.2.36",
+        "total": 11,
+        "median_age_days": 119,
+        "bumps": [
+            {
+                "name": "codeigniter4/framework",
+                "from": "4.7.6",
+                "to": "4.7.7",
+                "major": false
+            },
+            {
+                "name": "friendsofphp/php-cs-fixer",
+                "from": "3.95.32",
+                "to": "3.95.33",
+                "major": false
+            },
+            {
+                "name": "kint-php/kint",
+                "from": "5.1.1",
+                "to": "6.1.1",
+                "major": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "11.5.57",
+                "to": "11.5.58",
+                "major": false
+            },
+            {
+                "name": "picqer/php-barcode-generator",
+                "from": "2.4.2",
+                "to": "3.4.1",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4947,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4947",
+            "title": "[code-quality] Check nullable objects with instanceof",
+            "state": "open",
+            "created_at": "2026-12-23T08:10:11Z",
+            "merged_at": null,
+            "additions": 24,
+            "deletions": 19,
+            "changed_files": 8,
+            "rules": [
+                "ExplicitNullableObjectInstanceRector",
+                "FlipNegatedTernaryInstanceofRector"
+            ]
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4946,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4946",
+            "title": "[code-quality] Compare arrays to [] explicitly in conditions",
+            "state": "open",
+            "created_at": "2026-12-23T08:10:08Z",
+            "merged_at": null,
+            "additions": 7,
+            "deletions": 6,
+            "changed_files": 5,
+            "rules": [
+                "ArrayExplicitBoolCompareRector"
+            ]
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4945,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4945",
+            "title": "[docblock] Add type declaration docblocks set",
+            "state": "open",
+            "created_at": "2026-12-23T08:01:21Z",
+            "merged_at": null,
+            "additions": 340,
+            "deletions": 12,
+            "changed_files": 74,
+            "rules": []
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4944,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4944",
+            "title": "[rector] Add coding style set",
+            "state": "open",
+            "created_at": "2026-12-23T08:01:15Z",
+            "merged_at": null,
+            "additions": 237,
+            "deletions": 88,
+            "changed_files": 22,
+            "rules": [
+                "UseClassKeywordForClassNameResolutionRector",
+                "StringClassNameToClassConstantRector"
+            ]
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4943,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4943",
+            "title": "[rector] Add code quality set",
+            "state": "open",
+            "created_at": "2026-12-23T08:01:09Z",
+            "merged_at": null,
+            "additions": 106,
+            "deletions": 115,
+            "changed_files": 50,
+            "rules": []
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4937,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4937",
+            "title": "[code-quality] Use == on numeric strings again",
+            "state": "closed",
+            "created_at": "2026-12-19T20:59:19Z",
+            "merged_at": null,
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4936,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4936",
+            "title": "[rector] Bump Rector to 2.9.7, remove deprecated rules",
+            "state": "merged",
+            "created_at": "2026-12-19T15:16:32Z",
+            "merged_at": "2026-12-19T20:38:38Z",
+            "additions": 8,
+            "deletions": 12,
+            "changed_files": 2,
+            "rules": [
+                "RemoveNullArgOnNullDefaultParamRector",
+                "AssertEqualsOrAssertSameFloatParameterToSpecificMethodsTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4935,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4935",
+            "title": "[code-quality] Use double quotes over escaped single quotes",
+            "state": "merged",
+            "created_at": "2026-12-18T22:35:37Z",
+            "merged_at": "2026-12-19T13:10:21Z",
+            "additions": 60,
+            "deletions": 53,
+            "changed_files": 13,
+            "rules": [
+                "SimplifyQuoteEscapeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4934,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4934",
+            "title": "[tests] Run Rector on tests, add PHPUnit sets",
+            "state": "merged",
+            "created_at": "2026-12-18T22:35:31Z",
+            "merged_at": "2026-12-19T14:03:26Z",
+            "additions": 290,
+            "deletions": 296,
+            "changed_files": 79,
+            "rules": [
+                "YieldDataProviderRector",
+                "AssertEqualsOrAssertSameFloatParameterToSpecificMethodsTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4933,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4933",
+            "title": "[code-quality] Use === over == on values of the same type",
+            "state": "merged",
+            "created_at": "2026-12-18T22:35:25Z",
+            "merged_at": "2026-12-19T14:24:04Z",
+            "additions": 138,
+            "deletions": 136,
+            "changed_files": 45,
+            "rules": [
+                "UseIdenticalOverEqualWithSameTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4932,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4932",
+            "title": "[code-quality] Use explicit if over defined() || define()",
+            "state": "merged",
+            "created_at": "2026-12-18T22:35:20Z",
+            "merged_at": "2026-12-19T08:59:24Z",
+            "additions": 86,
+            "deletions": 28,
+            "changed_files": 5,
+            "rules": [
+                "InlineIfToExplicitIfRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4931,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4931",
+            "title": "[types] Declare strict types where it is safe",
+            "state": "merged",
+            "created_at": "2026-12-18T22:35:13Z",
+            "merged_at": "2026-12-19T12:54:06Z",
+            "additions": 2741,
+            "deletions": 1,
+            "changed_files": 1346,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4930,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4930",
+            "title": "[rector] Use PHP, dead code, type declaration and privatization sets",
+            "state": "merged",
+            "created_at": "2026-12-18T19:23:19Z",
+            "merged_at": "2026-12-18T21:16:14Z",
+            "additions": 349,
+            "deletions": 391,
+            "changed_files": 83,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 3
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4926,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4926",
+            "title": "[docblock] Clean up docblocks",
+            "state": "merged",
+            "created_at": "2026-12-17T22:01:18Z",
+            "merged_at": "2026-12-18T14:12:15Z",
+            "additions": 12,
+            "deletions": 80,
+            "changed_files": 43,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4925,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4925",
+            "title": "[cs] Add trailing commas to multiline arrays",
+            "state": "merged",
+            "created_at": "2026-12-17T22:01:11Z",
+            "merged_at": "2026-12-18T07:55:23Z",
+            "additions": 589,
+            "deletions": 589,
+            "changed_files": 100,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4924,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4924",
+            "title": "[cs] Remove needless parentheses, use explicit braces in dynamic property access",
+            "state": "merged",
+            "created_at": "2026-12-17T22:01:06Z",
+            "merged_at": "2026-12-18T08:51:08Z",
+            "additions": 103,
+            "deletions": 103,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4923,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4923",
+            "title": "[cs] Use single quotes for plain strings and explicit braces for variables",
+            "state": "merged",
+            "created_at": "2026-12-17T22:01:00Z",
+            "merged_at": "2026-12-18T12:54:41Z",
+            "additions": 302,
+            "deletions": 302,
+            "changed_files": 57,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4922,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4922",
+            "title": "[cs] Remove unused imports and sort the rest",
+            "state": "merged",
+            "created_at": "2026-12-17T22:00:54Z",
+            "merged_at": "2026-12-18T09:08:20Z",
+            "additions": 47,
+            "deletions": 94,
+            "changed_files": 59,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4900,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4900",
+            "title": "[dead-code] Remove unused variable assigns",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-18T17:34:43Z",
+            "additions": 34,
+            "deletions": 25,
+            "changed_files": 13,
+            "rules": [
+                "RemoveUnusedVariableAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4901,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4901",
+            "title": "[dead-code] Remove useless variable and null args",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-18T21:37:25Z",
+            "additions": 7,
+            "deletions": 5,
+            "changed_files": 3,
+            "rules": [
+                "RemoveNullArgOnNullDefaultParamRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4902,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4902",
+            "title": "[types] Add return and param types to closures, arrow functions and private members",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-18T19:06:09Z",
+            "additions": 53,
+            "deletions": 41,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 4,
+                "closure": 41
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4903,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4903",
+            "title": "[code-quality] Remove else after return",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-19T13:02:48Z",
+            "additions": 622,
+            "deletions": 715,
+            "changed_files": 37,
+            "rules": [
+                "RemoveAlwaysElseRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4904,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4904",
+            "title": "[docblock] Remove @param and @return tags that repeat native types in tests",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-16T21:36:48Z",
+            "additions": 0,
+            "deletions": 84,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4905,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4905",
+            "title": "[dead-code] Remove unused foreach keys",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-18T15:45:45Z",
+            "additions": 73,
+            "deletions": 71,
+            "changed_files": 36,
+            "rules": [
+                "RemoveUnusedForeachKeyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4906,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4906",
+            "title": "[tests] Declare strict types in tests",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-16T22:05:48Z",
+            "additions": 137,
+            "deletions": 30,
+            "changed_files": 53,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4907,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4907",
+            "title": "[tests] Use more specific assertions and createMock()",
+            "state": "merged",
+            "created_at": "2026-12-13T15:01:11Z",
+            "merged_at": "2026-12-16T21:53:13Z",
+            "additions": 43,
+            "deletions": 45,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4895,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4895",
+            "title": "[docblock] Remove @var tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:19Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 13,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4894,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4894",
+            "title": "[docblock] Remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:16Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 1006,
+            "changed_files": 104,
+            "rules": []
+        },
+        {
+            "repository": "opensourcepos/opensourcepos",
+            "number": 4893,
+            "url": "https://github.com/opensourcepos/opensourcepos/pull/4893",
+            "title": "[docblock] Remove @param, @return and @var tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-10T10:17:13Z",
+            "merged_at": "2026-12-13T09:10:32Z",
+            "additions": 185,
+            "deletions": 2577,
+            "changed_files": 108,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

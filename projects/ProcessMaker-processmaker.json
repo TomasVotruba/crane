@@ -1,0 +1,20 @@
+{
+    "repository": "ProcessMaker/processmaker",
+    "stars": 539,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "ProcessMaker/processmaker",
+            "number": 9270,
+            "url": "https://github.com/ProcessMaker/processmaker/pull/9270",
+            "title": "[docs] Remove useless @param, @return and @var tags, already covered by native types",
+            "state": "open",
+            "created_at": "2026-12-25T22:06:50Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 2317,
+            "changed_files": 339,
+            "rules": []
+        }
+    ]
+}

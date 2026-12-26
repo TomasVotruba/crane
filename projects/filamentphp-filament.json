@@ -1,0 +1,719 @@
+{
+    "repository": "filamentphp/filament",
+    "stars": 32638,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "c711226545cd71b9035aafe9fd93cdef75dd590e",
+            "typed": 49832,
+            "total": 52860
+        },
+        "now": {
+            "commit": "087b4214f9c7044834781fbc72a4f889c2b18909",
+            "typed": 50843,
+            "total": 53363
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.2",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.3.7",
+            "in_ci": true,
+            "level": "6"
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 29,
+        "median_age_days": 67,
+        "bumps": [
+            {
+                "name": "chillerlan/php-qrcode",
+                "from": "5.0.5",
+                "to": "6.0.1",
+                "major": true
+            },
+            {
+                "name": "larastan/larastan",
+                "from": "3.15.0",
+                "to": "3.16.0",
+                "major": false
+            },
+            {
+                "name": "livewire/livewire",
+                "from": "3.8.15",
+                "to": "4.4.13",
+                "major": true
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.3.7",
+                "to": "2.4.1",
+                "major": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.2",
+                "to": "2.9.7",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-medialibrary",
+                "from": "11.25.0",
+                "to": "11.25.3",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-settings",
+                "from": "3.10.3",
+                "to": "3.10.6",
+                "major": false
+            },
+            {
+                "name": "spatie/laravel-tags",
+                "from": "4.12.0",
+                "to": "4.12.1",
+                "major": false
+            },
+            {
+                "name": "symplify/monorepo-builder",
+                "from": "11.2.23",
+                "to": "12.7.2",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "filamentphp/filament",
+            "number": 21542,
+            "url": "https://github.com/filamentphp/filament/pull/21542",
+            "title": "[ci] Run Rector on pull requests",
+            "state": "open",
+            "created_at": "2026-12-25T00:27:17Z",
+            "merged_at": null,
+            "additions": 29,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21541,
+            "url": "https://github.com/filamentphp/filament/pull/21541",
+            "title": "[rector] Apply leftovers of the enabled sets",
+            "state": "open",
+            "created_at": "2026-12-25T00:27:12Z",
+            "merged_at": null,
+            "additions": 25,
+            "deletions": 23,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21540,
+            "url": "https://github.com/filamentphp/filament/pull/21540",
+            "title": "[tests] Enable PHPUnit code quality set, use ::class in upgrade rule samples",
+            "state": "open",
+            "created_at": "2026-12-25T00:27:07Z",
+            "merged_at": null,
+            "additions": 28,
+            "deletions": 3,
+            "changed_files": 14,
+            "rules": [
+                "UseClassKeywordForClassNameResolutionRector"
+            ]
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21539,
+            "url": "https://github.com/filamentphp/filament/pull/21539",
+            "title": "[coding-style] Use strict in_array() and array_search()",
+            "state": "open",
+            "created_at": "2026-12-25T00:27:01Z",
+            "merged_at": null,
+            "additions": 60,
+            "deletions": 51,
+            "changed_files": 33,
+            "rules": [
+                "StrictInArrayRector",
+                "StrictArraySearchRector"
+            ]
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21517,
+            "url": "https://github.com/filamentphp/filament/pull/21517",
+            "title": "[dead-code] Remove unused variable assigns in form component render methods",
+            "state": "merged",
+            "created_at": "2026-12-22T22:03:10Z",
+            "merged_at": "2026-12-23T14:02:24Z",
+            "additions": 6,
+            "deletions": 50,
+            "changed_files": 6,
+            "rules": [
+                "RemoveUnusedVariableAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21516,
+            "url": "https://github.com/filamentphp/filament/pull/21516",
+            "title": "[php] Use ::class in upgrade rules and curly braces for variable method names",
+            "state": "merged",
+            "created_at": "2026-12-22T22:01:58Z",
+            "merged_at": "2026-12-23T14:01:59Z",
+            "additions": 17,
+            "deletions": 11,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21515,
+            "url": "https://github.com/filamentphp/filament/pull/21515",
+            "title": "[types] Add return types to arrow functions and never to closures that always throw",
+            "state": "merged",
+            "created_at": "2026-12-22T22:01:04Z",
+            "merged_at": "2026-12-25T11:55:58Z",
+            "additions": 90,
+            "deletions": 85,
+            "changed_files": 38,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 78
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21472,
+            "url": "https://github.com/filamentphp/filament/pull/21472",
+            "title": "[coding-style] Use self over own class name",
+            "state": "merged",
+            "created_at": "2026-12-18T15:02:16Z",
+            "merged_at": "2026-12-21T13:51:44Z",
+            "additions": 74,
+            "deletions": 73,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21471,
+            "url": "https://github.com/filamentphp/filament/pull/21471",
+            "title": "[coding-style] Put AsCommand attribute params on separate lines",
+            "state": "open",
+            "created_at": "2026-12-18T15:02:10Z",
+            "merged_at": null,
+            "additions": 217,
+            "deletions": 130,
+            "changed_files": 32,
+            "rules": []
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21470,
+            "url": "https://github.com/filamentphp/filament/pull/21470",
+            "title": "[coding-style] Put promoted constructor params on separate lines",
+            "state": "merged",
+            "created_at": "2026-12-18T15:02:04Z",
+            "merged_at": "2026-12-21T13:51:10Z",
+            "additions": 65,
+            "deletions": 23,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21391,
+            "url": "https://github.com/filamentphp/filament/pull/21391",
+            "title": "[coding-style] Use quotes that need no escaping",
+            "state": "merged",
+            "created_at": "2026-12-11T20:27:16Z",
+            "merged_at": "2026-12-12T11:11:50Z",
+            "additions": 539,
+            "deletions": 537,
+            "changed_files": 172,
+            "rules": [
+                "SimplifyQuoteEscapeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21388,
+            "url": "https://github.com/filamentphp/filament/pull/21388",
+            "title": "[types] Add declare(strict_types=1) where safe",
+            "state": "merged",
+            "created_at": "2026-12-11T17:03:42Z",
+            "merged_at": "2026-12-12T11:28:35Z",
+            "additions": 8313,
+            "deletions": 1,
+            "changed_files": 4155,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21387,
+            "url": "https://github.com/filamentphp/filament/pull/21387",
+            "title": "[coding-style] Enable coding style set",
+            "state": "closed",
+            "created_at": "2026-12-11T17:03:40Z",
+            "merged_at": null,
+            "additions": 360,
+            "deletions": 237,
+            "changed_files": 115,
+            "rules": [
+                "UseClassKeywordForClassNameResolutionRector",
+                "StrictArraySearchRector"
+            ]
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21386,
+            "url": "https://github.com/filamentphp/filament/pull/21386",
+            "title": "[dead-code] Enable dead code set",
+            "state": "closed",
+            "created_at": "2026-12-11T17:03:36Z",
+            "merged_at": null,
+            "additions": 25,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": [
+                "RemoveUnusedVariableAssignRector",
+                "UnwrapFutureCompatibleIfPhpVersionRector",
+                "RemoveUnusedPrivateMethodRector",
+                "RemoveParentDelegatingClassMethodRector",
+                "RemoveNullArgOnNullDefaultParamRector"
+            ]
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21385,
+            "url": "https://github.com/filamentphp/filament/pull/21385",
+            "title": "[code-quality] Enable code quality set",
+            "state": "merged",
+            "created_at": "2026-12-11T17:03:34Z",
+            "merged_at": "2026-12-16T11:03:50Z",
+            "additions": 27,
+            "deletions": 27,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21384,
+            "url": "https://github.com/filamentphp/filament/pull/21384",
+            "title": "[types] Enable type declaration sets",
+            "state": "closed",
+            "created_at": "2026-12-11T17:03:31Z",
+            "merged_at": null,
+            "additions": 16,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector",
+                "AddVoidReturnTypeWhereNoReturnRector"
+            ]
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21383,
+            "url": "https://github.com/filamentphp/filament/pull/21383",
+            "title": "[rector] Enable dead code, type declaration, privatization and Rector preset sets",
+            "state": "merged",
+            "created_at": "2026-12-11T17:03:28Z",
+            "merged_at": "2026-12-17T18:46:30Z",
+            "additions": 818,
+            "deletions": 129,
+            "changed_files": 198,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector",
+                "RemoveUnusedVariableAssignRector",
+                "UnwrapFutureCompatibleIfPhpVersionRector",
+                "RemoveParentDelegatingClassMethodRector",
+                "RemoveNullArgOnNullDefaultParamRector",
+                "BoolReturnTypeFromBooleanConstAndStrictReturnsRector",
+                "NarrowWideUnionReturnTypeRector",
+                "RemoveAlwaysTrueIfConditionRector",
+                "RemoveReturnTagIncompatibleWithNativeTypeRector",
+                "ReturnTypeFromStrictTypedCallRector",
+                "AddReturnDocblockForCommonObjectDenominatorRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 18,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21380,
+            "url": "https://github.com/filamentphp/filament/pull/21380",
+            "title": "[php] Register PHP sets in rector.php",
+            "state": "merged",
+            "created_at": "2026-12-10T23:34:14Z",
+            "merged_at": "2026-12-11T12:30:09Z",
+            "additions": 45,
+            "deletions": 87,
+            "changed_files": 11,
+            "rules": [
+                "ExplicitNullableParamTypeRector",
+                "ClosureToArrowFunctionRector",
+                "StringClassNameToClassConstantRector",
+                "ClassPropertyAssignToConstructorPromotionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21379,
+            "url": "https://github.com/filamentphp/filament/pull/21379",
+            "title": "[rector] Register rules applied in recent pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-10T22:58:06Z",
+            "merged_at": "2026-12-10T23:22:04Z",
+            "additions": 76,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [
+                "StrStartsWithRector",
+                "StrContainsRector",
+                "RandomFunctionRector",
+                "PowToExpRector",
+                "GetCalledClassToStaticClassRector",
+                "ClassOnObjectRector",
+                "NullCoalescingOperatorRector",
+                "IfToNullCoalescingAssignRector",
+                "MultiExceptionCatchRector",
+                "ExplicitNullableParamTypeRector",
+                "RemoveUnusedVariableInCatchRector",
+                "RestoreDefaultNullToNullableTypePropertyRector",
+                "CompactToVariablesRector",
+                "FunctionFirstClassCallableRector",
+                "ArrowFunctionDelegatingCallToFirstClassCallableRector",
+                "ReadOnlyPropertyRector",
+                "ClosureReturnTypeRector",
+                "RemoveNullPropertyInitializationRector",
+                "RemoveConcatAutocastRector",
+                "SimplifyUselessVariableRector",
+                "TernaryToBooleanOrFalseToBooleanAndRector",
+                "RemoveNullNamedArgOnNullDefaultParamRector",
+                "SimplifyEmptyCheckOnEmptyArrayRector",
+                "SimplifyIfReturnBoolRector",
+                "RemoveAlwaysElseRector",
+                "ChangeIfElseValueAssignToEarlyReturnRector",
+                "SplitDoubleAssignRector",
+                "CombinedAssignRector",
+                "InlineIsAInstanceOfRector",
+                "InlineIfToExplicitIfRector",
+                "ExplicitNullableObjectInstanceRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21369,
+            "url": "https://github.com/filamentphp/filament/pull/21369",
+            "title": "[types] Add void return types to mount() in the docs demo app",
+            "state": "merged",
+            "created_at": "2026-12-10T10:17:27Z",
+            "merged_at": "2026-12-10T10:25:36Z",
+            "additions": 18,
+            "deletions": 18,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 18,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21368,
+            "url": "https://github.com/filamentphp/filament/pull/21368",
+            "title": "[types] Add bool, string and never return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-10T10:17:25Z",
+            "merged_at": "2026-12-10T10:26:41Z",
+            "additions": 62,
+            "deletions": 62,
+            "changed_files": 29,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 62
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21363,
+            "url": "https://github.com/filamentphp/filament/pull/21363",
+            "title": "[php] Use arrow functions only for closures that fit on a short line",
+            "state": "merged",
+            "created_at": "2026-12-09T21:19:05Z",
+            "merged_at": "2026-12-10T11:19:11Z",
+            "additions": 4,
+            "deletions": 12,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21357,
+            "url": "https://github.com/filamentphp/filament/pull/21357",
+            "title": "[php] Explicit constant visibility, first-class callables, no compact() and readonly promoted properties",
+            "state": "merged",
+            "created_at": "2026-12-09T15:42:16Z",
+            "merged_at": "2026-12-09T17:46:33Z",
+            "additions": 409,
+            "deletions": 409,
+            "changed_files": 42,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21356,
+            "url": "https://github.com/filamentphp/filament/pull/21356",
+            "title": "[code-quality] Use instanceof over truthy checks on nullable objects",
+            "state": "merged",
+            "created_at": "2026-12-09T15:42:15Z",
+            "merged_at": "2026-12-09T17:42:24Z",
+            "additions": 237,
+            "deletions": 237,
+            "changed_files": 95,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21355,
+            "url": "https://github.com/filamentphp/filament/pull/21355",
+            "title": "[code-quality] Simplify control flow: early returns, no else after return, [] over empty()",
+            "state": "merged",
+            "created_at": "2026-12-09T15:42:09Z",
+            "merged_at": "2026-12-09T17:43:13Z",
+            "additions": 45,
+            "deletions": 55,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21353,
+            "url": "https://github.com/filamentphp/filament/pull/21353",
+            "title": "[types] Add void, never and self return types in tests",
+            "state": "merged",
+            "created_at": "2026-12-09T15:35:17Z",
+            "merged_at": "2026-12-09T17:38:26Z",
+            "additions": 19,
+            "deletions": 10,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 10,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21354,
+            "url": "https://github.com/filamentphp/filament/pull/21354",
+            "title": "[php] Use arrow functions for closures that only return",
+            "state": "closed",
+            "created_at": "2026-12-09T15:35:17Z",
+            "merged_at": null,
+            "additions": 272,
+            "deletions": 474,
+            "changed_files": 51,
+            "rules": []
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21352,
+            "url": "https://github.com/filamentphp/filament/pull/21352",
+            "title": "[php] Remove unused catch variables, use ::class in tests and add null defaults to nullable properties",
+            "state": "merged",
+            "created_at": "2026-12-09T15:35:16Z",
+            "merged_at": "2026-12-10T10:25:33Z",
+            "additions": 78,
+            "deletions": 73,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21351,
+            "url": "https://github.com/filamentphp/filament/pull/21351",
+            "title": "[dead-code] Remove redundant null defaults, casts and assigns",
+            "state": "merged",
+            "created_at": "2026-12-09T11:00:36Z",
+            "merged_at": "2026-12-09T13:33:28Z",
+            "additions": 22,
+            "deletions": 24,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21350,
+            "url": "https://github.com/filamentphp/filament/pull/21350",
+            "title": "[types] Add closure and arrow function types",
+            "state": "merged",
+            "created_at": "2026-12-09T10:53:55Z",
+            "merged_at": "2026-12-09T12:11:12Z",
+            "additions": 284,
+            "deletions": 284,
+            "changed_files": 84,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 285
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21346,
+            "url": "https://github.com/filamentphp/filament/pull/21346",
+            "title": "[php] Use ??=, merge identical catch blocks and explicit nullable types",
+            "state": "merged",
+            "created_at": "2026-12-08T23:10:05Z",
+            "merged_at": "2026-12-08T23:17:28Z",
+            "additions": 8,
+            "deletions": 16,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "filamentphp/filament",
+            "number": 21345,
+            "url": "https://github.com/filamentphp/filament/pull/21345",
+            "title": "[php] Use str_starts_with(), str_contains(), random_int(), ** and ::class",
+            "state": "merged",
+            "created_at": "2026-12-08T22:18:27Z",
+            "merged_at": "2026-12-08T23:19:55Z",
+            "additions": 28,
+            "deletions": 28,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

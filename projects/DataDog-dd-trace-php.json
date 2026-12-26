@@ -1,0 +1,20 @@
+{
+    "repository": "DataDog/dd-trace-php",
+    "stars": 560,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "DataDog/dd-trace-php",
+            "number": 4685,
+            "url": "https://github.com/DataDog/dd-trace-php/pull/4685",
+            "title": "[docs] Remove useless @param, @return and @var tags",
+            "state": "open",
+            "created_at": "2026-12-25T21:15:21Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 258,
+            "changed_files": 101,
+            "rules": []
+        }
+    ]
+}

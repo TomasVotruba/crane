@@ -1,0 +1,166 @@
+{
+    "repository": "danog/php-advanced-json-rpc",
+    "stars": 19,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "b9a6d3348823b2b6906d07fd62dfef08789c0cb1",
+            "typed": 23,
+            "total": 83
+        },
+        "now": {
+            "commit": "3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751",
+            "typed": 68,
+            "total": 82
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "^2",
+            "in_ci": true
+        },
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.1.0",
+        "total": 4,
+        "median_age_days": 178,
+        "bumps": [
+            {
+                "name": "phpunit/phpunit",
+                "from": "9.6.39",
+                "to": "10.5.67",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "danog/php-advanced-json-rpc",
+            "number": 34,
+            "url": "https://github.com/danog/php-advanced-json-rpc/pull/34",
+            "title": "[types] Add native types to public message properties, promote constructor properties",
+            "state": "merged",
+            "created_at": "2026-12-23T07:22:26Z",
+            "merged_at": "2026-12-23T09:37:53Z",
+            "additions": 80,
+            "deletions": 109,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "danog/php-advanced-json-rpc",
+            "number": 33,
+            "url": "https://github.com/danog/php-advanced-json-rpc/pull/33",
+            "title": "[rector] Add Rector to CI, type remaining params, promote test fixture constructors",
+            "state": "merged",
+            "created_at": "2026-12-23T07:13:28Z",
+            "merged_at": "2026-12-25T12:55:58Z",
+            "additions": 74,
+            "deletions": 33,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 7,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "danog/php-advanced-json-rpc",
+            "number": 32,
+            "url": "https://github.com/danog/php-advanced-json-rpc/pull/32",
+            "title": "[types] Add native types to private properties and test fixtures",
+            "state": "merged",
+            "created_at": "2026-12-23T07:13:20Z",
+            "merged_at": "2026-12-23T09:36:07Z",
+            "additions": 13,
+            "deletions": 29,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 10,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "danog/php-advanced-json-rpc",
+            "number": 31,
+            "url": "https://github.com/danog/php-advanced-json-rpc/pull/31",
+            "title": "[php] Implement Stringable in Message, use self return in Message::parse()",
+            "state": "closed",
+            "created_at": "2026-12-23T07:13:17Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 5,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "danog/php-advanced-json-rpc",
+            "number": 30,
+            "url": "https://github.com/danog/php-advanced-json-rpc/pull/30",
+            "title": "[dead-code] Remove tags that repeat native types, implement Stringable, use self in Message::parse()",
+            "state": "merged",
+            "created_at": "2026-12-23T07:13:15Z",
+            "merged_at": "2026-12-23T09:37:10Z",
+            "additions": 3,
+            "deletions": 15,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "danog/php-advanced-json-rpc",
+            "number": 29,
+            "url": "https://github.com/danog/php-advanced-json-rpc/pull/29",
+            "title": "[tests] Make test cases final, add return and property types, put expected value first",
+            "state": "merged",
+            "created_at": "2026-12-23T07:13:12Z",
+            "merged_at": "2026-12-23T09:35:48Z",
+            "additions": 35,
+            "deletions": 35,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 3,
+                "return": 20,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "danog/php-advanced-json-rpc",
+            "number": 28,
+            "url": "https://github.com/danog/php-advanced-json-rpc/pull/28",
+            "title": "fix: find @param tag by parameter name instead of position",
+            "state": "merged",
+            "created_at": "2026-12-19T13:47:30Z",
+            "merged_at": "2026-12-19T13:54:27Z",
+            "additions": 51,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 6,
+                "closure": 0
+            }
+        }
+    ]
+}

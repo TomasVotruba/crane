@@ -1,0 +1,135 @@
+{
+    "repository": "phan/phan",
+    "stars": 5618,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "32c124157d6c724c8862366b44f3bbf03a2fec6d",
+            "typed": 36274,
+            "total": 45995
+        },
+        "now": {
+            "commit": "169dea8ffd2fefc3abac9a4f81315ecf87afdce5",
+            "typed": 36527,
+            "total": 46258
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.1.0",
+        "total": 11,
+        "median_age_days": 346,
+        "bumps": [
+            {
+                "name": "composer/semver",
+                "from": "3.4.4",
+                "to": "3.6.2",
+                "major": false
+            },
+            {
+                "name": "composer/xdebug-handler",
+                "from": "3.0.5",
+                "to": "3.1.1",
+                "major": false
+            },
+            {
+                "name": "netresearch/jsonmapper",
+                "from": "5.0.1",
+                "to": "6.0.0",
+                "major": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "10.5.63",
+                "to": "10.5.67",
+                "major": false
+            },
+            {
+                "name": "sabre/event",
+                "from": "6.0.1",
+                "to": "6.0.4",
+                "major": false
+            },
+            {
+                "name": "symfony/console",
+                "from": "6.4.32",
+                "to": "6.4.51",
+                "major": false
+            },
+            {
+                "name": "symfony/polyfill-mbstring",
+                "from": "1.33.0",
+                "to": "1.44.1",
+                "major": false
+            },
+            {
+                "name": "symfony/string",
+                "from": "6.4.30",
+                "to": "6.4.53",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "phan/phan",
+            "number": 5908,
+            "url": "https://github.com/phan/phan/pull/5908",
+            "title": "Update danog/advanced-json-rpc to 3.2.5 and netresearch/jsonmapper to 5.0.1 in composer.lock",
+            "state": "merged",
+            "created_at": "2026-12-19T15:09:41Z",
+            "merged_at": "2026-12-25T11:49:31Z",
+            "additions": 23,
+            "deletions": 16,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phan/phan",
+            "number": 5907,
+            "url": "https://github.com/phan/phan/pull/5907",
+            "title": "[docs] Remove remaining @param and @return tags that duplicate native types",
+            "state": "merged",
+            "created_at": "2026-12-19T14:21:24Z",
+            "merged_at": "2026-12-20T11:54:28Z",
+            "additions": 19,
+            "deletions": 216,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "phan/phan",
+            "number": 5901,
+            "url": "https://github.com/phan/phan/pull/5901",
+            "title": "[docs] Remove @param and @return tags that duplicate native types",
+            "state": "merged",
+            "created_at": "2026-12-19T00:23:50Z",
+            "merged_at": "2026-12-19T13:28:49Z",
+            "additions": 0,
+            "deletions": 469,
+            "changed_files": 115,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

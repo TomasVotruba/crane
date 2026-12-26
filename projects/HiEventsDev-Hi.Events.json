@@ -1,0 +1,33 @@
+{
+    "repository": "HiEventsDev/Hi.Events",
+    "stars": 4215,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "HiEventsDev/Hi.Events",
+            "number": 1574,
+            "url": "https://github.com/HiEventsDev/Hi.Events/pull/1574",
+            "title": "Add types to class constants",
+            "state": "open",
+            "created_at": "2026-12-24T14:29:44Z",
+            "merged_at": null,
+            "additions": 369,
+            "deletions": 371,
+            "changed_files": 195,
+            "rules": []
+        },
+        {
+            "repository": "HiEventsDev/Hi.Events",
+            "number": 1573,
+            "url": "https://github.com/HiEventsDev/Hi.Events/pull/1573",
+            "title": "Remove dead code in backend",
+            "state": "open",
+            "created_at": "2026-12-24T14:18:00Z",
+            "merged_at": null,
+            "additions": 12,
+            "deletions": 14,
+            "changed_files": 11,
+            "rules": []
+        }
+    ]
+}

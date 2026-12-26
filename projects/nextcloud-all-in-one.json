@@ -1,0 +1,33 @@
+{
+    "repository": "nextcloud/all-in-one",
+    "stars": 10931,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "nextcloud/all-in-one",
+            "number": 9237,
+            "url": "https://github.com/nextcloud/all-in-one/pull/9237",
+            "title": "refactor(AIO-interface): make the deSEC Guzzle client readonly",
+            "state": "closed",
+            "created_at": "2026-12-23T23:43:18Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "nextcloud/all-in-one",
+            "number": 9236,
+            "url": "https://github.com/nextcloud/all-in-one/pull/9236",
+            "title": "refactor(AIO-interface): add native return types to closures",
+            "state": "open",
+            "created_at": "2026-12-23T23:42:43Z",
+            "merged_at": null,
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 3,
+            "rules": []
+        }
+    ]
+}

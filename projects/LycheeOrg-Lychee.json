@@ -1,0 +1,919 @@
+{
+    "repository": "LycheeOrg/Lychee",
+    "stars": 4342,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "37d340c5b93238fb919b033fc0ea5c315d23bc58",
+            "typed": 25158,
+            "total": 28249
+        },
+        "now": {
+            "commit": "1c967f7931e60ff4d498a734c77a1c8b59ddc800",
+            "typed": 30130,
+            "total": 32132
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "6",
+            "baseline": {
+                "errors": 0,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 73,
+        "median_age_days": 80,
+        "bumps": [
+            {
+                "name": "doctrine/dbal",
+                "from": "3.10.7",
+                "to": "4.6.0",
+                "major": true
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false
+            },
+            {
+                "name": "socialiteproviders/microsoft",
+                "from": "4.14.1",
+                "to": "5.0.0",
+                "major": true
+            },
+            {
+                "name": "web-auth/webauthn-lib",
+                "from": "5.3.20",
+                "to": "5.4.0",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5171,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5171",
+            "title": "Remove @codeCoverageIgnore comments",
+            "state": "merged",
+            "created_at": "2026-12-23T17:03:24Z",
+            "merged_at": "2026-12-24T10:33:35Z",
+            "additions": 3,
+            "deletions": 755,
+            "changed_files": 161,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5168,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5168",
+            "title": "Sort named arguments in the order of the parameters",
+            "state": "merged",
+            "created_at": "2026-12-23T08:11:23Z",
+            "merged_at": "2026-12-23T14:23:54Z",
+            "additions": 27,
+            "deletions": 25,
+            "changed_files": 13,
+            "rules": [
+                "SortCallLikeNamedArgsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5167,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5167",
+            "title": "[cs] Import names",
+            "state": "merged",
+            "created_at": "2026-12-23T08:05:47Z",
+            "merged_at": "2026-12-23T15:12:30Z",
+            "additions": 802,
+            "deletions": 504,
+            "changed_files": 176,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5166,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5166",
+            "title": "[code-quality] Use self for own class references",
+            "state": "merged",
+            "created_at": "2026-12-23T08:05:44Z",
+            "merged_at": "2026-12-23T14:08:55Z",
+            "additions": 5,
+            "deletions": 5,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5165,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5165",
+            "title": "[types] Add closure param types to array_map() and array_filter() callbacks",
+            "state": "merged",
+            "created_at": "2026-12-23T08:05:42Z",
+            "merged_at": "2026-12-23T14:09:52Z",
+            "additions": 20,
+            "deletions": 19,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 20
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5164,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5164",
+            "title": "Enable Rector dead-code, code-quality and type-declaration sets",
+            "state": "merged",
+            "created_at": "2026-12-23T07:55:19Z",
+            "merged_at": "2026-12-23T22:20:16Z",
+            "additions": 100,
+            "deletions": 100,
+            "changed_files": 39,
+            "rules": [
+                "ExplicitNullableObjectInstanceRector",
+                "SafeDeclareStrictTypesRector",
+                "RemoveNonExistingVarAnnotationRector",
+                "AddReturnDocblockForCommonObjectDenominatorRector",
+                "SortCallLikeNamedArgsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 5,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5143,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5143",
+            "title": "[tests] Make setUp() and tearDown() protected",
+            "state": "merged",
+            "created_at": "2026-12-17T15:08:27Z",
+            "merged_at": "2026-12-17T15:57:51Z",
+            "additions": 515,
+            "deletions": 515,
+            "changed_files": 319,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5142,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5142",
+            "title": "[cs] Use explicit braces for variables in strings",
+            "state": "merged",
+            "created_at": "2026-12-17T15:08:14Z",
+            "merged_at": "2026-12-17T15:57:26Z",
+            "additions": 70,
+            "deletions": 70,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5141,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5141",
+            "title": "[cs] Use self inside of the class itself",
+            "state": "merged",
+            "created_at": "2026-12-17T15:08:05Z",
+            "merged_at": "2026-12-17T15:51:31Z",
+            "additions": 74,
+            "deletions": 74,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5140,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5140",
+            "title": "[cs] Put promoted constructor properties on their own lines",
+            "state": "merged",
+            "created_at": "2026-12-17T15:07:47Z",
+            "merged_at": "2026-12-17T15:50:45Z",
+            "additions": 252,
+            "deletions": 150,
+            "changed_files": 73,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5139,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5139",
+            "title": "[cs] Put each argument on its own line in multiline calls, indent chained calls",
+            "state": "merged",
+            "created_at": "2026-12-17T14:45:35Z",
+            "merged_at": "2026-12-19T21:51:05Z",
+            "additions": 678,
+            "deletions": 446,
+            "changed_files": 101,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5138,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5138",
+            "title": "[cs] Add variable name to inline @var and remove descriptions that repeat the name",
+            "state": "merged",
+            "created_at": "2026-12-17T14:45:27Z",
+            "merged_at": "2026-12-17T19:06:51Z",
+            "additions": 48,
+            "deletions": 165,
+            "changed_files": 86,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5137,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5137",
+            "title": "[cs] Use === null over is_null() and compare value on the right",
+            "state": "merged",
+            "created_at": "2026-12-17T14:45:20Z",
+            "merged_at": "2026-12-17T23:19:17Z",
+            "additions": 25,
+            "deletions": 25,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5131,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5131",
+            "title": "[code-quality] Add missing types and clean up small leftovers",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:28Z",
+            "merged_at": "2026-12-17T13:33:45Z",
+            "additions": 14,
+            "deletions": 10,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 4,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5130,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5130",
+            "title": "[code-quality] Turn negated && conditions into positive ||",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:25Z",
+            "merged_at": "2026-12-16T17:27:28Z",
+            "additions": 8,
+            "deletions": 6,
+            "changed_files": 6,
+            "rules": [
+                "NegatedAndsToPositiveOrsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5129,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5129",
+            "title": "[code-quality] Make protected properties private in final classes",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:22Z",
+            "merged_at": "2026-12-16T16:54:50Z",
+            "additions": 9,
+            "deletions": 7,
+            "changed_files": 7,
+            "rules": [
+                "PrivatizeFinalClassPropertyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5128,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5128",
+            "title": "[php] Make ApplyXmpMapping and TitleSplitResult readonly",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:20Z",
+            "merged_at": "2026-12-16T16:57:11Z",
+            "additions": 6,
+            "deletions": 6,
+            "changed_files": 2,
+            "rules": [
+                "ReadOnlyClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5127,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5127",
+            "title": "[coding-style] Use double quotes instead of escaped single quotes",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:17Z",
+            "merged_at": "2026-12-16T16:56:17Z",
+            "additions": 31,
+            "deletions": 29,
+            "changed_files": 25,
+            "rules": [
+                "SimplifyQuoteEscapeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5126,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5126",
+            "title": "[code-quality] Use absolute paths in require_once of migrations",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:14Z",
+            "merged_at": "2026-12-16T16:53:06Z",
+            "additions": 41,
+            "deletions": 38,
+            "changed_files": 34,
+            "rules": [
+                "AbsolutizeRequireAndIncludePathRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5125,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5125",
+            "title": "[php] Make private properties in migrations readonly",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:11Z",
+            "merged_at": "2026-12-16T16:55:18Z",
+            "additions": 192,
+            "deletions": 191,
+            "changed_files": 108,
+            "rules": [
+                "ReadOnlyPropertyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5124,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5124",
+            "title": "[types] Add declare(strict_types=1) to database files where it is safe",
+            "state": "merged",
+            "created_at": "2026-12-15T15:42:08Z",
+            "merged_at": "2026-12-16T16:53:50Z",
+            "additions": 377,
+            "deletions": 0,
+            "changed_files": 189,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5112,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5112",
+            "title": "[code-quality] Register code-quality rules in rector.php",
+            "state": "merged",
+            "created_at": "2026-12-12T10:28:56Z",
+            "merged_at": "2026-12-13T16:45:23Z",
+            "additions": 973,
+            "deletions": 239,
+            "changed_files": 372,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 28,
+                "param": 13,
+                "closure": 17
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5111,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5111",
+            "title": "[code-quality] Clean up readonly properties and class name strings",
+            "state": "merged",
+            "created_at": "2026-12-12T10:28:53Z",
+            "merged_at": "2026-12-12T11:12:05Z",
+            "additions": 13,
+            "deletions": 13,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5110,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5110",
+            "title": "[code-quality] Add explicit null returns and return types",
+            "state": "merged",
+            "created_at": "2026-12-12T10:28:51Z",
+            "merged_at": "2026-12-12T11:08:52Z",
+            "additions": 13,
+            "deletions": 9,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5109,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5109",
+            "title": "[code-quality] Simplify boolean conditions",
+            "state": "merged",
+            "created_at": "2026-12-12T10:28:49Z",
+            "merged_at": "2026-12-12T11:08:42Z",
+            "additions": 19,
+            "deletions": 55,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5108,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5108",
+            "title": "[code-quality] Remove else after return and return early",
+            "state": "merged",
+            "created_at": "2026-12-12T10:28:47Z",
+            "merged_at": "2026-12-12T10:58:57Z",
+            "additions": 29,
+            "deletions": 27,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5107,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5107",
+            "title": "[code-quality] Simplify conditions, early returns and return types",
+            "state": "closed",
+            "created_at": "2026-12-11T22:16:44Z",
+            "merged_at": null,
+            "additions": 103,
+            "deletions": 105,
+            "changed_files": 32,
+            "rules": []
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5106,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5106",
+            "title": "[code-quality] Make locally called private static methods non-static",
+            "state": "closed",
+            "created_at": "2026-12-11T22:16:42Z",
+            "merged_at": null,
+            "additions": 138,
+            "deletions": 136,
+            "changed_files": 32,
+            "rules": [
+                "LocallyCalledStaticMethodToNonStaticRector"
+            ]
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5105,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5105",
+            "title": "[code-quality] Use instanceof instead of null comparison on nullable objects",
+            "state": "closed",
+            "created_at": "2026-12-11T22:16:40Z",
+            "merged_at": null,
+            "additions": 243,
+            "deletions": 233,
+            "changed_files": 121,
+            "rules": [
+                "ExplicitNullableObjectInstanceRector"
+            ]
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5104,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5104",
+            "title": "[php] Make classes readonly when all their properties are readonly",
+            "state": "merged",
+            "created_at": "2026-12-11T22:16:38Z",
+            "merged_at": "2026-12-12T10:07:35Z",
+            "additions": 434,
+            "deletions": 432,
+            "changed_files": 140,
+            "rules": [
+                "ReadOnlyClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5103,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5103",
+            "title": "[types] Add declare(strict_types=1) where it is safe",
+            "state": "merged",
+            "created_at": "2026-12-11T22:16:35Z",
+            "merged_at": "2026-12-12T10:43:06Z",
+            "additions": 741,
+            "deletions": 0,
+            "changed_files": 368,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5102,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5102",
+            "title": "[dead-code] Remove useless docblocks",
+            "state": "merged",
+            "created_at": "2026-12-11T09:21:13Z",
+            "merged_at": "2026-12-11T10:33:49Z",
+            "additions": 4,
+            "deletions": 224,
+            "changed_files": 75,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5101,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5101",
+            "title": "[php] Use arrow functions, ??=, first-class callables and other newer syntax",
+            "state": "merged",
+            "created_at": "2026-12-11T09:04:38Z",
+            "merged_at": "2026-12-11T11:29:54Z",
+            "additions": 262,
+            "deletions": 379,
+            "changed_files": 69,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 8
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5100,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5100",
+            "title": "[dead-code] Remove useless casts, assigns and default arguments",
+            "state": "merged",
+            "created_at": "2026-12-11T09:04:36Z",
+            "merged_at": "2026-12-11T11:31:52Z",
+            "additions": 47,
+            "deletions": 45,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5099,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5099",
+            "title": "[php] Add types to class constants",
+            "state": "merged",
+            "created_at": "2026-12-11T09:04:33Z",
+            "merged_at": "2026-12-11T10:15:02Z",
+            "additions": 145,
+            "deletions": 143,
+            "changed_files": 74,
+            "rules": [
+                "AddTypeToConstRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5098,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5098",
+            "title": "[php] Make private properties readonly",
+            "state": "merged",
+            "created_at": "2026-12-11T09:04:31Z",
+            "merged_at": "2026-12-11T11:25:48Z",
+            "additions": 152,
+            "deletions": 150,
+            "changed_files": 89,
+            "rules": [
+                "ReadOnlyPropertyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5097,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5097",
+            "title": "[rector] Register rules applied in recent pull-requests",
+            "state": "merged",
+            "created_at": "2026-12-10T22:58:27Z",
+            "merged_at": "2026-12-10T23:41:45Z",
+            "additions": 124,
+            "deletions": 137,
+            "changed_files": 77,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector",
+                "ClosureReturnTypeRector",
+                "AddVoidReturnTypeWhereNoReturnRector",
+                "AddFunctionVoidReturnTypeWhereNoReturnRector",
+                "BoolReturnTypeFromBooleanStrictReturnsRector",
+                "BoolReturnTypeFromBooleanConstReturnsRector",
+                "ReturnNeverTypeRector",
+                "ReturnTypeFromStrictFluentReturnRector",
+                "ReturnTypeFromReturnDirectArrayRector",
+                "ReturnTypeFromStrictNewArrayRector",
+                "PrivateMethodReturnTypeFromStrictNewArrayRector",
+                "ReturnTypeFromReturnNewRector",
+                "TypedPropertyFromAssignsRector",
+                "RemoveUselessParamTagRector",
+                "RemoveUselessReturnTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 89
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5094,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5094",
+            "title": "[tests] Use more specific PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-09T21:21:27Z",
+            "merged_at": "2026-12-10T20:15:36Z",
+            "additions": 39,
+            "deletions": 39,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5093,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5093",
+            "title": "[docblock] Remove tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-09T21:21:21Z",
+            "merged_at": "2026-12-10T20:57:17Z",
+            "additions": 34,
+            "deletions": 2662,
+            "changed_files": 501,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5092,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5092",
+            "title": "[types] Add return types to private methods",
+            "state": "merged",
+            "created_at": "2026-12-09T21:21:15Z",
+            "merged_at": "2026-12-10T20:16:23Z",
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 4,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5091,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5091",
+            "title": "[types] Add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-09T21:21:09Z",
+            "merged_at": "2026-12-10T23:34:39Z",
+            "additions": 1073,
+            "deletions": 1066,
+            "changed_files": 411,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1070
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5090,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5090",
+            "title": "[php] Enable PHP sets up to PHP 8.0",
+            "state": "merged",
+            "created_at": "2026-12-09T21:21:03Z",
+            "merged_at": "2026-12-10T20:22:29Z",
+            "additions": 133,
+            "deletions": 129,
+            "changed_files": 116,
+            "rules": [
+                "ClassPropertyAssignToConstructorPromotionRector",
+                "SwitchToMatchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LycheeOrg/Lychee",
+            "number": 5088,
+            "url": "https://github.com/LycheeOrg/Lychee/pull/5088",
+            "title": "[types] Add inferred return and param types",
+            "state": "merged",
+            "created_at": "2026-12-09T11:30:30Z",
+            "merged_at": "2026-12-09T11:49:27Z",
+            "additions": 158,
+            "deletions": 164,
+            "changed_files": 104,
+            "rules": [],
+            "added_types": {
+                "property": 6,
+                "return": 32,
+                "param": 1,
+                "closure": 122
+            }
+        }
+    ]
+}

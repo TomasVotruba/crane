@@ -1,0 +1,20 @@
+{
+    "repository": "Seldaek/monolog",
+    "stars": 21394,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Seldaek/monolog",
+            "number": 2142,
+            "url": "https://github.com/Seldaek/monolog/pull/2142",
+            "title": "Use constructor property promotion",
+            "state": "open",
+            "created_at": "2026-12-19T22:31:42Z",
+            "merged_at": null,
+            "additions": 34,
+            "deletions": 148,
+            "changed_files": 20,
+            "rules": []
+        }
+    ]
+}

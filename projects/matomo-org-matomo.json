@@ -1,0 +1,46 @@
+{
+    "repository": "matomo-org/matomo",
+    "stars": 22088,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26072,
+            "url": "https://github.com/matomo-org/matomo/pull/26072",
+            "title": "[tests] Add void return type to private test methods",
+            "state": "open",
+            "created_at": "2026-12-18T13:42:00Z",
+            "merged_at": null,
+            "additions": 595,
+            "deletions": 595,
+            "changed_files": 255,
+            "rules": []
+        },
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26071,
+            "url": "https://github.com/matomo-org/matomo/pull/26071",
+            "title": "[tests] Use specific PHPUnit assert methods",
+            "state": "open",
+            "created_at": "2026-12-18T13:38:10Z",
+            "merged_at": null,
+            "additions": 408,
+            "deletions": 399,
+            "changed_files": 101,
+            "rules": []
+        },
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26070,
+            "url": "https://github.com/matomo-org/matomo/pull/26070",
+            "title": "[docs] Remove docblock tags already covered by native types",
+            "state": "open",
+            "created_at": "2026-12-18T13:27:36Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 591,
+            "changed_files": 195,
+            "rules": []
+        }
+    ]
+}

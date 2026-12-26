@@ -1,0 +1,203 @@
+{
+    "repository": "doctrine/orm",
+    "stars": 10171,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f2397a6744a9f6cf8fd7a5005a427dc046a6b6a0",
+            "typed": 15022,
+            "total": 16916
+        },
+        "now": {
+            "commit": "1b9cada3e192e239fb5d44b8c4d451908a3f2beb",
+            "typed": 15061,
+            "total": 16919
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.3.5",
+            "in_ci": true,
+            "level": "7",
+            "baseline": {
+                "errors": 580,
+                "fixable": 38,
+                "fixability": 6,
+                "fixes": [
+                    {
+                        "identifier": "missingType.iterableValue",
+                        "errors": 28,
+                        "rules": [
+                            "DocblockReturnArrayFromDirectArrayInstanceRector",
+                            "AddParamArrayDocblockBasedOnCallableNativeFuncCallRector",
+                            "AddReturnDocblockForScalarArrayFromAssignsRector"
+                        ]
+                    },
+                    {
+                        "identifier": "missingType.parameter",
+                        "errors": 3,
+                        "rules": [
+                            "AddMethodCallBasedStrictParamTypeRector",
+                            "AddParamTypeFromPropertyTypeRector"
+                        ]
+                    },
+                    {
+                        "identifier": "instanceof.alwaysTrue",
+                        "errors": 3,
+                        "rules": [
+                            "RemoveDeadInstanceOfRector"
+                        ]
+                    },
+                    {
+                        "identifier": "deadCode.unreachable",
+                        "errors": 2,
+                        "rules": [
+                            "RemoveUnreachableStatementRector"
+                        ]
+                    },
+                    {
+                        "identifier": "if.alwaysTrue",
+                        "errors": 2,
+                        "rules": [
+                            "RemoveAlwaysTrueIfConditionRector"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.1.0",
+        "total": 22,
+        "median_age_days": 81,
+        "bumps": [
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.3.5",
+                "to": "2.4.1",
+                "major": false
+            },
+            {
+                "name": "phpstan/phpstan-deprecation-rules",
+                "from": "2.0.5",
+                "to": "2.0.7",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "doctrine/orm",
+            "number": 12864,
+            "url": "https://github.com/doctrine/orm/pull/12864",
+            "title": "[php] Use $obj::class, self::class on final class and match",
+            "state": "open",
+            "created_at": "2026-12-23T07:51:03Z",
+            "merged_at": null,
+            "additions": 9,
+            "deletions": 16,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "doctrine/orm",
+            "number": 12863,
+            "url": "https://github.com/doctrine/orm/pull/12863",
+            "title": "[php] Use first-class callables instead of string callables",
+            "state": "open",
+            "created_at": "2026-12-23T07:51:01Z",
+            "merged_at": null,
+            "additions": 36,
+            "deletions": 15,
+            "changed_files": 11,
+            "rules": [
+                "FunctionFirstClassCallableRector"
+            ]
+        },
+        {
+            "repository": "doctrine/orm",
+            "number": 12862,
+            "url": "https://github.com/doctrine/orm/pull/12862",
+            "title": "[php] Use constructor property promotion",
+            "state": "open",
+            "created_at": "2026-12-23T07:50:58Z",
+            "merged_at": null,
+            "additions": 30,
+            "deletions": 63,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "doctrine/orm",
+            "number": 12861,
+            "url": "https://github.com/doctrine/orm/pull/12861",
+            "title": "[php] Wrap variable property and method names in curly braces",
+            "state": "open",
+            "created_at": "2026-12-23T07:50:55Z",
+            "merged_at": null,
+            "additions": 44,
+            "deletions": 44,
+            "changed_files": 19,
+            "rules": []
+        },
+        {
+            "repository": "doctrine/orm",
+            "number": 12860,
+            "url": "https://github.com/doctrine/orm/pull/12860",
+            "title": "[php] Use ??= instead of if-isset assign",
+            "state": "open",
+            "created_at": "2026-12-23T07:50:53Z",
+            "merged_at": null,
+            "additions": 67,
+            "deletions": 159,
+            "changed_files": 22,
+            "rules": []
+        },
+        {
+            "repository": "doctrine/orm",
+            "number": 12859,
+            "url": "https://github.com/doctrine/orm/pull/12859",
+            "title": "[php] Make private properties readonly where they are never changed",
+            "state": "open",
+            "created_at": "2026-12-23T07:50:51Z",
+            "merged_at": null,
+            "additions": 29,
+            "deletions": 29,
+            "changed_files": 20,
+            "rules": []
+        },
+        {
+            "repository": "doctrine/orm",
+            "number": 12858,
+            "url": "https://github.com/doctrine/orm/pull/12858",
+            "title": "[php] Use ::class constants instead of class names in strings",
+            "state": "open",
+            "created_at": "2026-12-23T07:50:48Z",
+            "merged_at": null,
+            "additions": 1214,
+            "deletions": 1138,
+            "changed_files": 156,
+            "rules": []
+        },
+        {
+            "repository": "doctrine/orm",
+            "number": 12854,
+            "url": "https://github.com/doctrine/orm/pull/12854",
+            "title": "[types] Add native types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-18T20:59:26Z",
+            "merged_at": "2026-12-20T15:03:22Z",
+            "additions": 29,
+            "deletions": 35,
+            "changed_files": 23,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 36
+            }
+        }
+    ]
+}

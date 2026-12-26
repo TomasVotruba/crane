@@ -1,0 +1,155 @@
+{
+    "repository": "smithy-lang/smithy-php",
+    "stars": 4,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "2854d0d776857f89c78d43e7f981fe477764fd14",
+            "typed": 32187,
+            "total": 32550
+        },
+        "now": {
+            "commit": "6ad6cadca99e2dd75c55ee621609b4c2331f6ec9",
+            "typed": 32267,
+            "total": 32565
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.3",
+            "in_ci": true,
+            "level": "8"
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 7,
+        "median_age_days": 41,
+        "bumps": []
+    },
+    "pull_requests": [
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 250,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/250",
+            "title": "refactor: make final classes with only readonly properties readonly",
+            "state": "open",
+            "created_at": "2026-12-22T23:28:14Z",
+            "merged_at": null,
+            "additions": 459,
+            "deletions": 445,
+            "changed_files": 74,
+            "rules": []
+        },
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 249,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/249",
+            "title": "test: use more specific PHPUnit asserts",
+            "state": "open",
+            "created_at": "2026-12-22T23:28:08Z",
+            "merged_at": null,
+            "additions": 109,
+            "deletions": 73,
+            "changed_files": 23,
+            "rules": []
+        },
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 248,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/248",
+            "title": "refactor: add never return types to closures that always throw",
+            "state": "open",
+            "created_at": "2026-12-22T23:28:03Z",
+            "merged_at": null,
+            "additions": 16,
+            "deletions": 5,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 247,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/247",
+            "title": "refactor: implement Stringable in classes with __toString()",
+            "state": "open",
+            "created_at": "2026-12-22T23:27:57Z",
+            "merged_at": null,
+            "additions": 33,
+            "deletions": 21,
+            "changed_files": 22,
+            "rules": []
+        },
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 246,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/246",
+            "title": "refactor: use ::class constants instead of class name strings",
+            "state": "open",
+            "created_at": "2026-12-22T23:27:51Z",
+            "merged_at": null,
+            "additions": 257,
+            "deletions": 157,
+            "changed_files": 35,
+            "rules": []
+        },
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 245,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/245",
+            "title": "refactor: remove docblock tags that repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-22T23:27:45Z",
+            "merged_at": "2026-12-24T15:15:37Z",
+            "additions": 15,
+            "deletions": 819,
+            "changed_files": 120,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 239,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/239",
+            "title": "refactor: add native types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-22T08:42:16Z",
+            "merged_at": "2026-12-22T19:07:16Z",
+            "additions": 76,
+            "deletions": 63,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 63
+            }
+        },
+        {
+            "repository": "smithy-lang/smithy-php",
+            "number": 237,
+            "url": "https://github.com/smithy-lang/smithy-php/pull/237",
+            "title": "refactor(codegen): skip docblock tags that repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-21T19:22:34Z",
+            "merged_at": "2026-12-22T19:00:26Z",
+            "additions": 16,
+            "deletions": 1676,
+            "changed_files": 412,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

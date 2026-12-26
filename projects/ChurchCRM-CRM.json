@@ -1,0 +1,23 @@
+{
+    "repository": "ChurchCRM/CRM",
+    "stars": 1009,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14394,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14394",
+            "title": "[docs] Remove useless @param and @return tags",
+            "state": "open",
+            "created_at": "2026-12-25T19:04:11Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 275,
+            "changed_files": 71,
+            "rules": [
+                "RemoveUselessReturnTagRector",
+                "RemoveUselessParamTagRector"
+            ]
+        }
+    ]
+}

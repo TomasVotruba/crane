@@ -1,0 +1,1300 @@
+{
+    "repository": "wallabag/wallabag",
+    "stars": 13085,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "919b55a2fb5d3f34cf375c03c5d6cae3d99e1118",
+            "typed": 3550,
+            "total": 5154
+        },
+        "now": {
+            "commit": "6ccf5cc91cc0c9cfc908e0e52459e592ffa6dc37",
+            "typed": 4088,
+            "total": 5304
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.6",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "5",
+            "baseline": {
+                "errors": 1,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 134,
+        "median_age_days": 112,
+        "bumps": [
+            {
+                "name": "dama/doctrine-test-bundle",
+                "from": "8.2.2",
+                "to": "8.8.0",
+                "major": false
+            },
+            {
+                "name": "doctrine/dbal",
+                "from": "3.10.7",
+                "to": "4.6.0",
+                "major": true
+            },
+            {
+                "name": "doctrine/doctrine-bundle",
+                "from": "2.13.3",
+                "to": "2.19.4",
+                "major": false
+            },
+            {
+                "name": "doctrine/doctrine-fixtures-bundle",
+                "from": "3.7.3",
+                "to": "4.3.1",
+                "major": true
+            },
+            {
+                "name": "doctrine/event-manager",
+                "from": "1.2.0",
+                "to": "2.1.1",
+                "major": true
+            },
+            {
+                "name": "doctrine/migrations",
+                "from": "3.9.9",
+                "to": "3.10.0",
+                "major": false
+            },
+            {
+                "name": "doctrine/orm",
+                "from": "2.20.14",
+                "to": "3.8.0",
+                "major": true
+            },
+            {
+                "name": "doctrine/persistence",
+                "from": "3.4.5",
+                "to": "4.2.1",
+                "major": true
+            },
+            {
+                "name": "friendsofsymfony/user-bundle",
+                "from": "3.4.0",
+                "to": "4.1.0",
+                "major": true
+            },
+            {
+                "name": "gregwar/captcha-bundle",
+                "from": "2.2.0",
+                "to": "3.0.0",
+                "major": true
+            },
+            {
+                "name": "guzzlehttp/psr7",
+                "from": "2.13.8",
+                "to": "3.7.0",
+                "major": true
+            },
+            {
+                "name": "j0k3r/php-readability",
+                "from": "1.3.2",
+                "to": "2.0.11",
+                "major": true
+            },
+            {
+                "name": "knplabs/knp-menu-bundle",
+                "from": "3.6.0",
+                "to": "3.8.0",
+                "major": false
+            },
+            {
+                "name": "lcobucci/jwt",
+                "from": "4.3.0",
+                "to": "5.6.2",
+                "major": true
+            },
+            {
+                "name": "league/html-to-markdown",
+                "from": "5.2.6",
+                "to": "5.2.7",
+                "major": false
+            },
+            {
+                "name": "monolog/monolog",
+                "from": "2.11.1",
+                "to": "3.14.0",
+                "major": true
+            },
+            {
+                "name": "nelmio/api-doc-bundle",
+                "from": "4.38.7",
+                "to": "5.14.0",
+                "major": true
+            },
+            {
+                "name": "php-amqplib/rabbitmq-bundle",
+                "from": "2.17.4",
+                "to": "2.19.0",
+                "major": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false
+            },
+            {
+                "name": "phpstan/phpstan-doctrine",
+                "from": "2.1.9",
+                "to": "2.1.10",
+                "major": false
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "9.6.39",
+                "to": "11.5.58",
+                "major": true
+            },
+            {
+                "name": "predis/predis",
+                "from": "3.8.1",
+                "to": "3.8.2",
+                "major": false
+            },
+            {
+                "name": "psr/log",
+                "from": "1.1.4",
+                "to": "3.0.2",
+                "major": true
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.6",
+                "to": "2.9.7",
+                "major": false
+            },
+            {
+                "name": "scheb/2fa-backup-code",
+                "from": "5.13.2",
+                "to": "7.18.0",
+                "major": true
+            },
+            {
+                "name": "scheb/2fa-bundle",
+                "from": "5.13.2",
+                "to": "7.18.0",
+                "major": true
+            },
+            {
+                "name": "scheb/2fa-email",
+                "from": "5.13.2",
+                "to": "7.18.0",
+                "major": true
+            },
+            {
+                "name": "scheb/2fa-google-authenticator",
+                "from": "5.13.2",
+                "to": "7.18.0",
+                "major": true
+            },
+            {
+                "name": "scheb/2fa-trusted-device",
+                "from": "5.13.2",
+                "to": "7.18.0",
+                "major": true
+            },
+            {
+                "name": "sentry/sentry-symfony",
+                "from": "5.18.0",
+                "to": "6.0.0",
+                "major": true
+            },
+            {
+                "name": "spiriitlabs/form-filter-bundle",
+                "from": "10.0.2",
+                "to": "12.3.0",
+                "major": true
+            },
+            {
+                "name": "spomky-labs/otphp",
+                "from": "10.0.3",
+                "to": "11.6.0",
+                "major": true
+            },
+            {
+                "name": "stof/doctrine-extensions-bundle",
+                "from": "1.13.0",
+                "to": "1.15.3",
+                "major": false
+            },
+            {
+                "name": "symfony/asset",
+                "from": "5.4.45",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/browser-kit",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/cache",
+                "from": "6.4.53",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/config",
+                "from": "5.4.56",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/console",
+                "from": "6.4.51",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/css-selector",
+                "from": "5.4.59",
+                "to": "7.4.26",
+                "major": true
+            },
+            {
+                "name": "symfony/debug-bundle",
+                "from": "5.4.45",
+                "to": "7.4.25",
+                "major": true
+            },
+            {
+                "name": "symfony/dependency-injection",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/doctrine-bridge",
+                "from": "5.4.57",
+                "to": "7.4.26",
+                "major": true
+            },
+            {
+                "name": "symfony/dom-crawler",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/dotenv",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/error-handler",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/event-dispatcher",
+                "from": "5.4.45",
+                "to": "7.4.17",
+                "major": true
+            },
+            {
+                "name": "symfony/event-dispatcher-contracts",
+                "from": "2.5.4",
+                "to": "3.8.1",
+                "major": true
+            },
+            {
+                "name": "symfony/expression-language",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/filesystem",
+                "from": "5.4.56",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/finder",
+                "from": "5.4.45",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/form",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/framework-bundle",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/google-mailer",
+                "from": "5.4.45",
+                "to": "7.4.25",
+                "major": true
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/http-client-contracts",
+                "from": "2.5.5",
+                "to": "3.8.1",
+                "major": true
+            },
+            {
+                "name": "symfony/http-foundation",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/http-kernel",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/intl",
+                "from": "5.4.47",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/mailer",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/maker-bundle",
+                "from": "1.50.0",
+                "to": "1.68.0",
+                "major": false
+            },
+            {
+                "name": "symfony/mime",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/monolog-bundle",
+                "from": "3.10.0",
+                "to": "4.1.0",
+                "major": true
+            },
+            {
+                "name": "symfony/options-resolver",
+                "from": "5.4.45",
+                "to": "7.4.22",
+                "major": true
+            },
+            {
+                "name": "symfony/phpunit-bridge",
+                "from": "7.4.26",
+                "to": "8.2.1",
+                "major": true
+            },
+            {
+                "name": "symfony/process",
+                "from": "5.4.54",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/proxy-manager-bridge",
+                "from": "5.4.45",
+                "to": "6.4.52",
+                "major": true
+            },
+            {
+                "name": "symfony/routing",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/runtime",
+                "from": "5.4.53",
+                "to": "7.4.26",
+                "major": true
+            },
+            {
+                "name": "symfony/security-bundle",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/security-core",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/security-http",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/service-contracts",
+                "from": "2.5.4",
+                "to": "3.8.1",
+                "major": true
+            },
+            {
+                "name": "symfony/templating",
+                "from": "5.4.57",
+                "to": "6.4.51",
+                "major": true
+            },
+            {
+                "name": "symfony/translation-contracts",
+                "from": "2.5.4",
+                "to": "3.8.1",
+                "major": true
+            },
+            {
+                "name": "symfony/twig-bundle",
+                "from": "5.4.45",
+                "to": "7.4.26",
+                "major": true
+            },
+            {
+                "name": "symfony/validator",
+                "from": "5.4.59",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "symfony/var-dumper",
+                "from": "5.4.57",
+                "to": "7.4.26",
+                "major": true
+            },
+            {
+                "name": "symfony/web-profiler-bundle",
+                "from": "5.4.57",
+                "to": "7.4.27",
+                "major": true
+            },
+            {
+                "name": "tecnickcom/tcpdf",
+                "from": "6.11.3",
+                "to": "7.0.35",
+                "major": true
+            },
+            {
+                "name": "vincentlanglet/twig-cs-fixer",
+                "from": "4.2.0",
+                "to": "4.2.1",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9459,
+            "url": "https://github.com/wallabag/wallabag/pull/9459",
+            "title": "[types] Add return types to public and protected methods",
+            "state": "open",
+            "created_at": "2026-12-24T23:02:26Z",
+            "merged_at": null,
+            "additions": 119,
+            "deletions": 107,
+            "changed_files": 33,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9458,
+            "url": "https://github.com/wallabag/wallabag/pull/9458",
+            "title": "[php] Use curly braces on variable names, readonly properties and self in final classes",
+            "state": "open",
+            "created_at": "2026-12-24T23:02:23Z",
+            "merged_at": null,
+            "additions": 19,
+            "deletions": 15,
+            "changed_files": 11,
+            "rules": [
+                "SimplifyQuoteEscapeRector",
+                "ConvertStaticToSelfRector"
+            ]
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9457,
+            "url": "https://github.com/wallabag/wallabag/pull/9457",
+            "title": "[tests] Use createStub() for test doubles without expectations",
+            "state": "open",
+            "created_at": "2026-12-24T23:02:20Z",
+            "merged_at": null,
+            "additions": 57,
+            "deletions": 52,
+            "changed_files": 19,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9456,
+            "url": "https://github.com/wallabag/wallabag/pull/9456",
+            "title": "[code-quality] Use explicit empty array, instanceof and empty string checks",
+            "state": "open",
+            "created_at": "2026-12-24T23:02:17Z",
+            "merged_at": null,
+            "additions": 53,
+            "deletions": 33,
+            "changed_files": 23,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9455,
+            "url": "https://github.com/wallabag/wallabag/pull/9455",
+            "title": "[dead-code] Remove redundant casts, setAccessible() calls and unused catch variable",
+            "state": "open",
+            "created_at": "2026-12-24T23:02:14Z",
+            "merged_at": null,
+            "additions": 6,
+            "deletions": 7,
+            "changed_files": 7,
+            "rules": [
+                "RecastingRemovalRector"
+            ]
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9454,
+            "url": "https://github.com/wallabag/wallabag/pull/9454",
+            "title": "[tests] Add declare(strict_types=1) to tests",
+            "state": "open",
+            "created_at": "2026-12-24T23:02:12Z",
+            "merged_at": null,
+            "additions": 322,
+            "deletions": 0,
+            "changed_files": 161,
+            "rules": [
+                "DeclareStrictTypesTestsRector"
+            ]
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9401,
+            "url": "https://github.com/wallabag/wallabag/pull/9401",
+            "title": "[symfony] Bump scheb/2fa to 6, with jwt 5 and otphp 11",
+            "state": "open",
+            "created_at": "2026-12-17T21:31:24Z",
+            "merged_at": null,
+            "additions": 313,
+            "deletions": 369,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9400,
+            "url": "https://github.com/wallabag/wallabag/pull/9400",
+            "title": "[symfony] Prepare code for Symfony 6",
+            "state": "merged",
+            "created_at": "2026-12-17T21:31:18Z",
+            "merged_at": "2026-12-22T16:11:35Z",
+            "additions": 90,
+            "deletions": 55,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 2,
+                "return": 8,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9399,
+            "url": "https://github.com/wallabag/wallabag/pull/9399",
+            "title": "[symfony] Replace rulerz-bundle with own services and constraint",
+            "state": "closed",
+            "created_at": "2026-12-17T21:31:12Z",
+            "merged_at": null,
+            "additions": 200,
+            "deletions": 163,
+            "changed_files": 11,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9398,
+            "url": "https://github.com/wallabag/wallabag/pull/9398",
+            "title": "[symfony] Bump symfony/console to 6.4",
+            "state": "merged",
+            "created_at": "2026-12-17T20:02:21Z",
+            "merged_at": "2026-12-22T06:09:15Z",
+            "additions": 74,
+            "deletions": 170,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9397,
+            "url": "https://github.com/wallabag/wallabag/pull/9397",
+            "title": "[symfony] Switch to the authenticator system",
+            "state": "open",
+            "created_at": "2026-12-17T20:02:18Z",
+            "merged_at": null,
+            "additions": 162,
+            "deletions": 23,
+            "changed_files": 7,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9396,
+            "url": "https://github.com/wallabag/wallabag/pull/9396",
+            "title": "[symfony] Bump Symfony to 6.4",
+            "state": "closed",
+            "created_at": "2026-12-17T19:54:32Z",
+            "merged_at": null,
+            "additions": 2268,
+            "deletions": 2124,
+            "changed_files": 39,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9394,
+            "url": "https://github.com/wallabag/wallabag/pull/9394",
+            "title": "[cs] Put array items with keys on their own lines in tests and fixtures",
+            "state": "merged",
+            "created_at": "2026-12-17T14:50:49Z",
+            "merged_at": "2026-12-18T07:31:11Z",
+            "additions": 1434,
+            "deletions": 387,
+            "changed_files": 71,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9393,
+            "url": "https://github.com/wallabag/wallabag/pull/9393",
+            "title": "[cs] Put array items with keys on their own lines in src",
+            "state": "merged",
+            "created_at": "2026-12-17T14:50:41Z",
+            "merged_at": "2026-12-18T13:55:57Z",
+            "additions": 898,
+            "deletions": 253,
+            "changed_files": 63,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9392,
+            "url": "https://github.com/wallabag/wallabag/pull/9392",
+            "title": "[cs] Put attribute arguments on their own lines",
+            "state": "closed",
+            "created_at": "2026-12-17T14:50:34Z",
+            "merged_at": null,
+            "additions": 961,
+            "deletions": 186,
+            "changed_files": 39,
+            "rules": []
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9391,
+            "url": "https://github.com/wallabag/wallabag/pull/9391",
+            "title": "[cs] Use multi-line docblocks on methods and properties",
+            "state": "merged",
+            "created_at": "2026-12-17T14:50:26Z",
+            "merged_at": "2026-12-17T20:20:28Z",
+            "additions": 108,
+            "deletions": 36,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9390,
+            "url": "https://github.com/wallabag/wallabag/pull/9390",
+            "title": "[cs] Remove docblock descriptions that only repeat the name",
+            "state": "merged",
+            "created_at": "2026-12-17T14:50:18Z",
+            "merged_at": "2026-12-17T20:56:19Z",
+            "additions": 2,
+            "deletions": 162,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9388,
+            "url": "https://github.com/wallabag/wallabag/pull/9388",
+            "title": "[code-quality] Use instanceof on nullable objects",
+            "state": "merged",
+            "created_at": "2026-12-16T15:01:54Z",
+            "merged_at": "2026-12-16T19:06:20Z",
+            "additions": 6,
+            "deletions": 6,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9387,
+            "url": "https://github.com/wallabag/wallabag/pull/9387",
+            "title": "[php 7.4] Use ??= over if-null assigns",
+            "state": "merged",
+            "created_at": "2026-12-16T15:01:47Z",
+            "merged_at": "2026-12-18T07:33:36Z",
+            "additions": 5,
+            "deletions": 13,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9386,
+            "url": "https://github.com/wallabag/wallabag/pull/9386",
+            "title": "[tests] Remove unused variables",
+            "state": "merged",
+            "created_at": "2026-12-16T15:01:41Z",
+            "merged_at": "2026-12-16T15:20:43Z",
+            "additions": 13,
+            "deletions": 30,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9385,
+            "url": "https://github.com/wallabag/wallabag/pull/9385",
+            "title": "[php 8.1] Use first-class callables over function name strings",
+            "state": "merged",
+            "created_at": "2026-12-16T15:01:35Z",
+            "merged_at": "2026-12-16T15:16:09Z",
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9384,
+            "url": "https://github.com/wallabag/wallabag/pull/9384",
+            "title": "[code-quality] Return bool expressions directly",
+            "state": "merged",
+            "created_at": "2026-12-16T15:01:29Z",
+            "merged_at": "2026-12-16T15:17:24Z",
+            "additions": 26,
+            "deletions": 110,
+            "changed_files": 23,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9353,
+            "url": "https://github.com/wallabag/wallabag/pull/9353",
+            "title": "[types] Add param and return types from type declaration rules",
+            "state": "merged",
+            "created_at": "2026-12-09T11:07:59Z",
+            "merged_at": "2026-12-17T20:57:14Z",
+            "additions": 156,
+            "deletions": 158,
+            "changed_files": 72,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 65,
+                "param": 63,
+                "closure": 28
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9352,
+            "url": "https://github.com/wallabag/wallabag/pull/9352",
+            "title": "[deps] Bump Rector to 2.9 and PHPStan to 2.4",
+            "state": "merged",
+            "created_at": "2026-12-09T11:03:24Z",
+            "merged_at": "2026-12-15T20:34:45Z",
+            "additions": 223,
+            "deletions": 118,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 1,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9350,
+            "url": "https://github.com/wallabag/wallabag/pull/9350",
+            "title": "[tests] Use more specific asserts for floats and array keys",
+            "state": "merged",
+            "created_at": "2026-12-08T11:38:02Z",
+            "merged_at": "2026-12-09T07:53:01Z",
+            "additions": 12,
+            "deletions": 8,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9343,
+            "url": "https://github.com/wallabag/wallabag/pull/9343",
+            "title": "[php 8.2] Mark classes with only readonly properties as readonly",
+            "state": "merged",
+            "created_at": "2026-12-07T22:48:04Z",
+            "merged_at": "2026-12-08T19:45:51Z",
+            "additions": 105,
+            "deletions": 105,
+            "changed_files": 30,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9342,
+            "url": "https://github.com/wallabag/wallabag/pull/9342",
+            "title": "[dead-code] Remove unreachable break and redundant null defaults",
+            "state": "merged",
+            "created_at": "2026-12-07T22:34:07Z",
+            "merged_at": "2026-12-08T19:34:04Z",
+            "additions": 2,
+            "deletions": 4,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9341,
+            "url": "https://github.com/wallabag/wallabag/pull/9341",
+            "title": "[dead-code] Remove unused test double assignments",
+            "state": "merged",
+            "created_at": "2026-12-07T22:34:02Z",
+            "merged_at": "2026-12-09T07:56:31Z",
+            "additions": 0,
+            "deletions": 55,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9338,
+            "url": "https://github.com/wallabag/wallabag/pull/9338",
+            "title": "[types] Add array return type to methods returning arrays",
+            "state": "merged",
+            "created_at": "2026-12-07T14:31:04Z",
+            "merged_at": "2026-12-07T21:16:05Z",
+            "additions": 37,
+            "deletions": 46,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 37,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9337,
+            "url": "https://github.com/wallabag/wallabag/pull/9337",
+            "title": "[types] Add static return type to fluent methods",
+            "state": "merged",
+            "created_at": "2026-12-07T14:27:12Z",
+            "merged_at": "2026-12-07T18:35:40Z",
+            "additions": 75,
+            "deletions": 217,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 75,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9336,
+            "url": "https://github.com/wallabag/wallabag/pull/9336",
+            "title": "[types] Add types to private properties from assigned values",
+            "state": "merged",
+            "created_at": "2026-12-07T14:23:16Z",
+            "merged_at": "2026-12-07T18:36:39Z",
+            "additions": 38,
+            "deletions": 40,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 38,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9322,
+            "url": "https://github.com/wallabag/wallabag/pull/9322",
+            "title": "[types] Add return type declarations to closures and arrow functions where known",
+            "state": "merged",
+            "created_at": "2026-12-06T21:18:48Z",
+            "merged_at": "2026-12-07T10:14:50Z",
+            "additions": 36,
+            "deletions": 34,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 34
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9321,
+            "url": "https://github.com/wallabag/wallabag/pull/9321",
+            "title": "[dead-code] Remove redundant checks, casts and variables",
+            "state": "merged",
+            "created_at": "2026-12-06T21:02:26Z",
+            "merged_at": "2026-12-07T08:24:51Z",
+            "additions": 12,
+            "deletions": 21,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9320,
+            "url": "https://github.com/wallabag/wallabag/pull/9320",
+            "title": "[tests] Use asserts over returned comparisons in with() callbacks",
+            "state": "merged",
+            "created_at": "2026-12-06T13:52:16Z",
+            "merged_at": "2026-12-07T08:20:32Z",
+            "additions": 76,
+            "deletions": 21,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 11
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9319,
+            "url": "https://github.com/wallabag/wallabag/pull/9319",
+            "title": "[tests] Put expected value first in assertSame()",
+            "state": "merged",
+            "created_at": "2026-12-06T13:49:50Z",
+            "merged_at": "2026-12-07T08:22:24Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9318,
+            "url": "https://github.com/wallabag/wallabag/pull/9318",
+            "title": "[phpstan] Report method calls on possibly null values",
+            "state": "merged",
+            "created_at": "2026-12-06T13:48:56Z",
+            "merged_at": "2026-12-07T17:45:40Z",
+            "additions": 141,
+            "deletions": 2,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9317,
+            "url": "https://github.com/wallabag/wallabag/pull/9317",
+            "title": "[tests] Use willReturn() over willReturnOnConsecutiveCalls() with identical values",
+            "state": "merged",
+            "created_at": "2026-12-06T00:17:11Z",
+            "merged_at": "2026-12-06T13:38:38Z",
+            "additions": 2,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9316,
+            "url": "https://github.com/wallabag/wallabag/pull/9316",
+            "title": "[tests] Use specific assertions and tidy test setup",
+            "state": "merged",
+            "created_at": "2026-12-06T00:08:02Z",
+            "merged_at": "2026-12-07T10:15:18Z",
+            "additions": 30,
+            "deletions": 46,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9315,
+            "url": "https://github.com/wallabag/wallabag/pull/9315",
+            "title": "[tests] Pass correct scalar types in tests",
+            "state": "merged",
+            "created_at": "2026-12-06T00:08:00Z",
+            "merged_at": "2026-12-08T15:50:20Z",
+            "additions": 73,
+            "deletions": 73,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9313,
+            "url": "https://github.com/wallabag/wallabag/pull/9313",
+            "title": "[tests] Mark test case classes as final",
+            "state": "merged",
+            "created_at": "2026-12-05T19:04:09Z",
+            "merged_at": "2026-12-05T23:30:28Z",
+            "additions": 81,
+            "deletions": 81,
+            "changed_files": 81,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9312,
+            "url": "https://github.com/wallabag/wallabag/pull/9312",
+            "title": "[tests] Use createStub() for test doubles without expectations",
+            "state": "merged",
+            "created_at": "2026-12-05T19:01:21Z",
+            "merged_at": "2026-12-05T23:33:39Z",
+            "additions": 38,
+            "deletions": 38,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9311,
+            "url": "https://github.com/wallabag/wallabag/pull/9311",
+            "title": "[tests] Simplify PHPUnit mock expectations",
+            "state": "merged",
+            "created_at": "2026-12-05T18:27:53Z",
+            "merged_at": "2026-12-05T23:31:44Z",
+            "additions": 65,
+            "deletions": 129,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9310,
+            "url": "https://github.com/wallabag/wallabag/pull/9310",
+            "title": "[tests] Make PHPUnit data providers static",
+            "state": "merged",
+            "created_at": "2026-12-05T11:22:44Z",
+            "merged_at": "2026-12-05T17:52:01Z",
+            "additions": 57,
+            "deletions": 57,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wallabag/wallabag",
+            "number": 9309,
+            "url": "https://github.com/wallabag/wallabag/pull/9309",
+            "title": "[test] Use createMock() instead of getMockBuilder() with default options",
+            "state": "merged",
+            "created_at": "2026-12-05T11:22:20Z",
+            "merged_at": "2026-12-05T17:53:07Z",
+            "additions": 214,
+            "deletions": 620,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

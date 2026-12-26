@@ -1,0 +1,276 @@
+{
+    "repository": "aws/aws-sdk-php",
+    "stars": 6208,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "88f52608a490c28850bdc264bf60019ad925308a",
+            "typed": 7028,
+            "total": 18320
+        },
+        "now": {
+            "commit": "e15dab3dc5f113c7089f15a8d298141897c9c817",
+            "typed": 8563,
+            "total": 18351
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": true,
+            "level": "0"
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 18,
+        "median_age_days": 334,
+        "bumps": [
+            {
+                "name": "behat/behat",
+                "from": "3.35.1",
+                "to": "4.1.1",
+                "major": true
+            },
+            {
+                "name": "doctrine/cache",
+                "from": "1.13.0",
+                "to": "2.2.0",
+                "major": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "10.5.67",
+                "to": "11.5.58",
+                "major": true
+            },
+            {
+                "name": "sebastian/comparator",
+                "from": "5.0.5",
+                "to": "6.3.3",
+                "major": true
+            },
+            {
+                "name": "yoast/phpunit-polyfills",
+                "from": "2.0.5",
+                "to": "4.0.0",
+                "major": true
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3578,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3578",
+            "title": "[rector] Add Rector config and run it in CI",
+            "state": "open",
+            "created_at": "2026-12-24T23:39:15Z",
+            "merged_at": null,
+            "additions": 58,
+            "deletions": 12,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3577,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3577",
+            "title": "[tests] Add data provider param types, use createStub() and assertSame()",
+            "state": "open",
+            "created_at": "2026-12-24T23:39:12Z",
+            "merged_at": null,
+            "additions": 123,
+            "deletions": 123,
+            "changed_files": 45,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3576,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3576",
+            "title": "[php] Use short array and list syntax",
+            "state": "open",
+            "created_at": "2026-12-24T23:39:09Z",
+            "merged_at": null,
+            "additions": 88,
+            "deletions": 81,
+            "changed_files": 34,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3575,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3575",
+            "title": "[php] Use constructor property promotion",
+            "state": "open",
+            "created_at": "2026-12-24T23:39:06Z",
+            "merged_at": null,
+            "additions": 176,
+            "deletions": 494,
+            "changed_files": 52,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3574,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3574",
+            "title": "[php] Mark private properties and final classes as readonly",
+            "state": "open",
+            "created_at": "2026-12-24T23:39:03Z",
+            "merged_at": null,
+            "additions": 101,
+            "deletions": 94,
+            "changed_files": 45,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3573,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3573",
+            "title": "[dead-code] Remove unused variables, closure uses and foreach keys",
+            "state": "open",
+            "created_at": "2026-12-24T23:39:00Z",
+            "merged_at": null,
+            "additions": 132,
+            "deletions": 147,
+            "changed_files": 75,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3572,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3572",
+            "title": "[php] Use first-class callable syntax",
+            "state": "open",
+            "created_at": "2026-12-24T23:38:58Z",
+            "merged_at": null,
+            "additions": 49,
+            "deletions": 42,
+            "changed_files": 30,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3563,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3563",
+            "title": "[php] Use null coalescing in place of isset() and null check ternaries on variables",
+            "state": "closed",
+            "created_at": "2026-12-22T00:57:33Z",
+            "merged_at": null,
+            "additions": 15,
+            "deletions": 12,
+            "changed_files": 7,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3562,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3562",
+            "title": "[php] Use null coalescing assignment in place of assigning a variable its own coalesced value",
+            "state": "closed",
+            "created_at": "2026-12-22T00:57:30Z",
+            "merged_at": null,
+            "additions": 21,
+            "deletions": 14,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3561,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3561",
+            "title": "[php] Use null coalescing assignment to set defaults",
+            "state": "merged",
+            "created_at": "2026-12-22T00:57:28Z",
+            "merged_at": "2026-12-24T14:58:48Z",
+            "additions": 100,
+            "deletions": 185,
+            "changed_files": 36,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3560,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3560",
+            "title": "[php] Use null coalescing in place of isset() and null check ternaries",
+            "state": "merged",
+            "created_at": "2026-12-22T00:57:24Z",
+            "merged_at": "2026-12-22T17:47:22Z",
+            "additions": 165,
+            "deletions": 290,
+            "changed_files": 62,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3538,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3538",
+            "title": "[types] Add native types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-19T13:31:45Z",
+            "merged_at": "2026-12-22T16:14:38Z",
+            "additions": 1580,
+            "deletions": 1502,
+            "changed_files": 253,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1479
+            }
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3537,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3537",
+            "title": "[tests] Use specific PHPUnit assertions and simpler mocks, for stricter tests and clearer failures",
+            "state": "merged",
+            "created_at": "2026-12-19T13:19:56Z",
+            "merged_at": "2026-12-21T23:46:52Z",
+            "additions": 400,
+            "deletions": 692,
+            "changed_files": 83,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "aws/aws-sdk-php",
+            "number": 3534,
+            "url": "https://github.com/aws/aws-sdk-php/pull/3534",
+            "title": "[docs] Remove docblock tags that duplicate native types",
+            "state": "merged",
+            "created_at": "2026-12-19T00:27:43Z",
+            "merged_at": "2026-12-21T21:27:24Z",
+            "additions": 15,
+            "deletions": 3274,
+            "changed_files": 258,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

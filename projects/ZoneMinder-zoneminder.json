@@ -1,0 +1,77 @@
+{
+    "repository": "ZoneMinder/zoneminder",
+    "stars": 6007,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f47395b70d9301694da5e79db83dd20bf41e779b",
+            "typed": 552,
+            "total": 40659
+        },
+        "now": {
+            "commit": "434c575261fad38c0f4fad8948a2e517f93cd06d",
+            "typed": 635,
+            "total": 40817
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": false
+        }
+    },
+    "dependencies": {
+        "php": "8.0.0",
+        "total": 1,
+        "median_age_days": 88,
+        "bumps": [
+            {
+                "name": "firebase/php-jwt",
+                "from": "7.2.1",
+                "to": "7.3.1",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9210,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9210",
+            "title": "refactor: remove unused keys from foreach loops",
+            "state": "merged",
+            "created_at": "2026-12-24T00:44:05Z",
+            "merged_at": "2026-12-24T18:59:29Z",
+            "additions": 5,
+            "deletions": 5,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9209,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9209",
+            "title": "refactor: add return and param types to closures",
+            "state": "merged",
+            "created_at": "2026-12-24T00:44:02Z",
+            "merged_at": "2026-12-25T14:58:26Z",
+            "additions": 126,
+            "deletions": 75,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 83
+            }
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "repository": "PHP-CS-Fixer/PHP-CS-Fixer",
+    "stars": 13582,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "PHP-CS-Fixer/PHP-CS-Fixer",
+            "number": 10093,
+            "url": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/pull/10093",
+            "title": "chore: add return types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-18T20:53:30Z",
+            "merged_at": null,
+            "additions": 57,
+            "deletions": 57,
+            "changed_files": 32,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector",
+                "ClosureReturnTypeRector"
+            ]
+        },
+        {
+            "repository": "PHP-CS-Fixer/PHP-CS-Fixer",
+            "number": 10092,
+            "url": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/pull/10092",
+            "title": "chore: use null coalescing assignment operator",
+            "state": "open",
+            "created_at": "2026-12-18T20:53:28Z",
+            "merged_at": null,
+            "additions": 144,
+            "deletions": 246,
+            "changed_files": 35,
+            "rules": [
+                "IfToNullCoalescingAssignRector"
+            ]
+        }
+    ]
+}

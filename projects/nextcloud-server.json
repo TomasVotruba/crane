@@ -1,0 +1,20 @@
+{
+    "repository": "nextcloud/server",
+    "stars": 37719,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "nextcloud/server",
+            "number": 67727,
+            "url": "https://github.com/nextcloud/server/pull/67727",
+            "title": "test: drop redundant expects($this->any()) from mocks",
+            "state": "open",
+            "created_at": "2026-12-05T22:37:07Z",
+            "merged_at": null,
+            "additions": 783,
+            "deletions": 1439,
+            "changed_files": 110,
+            "rules": []
+        }
+    ]
+}

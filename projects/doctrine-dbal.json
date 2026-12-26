@@ -1,0 +1,182 @@
+{
+    "repository": "doctrine/dbal",
+    "stars": 9700,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "1de896247dca350c79e58b73a27f35981439faa1",
+            "typed": 9717,
+            "total": 9789
+        },
+        "now": {
+            "commit": "dae9cddf00fc2e8d8d8e27f592076d169b0e1b73",
+            "typed": 9745,
+            "total": 9786
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.2",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.3.7",
+            "in_ci": false,
+            "level": "8",
+            "baseline": {
+                "errors": 20,
+                "fixable": 1,
+                "fixability": 5,
+                "fixes": [
+                    {
+                        "identifier": "notEqual.notAllowed",
+                        "errors": 1,
+                        "rules": [
+                            "UseIdenticalOverEqualWithSameTypeRector"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 16,
+        "median_age_days": 147,
+        "bumps": [
+            {
+                "name": "jetbrains/phpstorm-stubs",
+                "from": "2023.2",
+                "to": "2026.3.1",
+                "major": true
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.3.7",
+                "to": "2.4.1",
+                "major": false
+            },
+            {
+                "name": "phpstan/phpstan-phpunit",
+                "from": "2.0.7",
+                "to": "2.1.11",
+                "major": false
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "11.5.56",
+                "to": "11.5.58",
+                "major": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.2",
+                "to": "2.9.7",
+                "major": false
+            },
+            {
+                "name": "slevomat/coding-standard",
+                "from": "8.31.1",
+                "to": "8.32.0",
+                "major": false
+            }
+        ]
+    },
+    "pull_requests": [
+        {
+            "repository": "doctrine/dbal",
+            "number": 7711,
+            "url": "https://github.com/doctrine/dbal/pull/7711",
+            "title": "[tests] Use more specific PHPUnit asserts",
+            "state": "merged",
+            "created_at": "2026-12-22T15:56:19Z",
+            "merged_at": "2026-12-24T16:59:49Z",
+            "additions": 404,
+            "deletions": 402,
+            "changed_files": 37,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "doctrine/dbal",
+            "number": 7710,
+            "url": "https://github.com/doctrine/dbal/pull/7710",
+            "title": "[tests] Make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-22T15:56:15Z",
+            "merged_at": "2026-12-24T10:42:37Z",
+            "additions": 213,
+            "deletions": 202,
+            "changed_files": 198,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "doctrine/dbal",
+            "number": 7709,
+            "url": "https://github.com/doctrine/dbal/pull/7709",
+            "title": "[php] Use PHP 8.x features where the code still uses the older form",
+            "state": "merged",
+            "created_at": "2026-12-22T15:56:12Z",
+            "merged_at": "2026-12-24T15:48:36Z",
+            "additions": 74,
+            "deletions": 44,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "doctrine/dbal",
+            "number": 7708,
+            "url": "https://github.com/doctrine/dbal/pull/7708",
+            "title": "[php] Make final classes readonly",
+            "state": "merged",
+            "created_at": "2026-12-22T15:56:09Z",
+            "merged_at": "2026-12-25T10:59:53Z",
+            "additions": 111,
+            "deletions": 109,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "doctrine/dbal",
+            "number": 7703,
+            "url": "https://github.com/doctrine/dbal/pull/7703",
+            "title": "[types] Add native types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-18T20:59:32Z",
+            "merged_at": "2026-12-22T04:12:54Z",
+            "additions": 73,
+            "deletions": 30,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 31
+            }
+        }
+    ]
+}

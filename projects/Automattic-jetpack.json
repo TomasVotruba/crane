@@ -1,0 +1,20 @@
+{
+    "repository": "Automattic/jetpack",
+    "stars": 1860,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Automattic/jetpack",
+            "number": 56596,
+            "url": "https://github.com/Automattic/jetpack/pull/56596",
+            "title": "[docblocks] Remove @return tags that only repeat the native return type",
+            "state": "open",
+            "created_at": "2026-12-25T11:42:51Z",
+            "merged_at": null,
+            "additions": 165,
+            "deletions": 1311,
+            "changed_files": 297,
+            "rules": []
+        }
+    ]
+}

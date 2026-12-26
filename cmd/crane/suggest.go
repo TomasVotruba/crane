@@ -80,7 +80,7 @@ type projectScan struct {
 	Error     string        `json:"error,omitempty"`
 }
 
-// agentRun is one click on a suggestion, kept in the agent_runs table
+// agentRun is one click on a suggestion or on "Rebase all", which has no repo, kept in the agent_runs table
 type agentRun struct {
 	ID         int64      `json:"id"`
 	Repo       string     `json:"repo"`

@@ -482,6 +482,30 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 		}
 		sendJSON(w, map[string]int64{"id": id})
 	})
+	// starts one agent that resolves the conflicts of the pull-requests; JSON only, the same as above
+	mux.HandleFunc("POST /rebase", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Content-Type") != "application/json" {
+			http.Error(w, "send application/json", http.StatusUnsupportedMediaType)
+			return
+		}
+		var item struct {
+			URLs []string `json:"urls"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
+			http.Error(w, "send urls", http.StatusBadRequest)
+			return
+		}
+		loaded, err := cache.instant(r.Context())
+		var id int64
+		if err == nil {
+			id, err = suggester.startRebase(loaded.Projects, item.URLs)
+		}
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusConflict)
+			return
+		}
+		sendJSON(w, map[string]int64{"id": id})
+	})
 	// what the agent of one run said and did so far
 	mux.HandleFunc("GET /agent-log", func(w http.ResponseWriter, r *http.Request) {
 		runs, err := cache.store.agentRuns()

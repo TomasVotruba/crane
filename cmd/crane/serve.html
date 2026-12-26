@@ -305,11 +305,23 @@ function copyButton(text) {
 	return button;
 }
 
+// rebaseButton starts one agent that resolves the conflicts of all the pull-requests, see "POST /rebase" in serve.go
+function rebaseButton(prs) {
+	const running = (data.agent_runs || []).some((run) => !run.repo && run.status === 'running');
+	const conflicts = prs.filter((pr) => pr.actions.includes('needs rebase'));
+	if (!running && !conflicts.length) return '';
+	const button = el('button', { class: 'copy', title: running ? 'See the progress in "Agent runs" below' : 'An agent resolves the conflicts, rebases these pull-requests and pushes them; a notification comes when it finishes' },
+		running ? 'Rebasing...' : 'Rebase all (' + conflicts.length + ')');
+	button.disabled = running;
+	button.addEventListener('click', () => startAgent('/rebase', { urls: conflicts.map((pr) => pr.url) }, button));
+	return button;
+}
+
 // actionColumn has its headline in one box, then one box per project
-function actionColumn(name, color, text, prs, emptyText, instruction = '') {
+function actionColumn(name, color, text, prs, emptyText, instruction = '', button = '') {
 	const groups = actionGroups(prs);
 	const title = el('span', { class: 'heading' }, icon(name, color), text,
-		instruction && prs.length ? copyButton(prs.map((pr) => pr.url).join('\n') + '\n\n' + instruction) : '');
+		instruction && prs.length ? copyButton(prs.map((pr) => pr.url).join('\n') + '\n\n' + instruction) : '', button);
 	return el('div', {}, groups.length ? el('section', { class: 'box' }, el('h2', {}, title)) : overviewBox(title, '', 0, [], emptyText), ...groups);
 }
 
@@ -419,6 +431,7 @@ function overviewBox(title, tab, total, rows, emptyText) {
 }
 
 function overviewView(projects) {
+	const isConflict = (pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action));
 	const all = projects.flatMap((project) => project.pull_requests.map((pr) => ({ ...pr, repo: project.repo })));
 	const count = (select) => all.filter(select).length;
 	const oldestFirst = (a, b) => a.created_at.localeCompare(b.created_at);
@@ -438,19 +451,19 @@ function overviewView(projects) {
 		favoritesBox(projects),
 		el('div', { class: 'overview' },
 			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
-			actionColumn('conflict', 'red', 'Conflicts', attention.filter((pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action))), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.')),
+			actionColumn('conflict', 'red', 'Conflicts', attention.filter(isConflict), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.', rebaseButton(attention.filter(isConflict)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		baselinesBox(projects),
 		slowestCIBox(projects),
-		agentRunsBox((data.agent_runs || []).filter((run) => projects.some((project) => project.repo === run.repo))),
+		agentRunsBox((data.agent_runs || []).filter((run) => !run.repo || projects.some((project) => project.repo === run.repo))),
 	];
 }
 
-// starts an agent that prepares the pull-request, see "POST /suggest" in serve.go
-async function createPullRequest(item, button) {
+// starts an agent, see "POST /suggest" and "POST /rebase" in serve.go
+async function startAgent(path, body, button) {
 	button.disabled = true;
 	try {
-		const response = await fetch('/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repo: item.repo, rule: item.rule }) });
+		const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 		if (!response.ok) throw new Error(await response.text());
 		// show the progress right away
 		openLogs.add((await response.json()).id);
@@ -472,7 +485,7 @@ function fillLog(panel, id) {
 // reads the progress of the open runs, every 3 seconds while one of them runs; see "GET /agent-log" in serve.go
 async function refreshLogs() {
 	clearTimeout(logTimer);
-	let running = false, finished = false;
+	let running = false, finished = false, rebased = false;
 	await Promise.all([...openLogs].map(async (id) => {
 		const response = await fetch('/agent-log?id=' + id);
 		if (!response.ok) return;
@@ -480,10 +493,11 @@ async function refreshLogs() {
 		agentLogs[id] = await response.json();
 		running ||= agentLogs[id].status === 'running';
 		finished ||= before === 'running' && agentLogs[id].status !== 'running';
+		rebased ||= before === 'running' && agentLogs[id].status !== 'running' && (data.agent_runs || []).some((run) => run.id === id && !run.repo);
 		document.querySelectorAll('[data-log="' + id + '"]').forEach((panel) => fillLog(panel, id));
 	}));
-	// the row gets its link or the next rule
-	if (finished) await load(false);
+	// the row gets its link or the next rule; rebased pull-requests are read from GitHub again, to leave the column
+	if (finished) await load(rebased);
 	if (running) logTimer = setTimeout(refreshLogs, 3000);
 }
 
@@ -518,7 +532,7 @@ function agentRunsBox(runs) {
 	if (!runs.length) return '';
 	const colors = { running: 'amber', done: 'green', failed: 'red' };
 	const rows = [...runs].reverse().slice(0, 20).flatMap((run) => [el('tr', {},
-		el('td', {}, link('https://github.com/' + run.repo, run.repo)),
+		el('td', {}, run.repo ? link('https://github.com/' + run.repo, run.repo) : 'Conflicts'),
 		el('td', {}, run.rule, run.title ? el('div', { class: 'muted' }, run.title) : ''),
 		el('td', {}, logToggle(run, run.status, colors[run.status])),
 		el('td', { title: new Date(run.started_at).toLocaleString([], { hour12: false }) }, minutesAgo(run.started_at)),
@@ -532,7 +546,7 @@ function agentRunsBox(runs) {
 function nextStepCells(item) {
 	const running = item.run?.status === 'running';
 	const button = el('button', { title: 'An agent updates the clone, makes the change and pushes the branch; the form of the new pull-request then opens in Chrome' }, item.run ? 'Try again' : 'Prepare PR');
-	button.addEventListener('click', () => createPullRequest(item, button));
+	button.addEventListener('click', () => startAgent('/suggest', { repo: item.repo, rule: item.rule }, button));
 	return [
 		el('td', { title: (item.rules || []).join(', ') }, item.rule),
 		el('td', { class: 'number', title: 'most files one rule changes in the last scan of the latest ' + item.branch }, item.rules ? item.files.toLocaleString() : ''),
@@ -745,7 +759,7 @@ async function load(fresh) {
 		if (await moveLocalChecked()) return load(false);
 		// show the scan and the agents as they go
 		clearTimeout(suggestTimer);
-		if (data.scanning || (data.suggestions || []).some((item) => item.run?.status === 'running')) suggestTimer = setTimeout(() => load(false), 15 * 1000);
+		if (data.scanning || (data.agent_runs || []).some((run) => run.status === 'running')) suggestTimer = setTimeout(() => load(false), 15 * 1000);
 		render();
 	} catch (error) {
 		status.className = 'error';

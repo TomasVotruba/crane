@@ -2176,7 +2176,11 @@
         "min_php": "7.4",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not open new pull-requests: docblocks repeating native types are kept on purpose, as a quick checklist and as the source of the generated docs, and the maintainer does not see a benefit in this kind of cleanup",
+            "source": "https://github.com/ClassicPress/ClassicPress/pull/2892#issuecomment-8105852948"
+        }
     },
     {
         "repo": "LibreBooking/librebooking",

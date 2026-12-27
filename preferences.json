@@ -186,5 +186,12 @@
             "reason": "do not rebase a pull-request when CHANGELOG.md is its only conflicting file, it conflicts again with every merge; rebase only when at least one more file conflicts",
             "source": "decided by Tomas Votruba on 2026-12-26"
         }
+    },
+    "civicrm/civicrm-core": {
+        "no_new_prs": {
+            "until": "2027-02",
+            "reason": "maintainers are on a holiday break at least until January 15, 2027, no new pull-requests until then",
+            "source": "decided by Tomas Votruba on 2026-12-27"
+        }
     }
 }

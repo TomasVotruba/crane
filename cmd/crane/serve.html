@@ -453,6 +453,7 @@ function overviewView(projects) {
 			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
 			actionColumn('conflict', 'red', 'Conflicts', attention.filter(isConflict), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.', rebaseButton(attention.filter(isConflict)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
+		mostDownloadedBox(),
 		baselinesBox(projects),
 		slowestCIBox(projects),
 		agentRunsBox((data.agent_runs || []).filter((run) => !run.repo || projects.some((project) => project.repo === run.repo))),
@@ -692,6 +693,22 @@ function sortedTable(projects, columns, tab, limit) {
 }
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
+
+// mostDownloadedBox are packages without any pull-request of mine, most of them not in projects.json, see downloads.go
+function mostDownloadedBox() {
+	const numbers = ['Downloads / month', 'Stars', 'Merged / month'];
+	const needle = filter.value.trim().toLowerCase();
+	const rows = (data.most_downloaded || []).filter((item) => item.repo.toLowerCase().includes(needle)).map((item) => el('tr', {},
+		el('td', {}, link('https://github.com/' + item.repo, item.repo)),
+		el('td', { class: 'number', title: item.package }, item.downloads_30d.toLocaleString()),
+		el('td', { class: 'number' }, item.stars.toLocaleString()),
+		el('td', { class: 'number', title: 'all pull-requests merged in the last 30 days, bots included' }, item.merged_prs_30d.toLocaleString()),
+		el('td', {}, item.listed ? 'yes' : 'no')));
+	const head = el('tr', {}, ...['Project', ...numbers, 'Listed'].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
+	return el('section', { class: 'box' },
+		el('h2', {}, 'Most downloaded packages', el('span', { class: 'muted' }, ' · top 10 on Packagist without any pull-request of mine, 20+ merged pull-requests in 30 days')),
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No packages found.'));
+}
 
 // baselinesBox are the projects with the most errors ignored in the PHPStan baseline, see baselines in suggest.go
 function baselinesBox(projects) {

@@ -6,8 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"maps"
-	"net/http"
-	"net/url"
 	"os"
 	"slices"
 	"strings"
@@ -222,40 +220,14 @@ func packageName(composerJSON string) string {
 
 // fetchDownloads returns nil when the package is not on Packagist or belongs to someone else
 func fetchDownloads(ctx context.Context, name, repo string) (*int, error) {
-	vendor, short, _ := strings.Cut(name, "/")
-	address := "https://packagist.org/packages/" + url.PathEscape(vendor) + "/" + url.PathEscape(short) + ".json"
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, address, nil)
-	if err != nil {
+	found, err := fetchPackage(ctx, name)
+	if err != nil || found == nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "crane")
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode == http.StatusNotFound {
+	if !sameOwner(found.Repository, repo) {
 		return nil, nil
 	}
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("%s: packagist responded %s", name, resp.Status)
-	}
-
-	var out struct {
-		Package struct {
-			Repository string `json:"repository"`
-			Downloads  struct {
-				Monthly int `json:"monthly"`
-			} `json:"downloads"`
-		} `json:"package"`
-	}
-	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
-		return nil, fmt.Errorf("%s: %w", name, err)
-	}
-	if !sameOwner(out.Package.Repository, repo) {
-		return nil, nil
-	}
-	return &out.Package.Downloads.Monthly, nil
+	return &found.Downloads.Monthly, nil
 }
 
 // sameOwner is false for a project that kept the package name of its starter kit, e.g. "laravel/react-starter-kit"

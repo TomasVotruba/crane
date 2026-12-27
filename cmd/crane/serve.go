@@ -232,6 +232,8 @@ type dashboard struct {
 	AgentRuns   []agentRun   `json:"agent_runs,omitempty"` // every click on a suggestion, the oldest first
 	// projects with the most errors ignored in the PHPStan baseline, from the same scan as the suggestions
 	Baselines []fatBaseline `json:"baselines,omitempty"`
+	// packages without any pull-request of mine, see downloads.go
+	MostDownloaded []downloadedPackage `json:"most_downloaded"`
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -268,7 +270,7 @@ func serveCommand() *cli.Command {
 				return err
 			}
 			load := func(ctx context.Context) (dashboard, error) {
-				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane", "monthly.json"))
+				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane"))
 			}
 			db, err := openStore(filepath.Join(cacheDir, "crane", "crane.db"))
 			if err != nil {
@@ -648,7 +650,7 @@ func newAgentSummary(d dashboard) agentSummary {
 	return summary
 }
 
-func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, monthlyPath string) (dashboard, error) {
+func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, cacheDir string) (dashboard, error) {
 	var projects []listedProject
 	if err := readJSON(projectsPath, &projects); err != nil {
 		return dashboard{}, err
@@ -673,7 +675,9 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, mo
 	wg.Go(func() { open, openErr = searchOpenPullRequests(ctx, token, projects, now) })
 	var monthly map[string]monthlyNumbers
 	var monthlyErr error
-	wg.Go(func() { monthly, monthlyErr = loadMonthly(ctx, token, monthlyPath, repos, now) })
+	wg.Go(func() {
+		monthly, monthlyErr = loadMonthly(ctx, token, filepath.Join(cacheDir, "monthly.json"), repos, now)
+	})
 	wg.Wait()
 	logMonthlyError(monthlyErr)
 	addMonthly(projects, monthly)
@@ -681,8 +685,14 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, mo
 		return dashboard{}, err
 	}
 
+	// needs the downloads of listed projects from above; optional, a failure keeps the last ones
+	downloaded, err := loadDownloads(ctx, token, filepath.Join(cacheDir, "downloads.json"), projects, now)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "most downloaded packages:", err)
+	}
+
 	built, err := buildProjects(projects, preferences, all, open, now)
-	return dashboard{UpdatedAt: now, Since: exportSince, Projects: built}, err
+	return dashboard{UpdatedAt: now, Since: exportSince, Projects: built, MostDownloaded: downloaded}, err
 }
 
 func readJSON(path string, out any) error {

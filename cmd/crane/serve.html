@@ -317,10 +317,15 @@ function rebaseButton(prs) {
 	return button;
 }
 
+// readyButton checks all the pull-requests of a column at once, same as ✓ on each of them
+function readyButton(prs) {
+	return prs.length ? el('button', { class: 'copy', title: 'Check all ' + prs.length + ', hide them until another action comes', onclick: () => check(...prs) }, 'Mark as ready') : '';
+}
+
 // actionColumn has its headline in one box, then one box per project
-function actionColumn(name, color, text, prs, emptyText, instruction = '', button = '') {
+function actionColumn(name, color, text, prs, emptyText, instruction = '', button = '', ready = '') {
 	const groups = actionGroups(prs);
-	const title = el('span', { class: 'heading' }, icon(name, color), text,
+	const title = el('span', { class: 'heading' }, icon(name, color), text, ready,
 		instruction && prs.length ? copyButton(prs.map((pr) => pr.url).join('\n') + '\n\n' + instruction) : '', button);
 	return el('div', {}, groups.length ? el('section', { class: 'box' }, el('h2', {}, title)) : overviewBox(title, '', 0, [], emptyText), ...groups);
 }
@@ -451,7 +456,7 @@ function overviewView(projects) {
 		favoritesBox(projects),
 		el('div', { class: 'overview' },
 			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
-			actionColumn('conflict', 'red', 'Conflicts', attention.filter(isConflict), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.', rebaseButton(attention.filter(isConflict)))),
+			actionColumn('conflict', 'red', 'Conflicts', attention.filter(isConflict), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.', rebaseButton(attention.filter(isConflict)), readyButton(attention.filter(isConflict)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		mostDownloadedBox(),
 		baselinesBox(projects),

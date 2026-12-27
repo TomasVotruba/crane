@@ -2028,6 +2028,17 @@
         "config": null
     },
     {
+        "repo": "openspout/openspout",
+        "url": "https://github.com/openspout/openspout",
+        "snapshot": null,
+        "stars": 1307,
+        "merged_prs_30d": 53,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "durable-workflow/workflow",
         "url": "https://github.com/durable-workflow/workflow",
         "snapshot": {

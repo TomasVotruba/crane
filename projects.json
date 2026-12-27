@@ -1689,7 +1689,11 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: strict opinions about new PHP features, e.g. typed constants, void on tests and closure return types are seen as not worth the addition",
+            "source": "https://github.com/brefphp/bref/pull/2405#issuecomment-8132479979"
+        }
     },
     {
         "repo": "thephpleague/commonmark",

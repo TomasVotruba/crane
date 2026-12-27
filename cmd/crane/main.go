@@ -20,6 +20,7 @@ func main() {
 			exportCommand(),
 			serveCommand(),
 			rebasePrsCommand(),
+			xdebugCommand(),
 		},
 	}
 

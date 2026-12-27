@@ -45,6 +45,9 @@ make build
 # active PHP repositories not yet listed: 500+ stars, 30+ merged pull-requests in 30 days
 ./crane discover --stars 500 --merged 30
 
+# PHP repositories whose CI keeps Xdebug on in jobs that collect no coverage, so "coverage: none" speeds them up; 1000+ stars, top 50
+./crane xdebug --stars 1000 --limit 50
+
 # rebase open pull-requests of an author (TomasVotruba by default) on their target branch on GitHub, skip conflicts and no-rebase projects, show progress, list results by project
 ./crane rebase-prs
 

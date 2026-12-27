@@ -2125,7 +2125,11 @@
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: the maintainer does not agree with removing docblock tags that repeat native types, and prefers to describe everything to remove ambiguity",
+            "source": "https://github.com/idno/idno/pull/3569#issuecomment-8125366971"
+        }
     },
     {
         "repo": "php/web-php",

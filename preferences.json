@@ -193,5 +193,12 @@
             "reason": "maintainers are on a holiday break at least until January 15, 2027, no new pull-requests until then",
             "source": "decided by Tomas Votruba on 2026-12-27"
         }
+    },
+    "PrestaShop/PrestaShop": {
+        "pr_title": {
+            "format": "Types: Add return types to closures",
+            "reason": "the title must start with an uppercase letter, the convention-check CI job fails otherwise; use `Types: Add ...`, not `[types] Add ...`",
+            "source": "https://github.com/PrestaShop/PrestaShop/actions/runs/52173423929/job/161333732429"
+        }
     }
 }

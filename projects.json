@@ -2455,6 +2455,17 @@
         "config": null
     },
     {
+        "repo": "voku/portable-ascii",
+        "url": "https://github.com/voku/portable-ascii",
+        "snapshot": null,
+        "stars": 580,
+        "merged_prs_30d": 65,
+        "min_php": "7.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "DataDog/dd-trace-php",
         "url": "https://github.com/DataDog/dd-trace-php",
         "snapshot": {

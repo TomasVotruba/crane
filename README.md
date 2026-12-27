@@ -18,7 +18,7 @@ No big-bang upgrades. Small steps that keep the load steady, until the project r
 
 ## Which projects
 
-Popular PHP projects (300+ stars) with active development (50+ merged pull-requests a month), with or without Rector, except a few where our pull-requests are not the right fit - they support older PHP versions, or have different contribution rules or priorities. Each gets a 0-10 Rector usage score - lower score, more room to lift.
+Popular PHP projects (300+ stars) with active development (50+ merged pull-requests a month), with or without Rector, except a few where our pull-requests are not the right fit - they support older PHP versions, or have different contribution rules or priorities. Every project we open a pull-request to is listed too, whatever its size. Each gets a 0-10 Rector usage score - lower score, more room to lift.
 
 ## Karma
 

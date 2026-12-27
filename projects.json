@@ -708,6 +708,21 @@
         }
     },
     {
+        "repo": "driftingly/rector-laravel",
+        "url": "https://github.com/driftingly/rector-laravel",
+        "snapshot": null,
+        "stars": 1302,
+        "merged_prs_30d": 97,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "shopperlabs/shopper",
         "url": "https://github.com/shopperlabs/shopper",
         "snapshot": {
@@ -978,6 +993,21 @@
         }
     },
     {
+        "repo": "MahoCommerce/maho",
+        "url": "https://github.com/MahoCommerce/maho",
+        "snapshot": null,
+        "stars": 166,
+        "merged_prs_30d": 189,
+        "min_php": "8.5.1",
+        "rector": {
+            "constraint": "^2",
+            "locked": "2.9.6",
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "composer/composer",
         "url": "https://github.com/composer/composer",
         "snapshot": null,
@@ -1164,6 +1194,17 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "dompdf/dompdf",
+        "url": "https://github.com/dompdf/dompdf",
+        "snapshot": null,
+        "stars": 11223,
+        "merged_prs_30d": 20,
+        "min_php": "7.1",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1623,6 +1664,17 @@
         "config": null
     },
     {
+        "repo": "WordPress/wordpress-develop",
+        "url": "https://github.com/WordPress/wordpress-develop",
+        "snapshot": null,
+        "stars": 3541,
+        "merged_prs_30d": 0,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "brefphp/bref",
         "url": "https://github.com/brefphp/bref",
         "snapshot": {
@@ -1637,6 +1689,17 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "thephpleague/commonmark",
+        "url": "https://github.com/thephpleague/commonmark",
+        "snapshot": null,
+        "stars": 2988,
+        "merged_prs_30d": 56,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1883,6 +1946,17 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "slevomat/coding-standard",
+        "url": "https://github.com/slevomat/coding-standard",
+        "snapshot": null,
+        "stars": 1480,
+        "merged_prs_30d": 3,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -2452,6 +2526,28 @@
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "CarbonPHP/carbon",
+        "url": "https://github.com/CarbonPHP/carbon",
+        "snapshot": null,
+        "stars": 217,
+        "merged_prs_30d": 44,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "cakephp/cakephp-api-docs",
+        "url": "https://github.com/cakephp/cakephp-api-docs",
+        "snapshot": null,
+        "stars": 29,
+        "merged_prs_30d": 7,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {

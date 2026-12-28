@@ -48,7 +48,7 @@ make build
 # PHP repositories whose CI keeps Xdebug on in jobs that collect no coverage, so "coverage: none" speeds them up; 1000+ stars, top 50
 ./crane xdebug --stars 1000 --limit 50
 
-# rebase open pull-requests of an author (TomasVotruba by default) on their target branch on GitHub, skip conflicts and no-rebase projects, show progress, list results by project
+# rebase open pull-requests of an author (TomasVotruba by default) on their target branch on GitHub, skip conflicts and no-rebase projects, show progress, list results by project; PHPMailer is rebased in the local clone, to keep its commits signed
 ./crane rebase-prs
 
 # pull-requests as JSON, one file per project, published every 2 hours to the "data" branch for getrector.com/open-source-crane

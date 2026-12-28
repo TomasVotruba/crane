@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -20,7 +21,6 @@ const defaultAuthor = "TomasVotruba"
 // repositories never rebased, with the note shown on their skipped pull-requests
 var alwaysSkipRebase = map[string]string{
 	"codeigniter4/CodeIgniter4": "commits must carry my SSH signature, GitHub rebase drops it",
-	"PHPMailer/PHPMailer":       "commits must carry my SSH signature, GitHub rebase drops it",
 	"sebastianbergmann/phpunit": "maintainer asked to stop updating pull-requests, see https://github.com/sebastianbergmann/phpunit/pull/7267#issuecomment-8022211186",
 }
 
@@ -42,7 +42,9 @@ const authorPullRequestsQuery = `query($q: String!, $after: String) {
 		nodes { ... on PullRequest {
 			id url mergeable baseRefName headRefName headRefOid
 			baseRef { target { oid } }
-			repository { nameWithOwner }
+			commits { totalCount }
+			repository { nameWithOwner sshUrl }
+			headRepository { sshUrl }
 			headRepositoryOwner { login }
 		} }
 	}
@@ -66,7 +68,14 @@ type rebaseCandidate struct {
 	} `json:"baseRef"`
 	Repository struct {
 		NameWithOwner string `json:"nameWithOwner"`
+		SSHURL        string `json:"sshUrl"`
 	} `json:"repository"`
+	HeadRepository struct {
+		SSHURL string `json:"sshUrl"`
+	} `json:"headRepository"`
+	Commits struct {
+		TotalCount int `json:"totalCount"`
+	} `json:"commits"`
 	HeadOwner struct {
 		Login string `json:"login"`
 	} `json:"headRepositoryOwner"`
@@ -93,6 +102,7 @@ func rebasePrsCommand() *cli.Command {
 		ArgsUsage: "[author]",
 		Flags: []cli.Flag{
 			&cli.StringFlag{Name: "preferences", Value: "preferences.json", Usage: "preferences from maintainers"},
+			&cli.StringFlag{Name: "dir", Value: defaultClonesDir, Usage: "directory with <owner>/<repo> clones, for projects that need signed commits"},
 		},
 		Action: func(ctx context.Context, cmd *cli.Command) error {
 			author := cmd.Args().First()
@@ -161,7 +171,7 @@ func rebasePrsCommand() *cli.Command {
 					if !known {
 						count = -1
 					}
-					results[i] = rebasePullRequest(ctx, token, pr, skip, count)
+					results[i] = rebasePullRequest(ctx, token, cmd.String("dir"), pr, skip, count)
 
 					mu.Lock()
 					done++
@@ -231,7 +241,7 @@ func searchAuthorPullRequests(ctx context.Context, token, author string) ([]reba
 }
 
 // rebasePullRequest rebases one behind its base by the given commits, -1 when unknown
-func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, skip map[string]string, behindCount int) rebaseResult {
+func rebasePullRequest(ctx context.Context, token, clonesDir string, pr rebaseCandidate, skip map[string]string, behindCount int) rebaseResult {
 	result := rebaseResult{Repo: pr.Repository.NameWithOwner, URL: pr.URL}
 	if note, ok := skip[strings.ToLower(result.Repo)]; ok {
 		result.Status, result.Note = "skipped", note
@@ -250,8 +260,19 @@ func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, sk
 		behind = fmt.Sprint(behindCount)
 	}
 
-	var out json.RawMessage
-	if err := graphql(ctx, token, updateBranchMutation, map[string]any{"id": pr.ID}, &out); err != nil {
+	signed := signedRebaseRepos[strings.ToLower(result.Repo)]
+	var err error
+	if signed {
+		err = rebaseSigned(ctx, clonesDir, pr)
+	} else {
+		var out json.RawMessage
+		err = graphql(ctx, token, updateBranchMutation, map[string]any{"id": pr.ID}, &out)
+	}
+	if errors.Is(err, errRebaseConflict) {
+		result.Status = "conflict"
+		return result
+	}
+	if err != nil {
 		message := strings.TrimPrefix(err.Error(), "github: ")
 		if len(message) > 120 {
 			message = message[:120]
@@ -260,6 +281,9 @@ func rebasePullRequest(ctx context.Context, token string, pr rebaseCandidate, sk
 		return result
 	}
 	result.Status, result.Note = "rebased", fmt.Sprintf("%s commits behind %s", behind, pr.Base)
+	if signed {
+		result.Note += ", signed in the local clone"
+	}
 	return result
 }
 

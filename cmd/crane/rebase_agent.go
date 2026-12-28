@@ -15,8 +15,8 @@ import (
 func (s *suggester) startRebase(projects []dashboardProject, urls []string) (int64, error) {
 	picked := []string{}
 	for _, project := range projects {
-		if _, skipped := alwaysSkipRebase[project.Repo]; skipped && project.Repo != "codeigniter4/CodeIgniter4" && project.Repo != "PHPMailer/PHPMailer" {
-			continue // the maintainer does not want updates; codeigniter4 and PHPMailer are skipped only on GitHub, they are fine by hand
+		if _, skipped := alwaysSkipRebase[project.Repo]; skipped && project.Repo != "codeigniter4/CodeIgniter4" {
+			continue // the maintainer does not want updates; codeigniter4 is skipped only on GitHub, it is fine by hand
 		}
 		for _, pr := range project.PullRequests {
 			if slices.Contains(pr.Actions, "needs rebase") && slices.Contains(urls, pr.URL) {

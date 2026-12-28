@@ -1023,6 +1023,21 @@
         "config": null
     },
     {
+        "repo": "computablefacts/cywise",
+        "url": "https://github.com/computablefacts/cywise",
+        "snapshot": null,
+        "stars": 20,
+        "merged_prs_30d": 6,
+        "min_php": "8.4",
+        "rector": {
+            "constraint": null,
+            "locked": "2.9.4",
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "composer/composer",
         "url": "https://github.com/composer/composer",
         "snapshot": null,
@@ -2694,12 +2709,100 @@
         "config": null
     },
     {
+        "repo": "Codeinwp/optimole-wp",
+        "url": "https://github.com/Codeinwp/optimole-wp",
+        "snapshot": null,
+        "stars": 76,
+        "merged_prs_30d": 10,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "WordPress/reprint",
+        "url": "https://github.com/WordPress/reprint",
+        "snapshot": null,
+        "stars": 48,
+        "merged_prs_30d": 18,
+        "min_php": "7.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "MukurtuCMS/Mukurtu-CMS",
+        "url": "https://github.com/MukurtuCMS/Mukurtu-CMS",
+        "snapshot": null,
+        "stars": 38,
+        "merged_prs_30d": 129,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "criticalmass-one/criticalmass-in",
+        "url": "https://github.com/criticalmass-one/criticalmass-in",
+        "snapshot": null,
+        "stars": 37,
+        "merged_prs_30d": 149,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "Open-Locker/Open-Locker",
+        "url": "https://github.com/Open-Locker/Open-Locker",
+        "snapshot": null,
+        "stars": 35,
+        "merged_prs_30d": 85,
+        "min_php": null,
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "cakephp/cakephp-api-docs",
         "url": "https://github.com/cakephp/cakephp-api-docs",
         "snapshot": null,
         "stars": 29,
         "merged_prs_30d": 7,
         "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "tracking202/prosper202",
+        "url": "https://github.com/tracking202/prosper202",
+        "snapshot": null,
+        "stars": 29,
+        "merged_prs_30d": 207,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "tina4stack/tina4-php",
+        "url": "https://github.com/tina4stack/tina4-php",
+        "snapshot": null,
+        "stars": 28,
+        "merged_prs_30d": 87,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "tine-groupware/tine",
+        "url": "https://github.com/tine-groupware/tine",
+        "snapshot": null,
+        "stars": 24,
+        "merged_prs_30d": 4,
+        "min_php": null,
         "rector": null,
         "usage_score": null,
         "config": null

@@ -13,7 +13,14 @@
             "branch": "6.x",
             "reason": "all pull-requests go to 6.x, the development branch for the next major, BC breaking ones included; they are too noisy for the stable 5.x",
             "source": "https://github.com/cakephp/cakephp/pull/19926#issuecomment-7866277456"
-        }
+        },
+        "skip_rules": [
+            {
+                "rule": "FinalizeTestCaseClassRector",
+                "reason": "keep test classes non-final, maintainers see it as noise without a benefit - tests are not exported and some extend other tests",
+                "source": "https://github.com/cakephp/cakephp/pull/20065#issuecomment-8136487340"
+            }
+        ]
     },
     "codeigniter4/CodeIgniter4": {
         "bc_break_branch": {

@@ -117,6 +117,7 @@ The config is parsed from root `rector.php` only. Sets loaded through custom set
 ## Pull-requests to listed projects
 
 - Avoid all Moodle repositories - `moodle/moodle`, plugins and forks, listed or not: they rarely accept changes. Never open pull-requests there or add them as candidates.
+- First pull-request to a project that is not in `projects.json` yet: add the project there in the same task, without asking, see rule 5 in "Selection rules".
 - Read the project's entry in `preferences.json` first and never apply its skipped rules or upgrade its skipped packages.
 - Wait for CI only with `curl -s "http://127.0.0.1:8090/wait?pr=<url>&pr=<url>"`, all pull-requests in one call; never poll GitHub with `gh pr checks --watch`, `gh run watch` or `sleep` loops around `gh` - they share the 5,000 calls an hour with every agent. Read the job log with `gh` only once `/wait` reports a failed check.
 - Always check the CI of our open pull-requests. If Rector is failing there, apply the diff from its CI log to the code and push it right away, without asking. Do not run Rector locally.

@@ -66,6 +66,21 @@
         }
     },
     {
+        "repo": "aureuserp/aureuserp",
+        "url": "https://github.com/aureuserp/aureuserp",
+        "snapshot": null,
+        "stars": 12567,
+        "merged_prs_30d": 65,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": null,
+            "locked": "2.7.0",
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "mautic/mautic",
         "url": "https://github.com/mautic/mautic",
         "snapshot": {

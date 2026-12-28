@@ -1406,6 +1406,17 @@
         "config": null
     },
     {
+        "repo": "larastan/larastan",
+        "url": "https://github.com/larastan/larastan",
+        "snapshot": null,
+        "stars": 6573,
+        "merged_prs_30d": 23,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "nWidart/laravel-modules",
         "url": "https://github.com/nWidart/laravel-modules",
         "snapshot": {

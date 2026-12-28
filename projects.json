@@ -1303,6 +1303,17 @@
         "config": null
     },
     {
+        "repo": "owncloud/core",
+        "url": "https://github.com/owncloud/core",
+        "snapshot": null,
+        "stars": 8858,
+        "merged_prs_30d": 21,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "twigphp/Twig",
         "url": "https://github.com/twigphp/Twig",
         "snapshot": null,

@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -20,8 +21,8 @@ import (
 // excluded by hand, see "Selection rules" in CLAUDE.md
 var excludedRepos = []string{"MyIntervals/PHP-CSS-Parser", "firefly-iii/firefly-iii", "coollabsio/coolify", "glpi-project/glpi", "dreeveapp/dreeve", "chamilo/chamilo-lms", "Cacti/cacti", "vufind-org/vufind", "marko-php/marko", "pixelfed/pixelfed", "MISP/MISP", "nextcloud/server", "OpenMage/magento-lts", "pestphp/pest", "invoiceninja/invoiceninja", "guzzle/guzzle", "symfony/symfony", "symfony/symfony-docs", "symfony/ai", "symfony/ux", "flarum/framework", "pimcore/pimcore", "PHP-CS-Fixer/PHP-CS-Fixer", "phpstan/phpstan"}
 
-// star ranges searched one by one, a search returns at most 1000 repositories
-var starRanges = [][2]int{{500, 699}, {700, 999}, {1000, 1499}, {1500, 2499}, {2500, 4999}, {5000, 0}}
+// star ranges searched on their own, a search returns at most 1000 repositories
+var starRanges = [][2]int{{100, 129}, {130, 179}, {180, 299}, {300, 499}, {500, 699}, {700, 999}, {1000, 1499}, {1500, 2499}, {2500, 4999}, {5000, 0}}
 
 const repositorySearchQuery = `query($q: String!, $after: String) {
 	search(type: REPOSITORY, query: $q, first: 100, after: $after) {
@@ -132,50 +133,67 @@ func starQuery(low, high int, pushedSince string) string {
 	return fmt.Sprintf("language:PHP %s pushed:>=%s fork:false archived:false", stars, pushedSince)
 }
 
-// searchPhpRepositories finds PHP repositories with minStars, pushed since the date
+// searchPhpRepositories finds PHP repositories with minStars, pushed since the date; star ranges are searched at once
 func searchPhpRepositories(ctx context.Context, token string, minStars int, since string) ([]candidate, error) {
-	var found []candidate
-	for _, r := range starRanges {
+	found := make([][]candidate, len(starRanges))
+	errs := make([]error, len(starRanges))
+	sem := make(chan struct{}, parallel)
+	var wg sync.WaitGroup
+	for i, r := range starRanges {
 		low, high := max(r[0], minStars), r[1]
 		if high > 0 && high < minStars {
 			continue
 		}
-
-		after := ""
-		for {
-			var out struct {
-				Search struct {
-					RepositoryCount int `json:"repositoryCount"`
-					PageInfo        struct {
-						HasNextPage bool   `json:"hasNextPage"`
-						EndCursor   string `json:"endCursor"`
-					} `json:"pageInfo"`
-					Nodes []struct {
-						NameWithOwner  string `json:"nameWithOwner"`
-						StargazerCount int    `json:"stargazerCount"`
-					} `json:"nodes"`
-				} `json:"search"`
-			}
-			variables := map[string]any{"q": starQuery(low, high, since)}
-			if after != "" {
-				variables["after"] = after
-			}
-			if err := graphql(ctx, token, repositorySearchQuery, variables, &out); err != nil {
-				return nil, err
-			}
-			if out.Search.RepositoryCount > 1000 {
-				return nil, fmt.Errorf("%d repositories with stars %d..%d, over the search limit of 1000, split the range", out.Search.RepositoryCount, low, high)
-			}
-			for _, n := range out.Search.Nodes {
-				found = append(found, candidate{Repo: n.NameWithOwner, Stars: n.StargazerCount})
-			}
-			if !out.Search.PageInfo.HasNextPage {
-				break
-			}
-			after = out.Search.PageInfo.EndCursor
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			found[i], errs[i] = searchStarRange(ctx, token, low, high, since)
+		})
+	}
+	wg.Wait()
+	for _, err := range errs {
+		if err != nil {
+			return nil, err
 		}
 	}
-	return found, nil
+	return slices.Concat(found...), nil
+}
+
+func searchStarRange(ctx context.Context, token string, low, high int, since string) ([]candidate, error) {
+	var found []candidate
+	after := ""
+	for {
+		var out struct {
+			Search struct {
+				RepositoryCount int `json:"repositoryCount"`
+				PageInfo        struct {
+					HasNextPage bool   `json:"hasNextPage"`
+					EndCursor   string `json:"endCursor"`
+				} `json:"pageInfo"`
+				Nodes []struct {
+					NameWithOwner  string `json:"nameWithOwner"`
+					StargazerCount int    `json:"stargazerCount"`
+				} `json:"nodes"`
+			} `json:"search"`
+		}
+		variables := map[string]any{"q": starQuery(low, high, since)}
+		if after != "" {
+			variables["after"] = after
+		}
+		if err := graphql(ctx, token, repositorySearchQuery, variables, &out); err != nil {
+			return nil, err
+		}
+		if out.Search.RepositoryCount > 1000 {
+			return nil, fmt.Errorf("%d repositories with stars %d..%d, over the search limit of 1000, split the range", out.Search.RepositoryCount, low, high)
+		}
+		for _, n := range out.Search.Nodes {
+			found = append(found, candidate{Repo: n.NameWithOwner, Stars: n.StargazerCount})
+		}
+		if !out.Search.PageInfo.HasNextPage {
+			return found, nil
+		}
+		after = out.Search.PageInfo.EndCursor
+	}
 }
 
 // countMergedPullRequests fills Merged, one aliased search per repository, batchSize per query

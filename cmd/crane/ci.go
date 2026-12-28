@@ -15,11 +15,14 @@ import (
 const ciSampleRuns = 10 // newest successful pull-request runs, failed ones may stop early
 
 type workflowRun struct {
-	ID      int64  `json:"id"`
-	HeadSHA string `json:"head_sha"`
+	ID        int64     `json:"id"`
+	HeadSHA   string    `json:"head_sha"`
+	StartedAt time.Time `json:"run_started_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type workflowJob struct {
+	Name        string     `json:"name"`
 	StartedAt   *time.Time `json:"started_at"`
 	CompletedAt *time.Time `json:"completed_at"`
 }

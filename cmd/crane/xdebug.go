@@ -1,10 +1,13 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -21,7 +24,7 @@ const setupPhpAction = "shivammathur/setup-php"
 // anything that collects or reports coverage, or needs Xdebug or PCOV on purpose
 var coverageSigns = []string{
 	"coverage", "xdebug", "pcov", "infection", "codecov", "coveralls", "clover", "cobertura", "phpdbg", "ocular",
-	"scrutinizer", "sonar", "qlty", "codeclimate", "code-climate",
+	"scrutinizer", "sonar", "qlty", "codeclimate", "code-climate", "--mutate",
 }
 
 // tools shown for each job, so the list tells what the coverage driver slows down
@@ -45,15 +48,18 @@ type blob struct {
 // idleDriverJob is a CI job that sets up PHP with Xdebug or PCOV, but never collects coverage
 type idleDriverJob struct {
 	Workflow string
+	Callers  []string // workflows that call this one, as a reusable one has no runs of its own
 	Job      string
 	Driver   string
 	Tools    []string
 }
 
 type idleDriverRepo struct {
-	Repo  string
-	Stars int
-	Jobs  []idleDriverJob
+	Repo    string
+	Stars   int
+	Jobs    []idleDriverJob
+	Minutes float64 // of the slowest job, only with --minutes
+	Slowest string  // its name
 }
 
 func xdebugCommand() *cli.Command {
@@ -63,6 +69,7 @@ func xdebugCommand() *cli.Command {
 		Flags: []cli.Flag{
 			&cli.IntFlag{Name: "stars", Value: 1000, Usage: "minimum stars"},
 			&cli.IntFlag{Name: "limit", Value: 50, Usage: "repositories to list, most stars first"},
+			&cli.IntFlag{Name: "minutes", Usage: "only repositories where such a job takes at least this long, slowest first"},
 			&cli.StringSliceFlag{Name: "repo", Usage: "check only these repositories, owner/name"},
 			&cli.StringFlag{Name: "projects", Value: "projects.json", Usage: "projects marked to avoid are left out"},
 		},
@@ -86,12 +93,16 @@ func xdebugCommand() *cli.Command {
 					return err
 				}
 				found = slices.DeleteFunc(found, func(c candidate) bool { return avoided[strings.ToLower(c.Repo)] })
-				fmt.Fprintf(os.Stderr, "reading CI of %d PHP repositories with %d+ stars, pushed since %s\n", len(found), cmd.Int("stars"), since)
+				fmt.Fprintf(os.Stderr, "reading CI of %d PHP repositories with %d+ stars, pushed since %s\n", len(found), max(cmd.Int("stars"), starRanges[0][0]), since)
 			}
 
 			repos, err := findIdleDrivers(ctx, token, found)
 			if err != nil {
 				return err
+			}
+			if minutes := cmd.Int("minutes"); minutes > 0 {
+				fmt.Fprintf(os.Stderr, "reading job times of %d repositories\n", len(repos))
+				repos = slowIdleDrivers(ctx, token, repos, float64(minutes))
 			}
 			printIdleDrivers(repos, cmd.Int("limit"))
 			return nil
@@ -140,9 +151,18 @@ func findIdleDrivers(ctx context.Context, token string, candidates []candidate) 
 			query.WriteString(" }")
 
 			// a renamed or deleted repository fails alone, the rest of the batch still comes
-			data, messages, err := graphqlPartial(ctx, token, query.String(), nil)
-			if err == nil && len(data) == 0 || string(data) == "null" {
-				err = fmt.Errorf("github: %s", strings.Join(messages, "; "))
+			var data json.RawMessage
+			var err error
+			for try := range 3 { // GitHub fails with 5xx now and then
+				time.Sleep(time.Duration(try) * 5 * time.Second)
+				var messages []string
+				data, messages, err = graphqlPartial(ctx, token, query.String(), nil)
+				if err == nil && (len(data) == 0 || string(data) == "null") {
+					err = fmt.Errorf("github: %s", strings.Join(messages, "; "))
+				}
+				if err == nil {
+					break
+				}
 			}
 			var out map[string]*struct {
 				StargazerCount int  `json:"stargazerCount"`
@@ -166,6 +186,9 @@ func findIdleDrivers(ctx context.Context, token string, candidates []candidate) 
 				mu.Lock()
 				errs = append(errs, err)
 				mu.Unlock()
+				for _, c := range batch {
+					fmt.Fprintf(os.Stderr, "not read: %s: %s\n", c.Repo, err)
+				}
 				return
 			}
 
@@ -189,11 +212,16 @@ func findIdleDrivers(ctx context.Context, token string, candidates []candidate) 
 
 				found := idleDriverRepo{Repo: c.Repo, Stars: r.StargazerCount}
 				for _, entry := range r.Workflows.Entries {
-					if entry.Object == nil || !strings.HasSuffix(entry.Name, ".yml") && !strings.HasSuffix(entry.Name, ".yaml") {
+					if entry.Object == nil || !isWorkflowFile(entry.Name) {
 						continue
 					}
 					for _, job := range idleDriverJobs(entry.Object.Text, projects, targets, phpunitReports) {
 						job.Workflow = entry.Name
+						for _, other := range r.Workflows.Entries {
+							if other.Object != nil && isWorkflowFile(other.Name) && strings.Contains(other.Object.Text, "/.github/workflows/"+entry.Name) {
+								job.Callers = append(job.Callers, other.Name)
+							}
+						}
 						found.Jobs = append(found.Jobs, job)
 					}
 				}
@@ -206,7 +234,7 @@ func findIdleDrivers(ctx context.Context, token string, candidates []candidate) 
 		}()
 	}
 	wg.Wait()
-	if len(errs) > 0 {
+	if len(errs) > 0 && len(repos) == 0 {
 		return nil, errs[0]
 	}
 	sort.Slice(repos, func(a, b int) bool {
@@ -216,6 +244,10 @@ func findIdleDrivers(ctx context.Context, token string, candidates []candidate) 
 		return repos[a].Repo < repos[b].Repo
 	})
 	return repos, nil
+}
+
+func isWorkflowFile(name string) bool {
+	return strings.HasSuffix(name, ".yml") || strings.HasSuffix(name, ".yaml")
 }
 
 // phpunitReportsCoverage tells whether a PHPUnit config writes a coverage report on every run
@@ -319,7 +351,7 @@ func mentionsCoverage(code string) bool {
 
 func printIdleDrivers(repos []idleDriverRepo, limit int) {
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "REPOSITORY\tSTARS\tJOBS\tWORKFLOWS\tRUNS")
+	fmt.Fprintln(w, "REPOSITORY\tSTARS\tMINUTES\tSLOWEST JOB\tJOBS\tWORKFLOWS\tRUNS")
 	for _, r := range repos[:min(limit, len(repos))] {
 		var workflows, tools []string
 		for _, job := range r.Jobs {
@@ -332,8 +364,116 @@ func printIdleDrivers(repos []idleDriverRepo, limit int) {
 				}
 			}
 		}
-		fmt.Fprintf(w, "%s\t%d\t%d\t%s\t%s\n", r.Repo, r.Stars, len(r.Jobs), strings.Join(workflows, ", "), strings.Join(tools, ", "))
+		minutes := "-"
+		if r.Minutes > 0 {
+			minutes = fmt.Sprintf("%.0f", r.Minutes)
+		}
+		fmt.Fprintf(w, "%s\t%d\t%s\t%s\t%d\t%s\t%s\n", r.Repo, r.Stars, minutes, cmp.Or(r.Slowest, "-"), len(r.Jobs), strings.Join(workflows, ", "), strings.Join(tools, ", "))
 	}
 	_ = w.Flush()
 	fmt.Printf("\n%d repositories could set \"coverage: none\" in setup-php, %d listed\n", len(repos), min(limit, len(repos)))
+}
+
+const (
+	jobSampleRuns = 3 // newest successful runs of a workflow
+	jobReaders    = 8 // repositories read at once
+)
+
+// slowIdleDrivers keeps repositories where a job with an idle driver takes at least the given minutes, slowest first
+func slowIdleDrivers(ctx context.Context, token string, repos []idleDriverRepo, minutes float64) []idleDriverRepo {
+	errs := make([]error, len(repos))
+	sem := make(chan struct{}, jobReaders)
+	var wg sync.WaitGroup
+	for i := range repos {
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			errs[i] = measureIdleDrivers(ctx, token, &repos[i], minutes)
+		})
+	}
+	wg.Wait()
+	for i, err := range errs {
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "not measured: %s: %s\n", repos[i].Repo, err)
+		}
+	}
+	repos = slices.DeleteFunc(repos, func(r idleDriverRepo) bool { return r.Minutes < minutes })
+	slices.SortStableFunc(repos, func(a, b idleDriverRepo) int { return cmp.Compare(b.Minutes, a.Minutes) })
+	return repos
+}
+
+// measureIdleDrivers fills in the slowest job; jobs of runs shorter than the given minutes are not read, to save API calls
+func measureIdleDrivers(ctx context.Context, token string, repo *idleDriverRepo, minutes float64) error {
+	jobsByWorkflow := map[string][]string{}
+	for _, job := range repo.Jobs {
+		for _, workflow := range append([]string{job.Workflow}, job.Callers...) {
+			jobsByWorkflow[workflow] = append(jobsByWorkflow[workflow], job.Job)
+		}
+	}
+	for workflow, names := range jobsByWorkflow {
+		var runs struct {
+			WorkflowRuns []workflowRun `json:"workflow_runs"`
+		}
+		api := "https://api.github.com/repos/" + repo.Repo + "/actions/"
+		if err := githubGet(ctx, token, fmt.Sprintf("%sworkflows/%s/runs?status=success&per_page=%d", api, url.PathEscape(workflow), jobSampleRuns), &runs); err != nil {
+			return fmt.Errorf("%s: %w", workflow, err)
+		}
+		var sampled [][]workflowJob
+		for _, run := range runs.WorkflowRuns {
+			if run.UpdatedAt.Sub(run.StartedAt).Minutes() < minutes {
+				continue
+			}
+			var out struct {
+				Jobs []workflowJob `json:"jobs"`
+			}
+			if err := githubGet(ctx, token, fmt.Sprintf("%sruns/%d/jobs?per_page=100", api, run.ID), &out); err != nil {
+				return fmt.Errorf("%s: %w", workflow, err)
+			}
+			sampled = append(sampled, out.Jobs)
+		}
+		for _, name := range names {
+			if slowest, took := slowestJob(name, sampled); took > repo.Minutes {
+				repo.Slowest, repo.Minutes = slowest, took
+			}
+		}
+	}
+	return nil
+}
+
+var workflowExpression = regexp.MustCompile(`\$\{\{.*?\}\}`)
+
+// slowestJob finds the slowest job of the given workflow name in each run, and returns the median one of the runs
+func slowestJob(name string, runs [][]workflowJob) (string, float64) {
+	parts := workflowExpression.Split(name, -1)
+	for i, part := range parts {
+		parts[i] = regexp.QuoteMeta(part)
+	}
+	// a reusable workflow adds "caller / " before the name, a matrix adds " (values)" after it, cut at 100 characters
+	pattern, err := regexp.Compile(`^(.* / )?` + strings.Join(parts, ".*") + `( \(.*)?$`)
+	if err != nil {
+		return "", 0
+	}
+
+	type timedJob struct {
+		name    string
+		minutes float64
+	}
+	var slowest []timedJob
+	for _, jobs := range runs {
+		var longest timedJob
+		for _, job := range jobs {
+			if took := runMinutes([]workflowJob{job}); pattern.MatchString(job.Name) && took > longest.minutes {
+				longest = timedJob{job.Name, took}
+			}
+		}
+		if longest.minutes > 0 {
+			slowest = append(slowest, longest)
+		}
+	}
+	if len(slowest) == 0 {
+		return "", 0
+	}
+	slices.SortFunc(slowest, func(a, b timedJob) int { return cmp.Compare(a.minutes, b.minutes) })
+	median := slowest[(len(slowest)-1)/2]
+	return median.name, median.minutes
 }

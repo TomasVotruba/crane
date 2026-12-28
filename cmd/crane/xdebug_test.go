@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"reflect"
 	"testing"
+	"time"
 )
 
 func TestIdleDriverJobs(t *testing.T) {
@@ -70,5 +71,40 @@ jobs:
 
 	if got := idleDriverJobs(workflow, projects, nil, true); len(got) != 1 || got[0].Job != "static" {
 		t.Errorf("with a PHPUnit config that reports coverage, only the job without tests is idle, got %+v", got)
+	}
+}
+
+func TestSlowestJob(t *testing.T) {
+	start := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC)
+	job := func(name string, minutes int) workflowJob {
+		end := start.Add(time.Duration(minutes) * time.Minute)
+		return workflowJob{Name: name, StartedAt: &start, CompletedAt: &end}
+	}
+	runs := [][]workflowJob{
+		{job("PHP 8.3 | MySQL", 90), job("PHP 8.4 | MySQL", 20), job("Lint", 200)},
+		{job("PHP 8.3 | MySQL", 70)},
+		{job("PHP 8.3 | MySQL", 80)},
+	}
+
+	tests := []struct {
+		name    string
+		job     string
+		runs    [][]workflowJob
+		slowest string
+		minutes float64
+	}{
+		{"expression in the name, median of runs", "PHP ${{ matrix.php }} | ${{ matrix.db }}", runs, "PHP 8.3 | MySQL", 80},
+		{"matrix values after the name", "tests", [][]workflowJob{{job("tests (8.3, sqlite)", 12)}}, "tests (8.3, sqlite)", 12},
+		{"reusable workflow", "PHP Unit", [][]workflowJob{{job("PHP Unit / PHP Unit (8.3)", 15)}}, "PHP Unit / PHP Unit (8.3)", 15},
+		{"long name cut by GitHub", "Acceptance tests", [][]workflowJob{{job("API / Acceptance tests (8.3, apiWebd...", 25)}}, "API / Acceptance tests (8.3, apiWebd...", 25},
+		{"other job", "Pint", runs, "", 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			slowest, minutes := slowestJob(tt.job, tt.runs)
+			if slowest != tt.slowest || minutes != tt.minutes {
+				t.Errorf("got %q %v, want %q %v", slowest, minutes, tt.slowest, tt.minutes)
+			}
+		})
 	}
 }

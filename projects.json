@@ -2419,7 +2419,11 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: very complex project, split into multiple repositories",
+            "source": null
+        }
     },
     {
         "repo": "wp-media/wp-rocket",

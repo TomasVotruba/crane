@@ -2639,6 +2639,39 @@
         "config": null
     },
     {
+        "repo": "duncanmcclean/simple-commerce",
+        "url": "https://github.com/duncanmcclean/simple-commerce",
+        "snapshot": null,
+        "stars": 163,
+        "merged_prs_30d": 7,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "OpenLitterMap/openlittermap-web",
+        "url": "https://github.com/OpenLitterMap/openlittermap-web",
+        "snapshot": null,
+        "stars": 136,
+        "merged_prs_30d": 13,
+        "min_php": "8.5",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "senatroxx/OpenKos",
+        "url": "https://github.com/senatroxx/OpenKos",
+        "snapshot": null,
+        "stars": 134,
+        "merged_prs_30d": 0,
+        "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "cakephp/cakephp-api-docs",
         "url": "https://github.com/cakephp/cakephp-api-docs",
         "snapshot": null,

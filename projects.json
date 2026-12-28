@@ -1712,6 +1712,17 @@
         }
     },
     {
+        "repo": "espocrm/espocrm",
+        "url": "https://github.com/espocrm/espocrm",
+        "snapshot": null,
+        "stars": 3761,
+        "merged_prs_30d": 8,
+        "min_php": "8.4",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "danog/MadelineProto",
         "url": "https://github.com/danog/MadelineProto",
         "snapshot": {
@@ -2667,6 +2678,17 @@
         "stars": 134,
         "merged_prs_30d": 0,
         "min_php": "8.3",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "Automattic/woocommerce-services",
+        "url": "https://github.com/Automattic/woocommerce-services",
+        "snapshot": null,
+        "stars": 112,
+        "merged_prs_30d": 74,
+        "min_php": null,
         "rector": null,
         "usage_score": null,
         "config": null

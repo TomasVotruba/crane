@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -91,9 +92,9 @@ func cmpOr(value, fallback string) string {
 	return value
 }
 
-// mostStars are the baselineScanLimit projects to read
+// mostStars are the baselineScanLimit projects to read, without those marked avoid
 func mostStars(projects []listedProject) []string {
-	sorted := append([]listedProject{}, projects...)
+	sorted := slices.DeleteFunc(slices.Clone(projects), func(project listedProject) bool { return project.Avoid != nil })
 	sort.SliceStable(sorted, func(a, b int) bool { return sorted[a].Stars > sorted[b].Stars })
 	repos := []string{}
 	for _, project := range sorted[:min(baselineScanLimit, len(sorted))] {

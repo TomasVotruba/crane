@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -125,6 +126,7 @@ func TestMostStars(t *testing.T) {
 	for i := range 120 {
 		projects = append(projects, listedProject{Repo: fmt.Sprintf("a/project-%d", i), Stars: i})
 	}
+	projects = append(projects, listedProject{Repo: "a/avoided", Stars: 999, Avoid: json.RawMessage(`{"reason": "x"}`)})
 	if got := mostStars(projects); len(got) != 100 || got[0] != "a/project-119" || got[99] != "a/project-20" {
 		t.Errorf("got %d, %v", len(got), got[:2])
 	}

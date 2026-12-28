@@ -767,6 +767,8 @@ async function load(fresh) {
 		const response = await fetch('/data.json' + (fresh ? '?fresh=1' : ''));
 		if (!response.ok) throw new Error(await response.text());
 		data = await response.json();
+		// projects we do not contribute to are not shown, only while a pull-request is still open there
+		data.projects = data.projects.filter((project) => !project.avoid || project.open > 0);
 		checked = new Set(data.checked || []);
 		status.textContent = 'Updated ' + minutesAgo(data.updated_at);
 		status.title = new Date(data.updated_at).toLocaleString([], { hour12: false });

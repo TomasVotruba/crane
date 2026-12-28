@@ -207,5 +207,19 @@
             "reason": "the title must start with an uppercase letter, the convention-check CI job fails otherwise; use `Types: Add ...`, not `[types] Add ...`",
             "source": "https://github.com/PrestaShop/PrestaShop/actions/runs/52173423929/job/161333732429"
         }
+    },
+    "MahoCommerce/maho": {
+        "skip_rules": [
+            {
+                "rule": "SimplifyIfReturnBoolRector",
+                "reason": "changes only style, maintainers do not want CI to enforce it; rules that find bugs or add types are welcome",
+                "source": "https://github.com/MahoCommerce/maho/pull/2295#issuecomment-8145751789"
+            },
+            {
+                "rule": "SimplifyUselessVariableRector",
+                "reason": "keep variables assigned before return, they name the value or keep a sequence of equal steps uniform",
+                "source": "https://github.com/MahoCommerce/maho/pull/2297#issuecomment-8130459296"
+            }
+        ]
     }
 }

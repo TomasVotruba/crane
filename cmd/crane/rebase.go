@@ -20,6 +20,7 @@ const defaultAuthor = "TomasVotruba"
 // repositories never rebased, with the note shown on their skipped pull-requests
 var alwaysSkipRebase = map[string]string{
 	"codeigniter4/CodeIgniter4": "commits must carry my SSH signature, GitHub rebase drops it",
+	"PHPMailer/PHPMailer":       "commits must carry my SSH signature, GitHub rebase drops it",
 	"sebastianbergmann/phpunit": "maintainer asked to stop updating pull-requests, see https://github.com/sebastianbergmann/phpunit/pull/7267#issuecomment-8022211186",
 }
 

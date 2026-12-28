@@ -16,6 +16,7 @@ func TestSkipRebaseRepos(t *testing.T) {
 	}
 	want := map[string]string{
 		"codeigniter4/codeigniter4": "commits must carry my SSH signature, GitHub rebase drops it",
+		"phpmailer/phpmailer":       "commits must carry my SSH signature, GitHub rebase drops it",
 		"sebastianbergmann/phpunit": "maintainer asked to stop updating pull-requests, see https://github.com/sebastianbergmann/phpunit/pull/7267#issuecomment-8022211186",
 		"craftcms/cms":              "no rebase preference",
 		"freshrss/freshrss":         "no rebase preference",

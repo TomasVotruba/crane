@@ -1776,7 +1776,11 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: the maintainer prefers this kind of work, e.g. native types, from known contributors and users of ruTorrent, and raises the PHPStan level on their own",
+            "source": "https://github.com/Novik/ruTorrent/pull/3659#issuecomment-8147283420"
+        }
     },
     {
         "repo": "FriendsOfPHP/security-advisories",

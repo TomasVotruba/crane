@@ -1570,6 +1570,17 @@
         "config": null
     },
     {
+        "repo": "doctrine/migrations",
+        "url": "https://github.com/doctrine/migrations",
+        "snapshot": null,
+        "stars": 4756,
+        "merged_prs_30d": 2,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "opensourcepos/opensourcepos",
         "url": "https://github.com/opensourcepos/opensourcepos",
         "snapshot": null,

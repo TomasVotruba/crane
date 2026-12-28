@@ -110,6 +110,13 @@
             "source": "https://github.com/glpi-project/glpi/pull/26676#issuecomment-7765488183"
         }
     },
+    "doctrine/migrations": {
+        "base_branch": {
+            "branch": "3.11.x",
+            "reason": "next minor branch, for refactorings; it moves with each minor release, so use the lowest upcoming branch in .doctrine-project.json",
+            "source": "https://github.com/doctrine/migrations/blob/3.10.x/.doctrine-project.json"
+        }
+    },
     "doctrine/orm": {
         "base_branch": {
             "branch": "3.9.x",

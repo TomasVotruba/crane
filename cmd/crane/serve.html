@@ -786,14 +786,13 @@ function sortedTable(projects, columns, tab, limit) {
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
 
-// hungryBox are active projects without a new pull-request of mine for 5 or more days, that can take one now;
-// those without any are in "Suggested first PRs"
+// hungryBox are active projects that merged my pull-request, without a new one for 5 or more days, that can take one now
 function hungryBox(projects) {
 	const numbers = ['My last PR', 'Merged / month', 'Karma', 'My merged', 'My open'];
 	const lastOpened = (project) => project.pull_requests.map((pr) => pr.created_at).sort().at(-1);
 	// the same limits as in suggestions
 	const canTake = (project) => !project.paused && (project.favorite || project.open_over_6h < 5) && !(project.karma <= 5 && project.open >= 2);
-	const rows = projects.filter((project) => project.pull_requests.length && project.merged_prs_30d >= 30 && canTake(project) && Date.now() - new Date(lastOpened(project)) >= 5 * 24 * 3600 * 1000)
+	const rows = projects.filter((project) => project.merged && project.merged_prs_30d >= 30 && canTake(project) && Date.now() - new Date(lastOpened(project)) >= 5 * 24 * 3600 * 1000)
 		.sort((a, b) => lastOpened(a).localeCompare(lastOpened(b))).slice(0, 10).map((project) => el('tr', {},
 			el('td', {}, star(project.repo), link('https://github.com/' + project.repo, project.repo)),
 			el('td', { class: 'number', title: day(lastOpened(project)) }, timeAgo(lastOpened(project))),
@@ -803,7 +802,7 @@ function hungryBox(projects) {
 			el('td', { class: 'number' }, stateCount('open', project.open))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
 	return el('section', { class: 'box' },
-		el('h2', {}, 'Hungry for PRs', el('span', { class: 'muted' }, ' · active projects without a new pull-request of mine for 5+ days')),
+		el('h2', {}, 'Hungry for PRs', el('span', { class: 'muted' }, ' · active projects that merged my pull-request, without a new one for 5+ days')),
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'All active projects are fed.'));
 }
 

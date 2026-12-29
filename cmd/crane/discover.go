@@ -19,7 +19,7 @@ import (
 )
 
 // excluded by hand, see "Selection rules" in CLAUDE.md
-var excludedRepos = []string{"MyIntervals/PHP-CSS-Parser", "firefly-iii/firefly-iii", "coollabsio/coolify", "glpi-project/glpi", "dreeveapp/dreeve", "chamilo/chamilo-lms", "Cacti/cacti", "vufind-org/vufind", "marko-php/marko", "pixelfed/pixelfed", "MISP/MISP", "nextcloud/server", "OpenMage/magento-lts", "pestphp/pest", "invoiceninja/invoiceninja", "guzzle/guzzle", "symfony/symfony", "symfony/symfony-docs", "symfony/ai", "symfony/ux", "flarum/framework", "pimcore/pimcore", "PHP-CS-Fixer/PHP-CS-Fixer", "phpstan/phpstan"}
+var excludedRepos = []string{"MyIntervals/PHP-CSS-Parser", "firefly-iii/firefly-iii", "coollabsio/coolify", "glpi-project/glpi", "dreeveapp/dreeve", "chamilo/chamilo-lms", "Cacti/cacti", "vufind-org/vufind", "marko-php/marko", "pixelfed/pixelfed", "MISP/MISP", "nextcloud/server", "OpenMage/magento-lts", "pestphp/pest", "invoiceninja/invoiceninja", "guzzle/guzzle", "symfony/symfony", "symfony/symfony-docs", "symfony/ai", "symfony/ux", "flarum/framework", "pimcore/pimcore", "PHP-CS-Fixer/PHP-CS-Fixer", "phpstan/phpstan", "durable-workflow/sdk-php"}
 
 // star ranges searched on their own, a search returns at most 1000 repositories
 var starRanges = [][2]int{{20, 24}, {25, 29}, {30, 39}, {40, 49}, {50, 69}, {70, 99}, {100, 129}, {130, 179}, {180, 299}, {300, 499}, {500, 699}, {700, 999}, {1000, 1499}, {1500, 2499}, {2500, 4999}, {5000, 0}}

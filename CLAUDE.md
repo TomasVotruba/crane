@@ -97,6 +97,7 @@ Rounded, capped at 10. Skipped rules do not lower the score.
     - `pimcore/pimcore` - every pull-request must link a tracking issue in `pimcore/platform-version`, which is too much for small refactorings, see https://github.com/pimcore/pimcore/pull/19871
     - `PHP-CS-Fixer/PHP-CS-Fixer` - do not contribute, never open new pull-requests there: too difficult to contribute, syntax cleanups touch many files and conflict with many open pull-requests, see https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/pull/10092
     - `phpstan/phpstan` - needs more work than a Rector upgrade, not a fit for small pull-requests now
+    - `durable-workflow/sdk-php` - skipped together with `durable-workflow/workflow`: only small, focused pull-requests are accepted, larger ones need an issue first, see https://github.com/durable-workflow/workflow/pull/1478#issuecomment-8198241490
 
 ## Snapshots
 

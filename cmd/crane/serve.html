@@ -81,7 +81,6 @@
 	.group .many { font-size: 16px; }
 	.group .most { font-size: 19px; }
 	.box > h2:only-child { border-bottom: 0; }
-	#rebase:empty { display: none; }
 	.copy { padding: 2px 10px; font-size: 12px; font-weight: 400; }
 	.check { padding: 4px 14px; font-size: 18px; line-height: 24px; min-width: 44px; }
 	.star { border: 0; padding: 4px; margin: -4px 4px -4px -4px; background: none; color: var(--muted); line-height: 1; vertical-align: middle; }
@@ -846,12 +845,10 @@ function render() {
 	// the same pull-requests as "Rebase all" on the homepage, with the count of their projects
 	const conflicts = data.projects.flatMap((project) => actionable(project).map((pr) => ({ ...pr, repo: project.repo })))
 		.filter((pr) => pr.actions.includes('needs rebase') && !checked.has(checkKey(pr)));
-	const rebase = rebaseButton(conflicts);
-	if (rebase) {
-		rebase.className = '';
-		if (!rebase.disabled) rebase.textContent = 'Rebase (' + new Set(conflicts.map((pr) => pr.repo)).size + ')';
-	}
-	document.getElementById('rebase').replaceChildren(...(rebase ? [rebase] : []));
+	const rebase = rebaseButton(conflicts) || el('button', { disabled: '', title: 'No pull-request needs a rebase' }, 'Rebase (0)');
+	rebase.className = '';
+	if (!rebase.disabled) rebase.textContent = 'Rebase (' + new Set(conflicts.map((pr) => pr.repo)).size + ')';
+	document.getElementById('rebase').replaceChildren(rebase);
 
 	const needle = filter.value.trim().toLowerCase();
 	const matches = (project) => project.repo.toLowerCase().includes(needle);

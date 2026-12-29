@@ -104,6 +104,20 @@ type pullRequestNode struct {
 	Repository   struct {
 		NameWithOwner string `json:"nameWithOwner"`
 	} `json:"repository"`
+	// the last time it was closed, read only by closedQuery
+	ClosedEvents struct {
+		Nodes []struct {
+			Actor *struct {
+				Login string `json:"login"`
+			} `json:"actor"`
+		} `json:"nodes"`
+	} `json:"timelineItems"`
+}
+
+// closedByMe is false for a closed pull-request when a maintainer, a bot or a deleted account closed it
+func (pr pullRequestNode) closedByMe() bool {
+	events := pr.ClosedEvents.Nodes
+	return len(events) > 0 && events[len(events)-1].Actor != nil && strings.EqualFold(events[len(events)-1].Actor.Login, exportAuthor)
 }
 
 type exportedPullRequest struct {
@@ -161,7 +175,7 @@ func exportCommand() *cli.Command {
 			if err != nil {
 				return err
 			}
-			nodes, err := searchPullRequests(ctx, token, exportQuery, stars)
+			nodes, err := searchPullRequests(ctx, token, exportQuery, "", stars)
 			if err != nil {
 				return err
 			}
@@ -247,8 +261,8 @@ func projectStars(path string) (map[string]int, error) {
 	return stars, nil
 }
 
-// searchPullRequests finds all pull-requests to the repositories, in parallel batches
-func searchPullRequests(ctx context.Context, token, query string, stars map[string]int) ([]pullRequestNode, error) {
+// searchPullRequests finds all pull-requests to the repositories, in parallel batches; qualifiers narrow the search
+func searchPullRequests(ctx context.Context, token, query, qualifiers string, stars map[string]int) ([]pullRequestNode, error) {
 	repos := make([]string, 0, len(stars))
 	for repo := range stars {
 		repos = append(repos, repo)
@@ -277,7 +291,7 @@ func searchPullRequests(ctx context.Context, token, query string, stars map[stri
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			results[i], errs[i] = searchPullRequestBatch(ctx, token, query, batch.created, batch.repos)
+			results[i], errs[i] = searchPullRequestBatch(ctx, token, query, batch.created+qualifiers, batch.repos)
 		}()
 	}
 	wg.Wait()

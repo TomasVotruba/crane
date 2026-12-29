@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"reflect"
 	"slices"
+	"strconv"
 	"testing"
 	"time"
 )
@@ -97,6 +98,29 @@ func TestBuildProjectsConflict(t *testing.T) {
 		if got.Conflict != want[0] || got.ConflictUnknown != want[1] {
 			t.Errorf("%s: got conflict %v, unknown %v", mergeable, got.Conflict, got.ConflictUnknown)
 		}
+	}
+}
+
+func TestBuildProjectsClosedByOthers(t *testing.T) {
+	var closed []pullRequestNode
+	for i, events := range []string{
+		`[{"actor": {"login": "TomasVotruba"}}]`,
+		`[{"actor": {"login": "maintainer"}}]`,
+		`[{"actor": null}]`, // deleted account
+	} {
+		var pr pullRequestNode
+		if err := json.Unmarshal([]byte(`{"state": "CLOSED", "repository": {"nameWithOwner": "A/one"}, "timelineItems": {"nodes": `+events+`}}`), &pr); err != nil {
+			t.Fatal(err)
+		}
+		pr.URL = strconv.Itoa(i)
+		closed = append(closed, pr)
+	}
+	projects, err := buildProjects([]listedProject{{Repo: "a/one"}}, nil, closed, nil, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if projects[0].Closed != 3 || projects[0].ClosedByOthers != 2 {
+		t.Errorf("want 3 closed, 2 by others, got %d and %d", projects[0].Closed, projects[0].ClosedByOthers)
 	}
 }
 

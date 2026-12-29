@@ -693,7 +693,7 @@ const columns = [
 	{ key: 'action', label: 'Action', number: true, value: (p) => actionable(p).length },
 	{ key: 'open', label: 'My open', number: true, state: 'open' },
 	{ key: 'merged', label: 'My merged', number: true, state: 'merged' },
-	{ key: 'closed', label: 'My closed', number: true, state: 'closed' },
+	{ key: 'closed_by_others', label: 'My closed', number: true, state: 'closed', title: (p) => 'closed by someone else; ' + (p.closed - p.closed_by_others) + ' more closed by me' },
 	{ key: 'karma', label: 'Karma', number: true, title: (p) => karmaHint(p.karma) },
 	{ key: 'last_merged_at', label: 'Last merge', show: (p) => day(p.last_merged_at) },
 	{ key: 'merged_prs_30d', label: 'Merged/month', number: true },
@@ -738,7 +738,7 @@ function table(projects, columns, tab) {
 					render();
 				} }, (isOpen ? '▾ ' : '▸ ') + project.repo), project.preferences ? el('span', { class: 'muted' }, ' · has preferences') : '');
 			}
-			if (column.state) return el('td', { class: 'number' }, stateCount(column.state, project[column.key]));
+			if (column.state) return el('td', { class: 'number', title: column.title ? column.title(project) : '' }, stateCount(column.state, project[column.key]));
 			const value = column.show ? column.show(project) : valueOf(project, column);
 			return el('td', { class: column.number ? 'number' : 'nowrap', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value.toLocaleString());
 		}));

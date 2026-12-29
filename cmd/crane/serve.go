@@ -39,6 +39,17 @@ const dashboardQuery = `query($q: String!, $after: String) {
 	}
 }`
 
+// closedQuery reads who closed the pull-requests; apart from dashboardQuery, as it is slow for all of them
+const closedQuery = `query($q: String!, $after: String) {
+	search(type: ISSUE, query: $q, first: 100, after: $after) {
+		pageInfo { hasNextPage endCursor }
+		nodes { ... on PullRequest {
+			url
+			timelineItems(itemTypes: [CLOSED_EVENT], last: 1) { nodes { ... on ClosedEvent { actor { login } } } }
+		} }
+	}
+}`
+
 // review details are needed only for open pull-requests, the rest comes from the export query
 const openDetailsQuery = `query($q: String!, $after: String) {
 	search(type: ISSUE, query: $q, first: 50, after: $after) {
@@ -208,16 +219,17 @@ type dashboardPullRequest struct {
 
 type dashboardProject struct {
 	listedProject
-	Preferences  map[string]json.RawMessage `json:"preferences"`
-	CanTakeNext  bool                       `json:"can_take_next"` // no open pull-request and not paused by no_new_prs or avoid
-	Paused       bool                       `json:"paused"`        // by no_new_prs or avoid
-	Favorite     bool                       `json:"favorite"`      // starred on the page, set only in responses
-	Merged       int                        `json:"merged"`
-	Open         int                        `json:"open"`
-	Closed       int                        `json:"closed"`
-	Karma        int                        `json:"karma"` // 0-20, see projectKarma
-	LastMergedAt string                     `json:"last_merged_at"`
-	PullRequests []dashboardPullRequest     `json:"pull_requests"`
+	Preferences    map[string]json.RawMessage `json:"preferences"`
+	CanTakeNext    bool                       `json:"can_take_next"` // no open pull-request and not paused by no_new_prs or avoid
+	Paused         bool                       `json:"paused"`        // by no_new_prs or avoid
+	Favorite       bool                       `json:"favorite"`      // starred on the page, set only in responses
+	Merged         int                        `json:"merged"`
+	Open           int                        `json:"open"`
+	Closed         int                        `json:"closed"`
+	ClosedByOthers int                        `json:"closed_by_others"` // out of closed, those not closed by me
+	Karma          int                        `json:"karma"`            // 0-20, see projectKarma
+	LastMergedAt   string                     `json:"last_merged_at"`
+	PullRequests   []dashboardPullRequest     `json:"pull_requests"`
 }
 
 type dashboard struct {
@@ -669,12 +681,15 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, ca
 		repos[i] = p.Repo
 	}
 
-	var all []pullRequestNode
+	var all, closed []pullRequestNode
 	var open []openPullRequest
-	var allErr, openErr error
+	var allErr, closedErr, openErr error
 	now := time.Now().UTC()
 	var wg sync.WaitGroup
-	wg.Go(func() { all, allErr = searchPullRequests(ctx, token, dashboardQuery, stars) })
+	wg.Go(func() { all, allErr = searchPullRequests(ctx, token, dashboardQuery, "", stars) })
+	wg.Go(func() {
+		closed, closedErr = searchPullRequests(ctx, token, closedQuery, " is:closed is:unmerged", stars)
+	})
 	wg.Go(func() { open, openErr = searchOpenPullRequests(ctx, token, projects, now) })
 	var monthly map[string]monthlyNumbers
 	var monthlyErr error
@@ -684,8 +699,16 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, ca
 	wg.Wait()
 	logMonthlyError(monthlyErr)
 	addMonthly(projects, monthly)
-	if err := errors.Join(allErr, openErr); err != nil {
+	if err := errors.Join(allErr, closedErr, openErr); err != nil {
 		return dashboard{}, err
+	}
+
+	closedEvents := map[string]pullRequestNode{}
+	for _, pr := range closed {
+		closedEvents[pr.URL] = pr
+	}
+	for i := range all {
+		all[i].ClosedEvents = closedEvents[all[i].URL].ClosedEvents
 	}
 
 	// needs the downloads of listed projects from above; optional, a failure keeps the last ones
@@ -858,6 +881,7 @@ func searchOpenBatch(ctx context.Context, token, q string) ([]openPullRequest, e
 func buildProjects(projects []listedProject, preferences map[string]map[string]json.RawMessage, all []pullRequestNode, open []openPullRequest, now time.Time) ([]dashboardProject, error) {
 	// GitHub may return a different letter case than projects.json
 	byRepo := map[string][]dashboardPullRequest{}
+	closedByOthers := map[string]int{}
 	seen := map[string]bool{}
 	for _, pr := range open {
 		repo := strings.ToLower(pr.Repository.NameWithOwner)
@@ -875,6 +899,9 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 			continue
 		}
 		repo := strings.ToLower(pr.Repository.NameWithOwner)
+		if pr.State == "CLOSED" && !pr.closedByMe() {
+			closedByOthers[repo]++
+		}
 		byRepo[repo] = append(byRepo[repo], dashboardPullRequest{
 			Number: pr.Number, URL: pr.URL, Title: pr.Title, Branch: pr.HeadRefName, State: strings.ToLower(pr.State),
 			CreatedAt: pr.CreatedAt, MergedAt: pr.MergedAt, Actions: []string{},
@@ -883,7 +910,8 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 
 	built := make([]dashboardProject, 0, len(projects))
 	for _, listed := range projects {
-		project := dashboardProject{listedProject: listed, Preferences: preferences[listed.Repo], PullRequests: byRepo[strings.ToLower(listed.Repo)]}
+		project := dashboardProject{listedProject: listed, Preferences: preferences[listed.Repo], PullRequests: byRepo[strings.ToLower(listed.Repo)],
+			ClosedByOthers: closedByOthers[strings.ToLower(listed.Repo)]}
 		if project.PullRequests == nil {
 			project.PullRequests = []dashboardPullRequest{}
 		}

@@ -478,7 +478,7 @@ func needsPHPStan(project dashboardProject, scan projectScan) bool {
 // then the rule bestHit picks. Projects without any pull-request of mine go first, the easiest step and the most stars
 // first; then the rest: those that merged my pull-request in the last hungryDays, then the highest karma, then the
 // highest share of merged pull-requests, then the fewest open ones that are not drafts, then the last merge;
-// suggestLimit of each. Favorites go before both, all of them. Paused projects are left out, and those with karma 0-5 that already have 2 open.
+// suggestLimit of each. Favorites go before both, all of them. Paused and full projects are left out, and those with karma 0-5 that already have 2 open.
 // The runs are the oldest first.
 func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, runs []agentRun) []suggestion {
 	lastRun := map[string]agentRun{}
@@ -499,7 +499,7 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 	var favorites, firstTime, contributed []suggestion
 	for _, project := range projects {
 		scan, scanned := scans[project.Repo]
-		if !scanned || project.Paused || (project.Karma <= 5 && project.Open >= 2) {
+		if !scanned || project.Paused || project.isFull() || (project.Karma <= 5 && project.Open >= 2) {
 			continue
 		}
 		item := suggestion{Repo: project.Repo, Favorite: project.Favorite, Stars: project.Stars, Karma: project.Karma, Merged: project.Merged, Closed: project.ClosedByOthers, Open: project.Open, Branch: scan.Branch}
@@ -711,7 +711,7 @@ func agentPrompt(item suggestion, clone string) string {
 	return "Prepare one pull-request to " + item.Repo + ", the same way as by hand, but do not open it - I open it myself. " +
 		task + "\n\n" +
 		"Follow \"Pull-requests to listed projects\" in CLAUDE.md and the memory notes of this project: read its preferences and karma on http://127.0.0.1:8090/?repo=" + item.Repo +
-		", and my open and merged pull-requests there - stop when one already covers this. Work in the clone on a new branch from the latest base branch, review every hunk, run the checks its CI runs and push the branch to my fork.\n\n" +
+		", and my open and merged pull-requests there - stop when one already covers this, or when `open_over_6h` is 5 or more and `favorite` is false. Work in the clone on a new branch from the latest base branch, review every hunk, run the checks its CI runs and push the branch to my fork.\n\n" +
 		"Never run `gh pr create` and do not open a browser. Nobody answers questions here. When something blocks the work, stop and say why. " +
 		"End with exactly these lines, the markers as they are, without any formatting around them:\n\n" +
 		"PR-TITLE: <title of the pull-request>\nPR-BODY:\n<its description in Markdown, on as many lines as needed>\n" +

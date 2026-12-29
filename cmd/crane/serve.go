@@ -225,6 +225,7 @@ type dashboardProject struct {
 	Favorite       bool                       `json:"favorite"`      // starred on the page, set only in responses
 	Merged         int                        `json:"merged"`
 	Open           int                        `json:"open"`
+	OpenOver6h     int                        `json:"open_over_6h"` // out of open, those created more than 6 hours ago, see isFull
 	Closed         int                        `json:"closed"`
 	ClosedByOthers int                        `json:"closed_by_others"` // out of closed, those not closed by me
 	Karma          int                        `json:"karma"`            // 0-20, see projectKarma
@@ -635,6 +636,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			"ignored_checks":    "failing checks that only report on the code, nothing to fix",
 			"preferences":       "wishes of the maintainers, always follow them",
 			"favorite":          "starred by me, contribute there more often",
+			"open_over_6h":      "my open pull-requests older than 6 hours; at 5 or more never open a new one there, unless the project is favorite",
 			"closed":            "in next_pr only those closed by someone else, not by me",
 			"karma":             "0-20, more and faster merged pull-requests is higher; at 0-5 open 1-2 small pull-requests first, never 5 or more",
 		},
@@ -931,6 +933,9 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 			switch pr.State {
 			case "open":
 				project.Open++
+				if created, err := time.Parse(time.RFC3339, pr.CreatedAt); err == nil && now.Sub(created) > 6*time.Hour {
+					project.OpenOver6h++
+				}
 			case "merged":
 				project.Merged++
 				if pr.MergedAt != nil {
@@ -954,6 +959,11 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		built = append(built, project)
 	}
 	return built, nil
+}
+
+// isFull is true when 5 or more of my pull-requests wait there for over 6 hours, so no new one goes there; favorites are never full
+func (p dashboardProject) isFull() bool {
+	return !p.Favorite && p.OpenOver6h >= 5
 }
 
 // projectKarma is 0-20: 1 per 2 merged pull-requests, up to 15; with 10+ merged, a median merge within 1 day adds 5,

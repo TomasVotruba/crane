@@ -648,6 +648,25 @@ func TestAddPullRequests(t *testing.T) {
 	}
 }
 
+func TestPickSkipsFull(t *testing.T) {
+	scans := map[string]projectScan{}
+	projects := []dashboardProject{
+		{listedProject: listedProject{Repo: "a/full"}, Karma: 20, Open: 5, OpenOver6h: 5},
+		{listedProject: listedProject{Repo: "b/fresh"}, Karma: 20, Open: 5, OpenOver6h: 4},
+		{listedProject: listedProject{Repo: "c/favorite"}, Karma: 20, Open: 9, OpenOver6h: 9, Favorite: true},
+	}
+	for _, project := range projects {
+		scans[project.Repo] = projectScan{Hits: []ruleHit{{"simplify-empty-check", 40}}}
+	}
+	var got []string
+	for _, item := range pickSuggestions(projects, scans, nil) {
+		got = append(got, item.Repo)
+	}
+	if want := []string{"c/favorite", "b/fresh"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 func TestPickFavoritesFirst(t *testing.T) {
 	projects := []dashboardProject{}
 	scans := map[string]projectScan{}

@@ -162,6 +162,9 @@ func TestBuildProjects(t *testing.T) {
 	if one.CanTakeNext || projects[1].CanTakeNext {
 		t.Error("a/one has an open pull-request and b/two is paused")
 	}
+	if one.OpenOver6h != 1 || build(time.Date(2026, 12, 7, 15, 0, 0, 0, time.UTC))[0].OpenOver6h != 0 {
+		t.Error("the open pull-request counts only once it is older than 6 hours")
+	}
 	if projects[2].CanTakeNext {
 		t.Error("c/three is marked to avoid")
 	}

@@ -289,8 +289,21 @@ func serveCommand() *cli.Command {
 			if err != nil {
 				return err
 			}
+			var cleaning sync.Mutex
 			load := func(ctx context.Context) (dashboard, error) {
-				return loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane"))
+				loaded, err := loadDashboard(ctx, token, cmd.String("projects"), cmd.String("preferences"), filepath.Join(cacheDir, "crane"))
+				// in the background, so the page does not wait; skipped when the previous one still runs
+				if err == nil && cleaning.TryLock() {
+					go func() {
+						defer cleaning.Unlock()
+						ctx, cancel := context.WithTimeout(context.Background(), worktreesTimeout)
+						defer cancel()
+						for _, path := range removeMergedWorktrees(ctx, defaultClonesDir, loaded.Projects) {
+							fmt.Printf("Removed worktree %s, its pull-request is merged\n", path)
+						}
+					}()
+				}
+				return loaded, err
 			}
 			db, err := openStore(filepath.Join(cacheDir, "crane", "crane.db"))
 			if err != nil {

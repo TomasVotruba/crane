@@ -235,5 +235,11 @@
             "reason": "all pull-requests go to 7.x, the development branch for the next major, never to 6.x or lower; use the newest 7.x branch once there are more",
             "source": "decided by Tomas Votruba on 2026-12-29"
         }
+    },
+    "predis/predis": {
+        "no_new_dependencies": {
+            "reason": "do not add new dependencies, dev tools like Rector included",
+            "source": "https://github.com/predis/predis/pull/1841#discussion_r5088437686"
+        }
     }
 }

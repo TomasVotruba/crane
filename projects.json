@@ -1050,7 +1050,11 @@
             "rector_laravel": false
         },
         "usage_score": null,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: only bug fixes are welcome, small refactorings and style changes are not",
+            "source": "https://github.com/MahoCommerce/maho/pull/2295#issuecomment-8145751789"
+        }
     },
     {
         "repo": "computablefacts/cywise",

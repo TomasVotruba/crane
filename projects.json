@@ -2106,7 +2106,11 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: unsolicited refactoring pull-requests are seen as spam, maintainers make such changes themselves",
+            "source": "https://github.com/metadist/synaplan/pull/4293#issuecomment-8188467643"
+        }
     },
     {
         "repo": "bludit/bludit",

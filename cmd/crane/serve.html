@@ -511,10 +511,12 @@ function overviewBox(title, tab, total, rows, emptyText) {
 		...(rows.length ? rows : [el('p', { class: 'muted' }, emptyText)]));
 }
 
-function overviewView(projects) {
+function overviewView(projects, allProjects) {
 	const isConflict = (pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action));
 	const all = projects.flatMap((project) => project.pull_requests.map((pr) => ({ ...pr, repo: project.repo })));
-	const count = (select) => all.filter(select).length;
+	// numbers count pull-requests of hidden projects too
+	const counted = allProjects.flatMap((project) => project.pull_requests);
+	const count = (select) => counted.filter(select).length;
 	const oldestFirst = (a, b) => a.created_at.localeCompare(b.created_at);
 	// the same order as in actions, so maintainers waiting for my answer go first
 	const priority = (pr) => Math.min(...pr.actions.map((action) => Object.keys(actions).indexOf(action)));
@@ -835,8 +837,9 @@ function render() {
 			key in counts ? el('span', { class: 'counter' }, String(counts[key])) : '')));
 
 	const needle = filter.value.trim().toLowerCase();
-	const projects = data.projects.filter((project) => project.repo.toLowerCase().includes(needle));
-	view.replaceChildren(...{ overview: overviewView, green: greenView, projects: projectsView }[tab](projects));
+	const matches = (project) => project.repo.toLowerCase().includes(needle);
+	const projects = data.projects.filter(matches);
+	view.replaceChildren(...{ overview: overviewView, green: greenView, projects: projectsView }[tab](projects, data.all_projects.filter(matches)));
 }
 
 async function load(fresh) {
@@ -848,6 +851,7 @@ async function load(fresh) {
 		if (!response.ok) throw new Error(await response.text());
 		data = await response.json();
 		// projects we do not contribute to are not shown, only while a pull-request is still open there
+		data.all_projects = data.projects;
 		data.projects = data.projects.filter((project) => !project.avoid || project.open > 0);
 		applyFavorites();
 		checked = new Set(data.checked || []);

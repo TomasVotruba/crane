@@ -228,5 +228,12 @@
                 "source": "https://github.com/MahoCommerce/maho/pull/2297#issuecomment-8130459296"
             }
         ]
+    },
+    "joomla/joomla-cms": {
+        "base_branch": {
+            "branch": "7.0-dev",
+            "reason": "all pull-requests go to 7.x, the development branch for the next major, never to 6.x or lower; use the newest 7.x branch once there are more",
+            "source": "decided by Tomas Votruba on 2026-12-29"
+        }
     }
 }

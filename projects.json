@@ -552,6 +552,21 @@
         }
     },
     {
+        "repo": "thephpleague/csv",
+        "url": "https://github.com/thephpleague/csv",
+        "snapshot": null,
+        "stars": 3484,
+        "merged_prs_30d": 58,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.9.8",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "infection/infection",
         "url": "https://github.com/infection/infection",
         "snapshot": {
@@ -623,6 +638,21 @@
             "rules": 3,
             "skipped_rules": 9
         }
+    },
+    {
+        "repo": "Part-DB/Part-DB-server",
+        "url": "https://github.com/Part-DB/Part-DB-server",
+        "snapshot": null,
+        "stars": 1899,
+        "merged_prs_30d": 31,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.0.4",
+            "locked": "2.9.7",
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
     },
     {
         "repo": "composer/packagist",
@@ -1150,6 +1180,17 @@
         "config": null
     },
     {
+        "repo": "fruitcake/laravel-debugbar",
+        "url": "https://github.com/fruitcake/laravel-debugbar",
+        "snapshot": null,
+        "stars": 19286,
+        "merged_prs_30d": 44,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "koel/koel",
         "url": "https://github.com/koel/koel",
         "snapshot": null,
@@ -1373,6 +1414,28 @@
         "min_php": null,
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "predis/predis",
+        "url": "https://github.com/predis/predis",
+        "snapshot": null,
+        "stars": 7784,
+        "merged_prs_30d": 54,
+        "min_php": "7.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "roundcube/roundcubemail",
+        "url": "https://github.com/roundcube/roundcubemail",
+        "snapshot": null,
+        "stars": 7353,
+        "merged_prs_30d": 49,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {
@@ -1905,6 +1968,17 @@
         "min_php": "7.2",
         "rector": null,
         "usage_score": 0,
+        "config": null
+    },
+    {
+        "repo": "jez500/pricebuddy",
+        "url": "https://github.com/jez500/pricebuddy",
+        "snapshot": null,
+        "stars": 1866,
+        "merged_prs_30d": 43,
+        "min_php": "8.5",
+        "rector": null,
+        "usage_score": null,
         "config": null
     },
     {

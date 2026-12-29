@@ -2206,7 +2206,11 @@
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: project-wide refactorings conflict with nearly every open pull-request and are too big to review, only small ones by folder, agreed in an issue first, could work",
+            "source": "https://github.com/serveroshq/panel/pull/335#issuecomment-8194322318"
+        }
     },
     {
         "repo": "openspout/openspout",

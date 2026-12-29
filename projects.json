@@ -1652,7 +1652,11 @@
         "min_php": "8.3",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: types on closures and similar small refactorings are seen as cosmetic, each pull-request takes 2 testers and a maintainer review",
+            "source": "https://github.com/joomla/joomla-cms/pull/49288#issuecomment-8198811941"
+        }
     },
     {
         "repo": "statamic/cms",

@@ -82,7 +82,7 @@ var reportApps = []string{"codecov", "sonarqubecloud"}
 
 // reportChecks are not a reason to change the pull-request. Any coverage is ignored,
 // even a job that runs the tests for it, as other jobs run the same tests.
-var reportChecks = regexp.MustCompile(`(?i)coverage|^codecov/|\b(composer|npm) audit\b` +
+var reportChecks = regexp.MustCompile(`(?i)coverage|^codecov/|\b(composer|npm)[ -]audit\b` +
 	`|^Mutation Testing Code Review Annotations|^Annotations Status$` + // infection, untested changed lines
 	`|^Detect API Changes$` + // humhub, the review bot cannot comment on pull-requests from forks
 	`|^Release readiness$`) // OpnForm, only sums up the other jobs

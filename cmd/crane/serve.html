@@ -145,8 +145,8 @@
 <main id="view"></main>
 
 <script>
-const tabIcons = { overview: 'home', green: 'open', drafts: 'draft', projects: 'repo' };
-const tabs = { overview: 'Overview', green: 'Green', drafts: 'Drafts', projects: 'Projects' };
+const tabIcons = { overview: 'home', green: 'open', failing: 'failure', drafts: 'draft', projects: 'repo' };
+const tabs = { overview: 'Overview', green: 'Green', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -258,6 +258,8 @@ const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.
 const isGreen = (pr) => pr.state === 'open' && !pr.draft
 	&& (pr.ci === 'success' || ((pr.ignored_checks || []).length > 0 && !pr.actions.includes('CI failing')));
 const green = (project) => project.pull_requests.filter(isGreen);
+// failing has drafts too; reports like coverage or dependency audits are not a failing CI, see reportChecks in serve.go
+const failing = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.actions.includes('CI failing'));
 // drafts has those with failing CI too
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
 const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
@@ -423,10 +425,18 @@ function preferences(project) {
 	return lines;
 }
 
-// waitingView is the tab "Green" or "Drafts": it counts the pull-requests that select picks from a project and their conflicts, then lists them by project, those with a conflict on the top, then those with the most
-function waitingView(projects, select, isDrafts) {
+// texts of the tabs that waitingView shows, by the key of the tab
+const waitingTexts = {
+	green: { empty: 'No green pull-requests.', title: 'Waiting for merge', note: 'with a pull-request waiting', count: () => ' waiting' },
+	failing: { empty: 'No failing CI.', title: 'Failing CI', note: 'with a failing CI', count: () => ' failing' },
+	drafts: { empty: 'No drafts.', title: 'Drafts', note: 'with a draft', count: (count) => count === 1 ? ' draft' : ' drafts' },
+};
+
+// waitingView is the tab "Green", "Failing CI" or "Drafts": it counts the pull-requests that select picks from a project and their conflicts, then lists them by project, those with a conflict on the top, then those with the most
+function waitingView(projects, select, tab) {
+	const texts = waitingTexts[tab];
 	const found = projects.filter((project) => select(project).length);
-	if (!found.length) return [el('p', {}, isDrafts ? 'No drafts.' : 'No green pull-requests.')];
+	if (!found.length) return [el('p', {}, texts.empty)];
 	found.sort((a, b) => select(b).length - select(a).length || a.repo.localeCompare(b.repo));
 	const all = found.flatMap(select);
 	const conflicts = all.filter((pr) => pr.conflict).length;
@@ -436,11 +446,11 @@ function waitingView(projects, select, isDrafts) {
 		const prs = select(project).sort((a, b) => b.conflict - a.conflict || b.created_at.localeCompare(a.created_at));
 		const count = prs.filter((pr) => pr.conflict).length;
 		// those with a conflict are first and never hidden, then the latest
-		const limit = Math.max(greenLimit, count);
-		const key = (isDrafts ? 'drafts ' : 'green ') + project.repo;
+		const limit = tab === 'failing' ? prs.length : Math.max(greenLimit, count);
+		const key = tab + ' ' + project.repo;
 		const isOpen = expandedGreen.has(key);
 		return el('section', { class: 'box' },
-			el('div', { class: 'group' }, icon('repo', 'muted'), repoLink(project), el('span', { class: 'count muted' + (prs.length > 10 ? ' most' : prs.length > 5 ? ' many' : '') }, prs.length + (!isDrafts ? ' waiting' : prs.length === 1 ? ' draft' : ' drafts')),
+			el('div', { class: 'group' }, icon('repo', 'muted'), repoLink(project), el('span', { class: 'count muted' + (prs.length > 10 ? ' most' : prs.length > 5 ? ' many' : '') }, prs.length + texts.count(prs.length)),
 				count ? label(count + (count === 1 ? ' conflict' : ' conflicts'), 'red', 'conflict') : ''),
 			...prs.slice(0, isOpen ? prs.length : limit).map((pr) => pullRequest(pr)),
 			prs.length > limit ? el('button', { class: 'more', 'aria-expanded': isOpen, onclick: () => {
@@ -451,8 +461,8 @@ function waitingView(projects, select, isDrafts) {
 	const tile = (title, value, color, note, button = '') => el('div', { class: 'tile' }, title, el('strong', { class: color }, String(value)), el('div', { class: 'heading meta' }, note, button));
 	return [
 		el('div', { class: 'tiles' },
-			tile(isDrafts ? 'Drafts' : 'Waiting for merge', all.length, '', 'pull-requests'),
-			tile('Projects', found.length, '', isDrafts ? 'with a draft' : 'with a pull-request waiting'),
+			tile(texts.title, all.length, '', 'pull-requests'),
+			tile('Projects', found.length, '', texts.note),
 			tile('Conflicts', conflicts, conflicts ? 'red' : '', (conflicts ? 'to resolve before merge' : 'nothing to resolve') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : ''), rebaseButton(all, true))),
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
@@ -517,7 +527,7 @@ function overviewBox(title, tab, total, rows, emptyText) {
 }
 
 function overviewView(projects, allProjects) {
-	const isConflict = (pr) => pr.actions.some((action) => ['needs rebase', 'CI failing'].includes(action));
+	const isConflict = (pr) => pr.actions.includes('needs rebase');
 	const all = projects.flatMap((project) => project.pull_requests.map((pr) => ({ ...pr, repo: project.repo })));
 	// numbers count pull-requests of hidden projects too
 	const counted = allProjects.flatMap((project) => project.pull_requests);
@@ -539,7 +549,7 @@ function overviewView(projects, allProjects) {
 		favoritesBox(projects),
 		el('div', { class: 'overview' },
 			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
-			actionColumn('conflict', 'red', 'Conflicts', attention.filter(isConflict), 'No conflicts or failing CI.', 'Rebase there and resolve conflicts.', rebaseButton(attention.filter(isConflict)), readyButton(attention.filter(isConflict)))),
+			actionColumn('conflict', 'red', 'Conflicts', attention.filter(isConflict), 'No conflicts.', 'Rebase there and resolve conflicts.', rebaseButton(attention.filter(isConflict)), readyButton(attention.filter(isConflict)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		hungryBox(projects),
 		mostDownloadedBox(),
@@ -856,6 +866,7 @@ function render() {
 	const tab = currentTab();
 	const counts = {
 		green: data.projects.reduce((sum, project) => sum + green(project).length, 0),
+		failing: data.projects.reduce((sum, project) => sum + failing(project).length, 0),
 		drafts: data.projects.reduce((sum, project) => sum + drafts(project).length, 0),
 		projects: data.projects.length,
 	};
@@ -874,7 +885,7 @@ function render() {
 	const needle = filter.value.trim().toLowerCase();
 	const matches = (project) => project.repo.toLowerCase().includes(needle);
 	const projects = data.projects.filter(matches);
-	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, false), drafts: (shown) => waitingView(shown, drafts, true), projects: projectsView }[tab](projects, data.all_projects.filter(matches)));
+	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView }[tab](projects, data.all_projects.filter(matches)));
 }
 
 async function load(fresh) {

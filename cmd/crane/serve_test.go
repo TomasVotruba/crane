@@ -61,6 +61,7 @@ func TestSplitFailedChecks(t *testing.T) {
 		{"name": "PHP Lint", "conclusion": "FAILURE"},
 		{"name": "SonarCloud Code Analysis", "conclusion": "FAILURE", "checkSuite": {"app": {"slug": "sonarqubecloud"}}},
 		{"name": "dependency-security / npm audit (all)", "conclusion": "FAILURE"},
+		{"name": "composer-audit", "conclusion": "FAILURE"},
 		{"context": "coverage/coveralls", "state": "FAILURE"},
 		{"context": "ci/build", "state": "ERROR"}
 	]`), &checks); err != nil {
@@ -71,7 +72,7 @@ func TestSplitFailedChecks(t *testing.T) {
 	if want := []string{"PHP Lint", "ci/build"}; !reflect.DeepEqual(failed, want) {
 		t.Errorf("failed: got %v, want %v", failed, want)
 	}
-	if want := []string{"Code Coverage", "SonarCloud Code Analysis", "coverage/coveralls", "dependency-security / npm audit (all)"}; !reflect.DeepEqual(ignored, want) {
+	if want := []string{"Code Coverage", "SonarCloud Code Analysis", "composer-audit", "coverage/coveralls", "dependency-security / npm audit (all)"}; !reflect.DeepEqual(ignored, want) {
 		t.Errorf("ignored: got %v, want %v", ignored, want)
 	}
 

@@ -453,8 +453,7 @@ function waitingView(projects, select, isDrafts) {
 		el('div', { class: 'tiles' },
 			tile(isDrafts ? 'Drafts' : 'Waiting for merge', all.length, '', 'pull-requests'),
 			tile('Projects', found.length, '', isDrafts ? 'with a draft' : 'with a pull-request waiting'),
-			tile('No conflicts', all.length - conflicts - unknown, 'green', (isDrafts ? 'nothing to resolve' : 'ready to merge') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : '')),
-			tile('Conflicts', conflicts, conflicts ? 'red' : '', conflicts ? 'to resolve before merge' : 'nothing to resolve', rebaseButton(all, true))),
+			tile('Conflicts', conflicts, conflicts ? 'red' : '', (conflicts ? 'to resolve before merge' : 'nothing to resolve') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : ''), rebaseButton(all, true))),
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
 			.map((group) => el('div', { class: 'columns' }, ...group.map(box))),

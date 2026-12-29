@@ -701,7 +701,7 @@ const columns = [
 	{ key: 'usage_score', label: 'Score', number: true },
 	{ key: 'stars', label: '⭐', name: 'Stars', number: true, show: (p) => p.stars < 10000 ? p.stars : Math.round(p.stars / 1000) + ' k', title: (p) => p.stars.toLocaleString() + ' stars' },
 	{ key: 'min_php', label: 'PHP' },
-	{ key: 'ci_minutes', label: 'CI run mins', number: true, title: () => 'median time of GitHub Actions on a pull-request commit, from job times of the 10 newest successful runs' },
+	{ key: 'ci_minutes', label: '⏳ CI run mins', number: true, title: () => 'median time of GitHub Actions on a pull-request commit, from job times of the 10 newest successful runs' },
 	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
 	{ key: 'phpstan_level', label: 'PHPStan', value: (p) => p.phpstan ? p.phpstan.level || '?' : '' },
 	{ key: 'baseline', label: 'Baseline', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.errors : null, title: () => 'errors ignored in the PHPStan baseline' },

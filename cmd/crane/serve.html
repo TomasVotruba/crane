@@ -115,8 +115,6 @@
 	.columns .pr .labels { margin-left: 24px; }
 	@media (max-width: 1100px) { .columns { columns: 2; } }
 	@media (max-width: 700px) { .columns { columns: 1; } }
-	.overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
-	@media (max-width: 900px) { .overview { grid-template-columns: 1fr; } }
 	.overview .box > p { margin: 0; padding: 10px 16px; }
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
 	.overview h2 a { color: var(--link); font-weight: 400; }
@@ -347,17 +345,6 @@ function actionGroups(attention) {
 		...prs.map((pr) => pullRequest({ ...pr, repo: '' }, check))));
 }
 
-// copies the text, e.g. pull-request links with an instruction for an agent
-function copyButton(text) {
-	const button = el('button', { class: 'copy', title: 'Copy pull-request links with the instruction' }, 'Copy');
-	button.onclick = async () => {
-		await navigator.clipboard.writeText(text);
-		button.textContent = 'Copied';
-		setTimeout(() => (button.textContent = 'Copy'), 1500);
-	};
-	return button;
-}
-
 // rebaseButton starts one agent that resolves the conflicts of all the pull-requests, see "POST /rebase" in serve.go;
 // with script, "crane rebase-prs" runs first, for all my pull-requests without a conflict
 function rebaseButton(prs, script = false) {
@@ -371,16 +358,10 @@ function rebaseButton(prs, script = false) {
 	return button;
 }
 
-// readyButton checks all the pull-requests of a column at once, same as ✓ on each of them
-function readyButton(prs) {
-	return prs.length ? el('button', { class: 'copy', title: 'Check all ' + prs.length + ', hide them until another action comes', onclick: () => check(...prs) }, 'Mark as ready') : '';
-}
-
 // actionColumn has its headline in one box, then one box per project
-function actionColumn(name, color, text, prs, emptyText, instruction = '', button = '', ready = '') {
+function actionColumn(name, color, text, prs, emptyText) {
 	const groups = actionGroups(prs);
-	const title = el('span', { class: 'heading' }, icon(name, color), text, ready,
-		instruction && prs.length ? copyButton(prs.map((pr) => pr.url).join('\n') + '\n\n' + instruction) : '', button);
+	const title = el('span', { class: 'heading' }, icon(name, color), text);
 	return el('div', {}, groups.length ? el('section', { class: 'box' }, el('h2', {}, title)) : overviewBox(title, '', 0, [], emptyText), ...groups);
 }
 
@@ -527,7 +508,6 @@ function overviewBox(title, tab, total, rows, emptyText) {
 }
 
 function overviewView(projects, allProjects) {
-	const isConflict = (pr) => pr.actions.includes('needs rebase');
 	const all = projects.flatMap((project) => project.pull_requests.map((pr) => ({ ...pr, repo: project.repo })));
 	// numbers count pull-requests of hidden projects too
 	const counted = allProjects.flatMap((project) => project.pull_requests);
@@ -548,8 +528,7 @@ function overviewView(projects, allProjects) {
 			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at, 'green'))),
 		favoritesBox(projects),
 		el('div', { class: 'overview' },
-			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.'),
-			actionColumn('conflict', 'red', 'Conflicts', attention.filter(isConflict), 'No conflicts.', 'Rebase there and resolve conflicts.', rebaseButton(attention.filter(isConflict)), readyButton(attention.filter(isConflict)))),
+			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.')),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		hungryBox(projects),
 		mostDownloadedBox(),
@@ -874,7 +853,7 @@ function render() {
 		el('button', { 'aria-current': key === tab, onclick: () => { location.hash = key; } }, icon(tabIcons[key]), label,
 			key in counts ? el('span', { class: 'counter' }, String(counts[key])) : '')));
 
-	// the same pull-requests as "Rebase all" on the homepage, with the count of their projects
+	// all pull-requests that need a rebase, with the count of their projects
 	const conflicts = data.projects.flatMap((project) => actionable(project).map((pr) => ({ ...pr, repo: project.repo })))
 		.filter((pr) => pr.actions.includes('needs rebase') && !checked.has(checkKey(pr)));
 	const rebase = rebaseButton(conflicts) || el('button', { disabled: '', title: 'No pull-request needs a rebase' }, 'Rebase (0)');

@@ -107,6 +107,8 @@
 	.more { width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--link); font-size: 12px; }
 	.columns .pr { flex-wrap: wrap; }
 	.columns .title { flex-basis: calc(100% - 24px); }
+	/* open for 2 weeks or longer; labels stay bright, as they need an action */
+	.columns .old:not(:hover) > .icon, .columns .old:not(:hover) > .title { opacity: .6; }
 	.columns .labels:empty { display: none; }
 	.columns .pr .labels { margin-left: 24px; }
 	@media (max-width: 1100px) { .columns { columns: 2; } }
@@ -233,6 +235,13 @@ function minutesAgo(date) {
 function daysAgo(date) {
 	const days = Math.floor((Date.now() - Date.parse(date)) / (24 * 60 * 60 * 1000));
 	return days < 1 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago';
+}
+// timeAgo is a rough age like on GitHub: minutes, hours, days, weeks from 14 days, months from 60 days
+function timeAgo(date) {
+	const minutes = Math.floor((Date.now() - Date.parse(date)) / (60 * 1000));
+	const hours = Math.floor(minutes / 60), days = Math.floor(hours / 24);
+	const [count, unit] = minutes < 60 ? [minutes, 'minute'] : hours < 24 ? [hours, 'hour'] : days < 14 ? [days, 'day'] : days < 60 ? [Math.floor(days / 7), 'week'] : [Math.floor(days / 30), 'month'];
+	return count < 1 ? 'just now' : count + ' ' + unit + (count === 1 ? '' : 's') + ' ago';
 }
 // mergedAgo shows hours below 48 hours, then days
 function mergedAgo(date) {
@@ -387,12 +396,14 @@ function pullRequest(pr, onCheck = null) {
 	// on the homepage the column headline already names the action
 	const labels = onCheck ? [] : pr.actions.map((action) => label(actions[action].label, actions[action].color, actions[action].icon));
 	if (pr.conflict && !pr.actions.includes('needs rebase')) labels.push(label('Conflict, maintainers resolve it', 'muted', 'conflict'));
-	return el('div', { class: onCheck ? 'pr needs-action' : 'pr' },
+	const isOld = pr.state === 'open' && Date.now() - Date.parse(pr.created_at) >= 14 * 24 * 60 * 60 * 1000;
+	return el('div', { class: 'pr' + (onCheck ? ' needs-action' : '') + (isOld ? ' old' : '') },
 		icon(name, state.color, state.label),
 		el('div', { class: 'title' },
 			link(pr.url, pr.title), ' ', ciIcon(pr),
-			el('div', { class: 'meta' }, pr.repo ? el('span', { class: 'repo' }, pr.repo) : '', (pr.repo ? ' ' : '') + '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
-				+ (pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''))),
+			el('div', { class: 'meta' }, pr.repo ? el('span', { class: 'repo' }, pr.repo) : '', (pr.repo ? ' ' : '') + '#' + pr.number + ' · ',
+				el('span', { title: new Date(pr.merged_at || pr.created_at).toLocaleString([], { hour12: false }) }, (pr.merged_at ? 'merged ' : 'opened ') + timeAgo(pr.merged_at || pr.created_at)),
+				(pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''))),
 		el('div', { class: 'labels' }, ...labels,
 			typeof onCheck === 'function' ? el('button', { class: 'check', title: 'Checked, hide it until another action comes', onclick: () => onCheck(pr) }, '✓') : ''));
 }

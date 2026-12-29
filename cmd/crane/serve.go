@@ -493,7 +493,8 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			return
 		}
 		var item struct {
-			URLs []string `json:"urls"`
+			URLs   []string `json:"urls"`
+			Script bool     `json:"script"` // run "crane rebase-prs" first
 		}
 		if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
 			http.Error(w, "send urls", http.StatusBadRequest)
@@ -502,7 +503,7 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 		loaded, err := cache.instant(r.Context())
 		var id int64
 		if err == nil {
-			id, err = suggester.startRebase(loaded.Projects, item.URLs)
+			id, err = suggester.startRebase(loaded.Projects, item.URLs, item.Script)
 		}
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusConflict)

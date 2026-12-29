@@ -12,7 +12,8 @@ import (
 
 // startRebase runs one agent that resolves conflicts of the pull-requests; only those that need a rebase now are
 // taken, so no other text gets to its prompt. The run has no repository, as it works on more of them.
-func (s *suggester) startRebase(projects []dashboardProject, urls []string) (int64, error) {
+// With script, the agent runs "crane rebase-prs" first, for pull-requests without a conflict.
+func (s *suggester) startRebase(projects []dashboardProject, urls []string, script bool) (int64, error) {
 	picked := []string{}
 	for _, project := range projects {
 		if _, skipped := alwaysSkipRebase[project.Repo]; skipped && project.Repo != "codeigniter4/CodeIgniter4" {
@@ -49,7 +50,11 @@ func (s *suggester) startRebase(projects []dashboardProject, urls []string) (int
 	}
 
 	now := time.Now().UTC()
-	run := agentRun{Rule: fmt.Sprintf("rebase all (%d)", len(picked)), Status: "running", StartedAt: now,
+	rule := fmt.Sprintf("rebase all (%d)", len(picked))
+	if script {
+		rule = fmt.Sprintf("rebase-prs, then resolve conflicts (%d)", len(picked))
+	}
+	run := agentRun{Rule: rule, Status: "running", StartedAt: now,
 		Log: filepath.Join(filepath.Dir(s.path), "agents", "rebase-all-"+now.Format("20060102-150405")+".log")}
 	if run.ID, err = s.store.addAgentRun(run); err != nil {
 		return 0, err
@@ -69,15 +74,20 @@ func (s *suggester) startRebase(projects []dashboardProject, urls []string) (int
 			s.notify("Rebase of conflicts failed", run.Rule)
 		}
 	}
-	if err := s.startAgent(run, rebasePrompt(picked, s.clonesDir), finish); err != nil {
+	if err := s.startAgent(run, rebasePrompt(picked, s.clonesDir, script), finish); err != nil {
 		finish("", err)
 		return 0, err
 	}
 	return run.ID, nil
 }
 
-func rebasePrompt(urls []string, clonesDir string) string {
-	return "Resolve the conflicts of these pull-requests of mine and rebase each on the latest version of its target branch:\n\n" +
+func rebasePrompt(urls []string, clonesDir string, script bool) string {
+	first := "Resolve"
+	if script {
+		first = "First run `./crane rebase-prs` in the current directory, once, with a timeout of 10 minutes. It rebases my pull-requests without a conflict on GitHub. " +
+			"When it fails, or lists some as failed, do not fix them, only add it to the summary, and go on. Leave conflicts it lists that are not below alone.\n\nThen resolve"
+	}
+	return first + " the conflicts of these pull-requests of mine and rebase each on the latest version of its target branch:\n\n" +
 		strings.Join(urls, "\n") + "\n\n" +
 		"Follow \"Pull-requests to listed projects\" in CLAUDE.md, preferences.json and the memory notes of this project; " +
 		"where a project has `merge_only`, merge the base branch instead and never force-push, where it has `no_rebase`, leave the pull-request alone; " +

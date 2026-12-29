@@ -69,16 +69,27 @@ func TestRebaseHandler(t *testing.T) {
 		}
 	}
 
+	if strings.Contains(prompt, "crane rebase-prs") {
+		t.Error("the script must run only when asked for")
+	}
+
 	finish("Pushed.\n\nREBASE-SUMMARY: 1 of 1 rebased", nil)
 	if code := post("application/json", valid); code != http.StatusOK {
 		t.Fatalf("got %d", code)
 	}
 	finish("", errors.New("exit status 1"))
-	if want := []string{"Rebase of conflicts finished: 1 of 1 rebased", "Rebase of conflicts failed: rebase all (1)"}; !reflect.DeepEqual(notes, want) {
+	if code := post("application/json", `{"script":true,"urls":["https://github.com/a/one/pull/1"]}`); code != http.StatusOK {
+		t.Fatalf("got %d", code)
+	}
+	if !strings.HasPrefix(prompt, "First run `./crane rebase-prs`") || !strings.Contains(prompt, "/a/one/pull/1\n") {
+		t.Errorf("want the script first, then the conflict: %s", prompt)
+	}
+	finish("REBASE-SUMMARY: all rebased", nil)
+	if want := []string{"Rebase of conflicts finished: 1 of 1 rebased", "Rebase of conflicts failed: rebase all (1)", "Rebase of conflicts finished: all rebased"}; !reflect.DeepEqual(notes, want) {
 		t.Errorf("got %q, want %q", notes, want)
 	}
 	runs, err := db.agentRuns()
-	if err != nil || len(runs) != 2 || runs[0].Status != "done" || runs[0].Title != "1 of 1 rebased" || runs[1].Status != "failed" {
+	if err != nil || len(runs) != 3 || runs[0].Status != "done" || runs[0].Title != "1 of 1 rebased" || runs[1].Status != "failed" {
 		t.Errorf("got %+v, %v", runs, err)
 	}
 }

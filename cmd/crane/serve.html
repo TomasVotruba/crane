@@ -117,6 +117,7 @@
 	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
 	.overview h2 a { color: var(--link); font-weight: 400; }
 	.overview h2 { font-size: 18px; }
+	.tile .copy { margin: -4px 0 -4px auto; color: var(--text); }
 	.heading { display: flex; align-items: center; gap: 8px; }
 	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
 	.row + .row, .pr + .row, .row + .pr { border-top: 1px solid var(--line); }
@@ -342,15 +343,16 @@ function copyButton(text) {
 	return button;
 }
 
-// rebaseButton starts one agent that resolves the conflicts of all the pull-requests, see "POST /rebase" in serve.go
-function rebaseButton(prs) {
+// rebaseButton starts one agent that resolves the conflicts of all the pull-requests, see "POST /rebase" in serve.go;
+// with script, "crane rebase-prs" runs first, for all my pull-requests without a conflict
+function rebaseButton(prs, script = false) {
 	const running = (data.agent_runs || []).some((run) => !run.repo && run.status === 'running');
 	const conflicts = prs.filter((pr) => pr.actions.includes('needs rebase'));
 	if (!running && !conflicts.length) return '';
-	const button = el('button', { class: 'copy', title: running ? 'See the progress in "Agent runs" below' : 'An agent resolves the conflicts, rebases these pull-requests and pushes them; a notification comes when it finishes' },
-		running ? 'Rebasing...' : 'Rebase all (' + conflicts.length + ')');
+	const button = el('button', { class: 'copy', title: running ? 'See the progress in "Agent runs" on the homepage' : script ? 'An agent runs "crane rebase-prs" on all my open pull-requests, then resolves these conflicts, rebases and pushes them; a notification comes when it finishes' : 'An agent resolves the conflicts, rebases these pull-requests and pushes them; a notification comes when it finishes' },
+		running ? 'Rebasing...' : script ? 'Rebase and resolve' : 'Rebase all (' + conflicts.length + ')');
 	button.disabled = running;
-	button.addEventListener('click', () => startAgent('/rebase', { urls: conflicts.map((pr) => pr.url) }, button));
+	button.addEventListener('click', () => startAgent('/rebase', { urls: conflicts.map((pr) => pr.url), script }, button));
 	return button;
 }
 
@@ -436,12 +438,12 @@ function greenView(projects) {
 				render();
 			} }, isOpen ? 'Show less' : 'Show ' + (prs.length - limit) + ' more') : '');
 	};
-	const tile = (title, value, color, note) => el('div', { class: 'tile' }, title, el('strong', { class: color }, String(value)), el('span', { class: 'meta' }, note));
+	const tile = (title, value, color, note, button = '') => el('div', { class: 'tile' }, title, el('strong', { class: color }, String(value)), el('div', { class: 'heading meta' }, note, button));
 	return [
 		el('div', { class: 'tiles' },
 			tile('Waiting for merge', all.length, '', 'in ' + found.length + (found.length === 1 ? ' project' : ' projects')),
 			tile('No conflicts', all.length - conflicts - unknown, 'green', 'ready to merge' + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : '')),
-			tile('Conflicts', conflicts, conflicts ? 'red' : '', conflicts ? 'to resolve before merge' : 'nothing to resolve')),
+			tile('Conflicts', conflicts, conflicts ? 'red' : '', conflicts ? 'to resolve before merge' : 'nothing to resolve', rebaseButton(all, true))),
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
 			.map((group) => el('div', { class: 'columns' }, ...group.map(box))),

@@ -2238,7 +2238,11 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: the library only gets fixes now, type and refactoring pull-requests are not wanted, new work happens in durable-workflow/sdk-php",
+            "source": "https://github.com/durable-workflow/workflow/pull/1478#issuecomment-8190350036"
+        }
     },
     {
         "repo": "googleapis/google-api-php-client-services",

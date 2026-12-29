@@ -635,6 +635,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			"ignored_checks":    "failing checks that only report on the code, nothing to fix",
 			"preferences":       "wishes of the maintainers, always follow them",
 			"favorite":          "starred by me, contribute there more often",
+			"closed":            "in next_pr only those closed by someone else, not by me",
 			"karma":             "0-20, more and faster merged pull-requests is higher; at 0-5 open 1-2 small pull-requests first, never 5 or more",
 		},
 		NeedsAction: []agentProject{},
@@ -651,7 +652,7 @@ func newAgentSummary(d dashboard) agentSummary {
 			summary.NeedsAction = append(summary.NeedsAction, agentProject{project.Repo, project.Preferences, actionable})
 		}
 		if project.CanTakeNext {
-			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Favorite, project.Merged, project.Closed, project.Karma, project.UsageScore, project.Downloads30d, project.Preferences})
+			summary.NextPR = append(summary.NextPR, agentNext{project.Repo, project.Favorite, project.Merged, project.ClosedByOthers, project.Karma, project.UsageScore, project.Downloads30d, project.Preferences})
 		}
 	}
 	// favorites first, then projects with the most merged pull-requests, the rest stays in the order of projects.json

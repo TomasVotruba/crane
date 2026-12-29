@@ -111,7 +111,7 @@ type suggestion struct {
 	toReview     int       // open ones that are not drafts
 	Karma        int       `json:"karma"`
 	Merged       int       `json:"merged"`
-	Closed       int       `json:"closed"`
+	Closed       int       `json:"closed"` // by someone else, not by me
 	Open         int       `json:"open"`
 	Branch       string    `json:"branch"`
 	Run          *agentRun `json:"run,omitempty"` // the last click, when it still runs or failed
@@ -502,7 +502,7 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 		if !scanned || project.Paused || (project.Karma <= 5 && project.Open >= 2) {
 			continue
 		}
-		item := suggestion{Repo: project.Repo, Favorite: project.Favorite, Stars: project.Stars, Karma: project.Karma, Merged: project.Merged, Closed: project.Closed, Open: project.Open, Branch: scan.Branch}
+		item := suggestion{Repo: project.Repo, Favorite: project.Favorite, Stars: project.Stars, Karma: project.Karma, Merged: project.Merged, Closed: project.ClosedByOthers, Open: project.Open, Branch: scan.Branch}
 		item.FirstTime = project.Merged+project.Closed+project.Open == 0
 		item.LastMergedAt, item.toReview = project.LastMergedAt, project.Open
 		for _, pr := range project.PullRequests {

@@ -37,16 +37,18 @@ func TestParseRustorTable(t *testing.T) {
 
 func TestPickSuggestions(t *testing.T) {
 	project := func(repo string, karma, merged, closed, open int) dashboardProject {
-		return dashboardProject{listedProject: listedProject{Repo: repo}, Karma: karma, Merged: merged, Closed: closed, Open: open}
+		return dashboardProject{listedProject: listedProject{Repo: repo}, Karma: karma, Merged: merged, Closed: closed, ClosedByOthers: closed, Open: open}
 	}
 	paused := project("e/paused", 20, 40, 0, 0)
 	paused.Paused = true
 	withSkip := project("f/skip", 10, 20, 0, 1)
 	withSkip.Preferences = map[string]json.RawMessage{"skip_rules": json.RawMessage(`[{"rule": "RemoveUnusedVariableAssignRector"}]`)}
+	ratio := project("c/ratio", 15, 30, 0, 5)
+	ratio.Closed = 50 // all closed by me, so they do not count
 	projects := []dashboardProject{
 		project("a/low", 2, 4, 0, 1),
 		project("b/high", 15, 30, 10, 3),
-		project("c/ratio", 15, 30, 0, 5),
+		ratio,
 		project("d/full", 3, 6, 0, 2),
 		paused,
 		withSkip,

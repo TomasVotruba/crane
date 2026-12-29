@@ -647,7 +647,7 @@ function favoritesBox(projects) {
 		return [el('tr', {},
 			el('td', {}, star(project.repo), repoLink(project)),
 			el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma)),
-			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, project.merged + ' / ' + (project.merged + project.closed)),
+			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones, without those closed by me' }, project.merged + ' / ' + (project.merged + project.closed_by_others)),
 			el('td', { class: 'number' }, stateCount('open', project.open)),
 			el('td', { class: 'number', title: 'my last merged pull-request' }, mergedAgo(project.last_merged_at)),
 			...(item ? nextStepCells(item) : [el('td', { class: 'muted', colspan: 3 }, noStep)])),
@@ -672,7 +672,7 @@ function suggestionsBox(items, firstTime) {
 			...(firstTime ? [el('td', { class: 'number' }, item.stars.toLocaleString()), downloads(item)] : [
 				downloads(item),
 				el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
-				el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
+				el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones, without those closed by me' }, item.merged + ' / ' + (item.merged + item.closed)),
 				el('td', { class: 'number' }, stateCount('open', item.open)),
 				el('td', { class: 'number', title: 'my last merged pull-request' }, item.last_merged_at ? mergedAgo(item.last_merged_at) : '')]),
 			...nextStepCells(item)),

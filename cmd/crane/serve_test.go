@@ -85,6 +85,21 @@ func TestSplitFailedChecks(t *testing.T) {
 	}
 }
 
+func TestBuildProjectsConflict(t *testing.T) {
+	for mergeable, want := range map[string][2]bool{"CONFLICTING": {true, false}, "MERGEABLE": {false, false}, "UNKNOWN": {false, true}} {
+		pr := openPullRequestFrom(t, `{"mergeable": "`+mergeable+`"}`)
+		pr.Repository.NameWithOwner = "a/one"
+		projects, err := buildProjects([]listedProject{{Repo: "a/one"}}, nil, nil, []openPullRequest{pr}, time.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := projects[0].PullRequests[0]
+		if got.Conflict != want[0] || got.ConflictUnknown != want[1] {
+			t.Errorf("%s: got conflict %v, unknown %v", mergeable, got.Conflict, got.ConflictUnknown)
+		}
+	}
+}
+
 func TestBuildProjects(t *testing.T) {
 	mergedAt := "2026-12-06T10:00:00Z"
 	node := func(url, state, createdAt string, mergedAt *string) pullRequestNode {

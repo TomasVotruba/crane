@@ -199,6 +199,8 @@ type dashboardPullRequest struct {
 	CI        string   `json:"ci"`
 	Conflict  bool     `json:"conflict"`
 	Actions   []string `json:"actions"`
+	// GitHub has not checked for conflicts yet, so conflict false says nothing
+	ConflictUnknown bool `json:"conflict_unknown,omitempty"`
 	// failing checks, those that only report on the code are ignored
 	FailedChecks  []string `json:"failed_checks,omitempty"`
 	IgnoredChecks []string `json:"ignored_checks,omitempty"`
@@ -863,7 +865,8 @@ func buildProjects(projects []listedProject, preferences map[string]map[string]j
 		byRepo[repo] = append(byRepo[repo], dashboardPullRequest{
 			Number: pr.Number, URL: pr.URL, Title: pr.Title, Branch: pr.HeadRefName, State: "open", CreatedAt: pr.CreatedAt,
 			Draft: pr.IsDraft, CI: pr.ci(), Conflict: pr.Mergeable == "CONFLICTING", Actions: pr.actions(noRebase),
-			FailedChecks: pr.failedChecks, IgnoredChecks: pr.ignoredChecks,
+			ConflictUnknown: pr.Mergeable == "UNKNOWN",
+			FailedChecks:    pr.failedChecks, IgnoredChecks: pr.ignoredChecks,
 		})
 	}
 	for _, pr := range all {

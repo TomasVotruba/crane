@@ -44,12 +44,18 @@
 	.counter { padding: 0 6px; border-radius: 2em; background: light-dark(#818b981f, #656c7633); font-size: 12px; font-weight: 500; line-height: 18px; }
 	a { color: var(--link); text-decoration: none; }
 	a:hover { text-decoration: underline; }
-	.scroll { overflow-x: auto; }
+	.scroll, .box.scroll { overflow-x: auto; }
 	table { width: 100%; border-collapse: collapse; }
 	th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-	th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+	th { color: var(--muted); background: var(--soft); font-size: 12px; font-weight: 600; white-space: nowrap; }
+	th button { font-weight: inherit; }
+	tbody tr:hover { background: var(--soft); }
+	tbody tr:last-child td { border-bottom: 0; }
+	.state { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+	.state.muted { font-weight: 400; }
 	th button { border: 0; padding: 0; background: none; }
 	.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.nowrap { white-space: nowrap; }
 	.muted { color: var(--muted); }
 	.red { color: var(--red); }
 	.amber { color: var(--amber); }
@@ -75,8 +81,9 @@
 	.box > h2:only-child { border-bottom: 0; }
 	.copy { padding: 2px 10px; font-size: 12px; font-weight: 400; }
 	.check { padding: 4px 14px; font-size: 18px; line-height: 24px; min-width: 44px; }
-	.star { border: 0; padding: 0 6px 0 0; background: none; color: var(--muted); font-size: 16px; line-height: 1; }
-	.star[aria-pressed=true] { color: var(--amber); }
+	.star { border: 0; padding: 4px; margin: -4px 4px -4px -4px; background: none; color: var(--muted); line-height: 1; vertical-align: middle; }
+	.star .icon { width: 20px; height: 20px; display: block; }
+	.star[aria-pressed=true] { color: light-dark(#eac54f, #e3b341); }
 	.details .box { margin: 8px 0; }
 	.log { margin: 0; max-height: 320px; overflow: auto; white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -94,6 +101,16 @@
 	.spark.purple { --spark: var(--purple); }
 	.spark.green { --spark: var(--green); }
 	.spark .today text { fill: var(--text); font-weight: 700; font-size: 12px; }
+	.columns { columns: 3; column-gap: 16px; }
+	.columns .box { break-inside: avoid; }
+	.columns .group { border-top: 0; }
+	.more { width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--link); font-size: 12px; }
+	.columns .pr { flex-wrap: wrap; }
+	.columns .title { flex-basis: calc(100% - 24px); }
+	.columns .labels:empty { display: none; }
+	.columns .pr .labels { margin-left: 24px; }
+	@media (max-width: 1100px) { .columns { columns: 2; } }
+	@media (max-width: 700px) { .columns { columns: 1; } }
 	.overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
 	@media (max-width: 900px) { .overview { grid-template-columns: 1fr; } }
 	.overview .box > p { margin: 0; padding: 10px 16px; }
@@ -138,6 +155,8 @@ const states = {
 };
 // GitHub Octicons, MIT license, https://github.com/primer/octicons
 const icons = {
+	star: 'M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z',
+	starFill: 'M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z',
 	home: 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z',
 	open: 'M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z',
 	draft: 'M3.25 1A2.25 2.25 0 0 1 4 5.372v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.251 2.251 0 0 1 3.25 1Zm9.5 14a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5ZM2.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0ZM3.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm9.5 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM14 7.5a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Zm0-4.25a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z',
@@ -159,6 +178,9 @@ const refresh = document.getElementById('refresh');
 let data = null;
 const sorts = { projects: { key: 'open', descending: true } };
 const expanded = new Set();
+// projects with all pull-requests shown in "Green", the others only have the first greenLimit
+const expandedGreen = new Set();
+const greenLimit = 5;
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
 let suggestTimer = 0;
@@ -259,20 +281,44 @@ async function check(...prs) {
 	render();
 }
 
+// favorites clicked here, shown at once and kept over older data until the server has them too
+const clickedFavorites = new Map();
+let favoriteSaves = Promise.resolve();
+
+function applyFavorites() {
+	for (const [repo, favorite] of clickedFavorites) {
+		const items = [...data.projects, ...(data.suggestions || [])].filter((item) => item.repo === repo);
+		if (items.every((item) => item.favorite === favorite)) clickedFavorites.delete(repo);
+		items.forEach((item) => { item.favorite = favorite; });
+	}
+}
+
+// saveFavorite saves clicks one after another, so the last one wins, then loads the suggestions that changed
+async function saveFavorite(repo, favorite) {
+	try {
+		const response = await fetch('/favorite', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repo, favorite }) });
+		if (!response.ok) throw new Error(await response.text());
+		load(false);
+	} catch (error) {
+		clickedFavorites.set(repo, !favorite);
+		applyFavorites();
+		clickedFavorites.delete(repo);
+		render();
+		status.className = 'error';
+		status.textContent = 'Favorite not saved: ' + error.message;
+	}
+}
+
 // star adds the project to "Favorites" on the homepage, or removes it; kept by the server
 function star(repo) {
-	const project = data.projects.find((project) => project.repo === repo);
-	const text = project.favorite ? 'Remove from favorites' : 'Add to favorites, shown on the homepage';
-	return el('button', { class: 'star', 'aria-pressed': project.favorite, 'aria-label': text + ': ' + repo, title: text, onclick: async () => {
-		try {
-			const response = await fetch('/favorite', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repo, favorite: !project.favorite }) });
-			if (!response.ok) throw new Error(await response.text());
-			await load(false);
-		} catch (error) {
-			status.className = 'error';
-			status.textContent = 'Favorite not saved: ' + error.message;
-		}
-	} }, project.favorite ? '★' : '☆');
+	const { favorite } = data.projects.find((project) => project.repo === repo);
+	const text = favorite ? 'Remove from favorites' : 'Add to favorites, shown on the homepage';
+	return el('button', { class: 'star', 'aria-pressed': favorite, 'aria-label': text + ': ' + repo, title: text, onclick: () => {
+		clickedFavorites.set(repo, !favorite);
+		applyFavorites();
+		render();
+		favoriteSaves = favoriteSaves.then(() => saveFavorite(repo, !favorite));
+	} }, icon(favorite ? 'starFill' : 'star'));
 }
 
 // actionGroups lists "Needs action" items by project, like GitHub notifications, the project with the most urgent item first
@@ -331,7 +377,7 @@ async function moveLocalChecked() {
 	return results.length > 0;
 }
 
-function pullRequest(pr, onCheck = null) {
+function pullRequest(pr, onCheck = null, note = '') {
 	const name = pr.draft ? 'draft' : pr.state;
 	const state = states[name];
 	const failed = pr.failed_checks || [];
@@ -344,7 +390,7 @@ function pullRequest(pr, onCheck = null) {
 		el('div', { class: 'title' },
 			link(pr.url, pr.title), ' ', ciIcon(pr),
 			el('div', { class: 'meta' }, pr.repo ? el('span', { class: 'repo' }, pr.repo) : '', (pr.repo ? ' ' : '') + '#' + pr.number + ' · ' + (pr.merged_at ? 'merged ' + day(pr.merged_at) : 'opened ' + day(pr.created_at))
-				+ (pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''))),
+				+ (pr.draft ? ' · Draft' : '') + (checks ? ' · failing: ' + checks : ''), note)),
 		el('div', { class: 'labels' }, ...labels,
 			typeof onCheck === 'function' ? el('button', { class: 'check', title: 'Checked, hide it until another action comes', onclick: () => onCheck(pr) }, '✓') : ''));
 }
@@ -360,15 +406,47 @@ function preferences(project) {
 	return lines;
 }
 
-// pullRequestsView groups the selected pull-requests by project, those with the most first
-function pullRequestsView(projects, select, emptyText) {
-	const found = projects.filter((project) => select(project).length);
-	if (!found.length) return [el('p', {}, emptyText)];
-	found.sort((a, b) => select(b).length - select(a).length || a.repo.localeCompare(b.repo));
-	return found.map((project) => el('section', { class: 'box' }, el('h2', {}, icon('repo', 'muted'), ' ', repoLink(project)), ...select(project).map(pullRequest)));
+// conflictNote says if the pull-request can be merged as it is; one with a conflict has its label from pullRequest already
+function conflictNote(pr) {
+	if (pr.conflict) return '';
+	return pr.conflict_unknown ? ' · conflicts not checked yet' : el('span', { class: 'green' }, ' · no conflicts');
 }
 
-const greenView = (projects) => pullRequestsView(projects, green, 'No green pull-requests.');
+// greenView counts pull-requests waiting for merge and their conflicts, then lists them by project, those with a conflict on the top, then those with the most
+function greenView(projects) {
+	const found = projects.filter((project) => green(project).length);
+	if (!found.length) return [el('p', {}, 'No green pull-requests.')];
+	found.sort((a, b) => green(b).length - green(a).length || a.repo.localeCompare(b.repo));
+	const all = found.flatMap(green);
+	const conflicts = all.filter((pr) => pr.conflict).length;
+	const unknown = all.filter((pr) => pr.conflict_unknown).length;
+	const hasConflict = (project) => green(project).some((pr) => pr.conflict);
+	const box = (project) => {
+		const prs = green(project).sort((a, b) => b.conflict - a.conflict);
+		const count = prs.filter((pr) => pr.conflict).length;
+		// those with a conflict are first and never hidden
+		const limit = Math.max(greenLimit, count);
+		const isOpen = expandedGreen.has(project.repo);
+		return el('section', { class: 'box' },
+			el('div', { class: 'group' }, icon('repo', 'muted'), repoLink(project), el('span', { class: 'count muted' }, prs.length + ' waiting'),
+				count ? label(count + (count === 1 ? ' conflict' : ' conflicts'), 'red', 'conflict') : ''),
+			...prs.slice(0, isOpen ? prs.length : limit).map((pr) => pullRequest(pr, null, conflictNote(pr))),
+			prs.length > limit ? el('button', { class: 'more', 'aria-expanded': isOpen, onclick: () => {
+				isOpen ? expandedGreen.delete(project.repo) : expandedGreen.add(project.repo);
+				render();
+			} }, isOpen ? 'Show less' : 'Show ' + (prs.length - limit) + ' more') : '');
+	};
+	const tile = (title, value, color, note) => el('div', { class: 'tile' }, title, el('strong', { class: color }, String(value)), el('span', { class: 'meta' }, note));
+	return [
+		el('div', { class: 'tiles' },
+			tile('Waiting for merge', all.length, '', 'in ' + found.length + (found.length === 1 ? ' project' : ' projects')),
+			tile('No conflicts', all.length - conflicts - unknown, 'green', 'ready to merge' + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : '')),
+			tile('Conflicts', conflicts, conflicts ? 'red' : '', conflicts ? 'to resolve before merge' : 'nothing to resolve')),
+		// columns of their own keep all conflicts on the top, not only in the first column
+		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
+			.map((group) => el('div', { class: 'columns' }, ...group.map(box))),
+	];
+}
 
 // inWeek is true for a date in the last 7 days, or in the 7 days before them with weeksAgo 1
 function inWeek(date, weeksAgo = 0) {
@@ -563,7 +641,7 @@ function favoritesBox(projects) {
 			el('td', {}, star(project.repo), repoLink(project)),
 			el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma)),
 			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, project.merged + ' / ' + (project.merged + project.closed)),
-			el('td', { class: 'number' }, String(project.open)),
+			el('td', { class: 'number' }, stateCount('open', project.open)),
 			el('td', { class: 'number', title: 'my last merged pull-request' }, mergedAgo(project.last_merged_at)),
 			...(item ? nextStepCells(item) : [el('td', { class: 'muted', colspan: 3 }, noStep)])),
 			...logRows(item?.run, numbers.length + 4)];
@@ -588,7 +666,7 @@ function suggestionsBox(items, firstTime) {
 				downloads(item),
 				el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
 				el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones' }, item.merged + ' / ' + (item.merged + item.closed)),
-				el('td', { class: 'number' }, String(item.open)),
+				el('td', { class: 'number' }, stateCount('open', item.open)),
 				el('td', { class: 'number', title: 'my last merged pull-request' }, item.last_merged_at ? mergedAgo(item.last_merged_at) : '')]),
 			...nextStepCells(item)),
 			...logRows(item.run, numbers.length + 4)];
@@ -601,12 +679,14 @@ function suggestionsBox(items, firstTime) {
 
 // karma 0-20 from merged pull-requests and merge speed, see projectKarma in serve.go
 const karmaHint = (karma) => karma <= 5 ? 'low karma: open 1-2 small pull-requests first, never 5 or more' : 'karma ' + karma + ' of 20';
+// stateCount is a count of my pull-requests in the GitHub color and icon of their state, muted for none
+const stateCount = (state, count) => el('span', { class: 'state ' + (count ? states[state].color : 'muted') }, count ? icon(state) : '', String(count));
 const columns = [
 	{ key: 'repo', label: 'Project' },
 	{ key: 'action', label: 'Action', number: true, value: (p) => actionable(p).length },
-	{ key: 'open', label: 'My open', number: true },
-	{ key: 'merged', label: 'My merged', number: true },
-	{ key: 'closed', label: 'My closed', number: true },
+	{ key: 'open', label: 'My open', number: true, state: 'open' },
+	{ key: 'merged', label: 'My merged', number: true, state: 'merged' },
+	{ key: 'closed', label: 'My closed', number: true, state: 'closed' },
 	{ key: 'karma', label: 'Karma', number: true, title: (p) => karmaHint(p.karma) },
 	{ key: 'last_merged_at', label: 'Last merge', show: (p) => day(p.last_merged_at) },
 	{ key: 'merged_prs_30d', label: 'Merged/month', number: true },
@@ -651,8 +731,9 @@ function table(projects, columns, tab) {
 					render();
 				} }, (isOpen ? '▾ ' : '▸ ') + project.repo), project.preferences ? el('span', { class: 'muted' }, ' · has preferences') : '');
 			}
+			if (column.state) return el('td', { class: 'number' }, stateCount(column.state, project[column.key]));
 			const value = column.show ? column.show(project) : valueOf(project, column);
-			return el('td', { class: column.number ? 'number' : '', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value.toLocaleString());
+			return el('td', { class: column.number ? 'number' : 'nowrap', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value.toLocaleString());
 		}));
 		if (!isOpen) return [row];
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: columns.length },
@@ -661,9 +742,9 @@ function table(projects, columns, tab) {
 			el('p', {}, 'Karma ' + project.karma + ' of 20' + (project.karma <= 5 ? ' - open 1-2 small pull-requests first, never 5 or more' : '')),
 			project.avoid ? el('p', {}, 'avoid: ' + project.avoid.reason) : '',
 			...baselineFixes(project),
-			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map(pullRequest)) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
+			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map((pr) => pullRequest(pr))) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
 	});
-	return el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
+	return el('div', { class: 'box scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
 }
 
 // PHPStan baseline errors grouped by the Rector rules that fix them
@@ -727,8 +808,8 @@ function slowestCIBox(projects) {
 	const rows = projects.filter((project) => project.ci_minutes).sort((a, b) => b.ci_minutes - a.ci_minutes).slice(0, 15).map((project) => el('tr', {},
 		el('td', {}, link('https://github.com/' + project.repo + '/actions', project.repo)),
 		el('td', { class: 'number' }, project.ci_minutes.toFixed(1)),
-		el('td', { class: 'number' }, String(project.merged)),
-		el('td', { class: 'number' }, String(project.open))));
+		el('td', { class: 'number' }, stateCount('merged', project.merged)),
+		el('td', { class: 'number' }, stateCount('open', project.open))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
 	return el('section', { class: 'box' },
 		el('h2', {}, 'Slowest CI', el('span', { class: 'muted' }, ' · top 15, median minutes of GitHub Actions on a pull-request commit, from the 10 newest successful runs')),
@@ -761,6 +842,7 @@ async function load(fresh) {
 		data = await response.json();
 		// projects we do not contribute to are not shown, only while a pull-request is still open there
 		data.projects = data.projects.filter((project) => !project.avoid || project.open > 0);
+		applyFavorites();
 		checked = new Set(data.checked || []);
 		status.textContent = 'Updated ' + minutesAgo(data.updated_at);
 		status.title = new Date(data.updated_at).toLocaleString([], { hour12: false });

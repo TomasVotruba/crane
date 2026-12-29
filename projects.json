@@ -2846,6 +2846,17 @@
         "config": null
     },
     {
+        "repo": "Spomky-Labs/pki-framework",
+        "url": "https://github.com/Spomky-Labs/pki-framework",
+        "snapshot": null,
+        "stars": 33,
+        "merged_prs_30d": 63,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "cakephp/cakephp-api-docs",
         "url": "https://github.com/cakephp/cakephp-api-docs",
         "snapshot": null,

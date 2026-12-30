@@ -145,8 +145,8 @@
 <main id="view"></main>
 
 <script>
-const tabIcons = { overview: 'home', green: 'open', failing: 'failure', drafts: 'draft', projects: 'repo' };
-const tabs = { overview: 'Overview', green: 'Green', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects' };
+const tabIcons = { overview: 'home', green: 'open', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo' };
+const tabs = { overview: 'Overview', green: 'Green', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -262,6 +262,9 @@ const green = (project) => project.pull_requests.filter(isGreen);
 const failing = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.actions.includes('CI failing'));
 // drafts has those with failing CI too
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
+// merged has those merged in the last 24 hours, the latest first
+const merged = (project) => project.pull_requests.filter((pr) => pr.merged_at && Date.now() - Date.parse(pr.merged_at) <= 24 * 60 * 60 * 1000)
+	.sort((a, b) => b.merged_at.localeCompare(a.merged_at));
 const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
 
 // ciIcon is the mark next to the title, the same as on GitHub
@@ -455,6 +458,21 @@ function waitingView(projects, select, tab) {
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
 			.map((group) => el('div', { class: 'columns' }, ...group.map(box))),
+	];
+}
+
+// mergedView is the tab "Merged": all pull-requests merged in the last 24 hours by project, those with the most first
+function mergedView(projects) {
+	const found = projects.map((project) => ({ project, prs: merged(project) })).filter(({ prs }) => prs.length)
+		.sort((a, b) => b.prs.length - a.prs.length || a.project.repo.localeCompare(b.project.repo));
+	if (!found.length) return [el('p', {}, 'Nothing merged in the last 24 hours.')];
+	return [
+		el('div', { class: 'tiles' },
+			tile('Merged', found.reduce((sum, { prs }) => sum + prs.length, 0), 'pull-requests in the last 24 hours'),
+			tile('Projects', found.length, 'with a merged pull-request')),
+		el('div', { class: 'columns' }, ...found.map(({ project, prs }) => el('section', { class: 'box' },
+			el('div', { class: 'group' }, icon('repo', 'muted'), repoLink(project), el('span', { class: 'count muted' }, prs.length + ' merged')),
+			...prs.map((pr) => pullRequest(pr))))),
 	];
 }
 
@@ -855,6 +873,7 @@ function render() {
 	const tab = currentTab();
 	const counts = {
 		green: data.projects.reduce((sum, project) => sum + green(project).length, 0),
+		merged: data.all_projects.reduce((sum, project) => sum + merged(project).length, 0),
 		failing: data.projects.reduce((sum, project) => sum + failing(project).length, 0),
 		drafts: data.projects.reduce((sum, project) => sum + drafts(project).length, 0),
 		projects: data.projects.length,
@@ -874,7 +893,7 @@ function render() {
 	const needle = filter.value.trim().toLowerCase();
 	const matches = (project) => project.repo.toLowerCase().includes(needle);
 	const projects = data.projects.filter(matches);
-	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView }[tab](projects, data.all_projects.filter(matches)));
+	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView }[tab](projects, data.all_projects.filter(matches)));
 }
 
 async function load(fresh) {

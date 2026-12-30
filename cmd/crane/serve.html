@@ -530,6 +530,7 @@ function overviewView(projects, allProjects) {
 		favoritesBox(projects),
 		commentsPart(attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
+		mergedTodayBox(projects),
 		hungryBox(projects),
 		mostDownloadedBox(),
 		baselinesBox(projects),
@@ -771,6 +772,22 @@ function sortedTable(projects, columns, tab, limit) {
 }
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
+
+// mergedTodayBox are projects that merged more of my pull-requests today than they have left open
+function mergedTodayBox(projects) {
+	const numbers = ['Merged today', 'Still open', 'Opened today', 'Karma'];
+	const mergedToday = (project) => project.pull_requests.filter((pr) => onDay(pr.merged_at)).length;
+	const rows = projects.filter((project) => mergedToday(project) > project.open)
+		.sort((a, b) => mergedToday(b) - mergedToday(a) || a.open - b.open).slice(0, 10).map((project) => el('tr', {},
+			el('td', {}, star(project.repo), link('https://github.com/' + project.repo, project.repo)),
+			el('td', { class: 'number' }, stateCount('merged', mergedToday(project))),
+			el('td', { class: 'number' }, project.open ? stateCount('open', project.open) : 'none'),
+			el('td', { class: 'number' }, String(project.pull_requests.filter((pr) => onDay(pr.created_at)).length)),
+			el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma))));
+	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
+	return part(['Merged today', el('span', { class: 'muted' }, ' · top 10 projects that merged more of my pull-requests today than they have left open')],
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'Nothing merged yet today.'));
+}
 
 // hungryBox are active projects that merged my pull-request, without a new one for 3 or more days, that can take one now
 function hungryBox(projects) {

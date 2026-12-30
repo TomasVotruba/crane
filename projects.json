@@ -2954,6 +2954,17 @@
         "config": null
     },
     {
+        "repo": "yiisoft/yii2-actions",
+        "url": "https://github.com/yiisoft/yii2-actions",
+        "snapshot": null,
+        "stars": 2,
+        "merged_prs_30d": 5,
+        "min_php": null,
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "wallabag/wallabag",
         "url": "https://github.com/wallabag/wallabag",
         "snapshot": {

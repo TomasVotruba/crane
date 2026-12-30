@@ -27,8 +27,8 @@
 	main { padding: 24px; }
 	h1 { font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px; }
 	.logo { height: 32px; width: 32px; }
-	h2 { font-size: 14px; margin: 0; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); }
-	h2 a { color: inherit; }
+	h2 { font-size: 18px; margin: 0 0 12px; }
+	h2 .muted { font-size: 14px; font-weight: 400; }
 	#filter { width: 260px; }
 	#status { color: var(--muted); margin-left: auto; }
 	#status.error { color: var(--red); }
@@ -80,7 +80,6 @@
 	.group .count { flex: 1; }
 	.group .many { font-size: 16px; }
 	.group .most { font-size: 19px; }
-	.box > h2:only-child { border-bottom: 0; }
 	.copy { padding: 2px 10px; font-size: 12px; font-weight: 400; }
 	.check { padding: 4px 14px; font-size: 18px; line-height: 24px; min-width: 44px; }
 	.star { border: 0; padding: 4px; margin: -4px 4px -4px -4px; background: none; color: var(--muted); line-height: 1; vertical-align: middle; }
@@ -111,19 +110,22 @@
 	.columns .title { flex-basis: calc(100% - 24px); }
 	/* open for 2 weeks or longer; labels stay bright, as they need an action */
 	.columns .old:not(:hover) > .icon, .columns .old:not(:hover) > .title { opacity: .6; }
+	.columns.two .pr { flex-wrap: nowrap; }
+	.columns.two .title { flex-basis: 0; }
 	.columns .labels:empty { display: none; }
 	.columns .pr .labels { margin-left: 24px; }
+	.columns.two { columns: 2; }
 	@media (max-width: 1100px) { .columns { columns: 2; } }
-	@media (max-width: 700px) { .columns { columns: 1; } }
-	.overview .box > p { margin: 0; padding: 10px 16px; }
-	.overview h2 { display: flex; justify-content: space-between; gap: 8px; }
-	.overview h2 a { color: var(--link); font-weight: 400; }
-	.overview h2 { font-size: 18px; }
+	@media (max-width: 700px) { .columns, .columns.two { columns: 1; } }
+	.part { margin: 48px 0; }
+	.part > .box > p { margin: 0; padding: 10px 16px; }
+	/* the last box in columns has a margin of its own */
+	.part > .columns { margin-bottom: -16px; }
 	.tile .copy { margin: -4px 0 -4px auto; color: var(--text); }
 	.heading { display: flex; align-items: center; gap: 8px; }
 	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
 	.row + .row, .pr + .row, .row + .pr { border-top: 1px solid var(--line); }
-	h2 + .group, .group:first-child { border-top: 0; }
+	.group:first-child { border-top: 0; }
 </style>
 </head>
 <body>
@@ -358,11 +360,16 @@ function rebaseButton(prs, script = false) {
 	return button;
 }
 
-// actionColumn has its headline in one box, then one box per project
-function actionColumn(name, color, text, prs, emptyText) {
-	const groups = actionGroups(prs);
-	const title = el('span', { class: 'heading' }, icon(name, color), text);
-	return el('div', {}, groups.length ? el('section', { class: 'box' }, el('h2', {}, title)) : overviewBox(title, '', 0, [], emptyText), ...groups);
+// part is a section of the homepage, its headline is above the box
+function part(title, content) {
+	return el('section', { class: 'part' }, el('h2', {}, ...title), el('div', { class: 'box' }, content));
+}
+
+// commentsPart has one box per project, in 2 columns
+function commentsPart(prs) {
+	const title = [el('span', { class: 'heading' }, icon('comment', 'amber'), 'New comment')];
+	if (!prs.length) return part(title, el('p', { class: 'muted' }, 'No new comments.'));
+	return el('section', { class: 'part' }, el('h2', {}, ...title), el('div', { class: 'columns two' }, ...actionGroups(prs)));
 }
 
 // moves items checked before the server kept them, from the browser to the server, once
@@ -501,12 +508,6 @@ function tile(title, number, note, tab, chart = '') {
 		el('div', { class: 'number' }, el('strong', {}, number.toLocaleString()), chart), el('span', { class: 'meta' }, note));
 }
 
-function overviewBox(title, tab, total, rows, emptyText) {
-	return el('section', { class: 'box' },
-		el('h2', {}, title, tab && total ? el('a', { href: '#' + tab }, tabs[tab] + ' ' + total) : ''),
-		...(rows.length ? rows : [el('p', { class: 'muted' }, emptyText)]));
-}
-
 function overviewView(projects, allProjects) {
 	const all = projects.flatMap((project) => project.pull_requests.map((pr) => ({ ...pr, repo: project.repo })));
 	// numbers count pull-requests of hidden projects too
@@ -527,8 +528,7 @@ function overviewView(projects, allProjects) {
 			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before', '', trend((pr) => pr.merged_at, 'purple')),
 			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at, 'green'))),
 		favoritesBox(projects),
-		el('div', { class: 'overview' },
-			actionColumn('comment', 'amber', 'New comment', attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action))), 'No new comments.')),
+		commentsPart(attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		hungryBox(projects),
 		mostDownloadedBox(),
@@ -617,8 +617,7 @@ function agentRunsBox(runs) {
 		el('td', { title: new Date(run.started_at).toLocaleString([], { hour12: false }) }, minutesAgo(run.started_at)),
 		el('td', {}, runLink(run))), ...logRows(run, 5)]);
 	const head = el('tr', {}, ...['Project', 'Rule', 'Progress', 'Started', ''].map((text) => el('th', {}, text)));
-	return el('section', { class: 'box' }, el('h2', {}, 'Agent runs'),
-		el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
+	return part(['Agent runs'], el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
 }
 
 // nextStepCells are the rule, its files and the button that starts an agent, or the progress of the running one
@@ -651,8 +650,7 @@ function favoritesBox(projects) {
 			...logRows(item?.run, numbers.length + 4)];
 	});
 	const head = el('tr', {}, ...['Project', ...numbers, 'Next step', 'Files', ''].map((text) => el('th', { class: [...numbers, 'Files'].includes(text) ? 'number' : '' }, text)));
-	return el('section', { class: 'box' }, el('h2', {}, 'Favorites'),
-		el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
+	return part(['Favorites'], el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
 }
 
 // suggestionsBox are the next pull-requests to make, one per project, see pickSuggestions in suggest.go;
@@ -676,8 +674,7 @@ function suggestionsBox(items, firstTime) {
 			...logRows(item.run, numbers.length + 4)];
 	});
 	const head = el('tr', {}, ...['Project', ...numbers, 'Next step', 'Files', ''].map((text) => el('th', { class: [...numbers, 'Files'].includes(text) ? 'number' : '' }, text)));
-	return el('section', { class: 'box' },
-		el('h2', {}, firstTime ? 'Suggested first PRs' : 'Suggested PRs', el('span', { class: 'muted' }, firstTime ? ' · projects without my pull-request' : ' · projects I contributed to', data.scanning ? ' · scanning clones...' : '')),
+	return part([firstTime ? 'Suggested first PRs' : 'Suggested PRs', el('span', { class: 'muted' }, firstTime ? ' · projects without my pull-request' : ' · projects I contributed to', data.scanning ? ' · scanning clones...' : '')],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No suggestions.'));
 }
 
@@ -790,8 +787,7 @@ function hungryBox(projects) {
 			el('td', { class: 'number' }, stateCount('merged', project.merged)),
 			el('td', { class: 'number' }, stateCount('open', project.open))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return el('section', { class: 'box' },
-		el('h2', {}, 'Hungry for PRs', el('span', { class: 'muted' }, ' · active projects that merged my pull-request, without a new one for 3+ days')),
+	return part(['Hungry for PRs', el('span', { class: 'muted' }, ' · active projects that merged my pull-request, without a new one for 3+ days')],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'All active projects are fed.'));
 }
 
@@ -806,8 +802,7 @@ function mostDownloadedBox() {
 		el('td', { class: 'number', title: 'all pull-requests merged in the last 30 days, bots included' }, item.merged_prs_30d.toLocaleString()),
 		el('td', {}, item.listed ? 'yes' : 'no')));
 	const head = el('tr', {}, ...['Project', ...numbers, 'Listed'].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return el('section', { class: 'box' },
-		el('h2', {}, 'Most downloaded packages', el('span', { class: 'muted' }, ' · top 10 on Packagist without any pull-request of mine, 20+ merged pull-requests in 30 days')),
+	return part(['Most downloaded packages', el('span', { class: 'muted' }, ' · top 10 on Packagist without any pull-request of mine, 20+ merged pull-requests in 30 days')],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No packages found.'));
 }
 
@@ -821,8 +816,7 @@ function baselinesBox(projects) {
 		el('td', { class: 'number' }, item.level || '?'),
 		el('td', { class: 'number', title: item.extensions.join(', ') }, String(item.extensions.length))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return el('section', { class: 'box' },
-		el('h2', {}, 'Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 30 of the 100 projects with the most stars, on the latest base branch')),
+	return part(['Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 30 of the 100 projects with the most stars, on the latest base branch')],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No baselines read yet, reload in a moment.'));
 }
 
@@ -835,8 +829,7 @@ function slowestCIBox(projects) {
 		el('td', { class: 'number' }, stateCount('merged', project.merged)),
 		el('td', { class: 'number' }, stateCount('open', project.open))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return el('section', { class: 'box' },
-		el('h2', {}, 'Slowest CI', el('span', { class: 'muted' }, ' · top 15, median minutes of GitHub Actions on a pull-request commit, from the 10 newest successful runs')),
+	return part(['Slowest CI', el('span', { class: 'muted' }, ' · top 15, median minutes of GitHub Actions on a pull-request commit, from the 10 newest successful runs')],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No CI times read yet, reload in a moment.'));
 }
 

@@ -80,6 +80,7 @@
 	.group .count { flex: 1; }
 	.group .many { font-size: 16px; }
 	.group .most { font-size: 19px; }
+	.group .big { font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 	.copy { padding: 2px 10px; font-size: 12px; font-weight: 400; }
 	.check { padding: 4px 14px; font-size: 18px; line-height: 24px; min-width: 44px; }
 	.star { border: 0; padding: 4px; margin: -4px 4px -4px -4px; background: none; color: var(--muted); line-height: 1; vertical-align: middle; }
@@ -184,7 +185,7 @@ const refresh = document.getElementById('refresh');
 let data = null;
 const sorts = { projects: { key: 'open', descending: true } };
 const expanded = new Set();
-// projects with all pull-requests shown in "Green" or "Drafts", the others only have the first greenLimit
+// projects with all pull-requests shown in "Green", "Merged" or "Drafts", the others only have the first greenLimit
 const expandedGreen = new Set();
 const greenLimit = 3;
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
@@ -423,6 +424,18 @@ const waitingTexts = {
 	drafts: { empty: 'No drafts.', title: 'Drafts', note: 'with a draft', count: (count) => count === 1 ? ' draft' : ' drafts' },
 };
 
+// limitedPullRequests lists the first ones up to the limit, the rest under a toggle remembered by the key
+function limitedPullRequests(prs, limit, key) {
+	const isOpen = expandedGreen.has(key);
+	return [
+		...prs.slice(0, isOpen ? prs.length : limit).map((pr) => pullRequest(pr)),
+		prs.length > limit ? el('button', { class: 'more', 'aria-expanded': isOpen, onclick: () => {
+			isOpen ? expandedGreen.delete(key) : expandedGreen.add(key);
+			render();
+		} }, isOpen ? 'Show less' : 'Show ' + (prs.length - limit) + ' more') : '',
+	];
+}
+
 // waitingView is the tab "Green", "Failing CI" or "Drafts": it counts the pull-requests that select picks from a project and their conflicts, then lists them by project, those with a conflict on the top, then those with the most
 function waitingView(projects, select, tab) {
 	const texts = waitingTexts[tab];
@@ -438,16 +451,10 @@ function waitingView(projects, select, tab) {
 		const count = prs.filter((pr) => pr.conflict).length;
 		// those with a conflict are first and never hidden, then the latest
 		const limit = tab === 'failing' ? prs.length : Math.max(greenLimit, count);
-		const key = tab + ' ' + project.repo;
-		const isOpen = expandedGreen.has(key);
 		return el('section', { class: 'box' },
 			el('div', { class: 'group' }, icon('repo', 'muted'), repoLink(project), el('span', { class: 'count muted' + (prs.length > 10 ? ' most' : prs.length > 5 ? ' many' : '') }, prs.length + texts.count(prs.length)),
 				count ? label(count + (count === 1 ? ' conflict' : ' conflicts'), 'red', 'conflict') : ''),
-			...prs.slice(0, isOpen ? prs.length : limit).map((pr) => pullRequest(pr)),
-			prs.length > limit ? el('button', { class: 'more', 'aria-expanded': isOpen, onclick: () => {
-				isOpen ? expandedGreen.delete(key) : expandedGreen.add(key);
-				render();
-			} }, isOpen ? 'Show less' : 'Show ' + (prs.length - limit) + ' more') : '');
+			...limitedPullRequests(prs, limit, tab + ' ' + project.repo));
 	};
 	const tile = (title, value, color, note, button = '') => el('div', { class: 'tile' }, title, el('strong', { class: color }, String(value)), el('div', { class: 'heading meta' }, note, button));
 	return [
@@ -461,7 +468,7 @@ function waitingView(projects, select, tab) {
 	];
 }
 
-// mergedView is the tab "Merged": all pull-requests merged in the last 24 hours by project, those with the most first
+// mergedView is the tab "Merged": pull-requests merged in the last 24 hours by project, those with the most first
 function mergedView(projects) {
 	const found = projects.map((project) => ({ project, prs: merged(project) })).filter(({ prs }) => prs.length)
 		.sort((a, b) => b.prs.length - a.prs.length || a.project.repo.localeCompare(b.project.repo));
@@ -471,8 +478,9 @@ function mergedView(projects) {
 			tile('Merged', found.reduce((sum, { prs }) => sum + prs.length, 0), 'pull-requests in the last 24 hours'),
 			tile('Projects', found.length, 'with a merged pull-request')),
 		el('div', { class: 'columns' }, ...found.map(({ project, prs }) => el('section', { class: 'box' },
-			el('div', { class: 'group' }, icon('repo', 'muted'), repoLink(project), el('span', { class: 'count muted' }, prs.length + ' merged')),
-			...prs.map((pr) => pullRequest(pr))))),
+			el('div', { class: 'group' }, icon('repo', 'muted'), el('span', { class: 'count' }, repoLink(project)), el('strong', { class: 'big purple', title: 'merged in the last 24 hours' }, String(prs.length)),
+				el('span', { class: 'muted nowrap', title: 'my pull-requests still open there, drafts too' }, project.open + ' open')),
+			...limitedPullRequests(prs, greenLimit, 'merged ' + project.repo)))),
 	];
 }
 

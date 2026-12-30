@@ -66,6 +66,21 @@
         }
     },
     {
+        "repo": "yiisoft/yii2",
+        "url": "https://github.com/yiisoft/yii2",
+        "snapshot": null,
+        "stars": 14274,
+        "merged_prs_30d": 77,
+        "min_php": "7.4.0",
+        "rector": {
+            "constraint": null,
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "aureuserp/aureuserp",
         "url": "https://github.com/aureuserp/aureuserp",
         "snapshot": null,

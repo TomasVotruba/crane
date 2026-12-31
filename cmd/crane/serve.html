@@ -775,7 +775,7 @@ function table(projects, columns, tab) {
 			...preferences(project),
 			el('p', {}, 'Karma ' + project.karma + ' of 20' + (project.karma <= 5 ? ' - open 1-2 small pull-requests first, never 5 or more' : '')),
 			project.avoid ? el('p', {}, 'avoid: ' + project.avoid.reason) : '',
-			...dependencyBumps(project),
+			...dependencyBumps(project, tab === 'dependencies'),
 			...(tab === 'projects' ? baselineFixes(project) : []),
 			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map((pr) => pullRequest(pr))) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
 	});
@@ -795,7 +795,7 @@ function baselineFixes(project) {
 const ageText = (days) => days < 60 ? days + (days === 1 ? ' day' : ' days') : Math.round(days / 30) + ' months';
 
 // direct dependencies with a newer version that runs on the lowest supported PHP, see dependencies.go
-function dependencyBumps(project) {
+function dependencyBumps(project, onlyOutdated) {
 	const dependencies = project.dependencies;
 	if (!dependencies) return [];
 	const { php, bumps } = dependencies;
@@ -806,8 +806,8 @@ function dependencyBumps(project) {
 	// not split in exports made before the split
 	if (!dependencies.dev) return group('dependencies', dependencies, bumps);
 	return [
-		...(dependencies.src.total ? group('src dependencies', dependencies.src, bumps.filter((bump) => !bump.dev)) : []),
-		...(dependencies.dev.total ? group('dev dependencies', dependencies.dev, bumps.filter((bump) => bump.dev)) : []),
+		...(dependencies.src.total && (!onlyOutdated || outdatedGroup(project, 'src')) ? group('src dependencies', dependencies.src, bumps.filter((bump) => !bump.dev)) : []),
+		...(dependencies.dev.total && (!onlyOutdated || outdatedGroup(project, 'dev')) ? group('dev dependencies', dependencies.dev, bumps.filter((bump) => bump.dev)) : []),
 	];
 }
 
@@ -825,15 +825,20 @@ function sortedTable(projects, columns, tab, limit) {
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
 
-// projects with a dependency to bump without raising PHP, a click on one lists them
-const outdated = (project) => Boolean(project.dependencies?.bumps.length);
-// columns of "src" or "dev" dependencies, empty when the project has none
+// "src" or "dev" dependencies that can bump without raising PHP, null when their median age is under the limit
+const outdatedDays = 60;
+const outdatedGroup = ({ dependencies }, key) => {
+	const bumps = (dependencies?.bumps || []).filter((bump) => bump.dev === (key === 'dev'));
+	const group = dependencies?.[key];
+	return group && bumps.length && group.median_age_days >= outdatedDays ? { ...group, bumps } : null;
+};
+const outdated = (project) => Boolean(outdatedGroup(project, 'src') || outdatedGroup(project, 'dev'));
+// columns of "src" or "dev" dependencies, empty when they are not outdated
 const dependencyGroupColumns = (key, label, section) => {
-	const numbers = (p) => p.dependencies[key]?.total ? p.dependencies[key] : null;
-	const bumps = (p) => p.dependencies.bumps.filter((bump) => bump.dev === (key === 'dev'));
+	const numbers = (p) => outdatedGroup(p, key);
 	return [
-		{ key: key + '_bumps', label: label + ' can bump', number: true, value: (p) => numbers(p) && bumps(p).length, show: (p) => numbers(p) ? bumps(p).length + ' / ' + numbers(p).total : '', title: () => 'out of direct ones in "' + section + '", a newer stable version runs on the lowest supported PHP' },
-		{ key: key + '_major', label: 'To new major', number: true, value: (p) => numbers(p) && bumps(p).filter((bump) => bump.major).length },
+		{ key: key + '_bumps', label: label + ' can bump', number: true, value: (p) => numbers(p) && numbers(p).bumps.length, show: (p) => numbers(p) ? numbers(p).bumps.length + ' / ' + numbers(p).total : '', title: () => 'out of direct ones in "' + section + '", a newer stable version runs on the lowest supported PHP' },
+		{ key: key + '_major', label: 'To new major', number: true, value: (p) => numbers(p) && numbers(p).bumps.filter((bump) => bump.major).length },
 		{ key: key + '_age', label: 'Median age', number: true, value: (p) => numbers(p) && numbers(p).median_age_days, show: (p) => numbers(p) ? ageText(numbers(p).median_age_days) : '', title: () => 'half of the used releases are younger' },
 	];
 };
@@ -845,7 +850,7 @@ const dependencyColumns = [
 	{ key: 'open', label: 'My open', number: true, state: 'open' },
 ];
 const dependenciesView = (projects) => [
-	el('p', { class: 'muted' }, 'Direct dependencies that can bump and stay on the same PHP, only in projects that merged my pull-request, read once a day'),
+	el('p', { class: 'muted' }, 'Direct dependencies that can bump and stay on the same PHP, src or dev ones with a median age under ' + outdatedDays + ' days are left out; only in projects that merged my pull-request, read once a day'),
 	...sortedTable(projects.filter(outdated), dependencyColumns, 'dependencies'),
 ];
 

@@ -1053,6 +1053,21 @@
         }
     },
     {
+        "repo": "openai-php/symfony",
+        "url": "https://github.com/openai-php/symfony",
+        "snapshot": null,
+        "stars": 221,
+        "merged_prs_30d": 4,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.1.5",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "yiisoft/db",
         "url": "https://github.com/yiisoft/db",
         "snapshot": null,

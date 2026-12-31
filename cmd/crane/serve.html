@@ -146,8 +146,8 @@
 <main id="view"></main>
 
 <script>
-const tabIcons = { overview: 'home', green: 'open', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo' };
-const tabs = { overview: 'Overview', green: 'Green', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects' };
+const tabIcons = { overview: 'home', green: 'open', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo', dependencies: 'package' };
+const tabs = { overview: 'Overview', green: 'Green', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects', dependencies: 'Outdated dependencies' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -175,6 +175,7 @@ const icons = {
 	comment: 'M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 13.25 12H9.06l-2.573 2.573A1.458 1.458 0 0 1 4 13.543V12H2.75A1.75 1.75 0 0 1 1 10.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h4.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z',
 	changes: 'M1 1.75C1 .784 1.784 0 2.75 0h7.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177l-2.914-2.914a.25.25 0 0 0-.177-.073ZM8 3.25a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0V7h-1.5a.75.75 0 0 1 0-1.5h1.5V4A.75.75 0 0 1 8 3.25Zm-3 8a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z',
 	conflict: 'M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+	package: 'm8.878.392 5.25 3.045c.54.314.872.89.872 1.514v6.098a1.75 1.75 0 0 1-.872 1.514l-5.25 3.045a1.75 1.75 0 0 1-1.756 0l-5.25-3.045A1.75 1.75 0 0 1 1 11.049V4.951c0-.624.332-1.201.872-1.514L7.122.392a1.75 1.75 0 0 1 1.756 0ZM7.875 1.69l-4.63 2.685L8 7.133l4.755-2.758-4.63-2.685a.248.248 0 0 0-.25 0ZM2.5 5.677v5.372c0 .09.047.171.125.216l4.625 2.683V8.432Zm6.25 8.271 4.625-2.683a.25.25 0 0 0 .125-.216V5.677L8.75 8.432Z',
 	repo: 'M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z',
 };
 const view = document.getElementById('view');
@@ -183,7 +184,7 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-const sorts = { projects: { key: 'open', descending: true } };
+const sorts = { projects: { key: 'open', descending: true }, dependencies: { key: 'bumps', descending: true } };
 const expanded = new Set();
 // projects with all pull-requests shown in "Green", "Merged" or "Drafts", the others only have the first greenLimit
 const expandedGreen = new Set();
@@ -560,7 +561,6 @@ function overviewView(projects, allProjects) {
 		hungryBox(projects),
 		mostDownloadedBox(),
 		baselinesBox(projects),
-		outdatedDependenciesBox(projects),
 		slowestCIBox(projects),
 		agentRunsBox((data.agent_runs || []).filter((run) => !run.repo || projects.some((project) => project.repo === run.repo))),
 	];
@@ -770,8 +770,8 @@ function table(projects, columns, tab) {
 			...preferences(project),
 			el('p', {}, 'Karma ' + project.karma + ' of 20' + (project.karma <= 5 ? ' - open 1-2 small pull-requests first, never 5 or more' : '')),
 			project.avoid ? el('p', {}, 'avoid: ' + project.avoid.reason) : '',
-			...baselineFixes(project),
 			...dependencyBumps(project),
+			...(tab === 'projects' ? baselineFixes(project) : []),
 			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map((pr) => pullRequest(pr))) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
 	});
 	return el('div', { class: 'box scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
@@ -813,6 +813,22 @@ function sortedTable(projects, columns, tab, limit) {
 }
 
 const projectsView = (projects) => sortedTable(projects, columns, 'projects');
+
+// projects with a dependency to bump without raising PHP, a click on one lists them
+const outdated = (project) => Boolean(project.dependencies?.bumps.length);
+const dependencyColumns = [
+	{ key: 'repo', label: 'Project' },
+	{ key: 'bumps', label: 'Can bump', number: true, value: (p) => p.dependencies.bumps.length, title: () => 'newer stable version runs on the lowest supported PHP' },
+	{ key: 'major', label: 'To new major', number: true, value: (p) => p.dependencies.bumps.filter((bump) => bump.major).length },
+	{ key: 'total', label: 'Dependencies', number: true, value: (p) => p.dependencies.total, title: () => 'direct ones in composer.json' },
+	{ key: 'age', label: 'Median age', number: true, value: (p) => p.dependencies.median_age_days, show: (p) => ageText(p.dependencies.median_age_days), title: () => 'half of the used releases are younger' },
+	{ key: 'php', label: 'PHP', value: (p) => p.dependencies.php, title: () => 'lowest supported version' },
+	{ key: 'open', label: 'My open', number: true, state: 'open' },
+];
+const dependenciesView = (projects) => [
+	el('p', { class: 'muted' }, 'Direct dependencies that can bump and stay on the same PHP, only in projects that merged my pull-request, read once a day'),
+	...sortedTable(projects.filter(outdated), dependencyColumns, 'dependencies'),
+];
 
 // mergedTodayBox are projects that merged more of my pull-requests today than they have left open
 function mergedTodayBox(projects) {
@@ -878,23 +894,6 @@ function baselinesBox(projects) {
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No baselines read yet, reload in a moment.'));
 }
 
-// outdatedDependenciesBox are the projects with the most dependencies to bump without raising PHP, see dependencies.go
-function outdatedDependenciesBox(projects) {
-	const numbers = ['Can bump', 'To new major', 'Dependencies', 'Median age', 'PHP'];
-	const rows = projects.filter((project) => project.dependencies?.bumps.length)
-		.sort((a, b) => b.dependencies.bumps.length - a.dependencies.bumps.length || b.dependencies.median_age_days - a.dependencies.median_age_days)
-		.slice(0, 15).map(({ repo, dependencies }) => el('tr', {},
-			el('td', {}, link('https://github.com/' + repo, repo)),
-			el('td', { class: 'number', title: dependencies.bumps.map((bump) => bump.name + ' ' + bump.from + ' → ' + bump.to).join('\n') }, String(dependencies.bumps.length)),
-			el('td', { class: 'number' }, String(dependencies.bumps.filter((bump) => bump.major).length)),
-			el('td', { class: 'number', title: 'direct ones in composer.json' }, String(dependencies.total)),
-			el('td', { class: 'number', title: 'half of the used releases are younger' }, ageText(dependencies.median_age_days)),
-			el('td', { class: 'number', title: 'lowest supported version' }, dependencies.php)));
-	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return part(['Outdated dependencies', el('span', { class: 'muted' }, ' · top 15 by dependencies that can bump and stay on the same PHP, only projects that merged my pull-request')],
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No dependencies read yet, they come once a day.'));
-}
-
 // slowestCIBox are the projects with the longest CI on a pull-request commit, see ci.go
 function slowestCIBox(projects) {
 	const numbers = ['CI run mins', 'My merged', 'My open'];
@@ -917,6 +916,7 @@ function render() {
 		failing: data.projects.reduce((sum, project) => sum + failing(project).length, 0),
 		drafts: data.projects.reduce((sum, project) => sum + drafts(project).length, 0),
 		projects: data.projects.length,
+		dependencies: data.projects.filter(outdated).length,
 	};
 	document.getElementById('tabs').replaceChildren(...Object.entries(tabs).filter(([key]) => key !== 'drafts' || counts.drafts).map(([key, label]) =>
 		el('button', { 'aria-current': key === tab, onclick: () => { location.hash = key; } }, icon(tabIcons[key]), label,
@@ -933,7 +933,7 @@ function render() {
 	const needle = filter.value.trim().toLowerCase();
 	const matches = (project) => project.repo.toLowerCase().includes(needle);
 	const projects = data.projects.filter(matches);
-	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView }[tab](projects, data.all_projects.filter(matches)));
+	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView }[tab](projects, data.all_projects.filter(matches)));
 }
 
 async function load(fresh) {

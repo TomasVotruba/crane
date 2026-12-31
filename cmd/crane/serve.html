@@ -868,7 +868,7 @@ const leakColumns = [
 	{ key: 'open', label: 'My open', number: true, state: 'open' },
 ];
 const leaksView = (projects) => [
-	el('p', { class: 'muted' }, 'Classes that no other class uses, tests left out; those loaded from a scanned directory are listed too, so check each one; projects with karma ' + leaksKarma + '+, measured by class-leak on ' + data.leaked_classes.measured_at),
+	el('p', { class: 'muted' }, 'Classes that no other class uses, tests left out; some may be loaded in a way class-leak does not see, so check each one; projects with karma ' + leaksKarma + '+, measured by class-leak on ' + data.leaked_classes.measured_at),
 	...sortedTable(projects.filter(leaks), leakColumns, 'leaks'),
 ];
 

@@ -2422,7 +2422,11 @@
         "min_php": "8.2",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: the maintainer prefers to keep docblocks as they are, removing duplicated tags leaves some with only half of the parameters listed",
+            "source": "https://github.com/poweradmin/poweradmin/pull/2085#issuecomment-8250139206"
+        }
     },
     {
         "repo": "DOMjudge/domjudge",

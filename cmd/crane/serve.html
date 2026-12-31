@@ -768,7 +768,7 @@ function table(projects, columns, tab) {
 			}
 			if (column.state) return el('td', { class: 'number', title: column.title ? column.title(project) : '' }, stateCount(column.state, project[column.key]));
 			const value = column.show ? column.show(project) : valueOf(project, column);
-			return el('td', { class: column.number ? 'number' : 'nowrap', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value.toLocaleString());
+			return el('td', { class: column.number ? 'number' : 'nowrap', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value instanceof Node ? value : value.toLocaleString());
 		}));
 		if (!isOpen) return [row];
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: columns.length },
@@ -843,11 +843,18 @@ const dependencyGroupColumns = (key, label, section) => {
 		{ key: key + '_age', label: 'Median age', number: true, value: (p) => numbers(p) && numbers(p).median_age_days, show: (p) => numbers(p) ? ageText(numbers(p).median_age_days) : '', title: () => 'half of the used releases are younger' },
 	];
 };
+// my open pull-requests that upgrade a dependency, drafts too, known only by the title, e.g. "Bump PHPUnit to 12"
+const upgradePullRequests = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && /\b(bump|upgrade|update)\b/i.test(pr.title));
+// PHPUnit bump to a new major, whatever the median age of dev dependencies
+const phpunitBump = (project) => project.dependencies.bumps.find((bump) => bump.name === 'phpunit/phpunit' && bump.major);
+const majorOf = (version) => parseInt(version, 10);
 const dependencyColumns = [
 	{ key: 'repo', label: 'Project' },
 	...dependencyGroupColumns('src', 'Src', 'require'),
 	...dependencyGroupColumns('dev', 'Dev', 'require-dev'),
+	{ key: 'phpunit', label: 'PHPUnit', number: true, value: (p) => phpunitBump(p) ? majorOf(phpunitBump(p).to) - majorOf(phpunitBump(p).from) : null, show: (p) => phpunitBump(p) ? majorOf(phpunitBump(p).from) + ' → ' + majorOf(phpunitBump(p).to) : '', title: () => 'new major version that runs on the lowest supported PHP' },
 	{ key: 'php', label: 'PHP', value: (p) => p.dependencies.php, title: () => 'lowest supported version' },
+	{ key: 'upgrades', label: 'Open upgrade', number: true, value: (p) => upgradePullRequests(p).length || null, show: (p) => upgradePullRequests(p).length ? el('span', {}, ...upgradePullRequests(p).flatMap((pr, index) => [index ? ', ' : '', link(pr.url, '#' + pr.number)])) : '', title: (p) => upgradePullRequests(p).map((pr) => pr.title).join('\n') },
 	{ key: 'open', label: 'My open', number: true, state: 'open' },
 ];
 const dependenciesView = (projects) => [

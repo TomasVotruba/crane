@@ -37,7 +37,7 @@ func TestLoadMonthlyFromCache(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "monthly.json")
 	now := time.Now().UTC()
 	downloads := 500
-	cached := map[string]monthlyNumbers{"a/one": {MergedPRs: 40, Package: "a/one", Downloads: &downloads}, "b/two": {MergedPRs: 5}}
+	cached := map[string]monthlyNumbers{"a/one": {MergedPRs: 40, Package: "a/one", Downloads: &downloads, Dependencies: &projectDependencies{PHP: "8.2.0", Total: 12}}, "b/two": {MergedPRs: 5}}
 	if err := writeJSON(path, monthlyCache{UpdatedAt: now.Add(-time.Hour), Projects: cached}); err != nil {
 		t.Fatal(err)
 	}
@@ -50,6 +50,9 @@ func TestLoadMonthlyFromCache(t *testing.T) {
 	addMonthly(projects, monthly)
 	if projects[0].MergedPRs30d != 40 || projects[0].Downloads30d == nil || *projects[0].Downloads30d != 500 {
 		t.Errorf("want fresh numbers, got %+v", projects[0])
+	}
+	if projects[0].Dependencies == nil || projects[0].Dependencies.Total != 12 {
+		t.Errorf("want dependencies from the export, got %+v", projects[0].Dependencies)
 	}
 	if projects[1].Downloads30d != nil {
 		t.Errorf("want no downloads outside Packagist, got %+v", projects[1])

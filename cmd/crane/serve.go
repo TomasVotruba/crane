@@ -253,17 +253,18 @@ type dashboard struct {
 
 // listedProject is the part of projects.json shown in the dashboard
 type listedProject struct {
-	Repo         string          `json:"repo"`
-	Stars        int             `json:"stars"`
-	MergedPRs30d int             `json:"merged_prs_30d"`
-	Package      string          `json:"package"`       // on Packagist, not in projects.json
-	Downloads30d *int            `json:"downloads_30d"` // from Packagist, not in projects.json
-	PHPStan      *usedTool       `json:"phpstan"`       // from the export, not in projects.json
-	CIMinutes    *float64        `json:"ci_minutes"`    // from GitHub Actions, not in projects.json
-	MinPHP       *string         `json:"min_php"`
-	Rector       json.RawMessage `json:"rector"`
-	UsageScore   *int            `json:"usage_score"`
-	Avoid        json.RawMessage `json:"avoid,omitempty"` // reason and source, no new pull-requests
+	Repo         string               `json:"repo"`
+	Stars        int                  `json:"stars"`
+	MergedPRs30d int                  `json:"merged_prs_30d"`
+	Package      string               `json:"package"`       // on Packagist, not in projects.json
+	Downloads30d *int                 `json:"downloads_30d"` // from Packagist, not in projects.json
+	PHPStan      *usedTool            `json:"phpstan"`       // from the export, not in projects.json
+	Dependencies *projectDependencies `json:"dependencies"`  // from the export, not in projects.json
+	CIMinutes    *float64             `json:"ci_minutes"`    // from GitHub Actions, not in projects.json
+	MinPHP       *string              `json:"min_php"`
+	Rector       json.RawMessage      `json:"rector"`
+	UsageScore   *int                 `json:"usage_score"`
+	Avoid        json.RawMessage      `json:"avoid,omitempty"` // reason and source, no new pull-requests
 }
 
 func serveCommand() *cli.Command {

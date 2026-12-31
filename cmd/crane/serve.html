@@ -560,6 +560,7 @@ function overviewView(projects, allProjects) {
 		hungryBox(projects),
 		mostDownloadedBox(),
 		baselinesBox(projects),
+		outdatedDependenciesBox(projects),
 		slowestCIBox(projects),
 		agentRunsBox((data.agent_runs || []).filter((run) => !run.repo || projects.some((project) => project.repo === run.repo))),
 	];
@@ -770,6 +771,7 @@ function table(projects, columns, tab) {
 			el('p', {}, 'Karma ' + project.karma + ' of 20' + (project.karma <= 5 ? ' - open 1-2 small pull-requests first, never 5 or more' : '')),
 			project.avoid ? el('p', {}, 'avoid: ' + project.avoid.reason) : '',
 			...baselineFixes(project),
+			...dependencyBumps(project),
 			project.pull_requests.length ? el('div', { class: 'box' }, ...project.pull_requests.map((pr) => pullRequest(pr))) : el('p', { class: 'muted' }, 'No pull-requests yet')))];
 	});
 	return el('div', { class: 'box scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)));
@@ -782,6 +784,19 @@ function baselineFixes(project) {
 	return [
 		el('p', {}, 'PHPStan level ' + (project.phpstan.level || '?') + ', baseline ' + baseline.errors.toLocaleString() + ' errors, ' + baseline.fixable.toLocaleString() + ' (' + baseline.fixability + ' %) fixable by Rector'),
 		...baseline.fixes.map((fix) => el('p', { class: 'muted' }, fix.identifier + ' - ' + fix.errors.toLocaleString() + ': ' + fix.rules.join(', '))),
+	];
+}
+
+const ageText = (days) => days < 60 ? days + (days === 1 ? ' day' : ' days') : Math.round(days / 30) + ' months';
+
+// direct dependencies with a newer version that runs on the lowest supported PHP, see dependencies.go
+function dependencyBumps(project) {
+	const dependencies = project.dependencies;
+	if (!dependencies) return [];
+	const { php, total, bumps, median_age_days: age } = dependencies;
+	return [
+		el('p', {}, total + ' dependencies, median age ' + ageText(age) + ', ' + (bumps.length ? bumps.length + ' can bump and stay on PHP ' + php : 'all up to date on PHP ' + php)),
+		...bumps.map((bump) => el('p', { class: 'muted' }, bump.name + ' ' + bump.from + ' → ' + bump.to + (bump.major ? ' (major)' : ''))),
 	];
 }
 
@@ -861,6 +876,23 @@ function baselinesBox(projects) {
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
 	return part(['Fat PHPStan baselines', el('span', { class: 'muted' }, ' · top 30 of the 100 projects with the most stars, on the latest base branch')],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No baselines read yet, reload in a moment.'));
+}
+
+// outdatedDependenciesBox are the projects with the most dependencies to bump without raising PHP, see dependencies.go
+function outdatedDependenciesBox(projects) {
+	const numbers = ['Can bump', 'To new major', 'Dependencies', 'Median age', 'PHP'];
+	const rows = projects.filter((project) => project.dependencies?.bumps.length)
+		.sort((a, b) => b.dependencies.bumps.length - a.dependencies.bumps.length || b.dependencies.median_age_days - a.dependencies.median_age_days)
+		.slice(0, 15).map(({ repo, dependencies }) => el('tr', {},
+			el('td', {}, link('https://github.com/' + repo, repo)),
+			el('td', { class: 'number', title: dependencies.bumps.map((bump) => bump.name + ' ' + bump.from + ' → ' + bump.to).join('\n') }, String(dependencies.bumps.length)),
+			el('td', { class: 'number' }, String(dependencies.bumps.filter((bump) => bump.major).length)),
+			el('td', { class: 'number', title: 'direct ones in composer.json' }, String(dependencies.total)),
+			el('td', { class: 'number', title: 'half of the used releases are younger' }, ageText(dependencies.median_age_days)),
+			el('td', { class: 'number', title: 'lowest supported version' }, dependencies.php)));
+	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
+	return part(['Outdated dependencies', el('span', { class: 'muted' }, ' · top 15 by dependencies that can bump and stay on the same PHP, only projects that merged my pull-request')],
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No dependencies read yet, they come once a day.'));
 }
 
 // slowestCIBox are the projects with the longest CI on a pull-request commit, see ci.go

@@ -1873,6 +1873,17 @@
         }
     },
     {
+        "repo": "openai-php/laravel",
+        "url": "https://github.com/openai-php/laravel",
+        "snapshot": null,
+        "stars": 3766,
+        "merged_prs_30d": 4,
+        "min_php": "8.2",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "espocrm/espocrm",
         "url": "https://github.com/espocrm/espocrm",
         "snapshot": null,

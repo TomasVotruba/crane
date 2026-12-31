@@ -1996,7 +1996,11 @@
         "min_php": "8.4",
         "rector": null,
         "usage_score": 0,
-        "config": null
+        "config": null,
+        "avoid": {
+            "reason": "do not contribute: void return types on closures were left out on purpose, as they add nothing",
+            "source": "https://github.com/pelican/panel/pull/2944#issuecomment-8263786532"
+        }
     },
     {
         "repo": "Novik/ruTorrent",

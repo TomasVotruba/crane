@@ -1053,6 +1053,21 @@
         }
     },
     {
+        "repo": "yiisoft/db",
+        "url": "https://github.com/yiisoft/db",
+        "snapshot": null,
+        "stars": 212,
+        "merged_prs_30d": 4,
+        "min_php": "8.1",
+        "rector": {
+            "constraint": "^2.6.7",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "MahoCommerce/maho",
         "url": "https://github.com/MahoCommerce/maho",
         "snapshot": null,
@@ -1070,6 +1085,51 @@
             "reason": "do not contribute: only bug fixes are welcome, small refactorings and style changes are not",
             "source": "https://github.com/MahoCommerce/maho/pull/2295#issuecomment-8145751789"
         }
+    },
+    {
+        "repo": "yiisoft/validator",
+        "url": "https://github.com/yiisoft/validator",
+        "snapshot": null,
+        "stars": 165,
+        "merged_prs_30d": 2,
+        "min_php": "8.1",
+        "rector": {
+            "constraint": "^2.6.6",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "yiisoft/active-record",
+        "url": "https://github.com/yiisoft/active-record",
+        "snapshot": null,
+        "stars": 117,
+        "merged_prs_30d": 5,
+        "min_php": "8.1",
+        "rector": {
+            "constraint": "^2.2.3",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "yiisoft/html",
+        "url": "https://github.com/yiisoft/html",
+        "snapshot": null,
+        "stars": 59,
+        "merged_prs_30d": 2,
+        "min_php": "8.1",
+        "rector": {
+            "constraint": "^2.0.17",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
     },
     {
         "repo": "computablefacts/cywise",

@@ -103,8 +103,8 @@
 	.spark.purple { --spark: var(--purple); }
 	.spark.green { --spark: var(--green); }
 	.spark .today text { fill: var(--text); font-weight: 700; font-size: 12px; }
-	.columns { columns: 3; column-gap: 16px; }
-	.columns .box { break-inside: avoid; }
+	.columns { columns: 3; column-gap: 32px; }
+	.columns .box { break-inside: avoid; margin-bottom: 32px; }
 	.columns .group { border-top: 0; }
 	.more { width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--link); font-size: 12px; }
 	.columns .pr { flex-wrap: wrap; }
@@ -121,7 +121,7 @@
 	.part { margin: 48px 0; }
 	.part > .box > p { margin: 0; padding: 10px 16px; }
 	/* the last box in columns has a margin of its own */
-	.part > .columns { margin-bottom: -16px; }
+	.part > .columns { margin-bottom: -32px; }
 	.tile .copy { margin: -4px 0 -4px auto; color: var(--text); }
 	.heading { display: flex; align-items: center; gap: 8px; }
 	.row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 16px; border: 0; border-radius: 0; text-align: left; }
@@ -421,7 +421,7 @@ function preferences(project) {
 // texts of the tabs that waitingView shows, by the key of the tab
 const waitingTexts = {
 	green: { empty: 'No green pull-requests.', title: 'Waiting for merge', note: 'with a pull-request waiting', count: () => ' waiting' },
-	failing: { empty: 'No failing CI.', title: 'Failing CI', note: 'with a failing CI', count: () => ' failing' },
+	failing: { empty: 'No failing CI.', title: 'Failing CI', count: () => ' failing' },
 	drafts: { empty: 'No drafts.', title: 'Drafts', note: 'with a draft', count: (count) => count === 1 ? ' draft' : ' drafts' },
 };
 
@@ -461,7 +461,7 @@ function waitingView(projects, select, tab) {
 	return [
 		el('div', { class: 'tiles' },
 			tile(texts.title, all.length, '', 'pull-requests'),
-			tile('Projects', found.length, '', texts.note),
+			texts.note ? tile('Projects', found.length, '', texts.note) : '',
 			tile('Conflicts', conflicts, conflicts ? 'red' : '', (conflicts ? 'to resolve before merge' : 'nothing to resolve') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : ''), rebaseButton(all, true))),
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)

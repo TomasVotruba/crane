@@ -553,7 +553,7 @@ function overviewView(projects, allProjects) {
 	return [
 		el('div', { class: 'tiles' },
 			tile('Merged in 7 days', count((pr) => inWeek(pr.merged_at)), count((pr) => inWeek(pr.merged_at, 1)) + ' the week before', '', trend((pr) => pr.merged_at, 'purple')),
-			tile('Opened today', count((pr) => onDay(pr.created_at)), count((pr) => onDay(pr.created_at, 1)) + ' yesterday', '', trend((pr) => pr.created_at, 'green'))),
+			tile('Opened in 7 days', count((pr) => inWeek(pr.created_at)), count((pr) => inWeek(pr.created_at, 1)) + ' the week before', '', trend((pr) => pr.created_at, 'green'))),
 		favoritesBox(projects),
 		commentsPart(attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),

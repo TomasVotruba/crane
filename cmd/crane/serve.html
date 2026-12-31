@@ -863,12 +863,12 @@ const leakColumns = [
 	{ key: 'karma', label: 'Karma', number: true, title: (p) => karmaHint(p.karma) },
 	{ key: 'total', label: 'Leaked classes', number: true, value: (p) => leaks(p).total },
 	{ key: 'no_parent', label: 'No parent', number: true, value: (p) => leaks(p).no_parent, title: () => 'without a parent class or interface, the most reliable ones' },
-	{ key: 'with_parent', label: 'With parent', number: true, value: (p) => leaks(p).with_parent, title: () => 'often used by a config, by their name or by other projects' },
+	{ key: 'with_parent', label: 'With parent', number: true, value: (p) => leaks(p).with_parent, title: () => 'often loaded from a scanned directory or used by other projects' },
 	{ key: 'traits', label: 'Traits', number: true, value: (p) => leaks(p).traits },
 	{ key: 'open', label: 'My open', number: true, state: 'open' },
 ];
 const leaksView = (projects) => [
-	el('p', { class: 'muted' }, 'Classes that no other class uses, tests left out; use in configs and templates is not seen, so check each one; projects with karma ' + leaksKarma + '+, measured by class-leak on ' + data.leaked_classes.measured_at),
+	el('p', { class: 'muted' }, 'Classes that no other class uses, tests left out; those loaded from a scanned directory are listed too, so check each one; projects with karma ' + leaksKarma + '+, measured by class-leak on ' + data.leaked_classes.measured_at),
 	...sortedTable(projects.filter(leaks), leakColumns, 'leaks'),
 ];
 

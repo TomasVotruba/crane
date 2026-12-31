@@ -90,6 +90,11 @@ var reportChecks = regexp.MustCompile(`(?i)coverage|^codecov/|\b(composer|npm)[ 
 //go:embed serve.html
 var dashboardPage []byte
 
+// leakedClasses are counts of unused classes per project, measured by hand with class-leak on the base branch, without tests
+//
+//go:embed leaked-classes.json
+var leakedClasses json.RawMessage
+
 type actor struct {
 	Login string `json:"login"`
 	Type  string `json:"__typename"`
@@ -249,6 +254,7 @@ type dashboard struct {
 	Baselines []fatBaseline `json:"baselines,omitempty"`
 	// packages without any pull-request of mine, see downloads.go
 	MostDownloaded []downloadedPackage `json:"most_downloaded"`
+	LeakedClasses  json.RawMessage     `json:"leaked_classes,omitempty"` // set only in responses
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -473,6 +479,7 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 		}
 		addPullRequests(loaded.AgentRuns, loaded.Projects)
 		loaded.Baselines = suggester.baselines(loaded.Projects)
+		loaded.LeakedClasses = leakedClasses
 		sendJSON(w, loaded)
 	})
 	// starts an agent that prepares the pull-request; JSON only, the same as below

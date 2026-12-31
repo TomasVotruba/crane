@@ -308,3 +308,25 @@ func TestDashboardHandler(t *testing.T) {
 		t.Errorf("page works without data, got %d", code)
 	}
 }
+
+func TestLeakedClasses(t *testing.T) {
+	var leaked struct {
+		Projects map[string]struct {
+			Total      int `json:"total"`
+			NoParent   int `json:"no_parent"`
+			WithParent int `json:"with_parent"`
+			Traits     int `json:"traits"`
+		} `json:"projects"`
+	}
+	if err := json.Unmarshal(leakedClasses, &leaked); err != nil {
+		t.Fatal(err)
+	}
+	if len(leaked.Projects) == 0 {
+		t.Error("no projects")
+	}
+	for repo, counts := range leaked.Projects {
+		if counts.Total != counts.NoParent+counts.WithParent+counts.Traits {
+			t.Errorf("%s: total does not match its parts: %+v", repo, counts)
+		}
+	}
+}

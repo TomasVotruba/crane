@@ -424,7 +424,7 @@ function preferences(project) {
 const waitingTexts = {
 	green: { empty: 'No green pull-requests.', title: 'Waiting for merge', note: 'with a pull-request waiting', count: () => ' waiting' },
 	failing: { empty: 'No failing CI.', title: 'Failing CI', count: () => ' failing' },
-	drafts: { empty: 'No drafts.', title: 'Drafts', note: 'with a draft', count: (count) => count === 1 ? ' draft' : ' drafts' },
+	drafts: { empty: 'No drafts.', count: (count) => count === 1 ? ' draft' : ' drafts' },
 };
 
 // limitedPullRequests lists the first ones up to the limit, the rest under a toggle remembered by the key
@@ -439,7 +439,7 @@ function limitedPullRequests(prs, limit, key) {
 	];
 }
 
-// waitingView is the tab "Green", "Failing CI" or "Drafts": it counts the pull-requests that select picks from a project and their conflicts, then lists them by project, those with a conflict on the top, then those with the most
+// waitingView is the tab "Green", "Failing CI" or "Drafts": it counts the pull-requests that select picks from a project and their conflicts, not in "Drafts", then lists them by project, those with a conflict on the top, then those with the most
 function waitingView(projects, select, tab) {
 	const texts = waitingTexts[tab];
 	const found = projects.filter((project) => select(project).length);
@@ -461,10 +461,10 @@ function waitingView(projects, select, tab) {
 	};
 	const tile = (title, value, color, note, button = '') => el('div', { class: 'tile' }, title, el('strong', { class: color }, String(value)), el('div', { class: 'heading meta' }, note, button));
 	return [
-		el('div', { class: 'tiles' },
+		texts.title ? el('div', { class: 'tiles' },
 			tile(texts.title, all.length, '', 'pull-requests'),
 			texts.note ? tile('Projects', found.length, '', texts.note) : '',
-			tile('Conflicts', conflicts, conflicts ? 'red' : '', (conflicts ? 'to resolve before merge' : 'nothing to resolve') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : ''), rebaseButton(all, true))),
+			tile('Conflicts', conflicts, conflicts ? 'red' : '', (conflicts ? 'to resolve before merge' : 'nothing to resolve') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : ''), rebaseButton(all, true))) : '',
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
 			.map((group) => el('div', { class: 'columns' }, ...group.map(box))),

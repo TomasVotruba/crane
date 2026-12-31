@@ -185,7 +185,7 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-const sorts = { projects: { key: 'open', descending: true }, dependencies: { key: 'bumps', descending: true } };
+const sorts = { projects: { key: 'open', descending: true }, dependencies: { key: 'src_bumps', descending: true } };
 const expanded = new Set();
 // projects with all pull-requests shown in "Green", "Merged" or "Drafts", the others only have the first greenLimit
 const expandedGreen = new Set();
@@ -798,10 +798,16 @@ const ageText = (days) => days < 60 ? days + (days === 1 ? ' day' : ' days') : M
 function dependencyBumps(project) {
 	const dependencies = project.dependencies;
 	if (!dependencies) return [];
-	const { php, total, bumps, median_age_days: age } = dependencies;
-	return [
-		el('p', {}, total + ' dependencies, median age ' + ageText(age) + ', ' + (bumps.length ? bumps.length + ' can bump and stay on PHP ' + php : 'all up to date on PHP ' + php)),
+	const { php, bumps } = dependencies;
+	const group = (label, numbers, bumps) => [
+		el('p', {}, numbers.total + ' ' + label + (numbers.total ? ', median age ' + ageText(numbers.median_age_days) : '') + ', ' + (bumps.length ? bumps.length + ' can bump and stay on PHP ' + php : 'all up to date on PHP ' + php)),
 		...bumps.map((bump) => el('p', { class: 'muted' }, bump.name + ' ' + bump.from + ' → ' + bump.to + (bump.major ? ' (major)' : ''))),
+	];
+	// not split in exports made before the split
+	if (!dependencies.dev) return group('dependencies', dependencies, bumps);
+	return [
+		...(dependencies.src.total ? group('src dependencies', dependencies.src, bumps.filter((bump) => !bump.dev)) : []),
+		...(dependencies.dev.total ? group('dev dependencies', dependencies.dev, bumps.filter((bump) => bump.dev)) : []),
 	];
 }
 
@@ -821,12 +827,20 @@ const projectsView = (projects) => sortedTable(projects, columns, 'projects');
 
 // projects with a dependency to bump without raising PHP, a click on one lists them
 const outdated = (project) => Boolean(project.dependencies?.bumps.length);
+// columns of "src" or "dev" dependencies, empty when the project has none
+const dependencyGroupColumns = (key, label, section) => {
+	const numbers = (p) => p.dependencies[key]?.total ? p.dependencies[key] : null;
+	const bumps = (p) => p.dependencies.bumps.filter((bump) => bump.dev === (key === 'dev'));
+	return [
+		{ key: key + '_bumps', label: label + ' can bump', number: true, value: (p) => numbers(p) && bumps(p).length, show: (p) => numbers(p) ? bumps(p).length + ' / ' + numbers(p).total : '', title: () => 'out of direct ones in "' + section + '", a newer stable version runs on the lowest supported PHP' },
+		{ key: key + '_major', label: 'To new major', number: true, value: (p) => numbers(p) && bumps(p).filter((bump) => bump.major).length },
+		{ key: key + '_age', label: 'Median age', number: true, value: (p) => numbers(p) && numbers(p).median_age_days, show: (p) => numbers(p) ? ageText(numbers(p).median_age_days) : '', title: () => 'half of the used releases are younger' },
+	];
+};
 const dependencyColumns = [
 	{ key: 'repo', label: 'Project' },
-	{ key: 'bumps', label: 'Can bump', number: true, value: (p) => p.dependencies.bumps.length, title: () => 'newer stable version runs on the lowest supported PHP' },
-	{ key: 'major', label: 'To new major', number: true, value: (p) => p.dependencies.bumps.filter((bump) => bump.major).length },
-	{ key: 'total', label: 'Dependencies', number: true, value: (p) => p.dependencies.total, title: () => 'direct ones in composer.json' },
-	{ key: 'age', label: 'Median age', number: true, value: (p) => p.dependencies.median_age_days, show: (p) => ageText(p.dependencies.median_age_days), title: () => 'half of the used releases are younger' },
+	...dependencyGroupColumns('src', 'Src', 'require'),
+	...dependencyGroupColumns('dev', 'Dev', 'require-dev'),
 	{ key: 'php', label: 'PHP', value: (p) => p.dependencies.php, title: () => 'lowest supported version' },
 	{ key: 'open', label: 'My open', number: true, state: 'open' },
 ];

@@ -21,6 +21,15 @@ type projectDependencies struct {
 	Total         int              `json:"total"`
 	MedianAgeDays int              `json:"median_age_days"`
 	Bumps         []dependencyBump `json:"bumps"`
+	// the same split to "require" and "require-dev", nil in exports made before the split
+	Src *dependencyGroup `json:"src,omitempty"`
+	Dev *dependencyGroup `json:"dev,omitempty"`
+}
+
+// dependencyGroup has a median age 0 when it is empty
+type dependencyGroup struct {
+	Total         int `json:"total"`
+	MedianAgeDays int `json:"median_age_days"`
 }
 
 // dependencyBump leads to the newest stable version that still runs on the project's lowest PHP
@@ -29,6 +38,7 @@ type dependencyBump struct {
 	From  string `json:"from"`
 	To    string `json:"to"`
 	Major bool   `json:"major"`
+	Dev   bool   `json:"dev"` // from "require-dev"
 }
 
 // shownPackage is a row of "composer show --latest --format=json"
@@ -50,7 +60,8 @@ func measureDependencies(ctx context.Context, dir string) (*projectDependencies,
 	if dir == "" {
 		return nil, nil
 	}
-	php := lowestPHP(readText(filepath.Join(dir, "composer.json")))
+	composerJSON := readText(filepath.Join(dir, "composer.json"))
+	php := lowestPHP(composerJSON)
 	if php == "" {
 		return nil, nil
 	}
@@ -80,7 +91,7 @@ func measureDependencies(ctx context.Context, dir string) (*projectDependencies,
 	if err := json.Unmarshal(output, &shown); err != nil {
 		return nil, err
 	}
-	return summarizeDependencies(php, shown.Locked, time.Now()), nil
+	return summarizeDependencies(php, shown.Locked, devPackages(composerJSON), time.Now()), nil
 }
 
 // composerDirectory prefers the root, then the first directory with composer.json, e.g. "api"
@@ -139,16 +150,44 @@ func lowestPHP(composerJSON string) string {
 	return ""
 }
 
+// devPackages are lowercase names only in "require-dev"
+func devPackages(composerJSON string) map[string]bool {
+	var composer struct {
+		Require    json.RawMessage `json:"require"`
+		RequireDev json.RawMessage `json:"require-dev"`
+	}
+	_ = json.Unmarshal([]byte(composerJSON), &composer)
+	// an empty section can be a list, "[]"
+	var require, requireDev map[string]any
+	_ = json.Unmarshal(composer.Require, &require)
+	_ = json.Unmarshal(composer.RequireDev, &requireDev)
+
+	dev := map[string]bool{}
+	for name := range requireDev {
+		dev[strings.ToLower(name)] = true
+	}
+	for name := range require {
+		delete(dev, strings.ToLower(name))
+	}
+	return dev
+}
+
 // summarizeDependencies leaves out packages without a public release, e.g. local ones
-func summarizeDependencies(php string, packages []shownPackage, now time.Time) *projectDependencies {
+func summarizeDependencies(php string, packages []shownPackage, dev map[string]bool, now time.Time) *projectDependencies {
 	dependencies := &projectDependencies{PHP: php, Bumps: []dependencyBump{}}
-	var ages []int
+	var srcAges, devAges []int
 	for _, shown := range packages {
 		released, err := time.Parse(time.RFC3339, shown.ReleaseDate)
 		if err != nil || !strings.ContainsAny(shown.Latest, "0123456789") {
 			continue
 		}
-		ages = append(ages, max(0, int(now.Sub(released).Hours()/24)))
+		age := max(0, int(now.Sub(released).Hours()/24))
+		isDev := dev[strings.ToLower(shown.Name)]
+		if isDev {
+			devAges = append(devAges, age)
+		} else {
+			srcAges = append(srcAges, age)
+		}
 
 		from := stableVersionRegex.FindStringSubmatch(shown.Version)
 		to := stableVersionRegex.FindStringSubmatch(shown.Latest)
@@ -156,15 +195,23 @@ func summarizeDependencies(php string, packages []shownPackage, now time.Time) *
 		if from == nil || to == nil || compareVersions(to[1], from[1]) <= 0 {
 			continue
 		}
-		dependencies.Bumps = append(dependencies.Bumps, dependencyBump{Name: shown.Name, From: from[1], To: to[1], Major: isMajorBump(from[1], to[1])})
+		dependencies.Bumps = append(dependencies.Bumps, dependencyBump{Name: shown.Name, From: from[1], To: to[1], Major: isMajorBump(from[1], to[1]), Dev: isDev})
 	}
-	if len(ages) == 0 {
+	all := newDependencyGroup(slices.Concat(srcAges, devAges))
+	if all.Total == 0 {
 		return nil
 	}
-	slices.Sort(ages)
-	dependencies.Total = len(ages)
-	dependencies.MedianAgeDays = ages[len(ages)/2]
+	dependencies.Total, dependencies.MedianAgeDays = all.Total, all.MedianAgeDays
+	dependencies.Src, dependencies.Dev = newDependencyGroup(srcAges), newDependencyGroup(devAges)
 	return dependencies
+}
+
+func newDependencyGroup(ages []int) *dependencyGroup {
+	if len(ages) == 0 {
+		return &dependencyGroup{}
+	}
+	slices.Sort(ages)
+	return &dependencyGroup{Total: len(ages), MedianAgeDays: ages[len(ages)/2]}
 }
 
 // isMajorBump counts "0.2" to "0.3" as major too, same as the composer caret

@@ -56,6 +56,7 @@ make build
 ./crane export
 
 # projects and my pull-requests in the browser, on http://127.0.0.1:8090; agents and curl get JSON there
+# worktrees of the clones are removed once their pull-request is merged, the branch stays
 # the homepage suggests next pull-requests from a daily rustor scan of the clones, first ones for new projects and easy steps first; "Prepare PR" starts an agent that pushes the branch and opens the form of the new pull-request in Chrome
 ./crane serve
 

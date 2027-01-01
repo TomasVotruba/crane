@@ -266,12 +266,6 @@ func (s *store) finishAgentRun(run agentRun, finishedAt time.Time) error {
 	return err
 }
 
-// failRunningRuns closes the runs a stopped server left behind
-func (s *store) failRunningRuns(finishedAt time.Time) error {
-	_, err := s.db.Exec("UPDATE agent_runs SET status = 'failed', finished_at = ? WHERE status = 'running'", finishedAt.Format(time.RFC3339))
-	return err
-}
-
 // agentRuns are all runs, the oldest first
 func (s *store) agentRuns() ([]agentRun, error) {
 	rows, err := s.db.Query("SELECT id, repo, rule, status, started_at, finished_at, link, title, body, log FROM agent_runs ORDER BY id")

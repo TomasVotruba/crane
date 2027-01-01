@@ -59,26 +59,28 @@ func (s *suggester) startRebase(projects []dashboardProject, urls []string, scri
 	if run.ID, err = s.store.addAgentRun(run); err != nil {
 		return 0, err
 	}
-	finish := func(output string, err error) {
-		run.Status = "done"
-		run.Title = rebaseSummary(output)
-		if err != nil || run.Title == "" {
-			run.Status = "failed"
-		}
-		if err := s.store.finishAgentRun(run, time.Now().UTC()); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-		}
-		if run.Status == "done" {
-			s.notify("Rebase of conflicts finished", run.Title)
-		} else {
-			s.notify("Rebase of conflicts failed", run.Rule)
-		}
-	}
+	finish := func(output string, err error) { s.finishRebase(run, output, err) }
 	if err := s.startAgent(run, rebasePrompt(picked, s.clonesDir, script), finish); err != nil {
 		finish("", err)
 		return 0, err
 	}
 	return run.ID, nil
+}
+
+func (s *suggester) finishRebase(run agentRun, output string, err error) {
+	run.Status = "done"
+	run.Title = rebaseSummary(output)
+	if err != nil || run.Title == "" {
+		run.Status = "failed"
+	}
+	if err := s.store.finishAgentRun(run, time.Now().UTC()); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+	}
+	if run.Status == "done" {
+		s.notify("Rebase of conflicts finished", run.Title)
+	} else {
+		s.notify("Rebase of conflicts failed", run.Rule)
+	}
 }
 
 func rebasePrompt(urls []string, clonesDir string, script bool) string {

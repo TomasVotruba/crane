@@ -16,13 +16,14 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
 const (
 	suggestTTL      = 24 * time.Hour  // clones are scanned once a day
 	suggestLimit    = 10              // suggestions in each of the 2 tables on the homepage
-	scanVersion     = 3               // raised when a scan finds more, older scans are thrown away
+	scanVersion     = 4               // raised when a scan finds more, older scans are thrown away
 	suggestMaxFiles = 150             // a bigger change is too much for one pull-request
 	hungryDays      = 30              // a project that merged my pull-request in these days wants more
 	suggestMinFiles = 30              // a smaller change is not worth a pull-request, or is a leftover of an older one
@@ -146,10 +147,6 @@ func newSuggester(cacheDir, clonesDir string, store *store) *suggester {
 	_ = readJSON(s.path, &s.state)
 	if s.state.Projects == nil || s.state.Version != scanVersion {
 		s.state = suggestState{Version: scanVersion, Projects: map[string]projectScan{}}
-	}
-	// agents do not outlive the server
-	if err := store.failRunningRuns(time.Now().UTC()); err != nil {
-		fmt.Fprintln(os.Stderr, err)
 	}
 	return s
 }
@@ -649,28 +646,84 @@ func (s *suggester) start(projects []dashboardProject, repo, rule string) (int64
 	if run.ID, err = s.store.addAgentRun(run); err != nil {
 		return 0, err
 	}
-	finish := func(output string, err error) {
-		// without a pushed branch there is nothing made, the rule stays suggested
-		run.Status = "done"
-		run.Title, run.Body, run.Link = agentResult(output, repo)
-		if err != nil || run.Link == "" {
-			run.Status = "failed"
-		}
-		if err := s.store.finishAgentRun(run, time.Now().UTC()); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-		}
-		if run.Status == "done" {
-			s.openLink(run.Link)
-			s.notify("Pull-request to "+repo+" is ready", cmp.Or(run.Title, rule))
-		} else {
-			s.notify("Agent on "+repo+" failed", rule)
-		}
-	}
+	finish := func(output string, err error) { s.finishSuggestion(run, output, err) }
 	if err := s.startAgent(run, agentPrompt(*picked, filepath.Join(s.clonesDir, repo)), finish); err != nil {
 		finish("", err)
 		return 0, err
 	}
 	return run.ID, nil
+}
+
+func (s *suggester) finishSuggestion(run agentRun, output string, err error) {
+	// without a pushed branch there is nothing made, the rule stays suggested
+	run.Status = "done"
+	run.Title, run.Body, run.Link = agentResult(output, run.Repo)
+	if err != nil || run.Link == "" {
+		run.Status = "failed"
+	}
+	if err := s.store.finishAgentRun(run, time.Now().UTC()); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+	}
+	if run.Status == "done" {
+		s.openLink(run.Link)
+		s.notify("Pull-request to "+run.Repo+" is ready", cmp.Or(run.Title, run.Rule))
+	} else {
+		s.notify("Agent on "+run.Repo+" failed", run.Rule)
+	}
+}
+
+// adoptRuns finishes the runs a stopped server left behind, each once its agent ends, as agents outlive the server
+func (s *suggester) adoptRuns() error {
+	runs, err := s.store.agentRuns()
+	if err != nil {
+		return err
+	}
+	for _, run := range runs {
+		if run.Status != "running" {
+			continue
+		}
+		go func() {
+			err := waitForAgent(run.Log)
+			output := strings.Join(agentLogLines(run.Log), "\n")
+			if run.Repo == "" {
+				s.finishRebase(run, output, err)
+			} else {
+				s.finishSuggestion(run, output, err)
+			}
+		}()
+	}
+	return nil
+}
+
+// waitForAgent waits until the agent releases the lock on its log, then tells if it ended well
+func waitForAgent(path string) error {
+	log, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer log.Close()
+	for {
+		if err = syscall.Flock(int(log.Fd()), syscall.LOCK_EX); err != syscall.EINTR {
+			break
+		}
+	}
+	if err != nil {
+		return err
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	for line := range strings.Lines(string(data)) {
+		var event struct {
+			Type    string `json:"type"`
+			IsError bool   `json:"is_error"`
+		}
+		if json.Unmarshal([]byte(line), &event) == nil && event.Type == "result" && !event.IsError {
+			return nil
+		}
+	}
+	return errors.New("the agent stopped without a result")
 }
 
 func agentPrompt(item suggestion, clone string) string {
@@ -697,7 +750,8 @@ func agentPrompt(item suggestion, clone string) string {
 }
 
 // startAgent runs Claude Code without a terminal in the working directory of the server; its output goes to the log
-// as one JSON event per line, so the page shows the progress while it runs
+// as one JSON event per line, so the page shows the progress while it runs. The agent holds a lock on the log until it
+// ends, so the next server knows it still runs, see adoptRuns.
 func startAgent(run agentRun, prompt string, finished func(output string, err error)) error {
 	if err := os.MkdirAll(filepath.Dir(run.Log), 0o755); err != nil {
 		return err
@@ -706,9 +760,15 @@ func startAgent(run agentRun, prompt string, finished func(output string, err er
 	if err != nil {
 		return err
 	}
+	if err := syscall.Flock(int(log.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		log.Close()
+		return err
+	}
 	cmd := exec.Command("claude", "-p", prompt, "--output-format", "stream-json", "--verbose")
 	cmd.Stdout = log
 	cmd.Stderr = log
+	// Ctrl+C on the server does not stop the agent
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	if err := cmd.Start(); err != nil {
 		log.Close()
 		return err

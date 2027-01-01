@@ -13,6 +13,7 @@ import (
 	"reflect"
 	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -180,13 +181,11 @@ func TestSuggesterStart(t *testing.T) {
 		t.Errorf("the next rule must be suggested, got %v", items)
 	}
 
-	// a run without a link failed, and a new server closes what the old one left
+	// an agent that crashed
 	if _, err := s.start(projects, "a/one", "simplify-empty-check"); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.store.failRunningRuns(time.Now()); err != nil {
-		t.Fatal(err)
-	}
+	finish("", errors.New("exit status 1"))
 	if items, _, _, _ := s.suggestions(projects); items[0].Run == nil || items[0].Run.Status != "failed" || opened != link {
 		t.Errorf("got %+v", items[0])
 	}
@@ -196,9 +195,117 @@ func TestSuggesterStart(t *testing.T) {
 		t.Fatal(err)
 	}
 	finish("Blocked by the code freeze.", nil)
-	want := []string{"Pull-request to a/one is ready: [php] Simplify empty checks", "Agent on a/one failed: simplify-empty-check"}
+	want := []string{"Pull-request to a/one is ready: [php] Simplify empty checks", "Agent on a/one failed: simplify-empty-check", "Agent on a/one failed: simplify-empty-check"}
 	if !reflect.DeepEqual(notes, want) {
 		t.Errorf("got %q, want %q", notes, want)
+	}
+}
+
+func TestAdoptRuns(t *testing.T) {
+	db, logs := testStore(t), t.TempDir()
+	const text = `{"type":"assistant","message":{"content":[{"type":"text","text":"%s"}]}}` + "\n"
+	const result = `{"type":"result","is_error":false}` + "\n"
+	link := fmt.Sprintf(text, "PR-TITLE: Title\\nPR-LINK: https://github.com/a/one/compare/main...me:branch?expand=1")
+	ids := map[int64]string{}
+	add := func(name, repo, log string) string {
+		path := filepath.Join(logs, name)
+		if err := os.WriteFile(path, []byte(log), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		id, err := db.addAgentRun(agentRun{Repo: repo, Rule: name, Status: "running", StartedAt: time.Now(), Log: path})
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids[id] = name
+		return path
+	}
+	add("ended", "a/one", link+result)
+	add("killed", "a/one", link)
+	add("rebase", "", fmt.Sprintf(text, "REBASE-SUMMARY: 1 of 1")+result)
+	alive := add("alive", "a/one", "")
+
+	// the same lock as startAgent takes for the agent
+	log, err := os.OpenFile(alive, os.O_WRONLY, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer log.Close()
+	if err := syscall.Flock(int(log.Fd()), syscall.LOCK_EX); err != nil {
+		t.Fatal(err)
+	}
+
+	s := newSuggester(t.TempDir(), t.TempDir(), db)
+	notes := make(chan string, 4)
+	s.openLink = func(string) {}
+	s.notify = func(title, _ string) { notes <- title }
+	if err := s.adoptRuns(); err != nil {
+		t.Fatal(err)
+	}
+	wait := func() {
+		t.Helper()
+		select {
+		case <-notes:
+		case <-time.After(10 * time.Second):
+			t.Fatal("no run finished")
+		}
+	}
+	check := func(want map[string]string) {
+		t.Helper()
+		runs, err := db.agentRuns()
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := map[string]string{}
+		for _, run := range runs {
+			got[ids[run.ID]] = run.Status
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Errorf("got %v, want %v", got, want)
+		}
+	}
+	for range 3 {
+		wait()
+	}
+	check(map[string]string{"ended": "done", "killed": "failed", "rebase": "done", "alive": "running"})
+
+	if _, err := log.WriteString(link + result); err != nil {
+		t.Fatal(err)
+	}
+	log.Close()
+	wait()
+	check(map[string]string{"ended": "done", "killed": "failed", "rebase": "done", "alive": "done"})
+}
+
+// the agent itself holds the lock, so it stays locked when the server that started it is gone
+func TestStartAgentLocksLog(t *testing.T) {
+	bin := t.TempDir()
+	release := filepath.Join(bin, "release")
+	script := "#!/bin/sh\nwhile [ ! -e " + release + " ]; do sleep 0.05; done\necho '{\"type\":\"result\",\"is_error\":false}'\n"
+	if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	run := agentRun{Log: filepath.Join(t.TempDir(), "agent.log")}
+	ended := make(chan error, 2)
+	if err := startAgent(run, "prompt", func(_ string, err error) { ended <- err }); err != nil {
+		t.Fatal(err)
+	}
+	log, err := os.Open(run.Log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer log.Close()
+	if err := syscall.Flock(int(log.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != syscall.EWOULDBLOCK {
+		t.Errorf("the log of a running agent must be locked, got %v", err)
+	}
+	go func() { ended <- waitForAgent(run.Log) }()
+	if err := os.WriteFile(release, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if err := <-ended; err != nil {
+			t.Error(err)
+		}
 	}
 }
 

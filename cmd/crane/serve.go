@@ -305,7 +305,11 @@ func serveCommand() *cli.Command {
 				return fetchCI(ctx, token, urls, previous)
 			})
 			go watcher.run(ctx, waitPoll)
-			mux := dashboardHandler(cache, newSuggester(filepath.Join(cacheDir, "crane"), defaultClonesDir, db))
+			suggester := newSuggester(filepath.Join(cacheDir, "crane"), defaultClonesDir, db)
+			if err := suggester.adoptRuns(); err != nil {
+				return err
+			}
+			mux := dashboardHandler(cache, suggester)
 			mux.HandleFunc("GET /wait", waitHandler(watcher))
 			return http.Serve(listener, mux)
 		},

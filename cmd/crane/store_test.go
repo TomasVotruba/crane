@@ -137,17 +137,12 @@ func TestStoreAgentRuns(t *testing.T) {
 		t.Errorf("got %+v, %v,\nwant %+v", got, err, []agentRun{first, second})
 	}
 
-	// the next server finds the table with all its columns, and closes the run nobody finishes anymore
+	// the next server finds the table with all its columns and the run that still runs
 	db.Close()
 	if db, err = openStore(path); err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	restarted := started.Add(time.Hour)
-	if err := db.failRunningRuns(restarted); err != nil {
-		t.Fatal(err)
-	}
-	second.Status, second.FinishedAt = "failed", &restarted
 	if got, err := db.agentRuns(); err != nil || !reflect.DeepEqual(got, []agentRun{first, second}) {
 		t.Errorf("got %+v, %v,\nwant %+v", got, err, []agentRun{first, second})
 	}

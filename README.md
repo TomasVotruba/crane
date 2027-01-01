@@ -57,7 +57,7 @@ make build
 
 # projects and my pull-requests in the browser, on http://127.0.0.1:8090; agents and curl get JSON there
 # worktrees of the clones are removed once their pull-request is merged, the branch stays
-# the homepage suggests next pull-requests from a daily rustor scan of the clones, first ones for new projects and easy steps first; "Prepare PR" starts an agent that pushes the branch and opens the form of the new pull-request in Chrome
+# the homepage suggests prompts for next pull-requests to copy to an agent, from a daily rustor scan of the clones, easy steps first; each mixes projects with my pull-requests and new ones
 # "Add Rector" on the homepage lists projects that merged many of my pull-requests, but do not use Rector yet
 ./crane serve
 

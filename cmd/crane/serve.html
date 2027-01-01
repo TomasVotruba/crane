@@ -87,7 +87,6 @@
 	.star .icon { width: 20px; height: 20px; display: block; }
 	.star[aria-pressed=true] { color: light-dark(#eac54f, #e3b341); }
 	.details .box { margin: 8px 0; }
-	.log { margin: 0; max-height: 320px; overflow: auto; white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
 	.tile { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
 	a.tile:hover { background: var(--soft); text-decoration: none; }
@@ -186,6 +185,7 @@ const expanded = new Set();
 // projects with pull-requests shown in "Merged", or all of them in "Drafts"
 const expandedProjects = new Set();
 const shownLimit = 3;
+const phpstanStep = 'PHPStan level 1 in CI'; // the same name as in suggest.go
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
 let suggestTimer = 0;
@@ -559,13 +559,13 @@ function overviewView(projects, allProjects) {
 			tile('Opened in 7 days', count((pr) => inWeek(pr.created_at)), count((pr) => inWeek(pr.created_at, 1)) + ' the week before', '', trend((pr) => pr.created_at, 'green'))),
 		favoritesBox(projects),
 		commentsPart(attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action)))),
-		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
+		promptsBox(projects),
 		addRectorBox(projects),
 		hungryBox(projects),
 	];
 }
 
-// starts an agent, see "POST /suggest" and "POST /rebase" in serve.go
+// starts an agent, see "POST /rebase" in serve.go
 async function startAgent(path, body, button) {
 	button.disabled = true;
 	try {
@@ -582,12 +582,6 @@ async function startAgent(path, body, button) {
 	}
 }
 
-function fillLog(panel, id) {
-	const log = agentLogs[id];
-	panel.textContent = log ? log.lines.join('\n\n') || 'The agent starts...' : 'Loading...';
-	panel.scrollTop = panel.scrollHeight;
-}
-
 // reads the progress of the open runs, every 3 seconds while one of them runs; see "GET /agent-log" in serve.go
 async function refreshLogs() {
 	clearTimeout(logTimer);
@@ -600,95 +594,80 @@ async function refreshLogs() {
 		running ||= agentLogs[id].status === 'running';
 		finished ||= before === 'running' && agentLogs[id].status !== 'running';
 		rebased ||= before === 'running' && agentLogs[id].status !== 'running' && (data.agent_runs || []).some((run) => run.id === id && !run.repo);
-		document.querySelectorAll('[data-log="' + id + '"]').forEach((panel) => fillLog(panel, id));
 	}));
 	// the row gets its link or the next rule; rebased pull-requests are read from GitHub again, to leave the column
 	if (finished) await load(rebased);
 	if (running) logTimer = setTimeout(refreshLogs, 3000);
 }
 
-function logToggle(run, text, color) {
-	const isOpen = openLogs.has(run.id);
-	return el('button', { class: 'toggle ' + color, 'aria-expanded': isOpen, title: run.log, onclick: () => {
-		isOpen ? openLogs.delete(run.id) : openLogs.add(run.id);
-		render();
-		refreshLogs();
-	} }, (isOpen ? '▾ ' : '▸ ') + text);
-}
-
-// runLink is the pull-request of the run, or the form of a new one until it is opened
-function runLink(run) {
-	const pr = run.pull_request;
-	if (pr) return link(pr.url, '#' + pr.number + ' ' + (pr.draft ? 'draft' : pr.state));
-	return run.link ? link(run.link, 'Create PR') : '';
-}
-
-// logRows is the progress of the agent under its row, when open
-function logRows(run, columns) {
-	if (!run || !openLogs.has(run.id)) return [];
-	const panel = el('pre', { class: 'log', 'data-log': run.id });
-	fillLog(panel, run.id);
-	// the title and the description the agent wrote, the same as in the form the link opens
-	const result = run.title ? [el('p', {}, el('strong', {}, run.title), ' ', runLink(run)), el('pre', { class: 'log' }, run.body || ''), el('p', { class: 'muted' }, 'Progress')] : [];
-	return [el('tr', { class: 'details' }, el('td', { colspan: columns }, ...result, panel))];
-}
-
-// nextStepCells are the rule, its files and the button that starts an agent, or the progress of the running one
-function nextStepCells(item) {
-	const running = item.run?.status === 'running';
-	const button = el('button', { title: 'An agent updates the clone, makes the change and pushes the branch; the form of the new pull-request then opens in Chrome' }, item.run ? 'Try again' : 'Prepare PR');
-	button.addEventListener('click', () => startAgent('/suggest', { repo: item.repo, rule: item.rule }, button));
-	return [
-		el('td', { title: (item.rules || []).join(', ') }, item.rule),
-		el('td', { class: 'number', title: 'most files one rule changes in the last scan of the latest ' + item.branch }, item.rules ? item.files.toLocaleString() : ''),
-		el('td', {}, running ? '' : button, ' ', item.run ? logToggle(item.run, running ? 'agent runs, started ' + minutesAgo(item.run.started_at) : 'failed', running ? 'amber' : 'red') : '')];
-}
-
-// favoritesBox are all starred projects, those with a next step first; hidden without any
+// favoritesBox are all starred projects; hidden without any
 function favoritesBox(projects) {
-	const suggestion = (project) => (data.suggestions || []).find((item) => item.repo === project.repo);
-	const favorites = projects.filter((project) => project.favorite).sort((a, b) => Boolean(suggestion(b)) - Boolean(suggestion(a)));
+	const favorites = projects.filter((project) => project.favorite);
 	if (!favorites.length) return '';
 	const numbers = ['Karma', 'Merged', 'Opened', 'Last merged'];
-	const rows = favorites.flatMap((project) => {
-		const item = suggestion(project);
-		const noStep = project.paused ? 'paused' : project.karma <= 5 && project.open >= 2 ? 'wait for a merge first' : 'no suggestion';
-		return [el('tr', {},
-			el('td', {}, star(project.repo), repoLink(project)),
-			el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma)),
-			el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones, without those closed by me' }, project.merged + ' / ' + (project.merged + project.closed_by_others)),
-			el('td', { class: 'number' }, stateCount('open', project.open)),
-			el('td', { class: 'number', title: 'my last merged pull-request' }, mergedAgo(project.last_merged_at)),
-			...(item ? nextStepCells(item) : [el('td', { class: 'muted', colspan: 3 }, noStep)])),
-			...logRows(item?.run, numbers.length + 4)];
-	});
-	const head = el('tr', {}, ...['Project', ...numbers, 'Next step', 'Files', ''].map((text) => el('th', { class: [...numbers, 'Files'].includes(text) ? 'number' : '' }, text)));
+	const rows = favorites.map((project) => el('tr', {},
+		el('td', {}, star(project.repo), repoLink(project)),
+		el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma)),
+		el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones, without those closed by me' }, project.merged + ' / ' + (project.merged + project.closed_by_others)),
+		el('td', { class: 'number' }, stateCount('open', project.open)),
+		el('td', { class: 'number', title: 'my last merged pull-request' }, mergedAgo(project.last_merged_at))));
+	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
 	return part(['Favorites'], el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
 }
 
-// suggestionsBox are the next pull-requests to make, one per project, see pickSuggestions in suggest.go;
-// projects without my pull-request have a table of their own, as their karma and counts are all 0
-function suggestionsBox(items, firstTime) {
-	const numbers = firstTime ? ['Stars', 'Downloads / month'] : ['Downloads / month', 'Karma', 'Merged', 'Opened', 'Last merged'];
-	const downloads = (item) => {
-		const project = data.projects.find((project) => project.repo === item.repo);
-		return el('td', { class: 'number', title: project?.package || 'not on Packagist' }, project?.downloads_30d == null ? '' : project.downloads_30d.toLocaleString());
+const promptProjects = 5; // in one prompt
+const promptFirstTime = 2; // of them without any pull-request of mine, more when there are not enough others
+const promptLimit = 10;
+
+// mixProjects takes projects I contributed to and a few new ones, in the order of the suggestions
+function mixProjects(items) {
+	const known = items.filter((item) => !item.first_time), firstTime = items.filter((item) => item.first_time);
+	const fresh = Math.max(Math.min(promptFirstTime, firstTime.length), promptProjects - known.length);
+	return [...known.slice(0, promptProjects - Math.min(fresh, firstTime.length)), ...firstTime.slice(0, fresh)];
+}
+
+// nextPrompts are prompts for an agent, one per step or rule: the easy steps, PHPStan, Rector, then the rules,
+// those with a favorite and the most projects first; the projects come from pickSuggestions in suggest.go
+function nextPrompts(projects) {
+	const shown = new Set(projects.map((project) => project.repo));
+	const groups = new Map();
+	for (const item of (data.suggestions || []).filter((item) => shown.has(item.repo))) groups.set(item.rule, [...(groups.get(item.rule) || []), item]);
+	const prompt = (title, items, task, line) => ({ title, items, text: task + '\n\n' + items.map((item) => '* ' + item.repo + line(item) + (item.first_time ? ', my first pull-request there' : '')).join('\n') + '\n\n'
+		+ 'Follow "Pull-requests to listed projects" in CLAUDE.md, preferences.json and the memory notes of each project. Skip a project when a pull-request of mine, open, merged or closed, already covers this, and tell me which ones you skipped.' });
+	const branch = (item) => item.branch ? ' - base branch `' + item.branch + '`' : '';
+	const steps = ['dead docblocks', 'useless comments', 'void on closures'];
+	const titles = { 'dead docblocks': 'Remove dead docblocks', 'useless comments': 'Remove useless comments', 'void on closures': 'Add void to closures' };
+	const rulePrompt = (rule) => {
+		const items = mixProjects(groups.get(rule));
+		const rules = [...new Set(items.flatMap((item) => item.rules))];
+		return prompt(titles[rule] || 'Apply ' + rule, items,
+			'Prepare one pull-request to each of these projects. Apply only the Rector ' + (rules.length > 1 ? 'rules ' : 'rule ') + rules.map((rule) => '`' + rule + '`').join(', ') + ' with rustor (`rustor run --rule ' + rules.join(' --rule ') + '`)' + (rules.length > 1 ? ', one commit per rule' : '') + ':',
+			(item) => branch(item) + ', up to ' + item.files + ' files');
 	};
-	const rows = items.flatMap((item) => {
-		return [el('tr', {},
-			el('td', {}, star(item.repo), link('https://github.com/' + item.repo, item.repo)),
-			...(firstTime ? [el('td', { class: 'number' }, item.stars.toLocaleString()), downloads(item)] : [
-				downloads(item),
-				el('td', { class: 'number', title: karmaHint(item.karma) }, String(item.karma)),
-				el('td', { class: 'number', title: 'my merged pull-requests out of merged and closed ones, without those closed by me' }, item.merged + ' / ' + (item.merged + item.closed)),
-				el('td', { class: 'number' }, stateCount('open', item.open)),
-				el('td', { class: 'number', title: 'my last merged pull-request' }, item.last_merged_at ? mergedAgo(item.last_merged_at) : '')]),
-			...nextStepCells(item)),
-			...logRows(item.run, numbers.length + 4)];
-	});
-	const head = el('tr', {}, ...['Project', ...numbers, 'Next step', 'Files', ''].map((text) => el('th', { class: [...numbers, 'Files'].includes(text) ? 'number' : '' }, text)));
-	return part([firstTime ? 'Suggested first PRs' : 'Suggested PRs', el('span', { class: 'muted' }, firstTime ? ' · projects without my pull-request' : ' · projects I contributed to', data.scanning ? ' · scanning clones...' : '')],
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No suggestions.'));
+	const phpstan = mixProjects(groups.get(phpstanStep) || []);
+	const rector = rectorProjects(projects).slice(0, promptProjects);
+	const others = [...groups.keys()].filter((rule) => !steps.includes(rule) && rule !== phpstanStep);
+	const favorites = (rule) => groups.get(rule).some((item) => item.favorite);
+	others.sort((a, b) => favorites(b) - favorites(a) || groups.get(b).length - groups.get(a).length);
+	return [
+		...steps.filter((rule) => groups.has(rule)).map(rulePrompt),
+		...(phpstan.length ? [prompt('Run PHPStan level 1 in CI', phpstan, 'Prepare one pull-request to each of these projects. Make PHPStan run in its CI on level 1, the same way as its other checks run there, and fix what it reports:', branch)] : []),
+		...(rector.length ? [prompt('Add Rector', rector, 'Prepare one pull-request to each of these projects, they do not use Rector yet. Add `rector/rector` and a `rector.php` with the rules my merged pull-requests already applied there, and run it in the CI the same way as its other checks:', (project) => ' - ' + project.merged + ' merged pull-requests of mine')] : []),
+		...others.map(rulePrompt),
+	].slice(0, promptLimit);
+}
+
+// promptsBox lists the prompts to copy to an agent, see nextPrompts
+function promptsBox(projects) {
+	const links = (items) => items.flatMap((item, index) => [index ? ', ' : '', repoLink(item)]);
+	const rows = nextPrompts(projects).map(({ title, items, text }) => el('tr', {},
+		el('td', { title: text }, title),
+		el('td', {}, ...links(items.filter((item) => !item.first_time))),
+		el('td', {}, ...links(items.filter((item) => item.first_time))),
+		el('td', { class: 'number' }, copyPromptButton(text))));
+	const head = el('tr', {}, ...[['Prompt', ''], ['Continue', 'projects I contributed to'], ['First PR', 'projects without my pull-request'], ['', '']].map(([text, title]) => el('th', { title }, text)));
+	return part(['Prompts for next PRs', el('span', { class: 'muted' }, ' · copy one to an agent, up to ' + promptProjects + ' projects each', data.scanning ? ' · scanning clones...' : '')],
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, data.scanning ? 'The scan runs.' : 'No prompts.'));
 }
 
 // karma 0-20 from merged pull-requests and merge speed, see projectKarma in serve.go
@@ -876,9 +855,8 @@ const leaksView = (projects) => [
 	...sortedTable(projects.filter(leaks), leakColumns, 'leaks'),
 ];
 
-// copyPromptButton copies a prompt that asks an agent for next pull-requests to these projects
-function copyPromptButton(projects) {
-	const prompt = 'Run rustor on these repositories and suggest me 4-6 more PRs to apply there; here is the list:\n\n' + projects.map((project) => '* ' + project.repo).join('\n');
+// copyPromptButton copies a prompt for an agent
+function copyPromptButton(prompt) {
 	const button = el('button', { class: 'copy', title: prompt, onclick: async () => {
 		try {
 			await navigator.clipboard.writeText(prompt);
@@ -914,23 +892,27 @@ function mergedMostBox(projects) {
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: numbers.length + 1 }, el('div', { class: 'box' }, ...merged(project).map((pr) => pullRequest(pr)))))];
 	});
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return part(['Merged the most', el('span', { class: 'muted' }, ' · top 10 projects that merged more of my pull-requests in the last 24 hours than they have left open '), found.length ? copyPromptButton(found) : ''],
+	return part(['Merged the most', el('span', { class: 'muted' }, ' · top 10 projects that merged more of my pull-requests in the last 24 hours than they have left open '), found.length ? copyPromptButton('Run rustor on these repositories and suggest me 4-6 more PRs to apply there; here is the list:\n\n' + found.map((project) => '* ' + project.repo).join('\n')) : ''],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No such project in the last 24 hours.'));
 }
 
 // canTake has the same limits as the suggestions, see pickSuggestions
 const canTake = (project) => !project.paused && (project.favorite || project.open_over_6h < 5) && !(project.karma <= 5 && project.open >= 2);
 
-// addRectorBox are projects without Rector that merged 5 or more of my pull-requests, so its rules already apply there,
+// rectorProjects are projects without Rector that merged 5 or more of my pull-requests, so its rules already apply there,
 // those that run PHPStan in CI first; not when a pull-request of mine already mentions Rector, merged or declined
 const phpstanRank = ({ phpstan }) => phpstan ? (phpstan.in_ci ? 2 : 1) : 0;
-function addRectorBox(projects) {
-	const numbers = ['Merged', 'Karma', 'Opened'];
+function rectorProjects(projects) {
 	// rector/rector needs PHP 7.4, so it cannot be installed on the lowest version of older projects
 	const canInstall = ({ min_php: php }) => !php || php.localeCompare('7.4', undefined, { numeric: true }) >= 0;
-	const rows = projects.filter((project) => project.uses_rector === false && !project.rector && project.merged >= 5 && canTake(project) && canInstall(project)
+	return projects.filter((project) => project.uses_rector === false && !project.rector && project.merged >= 5 && canTake(project) && canInstall(project)
 		&& !project.preferences?.no_new_dependencies && !project.pull_requests.some((pr) => /rector/i.test(pr.title)))
-		.sort((a, b) => phpstanRank(b) - phpstanRank(a) || b.merged - a.merged).slice(0, 10).map((project) => el('tr', {},
+		.sort((a, b) => phpstanRank(b) - phpstanRank(a) || b.merged - a.merged).slice(0, 10);
+}
+
+function addRectorBox(projects) {
+	const numbers = ['Merged', 'Karma', 'Opened'];
+	const rows = rectorProjects(projects).map((project) => el('tr', {},
 			el('td', {}, star(project.repo), link('https://github.com/' + project.repo, project.repo)),
 			el('td', {}, project.phpstan ? [project.phpstan.level ? 'level ' + project.phpstan.level : 'yes', project.phpstan.in_ci ? 'in CI' : 'not in CI'].join(', ') : el('span', { class: 'muted' }, 'no')),
 			el('td', {}, project.min_php || ''),

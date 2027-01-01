@@ -35,18 +35,10 @@ func (s *suggester) startRebase(projects []dashboardProject, urls []string, scri
 	if err != nil {
 		return 0, err
 	}
-	running := 0
 	for _, run := range runs {
-		if run.Status != "running" {
-			continue
-		}
-		if run.Repo == "" {
+		if run.Status == "running" && run.Repo == "" {
 			return 0, errors.New("an agent already rebases pull-requests")
 		}
-		running++
-	}
-	if running >= maxAgents {
-		return 0, fmt.Errorf("%d agents already run, wait for one to finish", maxAgents)
 	}
 
 	now := time.Now().UTC()

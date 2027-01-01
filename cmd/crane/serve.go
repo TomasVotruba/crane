@@ -251,7 +251,7 @@ type dashboard struct {
 	// pull-requests to make next, see pickSuggestions
 	Suggestions   []suggestion    `json:"suggestions,omitempty"`
 	Scanning      bool            `json:"scanning,omitempty"`       // clones are scanned for suggestions now
-	AgentRuns     []agentRun      `json:"agent_runs,omitempty"`     // every click on a suggestion, the oldest first
+	AgentRuns     []agentRun      `json:"agent_runs,omitempty"`     // every click on "Rebase", the oldest first
 	LeakedClasses json.RawMessage `json:"leaked_classes,omitempty"` // set only in responses
 }
 
@@ -513,38 +513,12 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		addPullRequests(loaded.AgentRuns, loaded.Projects)
 		suggester.addTools(loaded.Projects)
 		suggester.addOldConfigs(loaded.Projects)
 		loaded.LeakedClasses = leakedClasses
 		sendJSON(w, loaded)
 	})
-	// starts an agent that prepares the pull-request; JSON only, the same as below
-	mux.HandleFunc("POST /suggest", func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Content-Type") != "application/json" {
-			http.Error(w, "send application/json", http.StatusUnsupportedMediaType)
-			return
-		}
-		var item struct {
-			Repo string `json:"repo"`
-			Rule string `json:"rule"`
-		}
-		if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
-			http.Error(w, "send repo and rule", http.StatusBadRequest)
-			return
-		}
-		loaded, err := cache.instant(r.Context())
-		var id int64
-		if err == nil {
-			id, err = suggester.start(loaded.Projects, item.Repo, item.Rule)
-		}
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusConflict)
-			return
-		}
-		sendJSON(w, map[string]int64{"id": id})
-	})
-	// starts one agent that resolves the conflicts of the pull-requests; JSON only, the same as above
+	// starts one agent that resolves the conflicts of the pull-requests; JSON only, the same as below
 	mux.HandleFunc("POST /rebase", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Content-Type") != "application/json" {
 			http.Error(w, "send application/json", http.StatusUnsupportedMediaType)

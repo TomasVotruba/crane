@@ -34,7 +34,6 @@ func TestRebaseHandler(t *testing.T) {
 		prompt, finish = text, finished
 		return nil
 	}
-	s.openLink = func(link string) { t.Errorf("nothing to open, got %q", link) }
 	s.notify = func(title, text string) { notes = append(notes, title+": "+text) }
 	handler := dashboardHandler(cache, s)
 	post := func(contentType, body string) int {

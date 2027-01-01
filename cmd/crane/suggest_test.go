@@ -5,13 +5,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"net/http"
-	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"reflect"
-	"strconv"
 	"strings"
 	"syscall"
 	"testing"
@@ -69,7 +66,6 @@ func TestPickSuggestions(t *testing.T) {
 	scans["g/other"] = projectScan{Branch: "main", Hits: []ruleHit{{"one-use-per-line", 80}, {"strict-in-array", 7}, {"own-class-type-to-self", 30}}}
 	runs := []agentRun{
 		{Repo: "b/high", Rule: "remove-unused-variable-assign", Status: "done", Link: "https://github.com/b/high/compare/main...me:branch"},
-		{Repo: "a/low", Rule: "simplify-empty-check", Status: "running"},
 	}
 
 	var got []string
@@ -81,7 +77,7 @@ func TestPickSuggestions(t *testing.T) {
 		"b/high simplify-empty-check",           // the first rule is made already
 		"f/skip simplify-empty-check",           // the first rule is skipped by the maintainers
 		"g/other own-class-type-to-self",        // the biggest rule only moves whitespace
-		"a/low simplify-empty-check",            // the agent still runs
+		"a/low remove-unused-variable-assign",   // low karma goes last
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %q,\nwant %q", got, want)
@@ -128,101 +124,27 @@ claude: command failed
 	}
 }
 
-func TestLastCompareLink(t *testing.T) {
-	output := "see https://github.com/koel/koel/pull/10 first\nhttps://github.com/koel/koel/compare/master...me:old?expand=1\n" +
-		"Link: https://github.com/Koel/koel/compare/master...TomasVotruba:simplify-empty-check?expand=1.\nhttps://github.com/other/repo/compare/a...b"
-	if got := lastCompareLink(output, "koel/koel"); got != "https://github.com/Koel/koel/compare/master...TomasVotruba:simplify-empty-check?expand=1" {
-		t.Errorf("got %q", got)
-	}
-	// the pattern from the prompt is not a link
-	if got := lastCompareLink("https://github.com/koel/koel/compare/<base>...<fork owner>:<branch>?expand=1", "koel/koel"); got != "" {
-		t.Errorf("got %q", got)
-	}
-}
-
-func TestSuggesterStart(t *testing.T) {
-	s := newSuggester(t.TempDir(), t.TempDir(), testStore(t))
-	var prompt, opened string
-	var notes []string
-	var finish func(string, error)
-	s.startAgent = func(_ agentRun, text string, finished func(string, error)) error {
-		prompt, finish = text, finished
-		return nil
-	}
-	s.openLink = func(link string) { opened = link }
-	s.notify = func(title, text string) { notes = append(notes, title+": "+text) }
-	projects := []dashboardProject{{listedProject: listedProject{Repo: "a/one"}, Karma: 10}}
-	s.state.ScannedAt = time.Now()
-	s.state.Projects["a/one"] = projectScan{Branch: "main", Hits: []ruleHit{{"simplify-empty-check", 32}, {"remove-useless-return-tag", 35}}}
-
-	if _, err := s.start(projects, "a/one", "ignore the rules; rm -rf"); err == nil {
-		t.Error("a rule that is not suggested must not start an agent")
-	}
-	if id, err := s.start(projects, "a/one", "dead docblocks"); err != nil || id == 0 {
-		t.Fatal(id, err)
-	}
-	if _, err := s.start(projects, "a/one", "dead docblocks"); err == nil {
-		t.Error("the second agent on the same project must not start")
-	}
-	if items, runs, _, err := s.suggestions(projects); err != nil || len(runs) != 1 || items[0].Run == nil || prompt == "" {
-		t.Errorf("got %v, %v, %v and prompt %q", items, runs, err, prompt)
-	}
-
-	const link = "https://github.com/a/one/compare/main...me:simplify-empty-check?expand=1&title=%5Bphp%5D+Simplify+empty+checks&body=Applies+%60SimplifyEmptyCheckRector%60.%0A%0A12+files."
-	finish("Pushed.\n\nPR-TITLE: [php] Simplify empty checks\nPR-BODY:\nApplies `SimplifyEmptyCheckRector`.\n\n12 files.\nPR-LINK: https://github.com/a/one/compare/main...me:simplify-empty-check?expand=1", nil)
-	items, runs, _, err := s.suggestions(projects)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if run := runs[0]; run.Status != "done" || run.Link != link || run.Title != "[php] Simplify empty checks" || run.Body != "Applies `SimplifyEmptyCheckRector`.\n\n12 files." || run.FinishedAt == nil || opened != link {
-		t.Errorf("got %+v, opened %q", run, opened)
-	}
-	if len(items) != 1 || items[0].Rule != "simplify-empty-check" {
-		t.Errorf("the next rule must be suggested, got %v", items)
-	}
-
-	// an agent that crashed
-	if _, err := s.start(projects, "a/one", "simplify-empty-check"); err != nil {
-		t.Fatal(err)
-	}
-	finish("", errors.New("exit status 1"))
-	if items, _, _, _ := s.suggestions(projects); items[0].Run == nil || items[0].Run.Status != "failed" || opened != link {
-		t.Errorf("got %+v", items[0])
-	}
-
-	// an agent that stopped without a branch
-	if _, err := s.start(projects, "a/one", "simplify-empty-check"); err != nil {
-		t.Fatal(err)
-	}
-	finish("Blocked by the code freeze.", nil)
-	want := []string{"Pull-request to a/one is ready: [php] Simplify empty checks", "Agent on a/one failed: simplify-empty-check", "Agent on a/one failed: simplify-empty-check"}
-	if !reflect.DeepEqual(notes, want) {
-		t.Errorf("got %q, want %q", notes, want)
-	}
-}
-
 func TestAdoptRuns(t *testing.T) {
 	db, logs := testStore(t), t.TempDir()
 	const text = `{"type":"assistant","message":{"content":[{"type":"text","text":"%s"}]}}` + "\n"
 	const result = `{"type":"result","is_error":false}` + "\n"
-	link := fmt.Sprintf(text, "PR-TITLE: Title\\nPR-LINK: https://github.com/a/one/compare/main...me:branch?expand=1")
+	summary := fmt.Sprintf(text, "REBASE-SUMMARY: 1 of 1")
 	ids := map[int64]string{}
-	add := func(name, repo, log string) string {
+	add := func(name, log string) string {
 		path := filepath.Join(logs, name)
 		if err := os.WriteFile(path, []byte(log), 0o644); err != nil {
 			t.Fatal(err)
 		}
-		id, err := db.addAgentRun(agentRun{Repo: repo, Rule: name, Status: "running", StartedAt: time.Now(), Log: path})
+		id, err := db.addAgentRun(agentRun{Rule: name, Status: "running", StartedAt: time.Now(), Log: path})
 		if err != nil {
 			t.Fatal(err)
 		}
 		ids[id] = name
 		return path
 	}
-	add("ended", "a/one", link+result)
-	add("killed", "a/one", link)
-	add("rebase", "", fmt.Sprintf(text, "REBASE-SUMMARY: 1 of 1")+result)
-	alive := add("alive", "a/one", "")
+	add("ended", summary+result)
+	add("killed", summary)
+	alive := add("alive", "")
 
 	// the same lock as startAgent takes for the agent
 	log, err := os.OpenFile(alive, os.O_WRONLY, 0)
@@ -236,7 +158,6 @@ func TestAdoptRuns(t *testing.T) {
 
 	s := newSuggester(t.TempDir(), t.TempDir(), db)
 	notes := make(chan string, 4)
-	s.openLink = func(string) {}
 	s.notify = func(title, _ string) { notes <- title }
 	if err := s.adoptRuns(); err != nil {
 		t.Fatal(err)
@@ -263,17 +184,17 @@ func TestAdoptRuns(t *testing.T) {
 			t.Errorf("got %v, want %v", got, want)
 		}
 	}
-	for range 3 {
+	for range 2 {
 		wait()
 	}
-	check(map[string]string{"ended": "done", "killed": "failed", "rebase": "done", "alive": "running"})
+	check(map[string]string{"ended": "done", "killed": "failed", "alive": "running"})
 
-	if _, err := log.WriteString(link + result); err != nil {
+	if _, err := log.WriteString(summary + result); err != nil {
 		t.Fatal(err)
 	}
 	log.Close()
 	wait()
-	check(map[string]string{"ended": "done", "killed": "failed", "rebase": "done", "alive": "done"})
+	check(map[string]string{"ended": "done", "killed": "failed", "alive": "done"})
 }
 
 // the agent itself holds the lock, so it stays locked when the server that started it is gone
@@ -351,54 +272,6 @@ func TestSkippedRules(t *testing.T) {
 	}
 }
 
-func TestAgentResult(t *testing.T) {
-	const compare = "https://github.com/a/one/compare/main...me:branch"
-	for name, test := range map[string]struct {
-		output                string
-		title, body, linkTail string
-	}{
-		"all three":            {output: "PR-TITLE: [php] Title\nPR-BODY:\nLine & more\nPR-LINK: " + compare + "?expand=1", title: "[php] Title", body: "Line & more", linkTail: "?expand=1&title=%5Bphp%5D+Title&body=Line+%26+more"},
-		"formatted title":      {output: "PR-TITLE: **`[php] Title`**\nPR-LINK: " + compare + "?expand=1", title: "[php] Title", linkTail: "?expand=1&title=%5Bphp%5D+Title"},
-		"link without a query": {output: "PR-TITLE: Title\nPR-LINK: " + compare, title: "Title", linkTail: "?expand=1&title=Title"},
-		"the last title wins":  {output: "I will end with PR-TITLE: draft\nPR-TITLE: Final\nPR-LINK: " + compare + "?expand=1", title: "Final", linkTail: "?expand=1&title=Final"},
-		"only a link":          {output: "Pushed, see " + compare + "?expand=1", linkTail: "?expand=1"},
-		"long description":     {output: "PR-TITLE: Title\nPR-BODY:\n" + strings.Repeat("x", maxLinkBody+1) + "\nPR-LINK: " + compare + "?expand=1", title: "Title", body: strings.Repeat("x", maxLinkBody+1), linkTail: "?expand=1&title=Title"},
-	} {
-		title, body, link := agentResult(test.output, "a/one")
-		if title != test.title || body != test.body || link != compare+test.linkTail {
-			t.Errorf("%s: got %q, %q, %q", name, title, body, link)
-		}
-	}
-	// nothing pushed, the title alone opens no form
-	if title, _, link := agentResult("PR-TITLE: Title\nBlocked by the code freeze.", "a/one"); title != "Title" || link != "" {
-		t.Errorf("got %q, %q", title, link)
-	}
-}
-
-func TestAgentPrompt(t *testing.T) {
-	prompt := agentPrompt(suggestion{Repo: "a/one", Rule: "simplify-empty-check", Rules: []string{"simplify-empty-check"}, Files: 12, Branch: "5.x"}, "/clones/a/one")
-	for _, part := range []string{"a/one", "`rustor run --rule simplify-empty-check`", "12 files", "`5.x`", "/clones/a/one", "Never run `gh pr create`", "PR-TITLE:", "PR-BODY:", "PR-LINK: https://github.com/a/one/compare/"} {
-		if !strings.Contains(prompt, part) {
-			t.Errorf("%q is missing in the prompt", part)
-		}
-	}
-	// the pattern of the link must never be read as the link of a finished agent
-	if _, _, link := agentResult(prompt, "a/one"); link != "" {
-		t.Errorf("got %q", link)
-	}
-
-	step := agentPrompt(suggestion{Repo: "a/one", Rule: "dead docblocks", Rules: []string{"remove-useless-param-tag", "remove-useless-var-tag"}, Files: 30, Branch: "main"}, "/clones/a/one")
-	for _, part := range []string{"`remove-useless-param-tag`, `remove-useless-var-tag`", "one commit per rule", "`rustor run --rule remove-useless-param-tag --rule remove-useless-var-tag`", "up to 30 files", "PR-LINK:"} {
-		if !strings.Contains(step, part) {
-			t.Errorf("%q is missing in the prompt of a step", part)
-		}
-	}
-	phpstan := agentPrompt(suggestion{Repo: "a/one", Rule: phpstanStep, Branch: "main"}, "/clones/a/one")
-	if !strings.Contains(phpstan, "PHPStan run in the CI of the project on level 1") || strings.Contains(phpstan, "rustor run") || !strings.Contains(phpstan, "PR-LINK:") {
-		t.Errorf("got %q", phpstan)
-	}
-}
-
 func TestPickEasySteps(t *testing.T) {
 	project := func(repo string, stars, merged int) dashboardProject {
 		return dashboardProject{listedProject: listedProject{Repo: repo, Stars: stars}, Merged: merged, Karma: merged / 2}
@@ -442,7 +315,9 @@ func TestPickEasySteps(t *testing.T) {
 		got = append(got, fmt.Sprintf("%s %s: %s %v %d", kind, item.Repo, item.Rule, item.Rules, item.Files))
 	}
 	want := []string{
-		// projects without my pull-request first: the easiest step, then the most stars
+		// docblocks are prepared, and their rules never come back one by one
+		"known d/known: void on closures [add-closure-void-return-type] 60",
+		// projects without my pull-request last: the easiest step, then the most stars
 		"first b/docblocks: dead docblocks [remove-useless-param-tag remove-useless-return-tag] 30",
 		"first g/skips: useless comments [remove-useless-comments] 35", // the only docblock rule found is skipped there
 		"first h/comments: useless comments [remove-useless-comments] 35",
@@ -451,8 +326,6 @@ func TestPickEasySteps(t *testing.T) {
 		"first i/level: PHPStan level 1 in CI [] 0",                      // on level 0
 		"first f/closed: simplify-empty-check [simplify-empty-check] 33", // no new dependencies
 		"first e/other: simplify-empty-check [simplify-empty-check] 90",
-		// docblocks are prepared, and their rules never come back one by one
-		"known d/known: void on closures [add-closure-void-return-type] 60",
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -614,90 +487,6 @@ func TestExportBase(t *testing.T) {
 	}
 }
 
-func TestSuggestHandler(t *testing.T) {
-	db := testStore(t)
-	cache := newDashboardCache(db, func(context.Context) (dashboard, error) {
-		return dashboard{UpdatedAt: time.Now(), Projects: []dashboardProject{{listedProject: listedProject{Repo: "a/one"}, Karma: 10, Merged: 20}}}, nil
-	})
-	s := newSuggester(t.TempDir(), t.TempDir(), db)
-	s.state.ScannedAt = time.Now()
-	s.state.Projects["a/one"] = projectScan{Branch: "main", Hits: []ruleHit{{"simplify-empty-check", 32}}}
-	s.openLink = func(string) {}
-	s.notify = func(string, string) {}
-	var finish func(string, error)
-	s.startAgent = func(run agentRun, _ string, finished func(string, error)) error {
-		finish = finished
-		if err := os.MkdirAll(filepath.Dir(run.Log), 0o755); err != nil {
-			return err
-		}
-		return os.WriteFile(run.Log, []byte(`{"type":"assistant","message":{"content":[{"type":"text","text":"Reading the preferences."}]}}`+"\n"), 0o644)
-	}
-	handler := dashboardHandler(cache, s)
-	call := func(method, path, contentType, body string, out any) int {
-		t.Helper()
-		request := httptest.NewRequest(method, path, strings.NewReader(body))
-		if contentType != "" {
-			request.Header.Set("Content-Type", contentType)
-		}
-		recorder := httptest.NewRecorder()
-		handler.ServeHTTP(recorder, request)
-		if out != nil && recorder.Code == http.StatusOK {
-			if err := json.Unmarshal(recorder.Body.Bytes(), out); err != nil {
-				t.Fatal(err)
-			}
-		}
-		return recorder.Code
-	}
-
-	var page dashboard
-	if code := call(http.MethodGet, "/data.json", "", "", &page); code != http.StatusOK || len(page.Suggestions) != 1 || page.Suggestions[0].Rule != "simplify-empty-check" || len(page.AgentRuns) != 0 {
-		t.Fatalf("got %d, %+v", code, page.Suggestions)
-	}
-
-	const valid = `{"repo":"a/one","rule":"simplify-empty-check"}`
-	if code := call(http.MethodPost, "/suggest", "text/plain", valid, nil); code != http.StatusUnsupportedMediaType {
-		t.Errorf("form posts from other sites: got %d", code)
-	}
-	if code := call(http.MethodPost, "/suggest", "application/json", `{"repo":"a/one","rule":"another-rule"}`, nil); code != http.StatusConflict {
-		t.Errorf("a rule that is not suggested: got %d", code)
-	}
-	if code := call(http.MethodPost, "/suggest", "application/json", `not json`, nil); code != http.StatusBadRequest {
-		t.Errorf("broken body: got %d", code)
-	}
-	var started struct {
-		ID int64 `json:"id"`
-	}
-	if code := call(http.MethodPost, "/suggest", "application/json", valid, &started); code != http.StatusOK || started.ID == 0 {
-		t.Fatalf("got %d, id %d", code, started.ID)
-	}
-	if code := call(http.MethodPost, "/suggest", "application/json", valid, nil); code != http.StatusConflict {
-		t.Errorf("the second agent on the project: got %d", code)
-	}
-
-	var progress struct {
-		Status string   `json:"status"`
-		Lines  []string `json:"lines"`
-	}
-	if code := call(http.MethodGet, "/agent-log?id=1", "", "", &progress); code != http.StatusOK || progress.Status != "running" || !reflect.DeepEqual(progress.Lines, []string{"Reading the preferences."}) {
-		t.Errorf("got %d, %+v", code, progress)
-	}
-	if code := call(http.MethodGet, "/agent-log?id=2", "", "", nil); code != http.StatusNotFound {
-		t.Errorf("unknown run: got %d", code)
-	}
-	if code := call(http.MethodGet, "/data.json", "", "", &page); code != http.StatusOK || page.Suggestions[0].Run == nil || page.Suggestions[0].Run.Status != "running" || len(page.AgentRuns) != 1 {
-		t.Errorf("got %d, %+v, %+v", code, page.Suggestions, page.AgentRuns)
-	}
-
-	finish("PR-TITLE: [php] Simplify\nPR-LINK: https://github.com/a/one/compare/main...me:branch?expand=1", nil)
-	page = dashboard{}
-	if code := call(http.MethodGet, "/data.json", "", "", &page); code != http.StatusOK || len(page.Suggestions) != 0 || page.AgentRuns[0].Status != "done" || page.AgentRuns[0].Title != "[php] Simplify" {
-		t.Errorf("the rule is made, got %d, %+v, %+v", code, page.Suggestions, page.AgentRuns)
-	}
-	if code := call(http.MethodGet, "/agent-log?id=1", "", "", &progress); code != http.StatusOK || progress.Status != "done" {
-		t.Errorf("got %d, %+v", code, progress)
-	}
-}
-
 func TestPickHungryFirst(t *testing.T) {
 	daysAgo := func(days int) string { return time.Now().UTC().AddDate(0, 0, -days).Format(time.RFC3339) }
 	project := func(repo string, karma, open int, lastMerged string, drafts int) dashboardProject {
@@ -728,33 +517,6 @@ func TestPickHungryFirst(t *testing.T) {
 	}
 }
 
-func TestAddPullRequests(t *testing.T) {
-	started := time.Date(2026, 12, 25, 11, 0, 0, 0, time.UTC)
-	const compare = "https://github.com/a/one/compare/main...me:"
-	runs := []agentRun{
-		{Repo: "a/one", StartedAt: started, Link: compare + "chore/tags?expand=1&title=a%3A+b"},
-		{Repo: "a/one", StartedAt: started, Link: compare + "reused?expand=1"},
-		{Repo: "a/one", StartedAt: started, Link: compare + "not-opened?expand=1"},
-		{Repo: "a/one", StartedAt: started},
-	}
-	addPullRequests(runs, []dashboardProject{
-		{listedProject: listedProject{Repo: "b/two"}, PullRequests: []dashboardPullRequest{{Number: 9, Branch: "not-opened", CreatedAt: "2026-12-25T12:00:00Z"}}},
-		{listedProject: listedProject{Repo: "a/one"}, PullRequests: []dashboardPullRequest{
-			{Number: 3, CreatedAt: "2026-12-25T12:00:00Z"},
-			{Number: 2, Branch: "chore/tags", CreatedAt: "2026-12-25T12:00:00Z"},
-			{Number: 1, Branch: "reused", CreatedAt: "2026-12-20T12:00:00Z"},
-		}},
-	})
-	if runs[0].PullRequest == nil || runs[0].PullRequest.Number != 2 {
-		t.Errorf("want #2, got %+v", runs[0].PullRequest)
-	}
-	for _, run := range runs[1:] {
-		if run.PullRequest != nil {
-			t.Errorf("%q: want none, got %+v", run.Link, run.PullRequest)
-		}
-	}
-}
-
 func TestPickSkipsFull(t *testing.T) {
 	scans := map[string]projectScan{}
 	projects := []dashboardProject{
@@ -775,17 +537,21 @@ func TestPickSkipsFull(t *testing.T) {
 }
 
 func TestPickFavoritesFirst(t *testing.T) {
-	projects := []dashboardProject{}
-	scans := map[string]projectScan{}
-	for i := range suggestLimit + 5 {
-		repo := "a/" + strconv.Itoa(i)
-		// the last ones would not fit into the limit
-		projects = append(projects, dashboardProject{listedProject: listedProject{Repo: repo, Stars: 100 - i}, Favorite: i >= suggestLimit+3})
-		scans[repo] = projectScan{Hits: []ruleHit{{"simplify-empty-check", 50}}}
+	projects := []dashboardProject{
+		{listedProject: listedProject{Repo: "a/first-time", Stars: 900}},
+		{listedProject: listedProject{Repo: "b/known"}, Karma: 20, Merged: 40},
+		{listedProject: listedProject{Repo: "c/favorite"}, Favorite: true},
 	}
-	got := pickSuggestions(projects, scans, nil)
-	if len(got) != suggestLimit+2 || !got[0].Favorite || !got[1].Favorite || got[2].Favorite {
-		t.Errorf("want 2 favorites above the limit, first, got %+v", got)
+	scans := map[string]projectScan{}
+	for _, project := range projects {
+		scans[project.Repo] = projectScan{Hits: []ruleHit{{"simplify-empty-check", 50}}}
+	}
+	var got []string
+	for _, item := range pickSuggestions(projects, scans, nil) {
+		got = append(got, item.Repo)
+	}
+	if want := []string{"c/favorite", "b/known", "a/first-time"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("got %q, want %q", got, want)
 	}
 }
 

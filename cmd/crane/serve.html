@@ -147,8 +147,8 @@
 <main id="view"></main>
 
 <script>
-const tabIcons = { overview: 'home', green: 'open', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo', dependencies: 'package', leaks: 'leak' };
-const tabs = { overview: 'Overview', green: 'Green', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects', dependencies: 'Outdated dependencies', leaks: 'Leaked classes' };
+const tabIcons = { overview: 'home', green: 'open', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo', dependencies: 'package', leaks: 'leak', ci: 'clock' };
+const tabs = { overview: 'Overview', green: 'Green', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects', dependencies: 'Outdated dependencies', leaks: 'Leaked classes', ci: 'Slowest CI' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -176,6 +176,7 @@ const icons = {
 	comment: 'M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 13.25 12H9.06l-2.573 2.573A1.458 1.458 0 0 1 4 13.543V12H2.75A1.75 1.75 0 0 1 1 10.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h4.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z',
 	changes: 'M1 1.75C1 .784 1.784 0 2.75 0h7.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177l-2.914-2.914a.25.25 0 0 0-.177-.073ZM8 3.25a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0V7h-1.5a.75.75 0 0 1 0-1.5h1.5V4A.75.75 0 0 1 8 3.25Zm-3 8a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z',
 	conflict: 'M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+	clock: 'M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7-3.25v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5a.75.75 0 0 1 1.5 0Z',
 	package: 'm8.878.392 5.25 3.045c.54.314.872.89.872 1.514v6.098a1.75 1.75 0 0 1-.872 1.514l-5.25 3.045a1.75 1.75 0 0 1-1.756 0l-5.25-3.045A1.75 1.75 0 0 1 1 11.049V4.951c0-.624.332-1.201.872-1.514L7.122.392a1.75 1.75 0 0 1 1.756 0ZM7.875 1.69l-4.63 2.685L8 7.133l4.755-2.758-4.63-2.685a.248.248 0 0 0-.25 0ZM2.5 5.677v5.372c0 .09.047.171.125.216l4.625 2.683V8.432Zm6.25 8.271 4.625-2.683a.25.25 0 0 0 .125-.216V5.677L8.75 8.432Z',
 	leak: 'M8 .75C6.5 2.3 3 6.2 3 9.5a5 5 0 0 0 10 0C13 6.2 9.5 2.300 8 .75Zm0 2.200C9.400 4.600 11.500 7.300 11.500 9.500a3.500 3.500 0 0 1-7 0C4.500 7.300 6.600 4.600 8 2.950Z',
 	repo: 'M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z',
@@ -565,9 +566,7 @@ function overviewView(projects, allProjects) {
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		mergedTodayBox(projects),
 		hungryBox(projects),
-		mostDownloadedBox(),
 		baselinesBox(projects),
-		slowestCIBox(projects),
 		agentRunsBox((data.agent_runs || []).filter((run) => !run.repo || projects.some((project) => project.repo === run.repo))),
 	];
 }
@@ -914,21 +913,6 @@ function hungryBox(projects) {
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'All active projects are fed.'));
 }
 
-// mostDownloadedBox are packages without any pull-request of mine, most of them not in projects.json, see downloads.go
-function mostDownloadedBox() {
-	const numbers = ['Downloads / month', 'Stars', 'Merged / month'];
-	const needle = filter.value.trim().toLowerCase();
-	const rows = (data.most_downloaded || []).filter((item) => item.repo.toLowerCase().includes(needle)).map((item) => el('tr', {},
-		el('td', {}, link('https://github.com/' + item.repo, item.repo)),
-		el('td', { class: 'number', title: item.package }, item.downloads_30d.toLocaleString()),
-		el('td', { class: 'number' }, item.stars.toLocaleString()),
-		el('td', { class: 'number', title: 'all pull-requests merged in the last 30 days, bots included' }, item.merged_prs_30d.toLocaleString()),
-		el('td', {}, item.listed ? 'yes' : 'no')));
-	const head = el('tr', {}, ...['Project', ...numbers, 'Listed'].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return part(['Most downloaded packages', el('span', { class: 'muted' }, ' · top 10 on Packagist without any pull-request of mine, 20+ merged pull-requests in 30 days')],
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No packages found.'));
-}
-
 // baselinesBox are the projects with the most errors ignored in the PHPStan baseline, see baselines in suggest.go
 function baselinesBox(projects) {
 	const numbers = ['Ignored errors', 'Rector fixable', 'Level', 'Extensions'];
@@ -943,8 +927,8 @@ function baselinesBox(projects) {
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No baselines read yet, reload in a moment.'));
 }
 
-// slowestCIBox are the projects with the longest CI on a pull-request commit, see ci.go
-function slowestCIBox(projects) {
+// slowestCIView are the projects with the longest CI on a pull-request commit, see ci.go
+function slowestCIView(projects) {
 	const numbers = ['CI run mins', 'My merged', 'My open'];
 	const rows = projects.filter((project) => project.ci_minutes).sort((a, b) => b.ci_minutes - a.ci_minutes).slice(0, 15).map((project) => el('tr', {},
 		el('td', {}, link('https://github.com/' + project.repo + '/actions', project.repo)),
@@ -952,8 +936,8 @@ function slowestCIBox(projects) {
 		el('td', { class: 'number' }, stateCount('merged', project.merged)),
 		el('td', { class: 'number' }, stateCount('open', project.open))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return part(['Slowest CI', el('span', { class: 'muted' }, ' · top 15, median minutes of GitHub Actions on a pull-request commit, from the 10 newest successful runs')],
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No CI times read yet, reload in a moment.'));
+	return [part(['Slowest CI', el('span', { class: 'muted' }, ' · top 15, median minutes of GitHub Actions on a pull-request commit, from the 10 newest successful runs')],
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No CI times read yet, reload in a moment.'))];
 }
 
 function render() {
@@ -983,7 +967,7 @@ function render() {
 	const needle = filter.value.trim().toLowerCase();
 	const matches = (project) => project.repo.toLowerCase().includes(needle);
 	const projects = data.projects.filter(matches);
-	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView, leaks: leaksView }[tab](projects, data.all_projects.filter(matches)));
+	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView, leaks: leaksView, ci: slowestCIView }[tab](projects, data.all_projects.filter(matches)));
 }
 
 async function load(fresh) {

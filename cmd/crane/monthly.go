@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"net/http"
 	"os"
 	"slices"
 	"strings"
@@ -260,4 +261,47 @@ func logMonthlyError(err error) {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "monthly numbers:", err)
 	}
+}
+
+type packagistPackage struct {
+	Repository string `json:"repository"`
+	Downloads  struct {
+		Monthly int `json:"monthly"`
+	} `json:"downloads"`
+}
+
+// fetchPackage returns nil when the package is not on Packagist
+func fetchPackage(ctx context.Context, name string) (*packagistPackage, error) {
+	var out struct {
+		Package packagistPackage `json:"package"`
+	}
+	found, err := fetchPackagist(ctx, "packages/"+name+".json", &out)
+	if err != nil || !found {
+		return nil, err
+	}
+	return &out.Package, nil
+}
+
+// fetchPackagist decodes a JSON page into out, false when there is no such page
+func fetchPackagist(ctx context.Context, path string, out any) (bool, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://packagist.org/"+path, nil)
+	if err != nil {
+		return false, err
+	}
+	req.Header.Set("User-Agent", "crane")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return false, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusNotFound {
+		return false, nil
+	}
+	if resp.StatusCode != http.StatusOK {
+		return false, fmt.Errorf("%s: packagist responded %s", path, resp.Status)
+	}
+	if err := json.NewDecoder(resp.Body).Decode(out); err != nil {
+		return false, fmt.Errorf("%s: %w", path, err)
+	}
+	return true, nil
 }

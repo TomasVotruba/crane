@@ -251,10 +251,8 @@ type dashboard struct {
 	Scanning    bool         `json:"scanning,omitempty"`   // clones are scanned for suggestions now
 	AgentRuns   []agentRun   `json:"agent_runs,omitempty"` // every click on a suggestion, the oldest first
 	// projects with the most errors ignored in the PHPStan baseline, from the same scan as the suggestions
-	Baselines []fatBaseline `json:"baselines,omitempty"`
-	// packages without any pull-request of mine, see downloads.go
-	MostDownloaded []downloadedPackage `json:"most_downloaded"`
-	LeakedClasses  json.RawMessage     `json:"leaked_classes,omitempty"` // set only in responses
+	Baselines     []fatBaseline   `json:"baselines,omitempty"`
+	LeakedClasses json.RawMessage `json:"leaked_classes,omitempty"` // set only in responses
 }
 
 // listedProject is the part of projects.json shown in the dashboard
@@ -722,14 +720,8 @@ func loadDashboard(ctx context.Context, token, projectsPath, preferencesPath, ca
 		all[i].ClosedEvents = closedEvents[all[i].URL].ClosedEvents
 	}
 
-	// needs the downloads of listed projects from above; optional, a failure keeps the last ones
-	downloaded, err := loadDownloads(ctx, token, filepath.Join(cacheDir, "downloads.json"), projects, now)
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "most downloaded packages:", err)
-	}
-
 	built, err := buildProjects(projects, preferences, all, open, now)
-	return dashboard{UpdatedAt: now, Since: exportSince, Projects: built, MostDownloaded: downloaded}, err
+	return dashboard{UpdatedAt: now, Since: exportSince, Projects: built}, err
 }
 
 func readJSON(path string, out any) error {

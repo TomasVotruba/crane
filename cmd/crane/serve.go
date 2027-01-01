@@ -236,6 +236,7 @@ type dashboardProject struct {
 	Karma          int                        `json:"karma"`            // 0-20, see projectKarma
 	LastMergedAt   string                     `json:"last_merged_at"`
 	PullRequests   []dashboardPullRequest     `json:"pull_requests"`
+	OldConfigs     []oldConfig                `json:"old_configs"` // set only in /data.json, null when the clone was not read yet, see addOldConfigs
 }
 
 type dashboard struct {
@@ -479,6 +480,7 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 		}
 		addPullRequests(loaded.AgentRuns, loaded.Projects)
 		suggester.addPHPStan(loaded.Projects)
+		suggester.addOldConfigs(loaded.Projects)
 		loaded.LeakedClasses = leakedClasses
 		sendJSON(w, loaded)
 	})

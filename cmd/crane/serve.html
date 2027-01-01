@@ -37,8 +37,8 @@
 	button:hover { background: var(--hover); }
 	a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: -1px; }
 	button:disabled { opacity: .5; cursor: default; }
-	nav { display: flex; gap: 8px; width: 100%; overflow-x: auto; }
-	nav button { display: flex; align-items: center; gap: 8px; padding: 8px; border: 0; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; background: none; font-weight: 400; white-space: nowrap; }
+	nav { display: flex; width: 100%; overflow-x: auto; }
+	nav button { display: flex; align-items: center; gap: 6px; padding: 8px 5px; font-size: 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; background: none; font-weight: 400; white-space: nowrap; }
 	nav button[aria-current=true] { border-bottom-color: #fd8c73; font-weight: 600; }
 	nav .icon { color: var(--muted); }
 	.counter { padding: 0 6px; border-radius: 2em; background: light-dark(#818b981f, #656c7633); font-size: 12px; font-weight: 500; line-height: 18px; }
@@ -147,8 +147,8 @@
 <main id="view"></main>
 
 <script>
-const tabIcons = { overview: 'home', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo', dependencies: 'package', leaks: 'leak', ci: 'clock' };
-const tabs = { overview: 'Overview', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects', dependencies: 'Outdated dependencies', leaks: 'Leaked classes', ci: 'Slowest CI' };
+const tabIcons = { overview: 'home', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo', dependencies: 'package', configs: 'changes', leaks: 'leak', ci: 'clock' };
+const tabs = { overview: 'Overview', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects', dependencies: 'Outdated dependencies', configs: 'Outdated configs', leaks: 'Leaked classes', ci: 'Slowest CI' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -187,7 +187,7 @@ const filter = document.getElementById('filter');
 const refresh = document.getElementById('refresh');
 
 let data = null;
-const sorts = { projects: { key: 'open', descending: true }, dependencies: { key: 'src_bumps', descending: true }, leaks: { key: 'total', descending: true } };
+const sorts = { projects: { key: 'open', descending: true }, dependencies: { key: 'src_bumps', descending: true }, configs: { key: 'karma', descending: true }, leaks: { key: 'total', descending: true } };
 const expanded = new Set();
 // projects with all pull-requests shown in "Merged" or "Drafts", the others only have the first shownLimit
 const expandedProjects = new Set();
@@ -746,7 +746,7 @@ function table(projects, columns, tab) {
 			}
 			if (column.state) return el('td', { class: 'number', title: column.title ? column.title(project) : '' }, stateCount(column.state, project[column.key]));
 			const value = column.show ? column.show(project) : valueOf(project, column);
-			return el('td', { class: column.number ? 'number' : 'nowrap', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value instanceof Node ? value : value.toLocaleString());
+			return el('td', { class: column.number ? 'number' : column.wrap ? '' : 'nowrap', title: column.title ? column.title(project) : '' }, value === null || value === '' ? '-' : value instanceof Node ? value : value.toLocaleString());
 		}));
 		if (!isOpen) return [row];
 		return [row, el('tr', { class: 'details' }, el('td', { colspan: columns.length },
@@ -840,6 +840,28 @@ const dependenciesView = (projects) => [
 	...sortedTable(projects.filter(outdated), dependencyColumns, 'dependencies'),
 ];
 
+// Rector and ECS configs without the fluent configure(), see configs.go; null for projects not read yet
+const hasOldConfigs = (project) => Boolean(project.old_configs?.length);
+const toolConfigs = (project, tool) => project.old_configs.filter((config) => config.tool === tool);
+const configColumn = (tool) => ({
+	key: tool, label: tool + ' config', wrap: true, value: (p) => toolConfigs(p, tool).map((config) => config.path).join(', ') || null,
+	show: (p) => toolConfigs(p, tool).length ? el('span', {}, ...toolConfigs(p, tool).flatMap((config, index) => [index ? ', ' : '', link(config.url, config.path), el('span', { class: 'muted nowrap' }, ' · ' + config.syntax)])) : '',
+});
+const configColumns = [
+	{ key: 'repo', label: 'Project' },
+	{ key: 'karma', label: 'Karma', number: true, title: (p) => karmaHint(p.karma) },
+	configColumn('Rector'),
+	configColumn('ECS'),
+	{ key: 'open', label: 'My open', number: true, state: 'open' },
+];
+const configsView = (projects) => {
+	const unread = projects.filter((project) => !project.old_configs).length;
+	return [
+		el('p', { class: 'muted' }, 'Rector and ECS configs in a closure or YAML, to rewrite to the fluent RectorConfig::configure() and ECSConfig::configure()' + (unread ? '; ' + unread + ' projects are not read yet, the daily scan has to fetch them first' : '')),
+		...sortedTable(projects.filter(hasOldConfigs), configColumns, 'configs'),
+	];
+};
+
 // leaks are the counts of unused classes, null for projects not measured or with a low karma, see leaked-classes.json
 const leaksKarma = 5;
 const leaks = (project) => project.karma >= leaksKarma ? data.leaked_classes?.projects[project.repo] || null : null;
@@ -914,6 +936,7 @@ function render() {
 		drafts: data.projects.reduce((sum, project) => sum + drafts(project).length, 0),
 		projects: data.projects.length,
 		dependencies: data.projects.filter(outdated).length,
+		configs: data.projects.filter(hasOldConfigs).length,
 		leaks: data.projects.filter(leaks).length,
 	};
 	document.getElementById('tabs').replaceChildren(...Object.entries(tabs).filter(([key]) => key !== 'drafts' || counts.drafts).map(([key, label]) =>
@@ -931,7 +954,7 @@ function render() {
 	const needle = filter.value.trim().toLowerCase();
 	const matches = (project) => project.repo.toLowerCase().includes(needle);
 	const projects = data.projects.filter(matches);
-	view.replaceChildren(...{ overview: overviewView, merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView, leaks: leaksView, ci: slowestCIView }[tab](projects, data.all_projects.filter(matches)));
+	view.replaceChildren(...{ overview: overviewView, merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView, configs: configsView, leaks: leaksView, ci: slowestCIView }[tab](projects, data.all_projects.filter(matches)));
 }
 
 async function load(fresh) {

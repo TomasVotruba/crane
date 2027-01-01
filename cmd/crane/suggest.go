@@ -139,6 +139,10 @@ type suggester struct {
 	mu       sync.Mutex
 	state    suggestState
 	scanning bool
+
+	configsMu     sync.Mutex
+	configs       map[string][]oldConfig // by repo, see addOldConfigs
+	configsReadAt time.Time
 }
 
 func newSuggester(cacheDir, clonesDir string, store *store) *suggester {

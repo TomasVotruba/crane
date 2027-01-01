@@ -789,11 +789,11 @@ func TestPickFavoritesFirst(t *testing.T) {
 	}
 }
 
-func TestAddPHPStan(t *testing.T) {
+func TestAddTools(t *testing.T) {
 	exported, scanned := &usedTool{Level: "8"}, &usedTool{Level: "5"}
 	s := &suggester{state: suggestState{Projects: map[string]projectScan{
 		"a/exported": {Tools: &projectTools{PHPStan: scanned}},
-		"a/scanned":  {Tools: &projectTools{PHPStan: scanned}},
+		"a/scanned":  {Tools: &projectTools{PHPStan: scanned, Rector: &usedTool{}}},
 		"a/unread":   {},
 	}}}
 	projects := []dashboardProject{
@@ -801,10 +801,19 @@ func TestAddPHPStan(t *testing.T) {
 		{listedProject: listedProject{Repo: "a/scanned"}},
 		{listedProject: listedProject{Repo: "a/unread"}},
 	}
-	s.addPHPStan(projects)
+	s.addTools(projects)
 	for i, want := range []*usedTool{exported, scanned, nil} {
 		if projects[i].PHPStan != want {
 			t.Errorf("%s: got %v, want %v", projects[i].Repo, projects[i].PHPStan, want)
 		}
+	}
+	if got := projects[0].UsesRector; got == nil || *got {
+		t.Errorf("a/exported: want no Rector, got %v", got)
+	}
+	if got := projects[1].UsesRector; got == nil || !*got {
+		t.Errorf("a/scanned: want Rector, got %v", got)
+	}
+	if got := projects[2].UsesRector; got != nil {
+		t.Errorf("a/unread: want unknown, got %v", *got)
 	}
 }

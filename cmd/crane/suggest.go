@@ -591,12 +591,18 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 	return append(suggestions, contributed[:min(suggestLimit, len(contributed))]...)
 }
 
-// addPHPStan fills PHPStan from the last scan to projects that are not in the export
-func (s *suggester) addPHPStan(projects []dashboardProject) {
+// addTools fills from the last scan whether Rector is used, and PHPStan to projects that are not in the export
+func (s *suggester) addTools(projects []dashboardProject) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for i := range projects {
-		if tools := s.state.Projects[projects[i].Repo].Tools; projects[i].PHPStan == nil && tools != nil {
+		tools := s.state.Projects[projects[i].Repo].Tools
+		if tools == nil {
+			continue
+		}
+		usesRector := tools.Rector != nil
+		projects[i].UsesRector = &usesRector
+		if projects[i].PHPStan == nil {
 			projects[i].PHPStan = tools.PHPStan
 		}
 	}

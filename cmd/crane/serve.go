@@ -237,6 +237,7 @@ type dashboardProject struct {
 	LastMergedAt   string                     `json:"last_merged_at"`
 	PullRequests   []dashboardPullRequest     `json:"pull_requests"`
 	OldConfigs     []oldConfig                `json:"old_configs"` // set only in /data.json, null when the clone was not read yet, see addOldConfigs
+	UsesRector     *bool                      `json:"uses_rector"` // set only in /data.json, null when the project was not scanned yet, see addTools
 }
 
 type dashboard struct {
@@ -513,7 +514,7 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			return
 		}
 		addPullRequests(loaded.AgentRuns, loaded.Projects)
-		suggester.addPHPStan(loaded.Projects)
+		suggester.addTools(loaded.Projects)
 		suggester.addOldConfigs(loaded.Projects)
 		loaded.LeakedClasses = leakedClasses
 		sendJSON(w, loaded)

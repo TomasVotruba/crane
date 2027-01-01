@@ -560,6 +560,7 @@ function overviewView(projects, allProjects) {
 		favoritesBox(projects),
 		commentsPart(attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
+		addRectorBox(projects),
 		hungryBox(projects),
 	];
 }
@@ -917,12 +918,34 @@ function mergedMostBox(projects) {
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No such project in the last 24 hours.'));
 }
 
+// canTake has the same limits as the suggestions, see pickSuggestions
+const canTake = (project) => !project.paused && (project.favorite || project.open_over_6h < 5) && !(project.karma <= 5 && project.open >= 2);
+
+// addRectorBox are projects without Rector that merged 5 or more of my pull-requests, so its rules already apply there,
+// those that run PHPStan in CI first; not when a pull-request of mine already mentions Rector, merged or declined
+const phpstanRank = ({ phpstan }) => phpstan ? (phpstan.in_ci ? 2 : 1) : 0;
+function addRectorBox(projects) {
+	const numbers = ['Merged', 'Karma', 'Opened'];
+	// rector/rector needs PHP 7.4, so it cannot be installed on the lowest version of older projects
+	const canInstall = ({ min_php: php }) => !php || php.localeCompare('7.4', undefined, { numeric: true }) >= 0;
+	const rows = projects.filter((project) => project.uses_rector === false && !project.rector && project.merged >= 5 && canTake(project) && canInstall(project)
+		&& !project.preferences?.no_new_dependencies && !project.pull_requests.some((pr) => /rector/i.test(pr.title)))
+		.sort((a, b) => phpstanRank(b) - phpstanRank(a) || b.merged - a.merged).slice(0, 10).map((project) => el('tr', {},
+			el('td', {}, star(project.repo), link('https://github.com/' + project.repo, project.repo)),
+			el('td', {}, project.phpstan ? [project.phpstan.level ? 'level ' + project.phpstan.level : 'yes', project.phpstan.in_ci ? 'in CI' : 'not in CI'].join(', ') : el('span', { class: 'muted' }, 'no')),
+			el('td', {}, project.min_php || ''),
+			el('td', { class: 'number' }, stateCount('merged', project.merged)),
+			el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma)),
+			el('td', { class: 'number' }, stateCount('open', project.open))));
+	const head = el('tr', {}, ...['Project', 'PHPStan', 'PHP', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
+	return part(['Add Rector', el('span', { class: 'muted' }, ' · projects without Rector that merged 5+ of my pull-requests, those with PHPStan in CI first')],
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No project is ready for Rector now.'));
+}
+
 // hungryBox are active projects that merged my pull-request, without a new one for 3 or more days, that can take one now
 function hungryBox(projects) {
 	const numbers = ['Last PR', 'PRs/month', 'Karma', 'Merged', 'Opened'];
 	const lastOpened = (project) => project.pull_requests.map((pr) => pr.created_at).sort().at(-1);
-	// the same limits as in suggestions
-	const canTake = (project) => !project.paused && (project.favorite || project.open_over_6h < 5) && !(project.karma <= 5 && project.open >= 2);
 	const rows = projects.filter((project) => project.merged && project.merged_prs_30d >= 30 && canTake(project) && Date.now() - new Date(lastOpened(project)) >= 3 * 24 * 3600 * 1000)
 		.sort((a, b) => lastOpened(a).localeCompare(lastOpened(b))).slice(0, 10).map((project) => el('tr', {},
 			el('td', {}, star(project.repo), link('https://github.com/' + project.repo, project.repo)),

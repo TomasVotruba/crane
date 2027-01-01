@@ -23,8 +23,8 @@ const (
 	fatBaselineLimit  = 30  // of them are listed
 )
 
-// toolFileRegex are the only files detectTools reads: composer files, CI, Makefile, PHPStan configs and baselines
-var toolFileRegex = regexp.MustCompile(`(?i)(^|/)composer\.(json|lock)$|\.neon(\.dist)?$|(^|/)Makefile$|^\.phive/phars\.xml$|^\.(github|circleci|gitlab)/.*\.ya?ml$|^\.(gitlab-ci|travis)\.yml$|baseline[^/]*\.php$`)
+// toolFileRegex are the only files detectTools reads: composer files, package.json, CI, Makefile, PHPStan configs and baselines
+var toolFileRegex = regexp.MustCompile(`(?i)(^|/)composer\.(json|lock)$|\.neon(\.dist)?$|(^|/)Makefile$|^package\.json$|^\.phive/phars\.xml$|^\.(github|circleci|gitlab)/.*\.ya?ml$|^\.(gitlab-ci|travis)\.yml$|baseline[^/]*\.php$`)
 
 // baselineScan are the tools of a project on a commit of its base branch
 type baselineScan struct {

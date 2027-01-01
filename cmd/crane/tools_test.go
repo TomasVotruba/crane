@@ -51,6 +51,15 @@ func TestDetectTools(t *testing.T) {
 			},
 			want: projectTools{Rector: &usedTool{Version: "2.6.3", InCI: true}, PHPStan: &usedTool{Version: "^2.1"}},
 		},
+		"package.json script that calls a composer one": {
+			files: map[string]string{
+				"composer.json":          `{"require-dev": {"phpstan/phpstan": "^2.1"}, "scripts": {"phpstan": "phpstan analyse -c src/tools/phpstan.neon"}}`,
+				"package.json":           `{"scripts": {"phpstan": "composer run-script phpstan", "rector": "vendor/bin/rector"}}`,
+				"src/tools/phpstan.neon": "parameters:\n    level: 7\n",
+				".circleci/config.yml":   "run: docker exec app yarn phpstan\n",
+			},
+			want: projectTools{PHPStan: &usedTool{Version: "^2.1", InCI: true, Level: "7"}},
+		},
 		"Makefile with variables": {
 			files: map[string]string{
 				"composer.json":            `{"require-dev": {"rector/rector": "^2.2"}}`,

@@ -93,9 +93,9 @@ func TestScanBaselines(t *testing.T) {
 func TestToolFileRegex(t *testing.T) {
 	for path, want := range map[string]bool{
 		"composer.json": true, "api/composer.lock": true, "vendor-bin/phpstan/composer.json": true, "phpstan.neon.dist": true, "build/phpstan-baseline.neon": true,
-		"phpstan-baseline.php": true, "tests/PHPStan/Baseline.php": true, "Makefile": true, ".phive/phars.xml": true, ".github/workflows/ci.yaml": true,
+		"phpstan-baseline.php": true, "tests/PHPStan/Baseline.php": true, "Makefile": true, "package.json": true, ".phive/phars.xml": true, ".github/workflows/ci.yaml": true,
 		".github/actions/setup/action.yml": true, ".gitlab-ci.yml": true, ".travis.yml": true, ".circleci/config.yml": true,
-		"src/A.php": false, "docs/Makefile.md": false, "src/composer.json.twig": false, "config/services.yml": false, "README.md": false,
+		"src/A.php": false, "docs/Makefile.md": false, "js/package.json": false, "src/composer.json.twig": false, "config/services.yml": false, "README.md": false,
 	} {
 		if got := toolFileRegex.MatchString(path); got != want {
 			t.Errorf("%s: got %v, want %v", path, got, want)

@@ -302,7 +302,7 @@ func idleDriverJobs(workflow string, projects []composerProject, targets map[str
 				run.WriteString(fmt.Sprint(s["run"]) + "\n")
 			}
 		}
-		called := calledScripts(run.String(), projects, targets)
+		called := calledScripts(run.String(), projects, nil, targets)
 		if mentionsCoverage(called) {
 			continue
 		}

@@ -60,6 +60,7 @@ var (
 
 	composerCallRegex = regexp.MustCompile(`\bcomposer((?:\s+(?:run-script|run|-\S+))*)\s+([\w:.-]+)`)
 	scriptCallRegex   = regexp.MustCompile(`(?m)^@([\w:.-]+)`)
+	nodeCallRegex     = regexp.MustCompile(`\b(?:yarn|npm|pnpm)((?:\s+(?:run-script|run|-\S+))*)\s+([\w:.-]+)`)
 	makeCallRegex     = regexp.MustCompile(`\bmake((?:\s+-\S+)*)\s+([\w.-]+)`)
 	makeTargetRegex   = regexp.MustCompile(`^([\w.-]+)\s*:([^=].*|)$`)
 	makeVariableRegex = regexp.MustCompile(`^(\w+)\s*[:?]?=\s*(.*)$`)
@@ -80,7 +81,11 @@ type composerProject struct {
 func detectTools(dir string) projectTools {
 	projects := composerProjects(dir)
 	ciCode := readCI(dir)
-	scripts := calledScripts(ciCode, projects, parseMakefile(readText(filepath.Join(dir, "Makefile"))))
+	var node struct {
+		Scripts map[string]string `json:"scripts"`
+	}
+	_ = json.Unmarshal([]byte(readText(filepath.Join(dir, "package.json"))), &node)
+	scripts := calledScripts(ciCode, projects, node.Scripts, parseMakefile(readText(filepath.Join(dir, "Makefile"))))
 
 	detect := func(rule toolRule) *usedTool {
 		version, used := toolVersion(dir, rule, projects)
@@ -233,8 +238,8 @@ func parseMakefile(code string) map[string]makeTarget {
 	return targets
 }
 
-// calledScripts joins composer scripts and Makefile targets called from the code, and those they call
-func calledScripts(code string, projects []composerProject, targets map[string]makeTarget) string {
+// calledScripts joins composer scripts, package.json scripts and Makefile targets called from the code, and those they call
+func calledScripts(code string, projects []composerProject, nodeScripts map[string]string, targets map[string]makeTarget) string {
 	var called strings.Builder
 	seen := map[string]bool{}
 
@@ -250,6 +255,15 @@ func calledScripts(code string, projects []composerProject, targets map[string]m
 				follow(script)
 			}
 		}
+	}
+	followNodeScript := func(name string) {
+		script := nodeScripts[name]
+		if script == "" || seen["node "+name] {
+			return
+		}
+		seen["node "+name] = true
+		called.WriteString(script + "\n")
+		follow(script)
 	}
 	var followTarget func(name string)
 	followTarget = func(name string) {
@@ -270,6 +284,9 @@ func calledScripts(code string, projects []composerProject, targets map[string]m
 		}
 		for _, match := range scriptCallRegex.FindAllStringSubmatch(code, -1) {
 			followScript(match[1])
+		}
+		for _, match := range nodeCallRegex.FindAllStringSubmatch(code, -1) {
+			followNodeScript(match[2])
 		}
 		for _, match := range makeCallRegex.FindAllStringSubmatch(code, -1) {
 			followTarget(match[2])

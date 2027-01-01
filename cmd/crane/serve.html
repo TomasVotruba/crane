@@ -357,7 +357,7 @@ function rebaseButton(prs, script = false) {
 	const running = (data.agent_runs || []).some((run) => !run.repo && run.status === 'running');
 	const conflicts = prs.filter((pr) => pr.actions.includes('needs rebase'));
 	if (!running && !conflicts.length) return '';
-	const button = el('button', { class: 'copy', title: running ? 'See the progress in "Agent runs" on the homepage' : script ? 'An agent runs "crane rebase-prs" on all my open pull-requests, then resolves these conflicts, rebases and pushes them; a notification comes when it finishes' : 'An agent resolves the conflicts, rebases these pull-requests and pushes them; a notification comes when it finishes' },
+	const button = el('button', { class: 'copy', title: running ? 'A notification comes when it finishes' : script ? 'An agent runs "crane rebase-prs" on all my open pull-requests, then resolves these conflicts, rebases and pushes them; a notification comes when it finishes' : 'An agent resolves the conflicts, rebases these pull-requests and pushes them; a notification comes when it finishes' },
 		running ? 'Rebasing...' : script ? 'Rebase and resolve' : 'Rebase all (' + conflicts.length + ')');
 	button.disabled = running;
 	button.addEventListener('click', () => startAgent('/rebase', { urls: conflicts.map((pr) => pr.url), script }, button));
@@ -560,7 +560,6 @@ function overviewView(projects, allProjects) {
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
 		mergedTodayBox(projects),
 		hungryBox(projects),
-		agentRunsBox((data.agent_runs || []).filter((run) => !run.repo || projects.some((project) => project.repo === run.repo))),
 	];
 }
 
@@ -630,20 +629,6 @@ function logRows(run, columns) {
 	// the title and the description the agent wrote, the same as in the form the link opens
 	const result = run.title ? [el('p', {}, el('strong', {}, run.title), ' ', runLink(run)), el('pre', { class: 'log' }, run.body || ''), el('p', { class: 'muted' }, 'Progress')] : [];
 	return [el('tr', { class: 'details' }, el('td', { colspan: columns }, ...result, panel))];
-}
-
-// agentRunsBox are the last 20 clicks on a suggestion, the newest first; the link goes to the pull-request, or to the form of a new one
-function agentRunsBox(runs) {
-	if (!runs.length) return '';
-	const colors = { running: 'amber', done: 'green', failed: 'red' };
-	const rows = [...runs].reverse().slice(0, 20).flatMap((run) => [el('tr', {},
-		el('td', {}, run.repo ? link('https://github.com/' + run.repo, run.repo) : 'Conflicts'),
-		el('td', {}, run.rule, run.title ? el('div', { class: 'muted' }, run.title) : ''),
-		el('td', {}, logToggle(run, run.status, colors[run.status])),
-		el('td', { title: new Date(run.started_at).toLocaleString([], { hour12: false }) }, minutesAgo(run.started_at)),
-		el('td', {}, runLink(run))), ...logRows(run, 5)]);
-	const head = el('tr', {}, ...['Project', 'Rule', 'Progress', 'Started', ''].map((text) => el('th', {}, text)));
-	return part(['Agent runs'], el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))));
 }
 
 // nextStepCells are the rule, its files and the button that starts an agent, or the progress of the running one

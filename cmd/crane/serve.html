@@ -263,8 +263,9 @@ const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.
 const failing = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.actions.includes('CI failing'));
 // drafts has those with failing CI too
 const drafts = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.draft);
-// merged has those merged in the last 24 hours, the latest first
-const merged = (project) => project.pull_requests.filter((pr) => pr.merged_at && Date.now() - Date.parse(pr.merged_at) <= 24 * 60 * 60 * 1000)
+const inHours = (date, hours) => Boolean(date) && Date.now() - Date.parse(date) <= hours * 60 * 60 * 1000;
+// merged has those merged in the last 24 hours, or more, the latest first
+const merged = (project, hours = 24) => project.pull_requests.filter((pr) => inHours(pr.merged_at, hours))
 	.sort((a, b) => b.merged_at.localeCompare(a.merged_at));
 const isPaused = (project) => Boolean(project.avoid) || new Date().toISOString().slice(0, 7) < (project.preferences?.no_new_prs?.until || '');
 
@@ -470,12 +471,13 @@ function waitingView(projects, select, tab) {
 function mergedView(projects) {
 	const found = projects.map((project) => ({ project, prs: merged(project) })).filter(({ prs }) => prs.length)
 		.sort((a, b) => b.prs.length - a.prs.length || a.project.repo.localeCompare(b.project.repo));
-	if (!found.length) return [el('p', {}, 'Nothing merged in the last 24 hours.')];
+	const count = (hours) => projects.reduce((sum, project) => sum + merged(project, hours).length, 0);
 	return [
 		el('div', { class: 'tiles' },
-			tile('Merged', found.reduce((sum, { prs }) => sum + prs.length, 0), 'pull-requests in the last 24 hours'),
-			tile('Projects', found.length, 'with a merged pull-request')),
-		el('div', { class: 'columns' }, ...found.map(({ project, prs }) => el('section', { class: 'box' },
+			tile('Merged in 24 hours', count(24), 'pull-requests'),
+			tile('Merged in 3 days', count(72), 'pull-requests')),
+		mergedMostBox(projects),
+		el('div', { class: 'columns two' }, ...found.map(({ project, prs }) => el('section', { class: 'box' },
 			el('div', { class: 'group' }, icon('repo', 'muted'), el('span', { class: 'count' }, repoLink(project)), el('strong', { class: 'big purple', title: 'merged in the last 24 hours' }, String(prs.length)),
 				el('span', { class: 'muted nowrap', title: 'my pull-requests still open there, drafts too' }, project.open + ' open')),
 			...limitedPullRequests(prs, shownLimit, 'merged ' + project.repo)))),
@@ -558,7 +560,6 @@ function overviewView(projects, allProjects) {
 		favoritesBox(projects),
 		commentsPart(attention.filter((pr) => pr.actions.some((action) => ['new comment', 'changes requested'].includes(action)))),
 		...[true, false].map((firstTime) => suggestionsBox((data.suggestions || []).filter((item) => !item.favorite && item.first_time === firstTime && projects.some((project) => project.repo === item.repo)), firstTime)),
-		mergedTodayBox(projects),
 		hungryBox(projects),
 	];
 }
@@ -856,20 +857,20 @@ const leaksView = (projects) => [
 	...sortedTable(projects.filter(leaks), leakColumns, 'leaks'),
 ];
 
-// mergedTodayBox are projects that merged more of my pull-requests today than they have left open
-function mergedTodayBox(projects) {
-	const numbers = ['Merged today', 'Still open', 'Opened today', 'Karma'];
-	const mergedToday = (project) => project.pull_requests.filter((pr) => onDay(pr.merged_at)).length;
-	const rows = projects.filter((project) => mergedToday(project) > project.open)
-		.sort((a, b) => mergedToday(b) - mergedToday(a) || a.open - b.open).slice(0, 10).map((project) => el('tr', {},
+// mergedMostBox are projects that merged more of my pull-requests in the last 24 hours than they have left open
+function mergedMostBox(projects) {
+	const numbers = ['Merged in 24 hours', 'Merged in 3 days', 'Still open', 'Opened in 24 hours', 'Karma'];
+	const rows = projects.filter((project) => merged(project).length > project.open)
+		.sort((a, b) => merged(b).length - merged(a).length || a.open - b.open).slice(0, 10).map((project) => el('tr', {},
 			el('td', {}, star(project.repo), link('https://github.com/' + project.repo, project.repo)),
-			el('td', { class: 'number' }, stateCount('merged', mergedToday(project))),
+			el('td', { class: 'number' }, stateCount('merged', merged(project).length)),
+			el('td', { class: 'number' }, stateCount('merged', merged(project, 72).length)),
 			el('td', { class: 'number' }, project.open ? stateCount('open', project.open) : 'none'),
-			el('td', { class: 'number' }, String(project.pull_requests.filter((pr) => onDay(pr.created_at)).length)),
+			el('td', { class: 'number' }, String(project.pull_requests.filter((pr) => inHours(pr.created_at, 24)).length)),
 			el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return part(['Merged today', el('span', { class: 'muted' }, ' · top 10 projects that merged more of my pull-requests today than they have left open')],
-		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'Nothing merged yet today.'));
+	return part(['Merged the most', el('span', { class: 'muted' }, ' · top 10 projects that merged more of my pull-requests in the last 24 hours than they have left open')],
+		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No such project in the last 24 hours.'));
 }
 
 // hungryBox are active projects that merged my pull-request, without a new one for 3 or more days, that can take one now

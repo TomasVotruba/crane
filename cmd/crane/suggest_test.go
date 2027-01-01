@@ -681,3 +681,23 @@ func TestPickFavoritesFirst(t *testing.T) {
 		t.Errorf("want 2 favorites above the limit, first, got %+v", got)
 	}
 }
+
+func TestAddPHPStan(t *testing.T) {
+	exported, scanned := &usedTool{Level: "8"}, &usedTool{Level: "5"}
+	s := &suggester{state: suggestState{Projects: map[string]projectScan{
+		"a/exported": {Tools: &projectTools{PHPStan: scanned}},
+		"a/scanned":  {Tools: &projectTools{PHPStan: scanned}},
+		"a/unread":   {},
+	}}}
+	projects := []dashboardProject{
+		{listedProject: listedProject{Repo: "a/exported", PHPStan: exported}},
+		{listedProject: listedProject{Repo: "a/scanned"}},
+		{listedProject: listedProject{Repo: "a/unread"}},
+	}
+	s.addPHPStan(projects)
+	for i, want := range []*usedTool{exported, scanned, nil} {
+		if projects[i].PHPStan != want {
+			t.Errorf("%s: got %v, want %v", projects[i].Repo, projects[i].PHPStan, want)
+		}
+	}
+}

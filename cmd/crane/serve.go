@@ -247,11 +247,9 @@ type dashboard struct {
 	RefreshError string   `json:"refresh_error,omitempty"`
 	Checked      []string `json:"checked,omitempty"` // "Needs action" items hidden on the homepage, the url and actionKey
 	// pull-requests to make next, see pickSuggestions
-	Suggestions []suggestion `json:"suggestions,omitempty"`
-	Scanning    bool         `json:"scanning,omitempty"`   // clones are scanned for suggestions now
-	AgentRuns   []agentRun   `json:"agent_runs,omitempty"` // every click on a suggestion, the oldest first
-	// projects with the most errors ignored in the PHPStan baseline, from the same scan as the suggestions
-	Baselines     []fatBaseline   `json:"baselines,omitempty"`
+	Suggestions   []suggestion    `json:"suggestions,omitempty"`
+	Scanning      bool            `json:"scanning,omitempty"`       // clones are scanned for suggestions now
+	AgentRuns     []agentRun      `json:"agent_runs,omitempty"`     // every click on a suggestion, the oldest first
 	LeakedClasses json.RawMessage `json:"leaked_classes,omitempty"` // set only in responses
 }
 
@@ -262,7 +260,7 @@ type listedProject struct {
 	MergedPRs30d int                  `json:"merged_prs_30d"`
 	Package      string               `json:"package"`       // on Packagist, not in projects.json
 	Downloads30d *int                 `json:"downloads_30d"` // from Packagist, not in projects.json
-	PHPStan      *usedTool            `json:"phpstan"`       // from the export, not in projects.json
+	PHPStan      *usedTool            `json:"phpstan"`       // from the export or the daily scan, not in projects.json
 	Dependencies *projectDependencies `json:"dependencies"`  // from the export, not in projects.json
 	CIMinutes    *float64             `json:"ci_minutes"`    // from GitHub Actions, not in projects.json
 	MinPHP       *string              `json:"min_php"`
@@ -476,7 +474,7 @@ func dashboardHandler(cache *dashboardCache, suggester *suggester) *http.ServeMu
 			return
 		}
 		addPullRequests(loaded.AgentRuns, loaded.Projects)
-		loaded.Baselines = suggester.baselines(loaded.Projects)
+		suggester.addPHPStan(loaded.Projects)
 		loaded.LeakedClasses = leakedClasses
 		sendJSON(w, loaded)
 	})

@@ -135,15 +135,9 @@ type suggester struct {
 	openLink   func(link string)
 	notify     func(title, text string)
 
-	baselinesPath string // of the file with baselineScans
-
-	mu sync.Mutex
-	// see scanBaselines
-	baselineScans    map[string]baselineScan
-	baselinesAt      time.Time
-	readingBaselines bool
-	state            suggestState
-	scanning         bool
+	mu       sync.Mutex
+	state    suggestState
+	scanning bool
 }
 
 func newSuggester(cacheDir, clonesDir string, store *store) *suggester {
@@ -153,8 +147,6 @@ func newSuggester(cacheDir, clonesDir string, store *store) *suggester {
 	if s.state.Projects == nil || s.state.Version != scanVersion {
 		s.state = suggestState{Version: scanVersion, Projects: map[string]projectScan{}}
 	}
-	s.baselinesPath = filepath.Join(cacheDir, "baselines.json")
-	_ = readJSON(s.baselinesPath, &s.baselineScans)
 	// agents do not outlive the server
 	if err := store.failRunningRuns(time.Now().UTC()); err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -598,30 +590,15 @@ func pickSuggestions(projects []dashboardProject, scans map[string]projectScan, 
 	return append(suggestions, contributed[:min(suggestLimit, len(contributed))]...)
 }
 
-// baselines are the projects with the most ignored PHPStan errors, see scanBaselines; the clones are read again in
-// the background when the last read is older than baselineTTL
-func (s *suggester) baselines(projects []dashboardProject) []fatBaseline {
-	listed := make([]listedProject, len(projects))
-	for i, project := range projects {
-		listed[i] = project.listedProject
-	}
-	repos := mostStars(listed)
+// addPHPStan fills PHPStan from the last scan to projects that are not in the export
+func (s *suggester) addPHPStan(projects []dashboardProject) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if !s.readingBaselines && time.Since(s.baselinesAt) > baselineTTL && len(repos) > 0 {
-		s.readingBaselines = true
-		known := s.baselineScans
-		go func() {
-			scans, _ := scanBaselines(context.Background(), s.clonesDir, filepath.Join(filepath.Dir(s.path), "scan"), repos, known)
-			if err := writeJSON(s.baselinesPath, scans); err != nil {
-				fmt.Fprintln(os.Stderr, "saving baselines:", err)
-			}
-			s.mu.Lock()
-			s.baselineScans, s.baselinesAt, s.readingBaselines = scans, time.Now(), false
-			s.mu.Unlock()
-		}()
+	for i := range projects {
+		if tools := s.state.Projects[projects[i].Repo].Tools; projects[i].PHPStan == nil && tools != nil {
+			projects[i].PHPStan = tools.PHPStan
+		}
 	}
-	return fatBaselines(repos, s.baselineScans)
 }
 
 // suggestions starts a scan when the last one is old, and answers from the last one at once, with all agent runs

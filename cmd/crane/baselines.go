@@ -19,9 +19,8 @@ import (
 )
 
 const (
-	baselineScanLimit = 100              // projects with the most stars are read
-	fatBaselineLimit  = 30               // of them are listed
-	baselineTTL       = 10 * time.Minute // the server reads the clones again, only changed commits cost time
+	baselineScanLimit = 100 // projects with the most stars are read
+	fatBaselineLimit  = 30  // of them are listed
 )
 
 // toolFileRegex are the only files detectTools reads: composer files, CI, Makefile, PHPStan configs and baselines

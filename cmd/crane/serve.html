@@ -713,9 +713,7 @@ const columns = [
 	{ key: 'min_php', label: 'PHP' },
 	{ key: 'ci_minutes', label: '⏳ CI run mins', number: true, title: () => 'median time of GitHub Actions on a pull-request commit, from job times of the 10 newest successful runs' },
 	{ key: 'rector', label: 'Rector', value: (p) => p.rector ? 'yes' : 'no' },
-	{ key: 'phpstan_level', label: 'PHPStan level', value: (p) => p.phpstan ? p.phpstan.level || '?' : '' },
-	{ key: 'baseline', label: 'Baseline', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.errors : null, title: () => 'errors ignored in the PHPStan baseline' },
-	{ key: 'fixability', label: 'Rector fixable', number: true, value: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability : null, show: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixability + ' %' : '', title: (p) => p.phpstan?.baseline ? p.phpstan.baseline.fixable + ' of ' + p.phpstan.baseline.errors + ' baseline errors have a Rector rule' : '' },
+	{ key: 'phpstan_level', label: 'PHPStan', name: 'PHPStan level', value: (p) => p.phpstan ? p.phpstan.level || '?' : '' },
 ];
 // open pull-requests and actions are always 0 there
 const valueOf = (project, column) => column.value ? column.value(project) : project[column.key];
@@ -961,6 +959,7 @@ function render() {
 	view.replaceChildren(...{ overview: overviewView, merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView, configs: configsView, leaks: leaksView, ci: slowestCIView }[tab](projects, data.all_projects.filter(matches)));
 }
 
+let retryTimer;
 async function load(fresh) {
 	refresh.disabled = true;
 	status.className = '';
@@ -983,6 +982,9 @@ async function load(fresh) {
 		} else if (data.refresh_error) {
 			status.className = 'error';
 			status.textContent += ', refresh failed: ' + data.refresh_error;
+			// the network is often not ready yet when the laptop wakes up
+			clearTimeout(retryTimer);
+			retryTimer = setTimeout(() => load(false), 15 * 1000);
 		}
 		if (await moveLocalChecked()) return load(false);
 		// show the scan and the agents as they go

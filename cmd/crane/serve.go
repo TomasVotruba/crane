@@ -280,6 +280,7 @@ func serveCommand() *cli.Command {
 			&cli.StringFlag{Name: "preferences", Value: "preferences.json", Usage: "preferences from maintainers"},
 		},
 		Action: func(ctx context.Context, cmd *cli.Command) error {
+			dropDeadConnections(http.DefaultTransport.(*http.Transport), 15*time.Second)
 			token, err := githubToken()
 			if err != nil {
 				return err
@@ -340,6 +341,26 @@ func newDashboardCache(store *store, load func(context.Context) (dashboard, erro
 	return c
 }
 
+// uniqueErrors keeps each message once, as every batch of repositories fails with the same one
+func uniqueErrors(err error) error {
+	if err == nil {
+		return nil
+	}
+	var lines []string
+	for line := range strings.SplitSeq(err.Error(), "\n") {
+		if !slices.Contains(lines, line) {
+			lines = append(lines, line)
+		}
+	}
+	return errors.New(strings.Join(lines, "\n"))
+}
+
+// dropDeadConnections closes a connection to GitHub that does not answer a ping, e.g. after the laptop slept;
+// otherwise all requests share it and time out until the system gives up on it
+func dropDeadConnections(transport *http.Transport, timeout time.Duration) {
+	transport.HTTP2 = &http.HTTP2Config{SendPingTimeout: timeout, PingTimeout: timeout}
+}
+
 // refresh starts reading GitHub, or joins the refresh that already runs
 func (c *dashboardCache) refresh() <-chan struct{} {
 	c.mu.Lock()
@@ -365,7 +386,7 @@ func (c *dashboardCache) refresh() <-chan struct{} {
 		if err == nil {
 			c.current = loaded
 		}
-		c.lastErr = err
+		c.lastErr = uniqueErrors(err)
 		c.triedAt = time.Now()
 		c.refreshed = nil
 	}()

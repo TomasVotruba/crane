@@ -432,7 +432,7 @@ const waitingTexts = {
 	drafts: { empty: 'No drafts.', count: (count) => count === 1 ? ' draft' : ' drafts' },
 };
 
-// limitedPullRequests lists the first ones up to the limit, the rest under a toggle remembered by the key
+// limitedPullRequests lists the first ones up to the limit, the rest under a toggle remembered by the key; limit 0 hides all
 function limitedPullRequests(prs, limit, key) {
 	const isOpen = expandedProjects.has(key);
 	return [
@@ -440,7 +440,7 @@ function limitedPullRequests(prs, limit, key) {
 		prs.length > limit ? el('button', { class: 'more', 'aria-expanded': isOpen, onclick: () => {
 			isOpen ? expandedProjects.delete(key) : expandedProjects.add(key);
 			render();
-		} }, isOpen ? 'Show less' : 'Show ' + (prs.length - limit) + ' more') : '',
+		} }, limit ? (isOpen ? 'Show less' : 'Show ' + (prs.length - limit) + ' more') : (isOpen ? 'Hide' : 'Show') + ' pull-requests') : '',
 	];
 }
 
@@ -486,7 +486,7 @@ function mergedView(projects) {
 		cards(found.map(({ project, prs }) => el('section', { class: 'box' },
 			el('div', { class: 'group' }, icon('repo', 'muted'), el('span', { class: 'count' }, repoLink(project)), el('strong', { class: 'big purple', title: 'merged in the last 24 hours' }, String(prs.length)),
 				el('span', { class: 'muted nowrap', title: 'my pull-requests still open there, drafts too' }, project.open + ' open')),
-			...limitedPullRequests(prs, shownLimit, 'merged ' + project.repo)))),
+			...limitedPullRequests(prs, 0, 'merged ' + project.repo)))),
 	];
 }
 
@@ -881,11 +881,27 @@ const leaksView = (projects) => [
 	...sortedTable(projects.filter(leaks), leakColumns, 'leaks'),
 ];
 
+// copyPromptButton copies a prompt that asks an agent for next pull-requests to these projects
+function copyPromptButton(projects) {
+	const prompt = 'Run rustor on these repositories and suggest me 4-6 more PRs to apply there; here is the list:\n\n' + projects.map((project) => '* ' + project.repo).join('\n');
+	const button = el('button', { class: 'copy', title: prompt, onclick: async () => {
+		try {
+			await navigator.clipboard.writeText(prompt);
+			button.textContent = 'Copied';
+		} catch {
+			button.textContent = 'Copy failed';
+		}
+		setTimeout(() => button.textContent = 'Copy prompt', 2000);
+	} }, 'Copy prompt');
+	return button;
+}
+
 // mergedMostBox are projects that merged more of my pull-requests in the last 24 hours than they have left open
 function mergedMostBox(projects) {
 	const numbers = ['Merged in 24 hours', 'Merged in 3 days', 'Still open', 'Opened in 24 hours', 'Karma'];
-	const rows = projects.filter((project) => merged(project).length > project.open)
-		.sort((a, b) => merged(b).length - merged(a).length || a.open - b.open).slice(0, 10).map((project) => el('tr', {},
+	const found = projects.filter((project) => merged(project).length > project.open)
+		.sort((a, b) => merged(b).length - merged(a).length || a.open - b.open).slice(0, 10);
+	const rows = found.map((project) => el('tr', {},
 			el('td', {}, star(project.repo), link('https://github.com/' + project.repo, project.repo)),
 			el('td', { class: 'number' }, stateCount('merged', merged(project).length)),
 			el('td', { class: 'number' }, stateCount('merged', merged(project, 72).length)),
@@ -893,7 +909,7 @@ function mergedMostBox(projects) {
 			el('td', { class: 'number' }, String(project.pull_requests.filter((pr) => inHours(pr.created_at, 24)).length)),
 			el('td', { class: 'number', title: karmaHint(project.karma) }, String(project.karma))));
 	const head = el('tr', {}, ...['Project', ...numbers].map((text) => el('th', { class: numbers.includes(text) ? 'number' : '' }, text)));
-	return part(['Merged the most', el('span', { class: 'muted' }, ' · top 10 projects that merged more of my pull-requests in the last 24 hours than they have left open')],
+	return part(['Merged the most', el('span', { class: 'muted' }, ' · top 10 projects that merged more of my pull-requests in the last 24 hours than they have left open '), found.length ? copyPromptButton(found) : ''],
 		rows.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows))) : el('p', { class: 'muted' }, 'No such project in the last 24 hours.'));
 }
 

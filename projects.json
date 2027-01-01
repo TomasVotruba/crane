@@ -1162,6 +1162,21 @@
         "config": null
     },
     {
+        "repo": "yiisoft/code-style",
+        "url": "https://github.com/yiisoft/code-style",
+        "snapshot": null,
+        "stars": 2,
+        "merged_prs_30d": 2,
+        "min_php": "7.4",
+        "rector": {
+            "constraint": "^2.9.8",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "composer/composer",
         "url": "https://github.com/composer/composer",
         "snapshot": null,

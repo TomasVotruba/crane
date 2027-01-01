@@ -463,7 +463,7 @@ function waitingView(projects, select, tab) {
 			tile('Conflicts', conflicts, conflicts ? 'red' : '', (conflicts ? 'to resolve before merge' : 'nothing to resolve') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : ''), rebaseButton(all, true))) : '',
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
-			.map((group) => el('div', { class: 'columns' }, ...group.map(box))),
+			.map((group) => el('div', { class: tab === 'failing' ? 'columns two' : 'columns' }, ...group.map(box))),
 	];
 }
 

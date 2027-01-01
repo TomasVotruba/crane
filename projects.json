@@ -2392,23 +2392,6 @@
         }
     },
     {
-        "repo": "whisper-money/whisper-money",
-        "url": "https://github.com/whisper-money/whisper-money",
-        "snapshot": {
-            "measured_at": "2026-12-04",
-            "branch": "main",
-            "commit": "fa22cf5eb4c2f333b197fc94694d490bf29f90ae",
-            "commit_date": "2026-12-02T17:52:12Z",
-            "files": "snapshots/whisper-money/whisper-money"
-        },
-        "stars": 1161,
-        "merged_prs_30d": 235,
-        "min_php": "8.3",
-        "rector": null,
-        "usage_score": 0,
-        "config": null
-    },
-    {
         "repo": "idno/idno",
         "url": "https://github.com/idno/idno",
         "snapshot": {

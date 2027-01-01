@@ -152,7 +152,6 @@
         "wavelog/wavelog": {"total": 150, "no_parent": 67, "with_parent": 83, "traits": 0},
         "web-token/jwt-framework": {"total": 10, "no_parent": 7, "with_parent": 3, "traits": 0},
         "webonyx/graphql-php": {"total": 11, "no_parent": 7, "with_parent": 4, "traits": 0},
-        "whisper-money/whisper-money": {"total": 2, "no_parent": 1, "with_parent": 1, "traits": 0},
         "woocommerce/woocommerce": {"total": 112, "no_parent": 43, "with_parent": 65, "traits": 4},
         "WordPress/reprint": {"total": 0, "no_parent": 0, "with_parent": 0, "traits": 0},
         "WordPress/wordpress-develop": {"total": 47, "no_parent": 13, "with_parent": 34, "traits": 0},

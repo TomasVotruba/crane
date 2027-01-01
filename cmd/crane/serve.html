@@ -147,8 +147,8 @@
 <main id="view"></main>
 
 <script>
-const tabIcons = { overview: 'home', green: 'open', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo', dependencies: 'package', leaks: 'leak', ci: 'clock' };
-const tabs = { overview: 'Overview', green: 'Green', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects', dependencies: 'Outdated dependencies', leaks: 'Leaked classes', ci: 'Slowest CI' };
+const tabIcons = { overview: 'home', merged: 'merged', failing: 'failure', drafts: 'draft', projects: 'repo', dependencies: 'package', leaks: 'leak', ci: 'clock' };
+const tabs = { overview: 'Overview', merged: 'Merged', failing: 'Failing CI', drafts: 'Drafts', projects: 'Projects', dependencies: 'Outdated dependencies', leaks: 'Leaked classes', ci: 'Slowest CI' };
 const actions = {
 	'changes requested': { icon: 'changes', color: 'red', label: 'Changes requested' },
 	'new comment': { icon: 'comment', color: 'amber', label: 'New comment' },
@@ -189,9 +189,9 @@ const refresh = document.getElementById('refresh');
 let data = null;
 const sorts = { projects: { key: 'open', descending: true }, dependencies: { key: 'src_bumps', descending: true }, leaks: { key: 'total', descending: true } };
 const expanded = new Set();
-// projects with all pull-requests shown in "Green", "Merged" or "Drafts", the others only have the first greenLimit
-const expandedGreen = new Set();
-const greenLimit = 3;
+// projects with all pull-requests shown in "Merged" or "Drafts", the others only have the first shownLimit
+const expandedProjects = new Set();
+const shownLimit = 3;
 // checked are "Needs action" items hidden on the homepage, kept by the server; a new kind of action shows the item again
 let checked = new Set();
 let suggestTimer = 0;
@@ -259,10 +259,6 @@ function mergedAgo(date) {
 }
 const currentTab = () => location.hash.slice(1) in tabs ? location.hash.slice(1) : 'overview';
 const actionable = (project) => project.pull_requests.filter((pr) => pr.actions.length > 0);
-// isGreen is an open pull-request, not a draft, with passing CI; failing reports are ignored, the same as in "Needs action" on the homepage
-const isGreen = (pr) => pr.state === 'open' && !pr.draft
-	&& (pr.ci === 'success' || ((pr.ignored_checks || []).length > 0 && !pr.actions.includes('CI failing')));
-const green = (project) => project.pull_requests.filter(isGreen);
 // failing has drafts too; reports like coverage or dependency audits are not a failing CI, see reportChecks in serve.go
 const failing = (project) => project.pull_requests.filter((pr) => pr.state === 'open' && pr.actions.includes('CI failing'));
 // drafts has those with failing CI too
@@ -423,24 +419,23 @@ function preferences(project) {
 
 // texts of the tabs that waitingView shows, by the key of the tab
 const waitingTexts = {
-	green: { empty: 'No green pull-requests.', title: 'Waiting for merge', note: 'with a pull-request waiting', count: () => ' waiting' },
 	failing: { empty: 'No failing CI.', title: 'Failing CI', count: () => ' failing' },
 	drafts: { empty: 'No drafts.', count: (count) => count === 1 ? ' draft' : ' drafts' },
 };
 
 // limitedPullRequests lists the first ones up to the limit, the rest under a toggle remembered by the key
 function limitedPullRequests(prs, limit, key) {
-	const isOpen = expandedGreen.has(key);
+	const isOpen = expandedProjects.has(key);
 	return [
 		...prs.slice(0, isOpen ? prs.length : limit).map((pr) => pullRequest(pr)),
 		prs.length > limit ? el('button', { class: 'more', 'aria-expanded': isOpen, onclick: () => {
-			isOpen ? expandedGreen.delete(key) : expandedGreen.add(key);
+			isOpen ? expandedProjects.delete(key) : expandedProjects.add(key);
 			render();
 		} }, isOpen ? 'Show less' : 'Show ' + (prs.length - limit) + ' more') : '',
 	];
 }
 
-// waitingView is the tab "Green", "Failing CI" or "Drafts": it counts the pull-requests that select picks from a project and their conflicts, not in "Drafts", then lists them by project, those with a conflict on the top, then those with the most
+// waitingView is the tab "Failing CI" or "Drafts": it counts the pull-requests that select picks from a project and their conflicts, not in "Drafts", then lists them by project, those with a conflict on the top, then those with the most
 function waitingView(projects, select, tab) {
 	const texts = waitingTexts[tab];
 	const found = projects.filter((project) => select(project).length);
@@ -454,7 +449,7 @@ function waitingView(projects, select, tab) {
 		const prs = select(project).sort((a, b) => b.conflict - a.conflict || b.created_at.localeCompare(a.created_at));
 		const count = prs.filter((pr) => pr.conflict).length;
 		// those with a conflict are first and never hidden, then the latest
-		const limit = tab === 'failing' ? prs.length : Math.max(greenLimit, count);
+		const limit = tab === 'failing' ? prs.length : Math.max(shownLimit, count);
 		return el('section', { class: 'box' },
 			el('div', { class: 'group' }, icon('repo', 'muted'), repoLink(project), el('span', { class: 'count muted' + (prs.length > 10 ? ' most' : prs.length > 5 ? ' many' : '') }, prs.length + texts.count(prs.length)),
 				count ? label(count + (count === 1 ? ' conflict' : ' conflicts'), 'red', 'conflict') : ''),
@@ -464,7 +459,6 @@ function waitingView(projects, select, tab) {
 	return [
 		texts.title ? el('div', { class: 'tiles' },
 			tile(texts.title, all.length, '', 'pull-requests'),
-			texts.note ? tile('Projects', found.length, '', texts.note) : '',
 			tile('Conflicts', conflicts, conflicts ? 'red' : '', (conflicts ? 'to resolve before merge' : 'nothing to resolve') + (unknown ? ', ' + unknown + ' more not checked by GitHub yet' : ''), rebaseButton(all, true))) : '',
 		// columns of their own keep all conflicts on the top, not only in the first column
 		...[found.filter(hasConflict), found.filter((project) => !hasConflict(project))].filter((group) => group.length)
@@ -484,7 +478,7 @@ function mergedView(projects) {
 		el('div', { class: 'columns' }, ...found.map(({ project, prs }) => el('section', { class: 'box' },
 			el('div', { class: 'group' }, icon('repo', 'muted'), el('span', { class: 'count' }, repoLink(project)), el('strong', { class: 'big purple', title: 'merged in the last 24 hours' }, String(prs.length)),
 				el('span', { class: 'muted nowrap', title: 'my pull-requests still open there, drafts too' }, project.open + ' open')),
-			...limitedPullRequests(prs, greenLimit, 'merged ' + project.repo)))),
+			...limitedPullRequests(prs, shownLimit, 'merged ' + project.repo)))),
 	];
 }
 
@@ -944,7 +938,6 @@ function render() {
 	if (!data) return;
 	const tab = currentTab();
 	const counts = {
-		green: data.projects.reduce((sum, project) => sum + green(project).length, 0),
 		merged: data.all_projects.reduce((sum, project) => sum + merged(project).length, 0),
 		failing: data.projects.reduce((sum, project) => sum + failing(project).length, 0),
 		drafts: data.projects.reduce((sum, project) => sum + drafts(project).length, 0),
@@ -967,7 +960,7 @@ function render() {
 	const needle = filter.value.trim().toLowerCase();
 	const matches = (project) => project.repo.toLowerCase().includes(needle);
 	const projects = data.projects.filter(matches);
-	view.replaceChildren(...{ overview: overviewView, green: (shown) => waitingView(shown, green, 'green'), merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView, leaks: leaksView, ci: slowestCIView }[tab](projects, data.all_projects.filter(matches)));
+	view.replaceChildren(...{ overview: overviewView, merged: (shown, all) => mergedView(all), failing: (shown) => waitingView(shown, failing, 'failing'), drafts: (shown) => waitingView(shown, drafts, 'drafts'), projects: projectsView, dependencies: dependenciesView, leaks: leaksView, ci: slowestCIView }[tab](projects, data.all_projects.filter(matches)));
 }
 
 async function load(fresh) {

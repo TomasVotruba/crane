@@ -262,6 +262,21 @@
         }
     },
     {
+        "repo": "hyperf/hyperf",
+        "url": "https://github.com/hyperf/hyperf",
+        "snapshot": null,
+        "stars": 6926,
+        "merged_prs_30d": 27,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^2.1",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "humhub/humhub",
         "url": "https://github.com/humhub/humhub",
         "snapshot": {
@@ -440,6 +455,21 @@
         }
     },
     {
+        "repo": "yajra/laravel-datatables",
+        "url": "https://github.com/yajra/laravel-datatables",
+        "snapshot": null,
+        "stars": 4861,
+        "merged_prs_30d": 12,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2.0",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "orchidsoftware/platform",
         "url": "https://github.com/orchidsoftware/platform",
         "snapshot": null,
@@ -503,6 +533,21 @@
             "rules": 1,
             "skipped_rules": 1
         }
+    },
+    {
+        "repo": "abraham/twitteroauth",
+        "url": "https://github.com/abraham/twitteroauth",
+        "snapshot": null,
+        "stars": 4291,
+        "merged_prs_30d": 18,
+        "min_php": "8.3",
+        "rector": {
+            "constraint": "^2",
+            "locked": "2.9.8",
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
     },
     {
         "repo": "craftcms/cms",
@@ -575,6 +620,21 @@
         "min_php": "8.3",
         "rector": {
             "constraint": "^2.9.8",
+            "locked": null,
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
+    },
+    {
+        "repo": "irazasyed/telegram-bot-sdk",
+        "url": "https://github.com/irazasyed/telegram-bot-sdk",
+        "snapshot": null,
+        "stars": 3297,
+        "merged_prs_30d": 5,
+        "min_php": "8.0",
+        "rector": {
+            "constraint": "^0.16.0 || ^0.17.0 || ^0.18.0 || ^0.19.0 || ^1.0.0 || ^2.0.0",
             "locked": null,
             "rector_laravel": false
         },
@@ -2216,6 +2276,17 @@
         "config": null
     },
     {
+        "repo": "Spomky-Labs/otphp",
+        "url": "https://github.com/Spomky-Labs/otphp",
+        "snapshot": null,
+        "stars": 1505,
+        "merged_prs_30d": 14,
+        "min_php": "8.1",
+        "rector": null,
+        "usage_score": null,
+        "config": null
+    },
+    {
         "repo": "metadist/synaplan",
         "url": "https://github.com/metadist/synaplan",
         "snapshot": {
@@ -3088,5 +3159,20 @@
             "rules": 1,
             "skipped_rules": 1
         }
+    },
+    {
+        "repo": "phpDocumentor/phpDocumentor",
+        "url": "https://github.com/phpDocumentor/phpDocumentor",
+        "snapshot": null,
+        "stars": 4347,
+        "merged_prs_30d": 15,
+        "min_php": "8.2",
+        "rector": {
+            "constraint": "^1.2.5",
+            "locked": "1.2.10",
+            "rector_laravel": false
+        },
+        "usage_score": null,
+        "config": null
     }
 ]

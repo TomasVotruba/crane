@@ -1,0 +1,146 @@
+{
+    "repository": "LibreBooking/librebooking",
+    "stars": 858,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "821d4d0b8fcd55f8045055e69512981ce790ec98",
+            "typed": 8624,
+            "total": 31904
+        },
+        "now": {
+            "commit": "95433be7e5ab24a142eba01da6d77c14d61859f8",
+            "typed": 8852,
+            "total": 32034
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": false,
+            "level": "5",
+            "extensions": [
+                "phpstan/phpstan-phpunit"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 27,
+        "median_age_days": 34,
+        "bumps": [
+            {
+                "name": "egulias/email-validator",
+                "from": "4.0.5",
+                "to": "4.0.7",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "friendsofphp/php-cs-fixer",
+                "from": "3.95.33",
+                "to": "3.96.2",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "google/recaptcha",
+                "from": "2.4.0",
+                "to": "2.5.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.2",
+                "to": "8.9.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpmailer/phpmailer",
+                "from": "7.5.0",
+                "to": "7.5.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "psalm/phar",
+                "from": "7.51.1",
+                "to": "7.63.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "23.1.0",
+                "to": "24.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/html-sanitizer",
+                "from": "7.4.13",
+                "to": "8.0.14",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 21,
+            "median_age_days": 44
+        },
+        "dev": {
+            "total": 6,
+            "median_age_days": 13
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "LibreBooking/librebooking",
+            "number": 2320,
+            "url": "https://github.com/LibreBooking/librebooking/pull/2320",
+            "title": "refactor: remove todo comments never meant to be applied",
+            "state": "open",
+            "created_at": "2027-01-02T11:40:08Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 157,
+            "changed_files": 41,
+            "rules": []
+        },
+        {
+            "repository": "LibreBooking/librebooking",
+            "number": 2302,
+            "url": "https://github.com/LibreBooking/librebooking/pull/2302",
+            "title": "chore(deps): bump phpunit/phpunit from 11.5 to 12.5",
+            "state": "merged",
+            "created_at": "2026-12-31T17:17:11Z",
+            "merged_at": "2027-01-02T05:19:41Z",
+            "additions": 327,
+            "deletions": 437,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreBooking/librebooking",
+            "number": 2284,
+            "url": "https://github.com/LibreBooking/librebooking/pull/2284",
+            "title": "refactor: remove docblock tags that repeat native types",
+            "state": "open",
+            "created_at": "2026-12-25T12:20:48Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 1159,
+            "changed_files": 263,
+            "rules": []
+        }
+    ]
+}

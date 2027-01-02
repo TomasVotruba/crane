@@ -1,0 +1,172 @@
+{
+    "repository": "thelia/thelia",
+    "stars": 885,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "1a2df3f4d506bf563d248286381a0913b4f3475c",
+            "typed": 77227,
+            "total": 80208
+        },
+        "now": {
+            "commit": "2b7fb644b2a4d8fc75a43e151122682a9676f83f",
+            "typed": 81721,
+            "total": 84759
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "^2.0",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "1",
+            "baseline": {
+                "errors": 40,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 24,
+        "median_age_days": 8,
+        "bumps": [
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "11.5.58",
+                "to": "12.5.52",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.7",
+                "to": "2.9.8",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "symfony/phpunit-bridge",
+                "from": "7.4.26",
+                "to": "8.2.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "thelia/email-default-template",
+                "from": "1.6.0",
+                "to": "2.6.2",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "thelia/pdf-default-template",
+                "from": "1.6.0",
+                "to": "2.6.2",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 12,
+            "median_age_days": 0
+        },
+        "dev": {
+            "total": 12,
+            "median_age_days": 27
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "thelia/thelia",
+            "number": 4618,
+            "url": "https://github.com/thelia/thelia/pull/4618",
+            "title": "refactor: remove comments that only repeat the class or method name",
+            "state": "open",
+            "created_at": "2026-12-29T11:55:50Z",
+            "merged_at": null,
+            "additions": 3,
+            "deletions": 1038,
+            "changed_files": 429,
+            "rules": []
+        },
+        {
+            "repository": "thelia/thelia",
+            "number": 4617,
+            "url": "https://github.com/thelia/thelia/pull/4617",
+            "title": "refactor: add return types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T09:33:05Z",
+            "merged_at": null,
+            "additions": 321,
+            "deletions": 284,
+            "changed_files": 113,
+            "rules": []
+        },
+        {
+            "repository": "thelia/thelia",
+            "number": 4616,
+            "url": "https://github.com/thelia/thelia/pull/4616",
+            "title": "refactor: use first-class callables instead of function names in strings",
+            "state": "open",
+            "created_at": "2026-12-29T09:33:03Z",
+            "merged_at": null,
+            "additions": 216,
+            "deletions": 216,
+            "changed_files": 162,
+            "rules": []
+        },
+        {
+            "repository": "thelia/thelia",
+            "number": 4609,
+            "url": "https://github.com/thelia/thelia/pull/4609",
+            "title": "fix: keep the previous exception when throwing a new one",
+            "state": "merged",
+            "created_at": "2026-12-27T13:47:35Z",
+            "merged_at": "2026-12-28T14:51:09Z",
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thelia/thelia",
+            "number": 4608,
+            "url": "https://github.com/thelia/thelia/pull/4608",
+            "title": "refactor: add native types to class constants",
+            "state": "merged",
+            "created_at": "2026-12-27T13:47:33Z",
+            "merged_at": "2026-12-28T13:36:08Z",
+            "additions": 1007,
+            "deletions": 1007,
+            "changed_files": 183,
+            "rules": [
+                "AddTypeToConstRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

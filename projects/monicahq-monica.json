@@ -1,0 +1,452 @@
+{
+    "repository": "monicahq/monica",
+    "stars": 25881,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "d337f53043e9d23101dcc3cb858d908f2883570e",
+            "typed": 42926,
+            "total": 43651
+        },
+        "now": {
+            "commit": "115f821363dc09f6d5c74ee38a525445260dd9d9",
+            "typed": 44860,
+            "total": 45578
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "6",
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 53,
+        "median_age_days": 39,
+        "bumps": [
+            {
+                "name": "aws/aws-sdk-php",
+                "from": "3.415.4",
+                "to": "3.416.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "barryvdh/laravel-debugbar",
+                "from": "4.4.5",
+                "to": "4.4.6",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "halaxa/json-machine",
+                "from": "1.2.7",
+                "to": "1.2.10",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "intervention/image",
+                "from": "4.4.4",
+                "to": "4.4.5",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "larastan/larastan",
+                "from": "3.15.0",
+                "to": "3.16.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "laravel-lang/common",
+                "from": "20.5.0",
+                "to": "20.6.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "laravel/framework",
+                "from": "13.49.0",
+                "to": "13.50.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "laravel/passport",
+                "from": "13.14.0",
+                "to": "13.15.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "laravel/telescope",
+                "from": "5.29.0",
+                "to": "5.30.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "php-http/discovery",
+                "from": "1.22.0",
+                "to": "1.22.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.7",
+                "to": "2.9.8",
+                "major": false,
+                "dev": true
+            }
+        ],
+        "src": {
+            "total": 32,
+            "median_age_days": 41
+        },
+        "dev": {
+            "total": 21,
+            "median_age_days": 39
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "monicahq/monica",
+            "number": 8598,
+            "url": "https://github.com/monicahq/monica/pull/8598",
+            "title": "ci: check code style with ECS",
+            "state": "open",
+            "created_at": "2027-01-01T11:19:44Z",
+            "merged_at": null,
+            "additions": 117,
+            "deletions": 112,
+            "changed_files": 13,
+            "rules": []
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8569,
+            "url": "https://github.com/monicahq/monica/pull/8569",
+            "title": "refactor: use class constants and remove needless casts",
+            "state": "merged",
+            "created_at": "2026-12-31T01:24:25Z",
+            "merged_at": "2027-01-01T15:29:06Z",
+            "additions": 31,
+            "deletions": 21,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8568,
+            "url": "https://github.com/monicahq/monica/pull/8568",
+            "title": "refactor(tests): remove the override attribute from setup methods",
+            "state": "closed",
+            "created_at": "2026-12-31T01:24:22Z",
+            "merged_at": null,
+            "additions": 8,
+            "deletions": 100,
+            "changed_files": 49,
+            "rules": []
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8567,
+            "url": "https://github.com/monicahq/monica/pull/8567",
+            "title": "refactor: use shorter callables and self in models",
+            "state": "open",
+            "created_at": "2026-12-31T01:24:20Z",
+            "merged_at": null,
+            "additions": 21,
+            "deletions": 19,
+            "changed_files": 17,
+            "rules": []
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8566,
+            "url": "https://github.com/monicahq/monica/pull/8566",
+            "title": "refactor: use double quotes instead of escaping single ones",
+            "state": "merged",
+            "created_at": "2026-12-31T01:24:18Z",
+            "merged_at": "2027-01-01T15:44:22Z",
+            "additions": 144,
+            "deletions": 141,
+            "changed_files": 72,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8565,
+            "url": "https://github.com/monicahq/monica/pull/8565",
+            "title": "refactor(tests): use stricter assertions",
+            "state": "open",
+            "created_at": "2026-12-31T01:24:16Z",
+            "merged_at": null,
+            "additions": 406,
+            "deletions": 296,
+            "changed_files": 148,
+            "rules": []
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8483,
+            "url": "https://github.com/monicahq/monica/pull/8483",
+            "title": "refactor: use shorter PHP 8 syntax",
+            "state": "merged",
+            "created_at": "2026-12-26T19:37:27Z",
+            "merged_at": "2026-12-27T21:26:02Z",
+            "additions": 41,
+            "deletions": 77,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 10
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8482,
+            "url": "https://github.com/monicahq/monica/pull/8482",
+            "title": "refactor: keep the original error when reporting another one",
+            "state": "merged",
+            "created_at": "2026-12-26T19:37:25Z",
+            "merged_at": "2026-12-30T12:30:00Z",
+            "additions": 6,
+            "deletions": 6,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8412,
+            "url": "https://github.com/monicahq/monica/pull/8412",
+            "title": "refactor(tests): remove unused variable assignments",
+            "state": "merged",
+            "created_at": "2026-12-22T10:45:20Z",
+            "merged_at": "2026-12-30T09:02:24Z",
+            "additions": 7,
+            "deletions": 7,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8411,
+            "url": "https://github.com/monicahq/monica/pull/8411",
+            "title": "refactor(tests): use assertSame for scalar values",
+            "state": "merged",
+            "created_at": "2026-12-22T10:40:20Z",
+            "merged_at": "2026-12-24T18:00:53Z",
+            "additions": 160,
+            "deletions": 160,
+            "changed_files": 44,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8410,
+            "url": "https://github.com/monicahq/monica/pull/8410",
+            "title": "refactor(tests): tighten assertions and remove dead test code",
+            "state": "merged",
+            "created_at": "2026-12-22T10:17:57Z",
+            "merged_at": "2026-12-27T19:36:38Z",
+            "additions": 62,
+            "deletions": 62,
+            "changed_files": 33,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 3
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8409,
+            "url": "https://github.com/monicahq/monica/pull/8409",
+            "title": "refactor(tests): make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-22T10:09:01Z",
+            "merged_at": "2026-12-26T16:45:02Z",
+            "additions": 1703,
+            "deletions": 1601,
+            "changed_files": 1605,
+            "rules": [
+                "FinalizeTestCaseClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8346,
+            "url": "https://github.com/monicahq/monica/pull/8346",
+            "title": "refactor(tests): use arrow functions for single-return closures",
+            "state": "closed",
+            "created_at": "2026-12-18T13:37:05Z",
+            "merged_at": null,
+            "additions": 119,
+            "deletions": 233,
+            "changed_files": 54,
+            "rules": []
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8345,
+            "url": "https://github.com/monicahq/monica/pull/8345",
+            "title": "refactor: align spacing of enums, constructors and arguments",
+            "state": "closed",
+            "created_at": "2026-12-18T11:30:02Z",
+            "merged_at": null,
+            "additions": 59,
+            "deletions": 126,
+            "changed_files": 19,
+            "rules": []
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8344,
+            "url": "https://github.com/monicahq/monica/pull/8344",
+            "title": "refactor: use first-class callables for function names",
+            "state": "merged",
+            "created_at": "2026-12-18T10:55:54Z",
+            "merged_at": "2026-12-20T17:22:51Z",
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8343,
+            "url": "https://github.com/monicahq/monica/pull/8343",
+            "title": "refactor: add constant types and readonly properties",
+            "state": "merged",
+            "created_at": "2026-12-18T10:55:48Z",
+            "merged_at": "2026-12-20T12:41:27Z",
+            "additions": 21,
+            "deletions": 21,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8342,
+            "url": "https://github.com/monicahq/monica/pull/8342",
+            "title": "refactor: remove docblock lines that repeat the name",
+            "state": "merged",
+            "created_at": "2026-12-18T10:55:40Z",
+            "merged_at": "2026-12-18T12:11:55Z",
+            "additions": 0,
+            "deletions": 196,
+            "changed_files": 97,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8330,
+            "url": "https://github.com/monicahq/monica/pull/8330",
+            "title": "refactor(tests): use strict and specific assertions",
+            "state": "merged",
+            "created_at": "2026-12-17T22:57:24Z",
+            "merged_at": "2026-12-18T00:41:56Z",
+            "additions": 167,
+            "deletions": 167,
+            "changed_files": 93,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "monicahq/monica",
+            "number": 8329,
+            "url": "https://github.com/monicahq/monica/pull/8329",
+            "title": "refactor: add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-17T22:46:01Z",
+            "merged_at": "2026-12-18T00:47:28Z",
+            "additions": 63,
+            "deletions": 61,
+            "changed_files": 35,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 62
+            }
+        }
+    ]
+}

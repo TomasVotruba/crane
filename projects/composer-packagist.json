@@ -1,0 +1,240 @@
+{
+    "repository": "composer/packagist",
+    "stars": 1823,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "45d8def54cd6db4e80012c3311545b72b6b7b4f6",
+            "typed": 11740,
+            "total": 12212
+        },
+        "now": {
+            "commit": "44d7a21ef526c44517aa61436b5cacea214740ec",
+            "typed": 12059,
+            "total": 12310
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "8",
+            "baseline": {
+                "errors": 13,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            },
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-doctrine",
+                "phpstan/phpstan-symfony",
+                "phpstan/phpstan-webmozart-assert",
+                "staabm/phpstan-dba",
+                "staabm/phpstan-todo-by"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 79,
+        "median_age_days": 27,
+        "bumps": [
+            {
+                "name": "endroid/qr-code",
+                "from": "6.1.3",
+                "to": "6.4.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "knpuniversity/oauth2-client-bundle",
+                "from": "2.20.3",
+                "to": "2.20.4",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-doctrine",
+                "from": "2.1.9",
+                "to": "2.1.10",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "predis/predis",
+                "from": "3.8.1",
+                "to": "3.9.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "scheb/2fa-backup-code",
+                "from": "8.9.1",
+                "to": "8.11.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "scheb/2fa-bundle",
+                "from": "8.9.1",
+                "to": "8.11.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "scheb/2fa-totp",
+                "from": "8.9.1",
+                "to": "8.11.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "scheb/2fa-trusted-device",
+                "from": "8.9.1",
+                "to": "8.11.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "staabm/phpstan-todo-by",
+                "from": "0.3.5",
+                "to": "0.3.6",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "twig/extra-bundle",
+                "from": "3.31.0",
+                "to": "3.32.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "twig/twig",
+                "from": "3.31.1",
+                "to": "3.32.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "web-auth/webauthn-lib",
+                "from": "5.3.19",
+                "to": "6.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "web-auth/webauthn-symfony-bundle",
+                "from": "5.3.19",
+                "to": "6.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "web-token/jwt-library",
+                "from": "4.3.1",
+                "to": "5.0.0",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 62,
+            "median_age_days": 26
+        },
+        "dev": {
+            "total": 17,
+            "median_age_days": 27
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "composer/packagist",
+            "number": 2116,
+            "url": "https://github.com/composer/packagist/pull/2116",
+            "title": "Add missing types in src",
+            "state": "merged",
+            "created_at": "2026-12-29T15:15:20Z",
+            "merged_at": "2026-12-29T22:24:59Z",
+            "additions": 126,
+            "deletions": 125,
+            "changed_files": 58,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 38
+            }
+        },
+        {
+            "repository": "composer/packagist",
+            "number": 2115,
+            "url": "https://github.com/composer/packagist/pull/2115",
+            "title": "Add missing type declarations in tests",
+            "state": "merged",
+            "created_at": "2026-12-29T15:15:06Z",
+            "merged_at": "2026-12-29T22:25:31Z",
+            "additions": 72,
+            "deletions": 65,
+            "changed_files": 29,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 4,
+                "closure": 29
+            }
+        },
+        {
+            "repository": "composer/packagist",
+            "number": 2113,
+            "url": "https://github.com/composer/packagist/pull/2113",
+            "title": "Add return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-29T11:32:37Z",
+            "merged_at": "2026-12-29T12:52:34Z",
+            "additions": 158,
+            "deletions": 151,
+            "changed_files": 59,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 152
+            }
+        },
+        {
+            "repository": "composer/packagist",
+            "number": 2112,
+            "url": "https://github.com/composer/packagist/pull/2112",
+            "title": "Add void return type to the closure that returns nothing",
+            "state": "merged",
+            "created_at": "2026-12-29T11:32:34Z",
+            "merged_at": "2026-12-29T12:58:49Z",
+            "additions": 3,
+            "deletions": 1,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1
+            }
+        }
+    ]
+}

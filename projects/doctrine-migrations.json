@@ -1,0 +1,33 @@
+{
+    "repository": "doctrine/migrations",
+    "stars": 4756,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "doctrine/migrations",
+            "number": 1654,
+            "url": "https://github.com/doctrine/migrations/pull/1654",
+            "title": "[types] Add native return types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-28T13:00:44Z",
+            "merged_at": null,
+            "additions": 6,
+            "deletions": 6,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "doctrine/migrations",
+            "number": 1653,
+            "url": "https://github.com/doctrine/migrations/pull/1653",
+            "title": "[tests] Use local variables in setUp() and more specific asserts",
+            "state": "open",
+            "created_at": "2026-12-28T13:00:37Z",
+            "merged_at": null,
+            "additions": 64,
+            "deletions": 123,
+            "changed_files": 19,
+            "rules": []
+        }
+    ]
+}

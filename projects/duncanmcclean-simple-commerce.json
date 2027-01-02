@@ -1,0 +1,84 @@
+{
+    "repository": "duncanmcclean/simple-commerce",
+    "stars": 163,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "21297a4f9ee62bf304d91fb7365d207338475a56",
+            "typed": 1181,
+            "total": 3659
+        },
+        "now": {
+            "commit": "37090407faa897c6d345272d5e06c1a63a4634c6",
+            "typed": 1234,
+            "total": 3742
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 15,
+        "median_age_days": 57,
+        "bumps": [
+            {
+                "name": "mollie/mollie-api-php",
+                "from": "2.80.1",
+                "to": "4.3.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "13.18.1",
+                "to": "24.0.0",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 8,
+            "median_age_days": 66
+        },
+        "dev": {
+            "total": 7,
+            "median_age_days": 57
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "duncanmcclean/simple-commerce",
+            "number": 1333,
+            "url": "https://github.com/duncanmcclean/simple-commerce/pull/1333",
+            "title": "[8.x] Add void return type to closures",
+            "state": "open",
+            "created_at": "2027-01-02T10:51:16Z",
+            "merged_at": null,
+            "additions": 760,
+            "deletions": 760,
+            "changed_files": 118,
+            "rules": []
+        },
+        {
+            "repository": "duncanmcclean/simple-commerce",
+            "number": 1329,
+            "url": "https://github.com/duncanmcclean/simple-commerce/pull/1329",
+            "title": "[8.x] Disable unused Xdebug in the test suite",
+            "state": "merged",
+            "created_at": "2026-12-28T19:16:50Z",
+            "merged_at": "2026-12-28T20:26:03Z",
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

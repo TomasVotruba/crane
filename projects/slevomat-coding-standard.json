@@ -1,0 +1,102 @@
+{
+    "repository": "slevomat/coding-standard",
+    "stars": 1480,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "0947dc9e701b051570b804305c1c716cabc34a70",
+            "typed": 7166,
+            "total": 11477
+        },
+        "now": {
+            "commit": "2224cfcae0e7df094ecc695b72b6a4dd2524d346",
+            "typed": 7473,
+            "total": 12339
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": false,
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "7.4.0",
+        "total": 10,
+        "median_age_days": 29,
+        "bumps": [],
+        "src": {
+            "total": 3,
+            "median_age_days": 29
+        },
+        "dev": {
+            "total": 7,
+            "median_age_days": 29
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "slevomat/coding-standard",
+            "number": 1913,
+            "url": "https://github.com/slevomat/coding-standard/pull/1913",
+            "title": "Added return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-29T11:29:03Z",
+            "merged_at": "2026-12-31T08:45:31Z",
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "slevomat/coding-standard",
+            "number": 1908,
+            "url": "https://github.com/slevomat/coding-standard/pull/1908",
+            "title": "UselessTernaryOperator: Fixer no longer changes result when both branches are the same boolean",
+            "state": "merged",
+            "created_at": "2026-12-25T18:25:55Z",
+            "merged_at": "2026-12-29T09:17:57Z",
+            "additions": 90,
+            "deletions": 3,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "slevomat/coding-standard",
+            "number": 1907,
+            "url": "https://github.com/slevomat/coding-standard/pull/1907",
+            "title": "AttributeAndTargetSpacing: Fixer no longer removes comments between attribute and its target",
+            "state": "merged",
+            "created_at": "2026-12-25T18:25:53Z",
+            "merged_at": "2026-12-29T09:21:28Z",
+            "additions": 106,
+            "deletions": 6,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

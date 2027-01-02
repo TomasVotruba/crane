@@ -1,0 +1,20 @@
+{
+    "repository": "bludit/bludit",
+    "stars": 1480,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "bludit/bludit",
+            "number": 1899,
+            "url": "https://github.com/bludit/bludit/pull/1899",
+            "title": "[ci] Run PHPStan on level 1",
+            "state": "closed",
+            "created_at": "2027-01-02T10:55:31Z",
+            "merged_at": null,
+            "additions": 88,
+            "deletions": 27,
+            "changed_files": 12,
+            "rules": []
+        }
+    ]
+}

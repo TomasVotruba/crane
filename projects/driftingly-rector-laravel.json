@@ -1,0 +1,1557 @@
+{
+    "repository": "driftingly/rector-laravel",
+    "stars": 1302,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "fea707603a357ecbaa7c00354044ea859efea16a",
+            "typed": 3396,
+            "total": 3799
+        },
+        "now": {
+            "commit": "faf91afaf96a4d2f03fa863c74c8e327efd1cc47",
+            "typed": 3748,
+            "total": 4267
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "^2.2",
+            "in_ci": true,
+            "level": "max",
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules",
+                "phpstan/phpstan-webmozart-assert",
+                "symplify/phpstan-rules"
+            ]
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 733,
+            "url": "https://github.com/driftingly/rector-laravel/pull/733",
+            "title": "[tests] Update fixtures to imported class names",
+            "state": "merged",
+            "created_at": "2027-01-01T13:03:43Z",
+            "merged_at": "2027-01-01T14:35:07Z",
+            "additions": 542,
+            "deletions": 349,
+            "changed_files": 213,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 732,
+            "url": "https://github.com/driftingly/rector-laravel/pull/732",
+            "title": "Keep result of ShouldQueue jobs in dispatch_now() upgrade with DispatchNowToDispatchSyncRector",
+            "state": "merged",
+            "created_at": "2026-12-30T12:20:16Z",
+            "merged_at": "2026-12-30T12:22:13Z",
+            "additions": 406,
+            "deletions": 22,
+            "changed_files": 16,
+            "rules": [
+                "DispatchNowToDispatchSyncRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 12,
+                "param": 7,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 731,
+            "url": "https://github.com/driftingly/rector-laravel/pull/731",
+            "title": "Add HasUuidsToHasVersion4UuidsRector to keep UUIDv4 ids in Laravel 12 upgrade",
+            "state": "merged",
+            "created_at": "2026-12-30T11:57:35Z",
+            "merged_at": "2026-12-30T12:08:53Z",
+            "additions": 320,
+            "deletions": 1,
+            "changed_files": 15,
+            "rules": [
+                "HasUuidsToHasVersion4UuidsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 9,
+                "param": 2,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 730,
+            "url": "https://github.com/driftingly/rector-laravel/pull/730",
+            "title": "Add missing Laravel 11 and 13 upgrade rules",
+            "state": "merged",
+            "created_at": "2026-12-30T11:32:19Z",
+            "merged_at": "2026-12-30T11:52:36Z",
+            "additions": 1538,
+            "deletions": 2,
+            "changed_files": 47,
+            "rules": [
+                "DoctrineSchemaManagerToSchemaBuilderRector",
+                "RemoveDoctrineTypeRegistrationRector",
+                "AddAuthContractMethodsRector",
+                "AddRequestToAuthenticationExceptionRedirectToRector",
+                "ObserveInBootToWhenBootedRector",
+                "AddTouchMethodToCacheStoreRector",
+                "UnsignedDecimalDoubleFloatToUnsignedRector"
+            ],
+            "added_types": {
+                "property": 4,
+                "return": 59,
+                "param": 23,
+                "closure": 7
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 727,
+            "url": "https://github.com/driftingly/rector-laravel/pull/727",
+            "title": "Add missing Laravel 9 upgrade rules",
+            "state": "merged",
+            "created_at": "2026-12-30T11:32:18Z",
+            "merged_at": "2026-12-30T11:47:49Z",
+            "additions": 844,
+            "deletions": 0,
+            "changed_files": 24,
+            "rules": [
+                "PasswordRuleToCurrentPasswordRector",
+                "PostgresSchemaToSearchPathConfigRector",
+                "ForwardedAllHeaderToExplicitHeadersRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 32,
+                "param": 14,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 728,
+            "url": "https://github.com/driftingly/rector-laravel/pull/728",
+            "title": "Add missing Laravel 10 upgrade rules",
+            "state": "merged",
+            "created_at": "2026-12-30T11:32:18Z",
+            "merged_at": "2026-12-30T11:53:31Z",
+            "additions": 1088,
+            "deletions": 0,
+            "changed_files": 36,
+            "rules": [
+                "RawExpressionToStringInConnectionCallRector",
+                "PublicPathBindingToUsePublicPathRector",
+                "RedirectHomeToRouteRector",
+                "TranslationLoadPathToLoadPathsRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 35,
+                "param": 11,
+                "closure": 6
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 729,
+            "url": "https://github.com/driftingly/rector-laravel/pull/729",
+            "title": "Add upgrade rules for Passport, Laravel Excel, Larapex Charts and renamed package classes",
+            "state": "merged",
+            "created_at": "2026-12-30T11:32:18Z",
+            "merged_at": "2026-12-30T11:50:06Z",
+            "additions": 1362,
+            "deletions": 1,
+            "changed_files": 42,
+            "rules": [
+                "RemovePassportRoutesRector",
+                "AddOAuthenticatableInterfaceToPassportUserRector",
+                "MiddlewareResponseHeaderToHeadersSetRector",
+                "LarapexChartAddDataArgumentsOrderRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 44,
+                "param": 26,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 726,
+            "url": "https://github.com/driftingly/rector-laravel/pull/726",
+            "title": "Bump to PHP 8.5",
+            "state": "merged",
+            "created_at": "2026-12-30T10:55:59Z",
+            "merged_at": "2026-12-30T11:06:26Z",
+            "additions": 18,
+            "deletions": 24,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 717,
+            "url": "https://github.com/driftingly/rector-laravel/pull/717",
+            "title": "Add missing Laravel 11-13 rules to composer-based set",
+            "state": "merged",
+            "created_at": "2026-12-26T00:01:47Z",
+            "merged_at": "2026-12-30T11:07:23Z",
+            "additions": 209,
+            "deletions": 1,
+            "changed_files": 12,
+            "rules": [
+                "JobAttemptedExceptionOccurredToExceptionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 6,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 716,
+            "url": "https://github.com/driftingly/rector-laravel/pull/716",
+            "title": "Fix Livewire 3 upgrade rules, add rules for forgetComputed() and test assertions",
+            "state": "merged",
+            "created_at": "2026-12-25T18:56:15Z",
+            "merged_at": "2026-12-25T23:32:58Z",
+            "additions": 1178,
+            "deletions": 67,
+            "changed_files": 39,
+            "rules": [],
+            "added_types": {
+                "property": 7,
+                "return": 35,
+                "param": 17,
+                "closure": 10
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 715,
+            "url": "https://github.com/driftingly/rector-laravel/pull/715",
+            "title": "Add Livewire 3 and 4 upgrade rules, map upgrade guides in docs",
+            "state": "merged",
+            "created_at": "2026-12-25T14:26:55Z",
+            "merged_at": "2026-12-25T18:20:53Z",
+            "additions": 2346,
+            "deletions": 22,
+            "changed_files": 78,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 72,
+                "param": 29,
+                "closure": 6
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 714,
+            "url": "https://github.com/driftingly/rector-laravel/pull/714",
+            "title": "Keep chain formatting in AssertStatusToAssertMethodRector and EloquentOrderByToLatestOrOldestRector",
+            "state": "merged",
+            "created_at": "2026-12-24T12:59:45Z",
+            "merged_at": "2026-12-24T13:02:20Z",
+            "additions": 66,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [
+                "AssertStatusToAssertMethodRector",
+                "EloquentOrderByToLatestOrOldestRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 708,
+            "url": "https://github.com/driftingly/rector-laravel/pull/708",
+            "title": "Use existing trait in test source, instead of ignoring unknown class",
+            "state": "merged",
+            "created_at": "2026-12-16T18:34:51Z",
+            "merged_at": "2026-12-24T08:36:10Z",
+            "additions": 6,
+            "deletions": 6,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 707,
+            "url": "https://github.com/driftingly/rector-laravel/pull/707",
+            "title": "Use doctrine/inflector instead of illuminate/support in PivotClassAnalyzer",
+            "state": "merged",
+            "created_at": "2026-12-16T14:46:50Z",
+            "merged_at": "2026-12-16T14:56:47Z",
+            "additions": 21,
+            "deletions": 17,
+            "changed_files": 3,
+            "rules": [
+                "RelationTableStringToPivotClassRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 1,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 706,
+            "url": "https://github.com/driftingly/rector-laravel/pull/706",
+            "title": "Add composer-dependency-analyser",
+            "state": "merged",
+            "created_at": "2026-12-16T12:58:40Z",
+            "merged_at": "2026-12-16T14:47:50Z",
+            "additions": 38,
+            "deletions": 4,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 704,
+            "url": "https://github.com/driftingly/rector-laravel/pull/704",
+            "title": "[phpstan] Enable all type-perfect options, analyse commands and root configs",
+            "state": "merged",
+            "created_at": "2026-12-16T12:03:41Z",
+            "merged_at": "2026-12-16T12:18:23Z",
+            "additions": 20,
+            "deletions": 11,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 701,
+            "url": "https://github.com/driftingly/rector-laravel/pull/701",
+            "title": "Improve WITHOUT_ATTRIBUTES deprecation message, point to withSkip()",
+            "state": "merged",
+            "created_at": "2026-12-14T11:49:45Z",
+            "merged_at": "2026-12-14T11:51:02Z",
+            "additions": 5,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": [
+                "FillablePropertyToFillableAttributeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 698,
+            "url": "https://github.com/driftingly/rector-laravel/pull/698",
+            "title": "Mention Rector 2.9.5+ in README",
+            "state": "merged",
+            "created_at": "2026-12-13T21:23:44Z",
+            "merged_at": "2026-12-13T21:39:55Z",
+            "additions": 4,
+            "deletions": 26,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 697,
+            "url": "https://github.com/driftingly/rector-laravel/pull/697",
+            "title": "Conflict with rector/rector older than 2.9.5",
+            "state": "merged",
+            "created_at": "2026-12-13T16:52:02Z",
+            "merged_at": "2026-12-13T17:05:54Z",
+            "additions": 3,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [
+                "ArrayToArrGetRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 696,
+            "url": "https://github.com/driftingly/rector-laravel/pull/696",
+            "title": "Drop extra.rector includes, rector/rector registers the node visitors itself",
+            "state": "merged",
+            "created_at": "2026-12-13T16:20:35Z",
+            "merged_at": "2026-12-13T16:47:33Z",
+            "additions": 0,
+            "deletions": 5,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 695,
+            "url": "https://github.com/driftingly/rector-laravel/pull/695",
+            "title": "Document that rector-laravel is part of rector/rector",
+            "state": "merged",
+            "created_at": "2026-12-13T16:15:21Z",
+            "merged_at": "2026-12-13T16:19:47Z",
+            "additions": 15,
+            "deletions": 2,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 694,
+            "url": "https://github.com/driftingly/rector-laravel/pull/694",
+            "title": "Sync package setup with bundled rector/rector, raise min version to PHP 8.4",
+            "state": "merged",
+            "created_at": "2026-12-13T15:53:12Z",
+            "merged_at": "2026-12-13T16:04:58Z",
+            "additions": 8,
+            "deletions": 137,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 15
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 693,
+            "url": "https://github.com/driftingly/rector-laravel/pull/693",
+            "title": "Note typed config methods throw on other types in ConfigToTypedConfigMethodCallRector",
+            "state": "merged",
+            "created_at": "2026-12-13T15:52:34Z",
+            "merged_at": "2026-12-13T15:54:59Z",
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [
+                "ConfigToTypedConfigMethodCallRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 688,
+            "url": "https://github.com/driftingly/rector-laravel/pull/688",
+            "title": "Skip non-Eloquent builder classes in NewEloquentBuilderMethodToUseEloquentBuilderAttributeRector",
+            "state": "merged",
+            "created_at": "2026-12-11T22:48:10Z",
+            "merged_at": "2026-12-11T22:53:44Z",
+            "additions": 51,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": [
+                "NewEloquentBuilderMethodToUseEloquentBuilderAttributeRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 1,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 681,
+            "url": "https://github.com/driftingly/rector-laravel/pull/681",
+            "title": "Bump to PHPUnit 13 and test against rector/rector-src dev-main",
+            "state": "merged",
+            "created_at": "2026-12-09T11:15:08Z",
+            "merged_at": "2026-12-09T11:33:30Z",
+            "additions": 88,
+            "deletions": 173,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 680,
+            "url": "https://github.com/driftingly/rector-laravel/pull/680",
+            "title": "Use getRawArgs() in ArrayDimFetchContextNodeVisitor to support partial function application",
+            "state": "merged",
+            "created_at": "2026-12-08T15:17:13Z",
+            "merged_at": "2026-12-08T15:21:43Z",
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 679,
+            "url": "https://github.com/driftingly/rector-laravel/pull/679",
+            "title": "Skip partial function application placeholder in ArrayDimFetchContextNodeVisitor",
+            "state": "merged",
+            "created_at": "2026-12-08T11:15:18Z",
+            "merged_at": "2026-12-08T11:16:36Z",
+            "additions": 17,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 678,
+            "url": "https://github.com/driftingly/rector-laravel/pull/678",
+            "title": "Warn on runtime when deprecated level sets are used",
+            "state": "merged",
+            "created_at": "2026-12-08T11:12:07Z",
+            "merged_at": "2026-12-08T15:09:02Z",
+            "additions": 209,
+            "deletions": 0,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 4,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 676,
+            "url": "https://github.com/driftingly/rector-laravel/pull/676",
+            "title": "Add docs/UPGRADE-rules.md mapping Laravel 11-13 upgrade guides to rules",
+            "state": "merged",
+            "created_at": "2026-12-06T21:28:22Z",
+            "merged_at": "2026-12-06T22:49:20Z",
+            "additions": 121,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 675,
+            "url": "https://github.com/driftingly/rector-laravel/pull/675",
+            "title": "Rename HasVersion7Uuids trait to HasUuids in Laravel 12 set",
+            "state": "merged",
+            "created_at": "2026-12-06T21:18:46Z",
+            "merged_at": "2026-12-06T21:26:07Z",
+            "additions": 26,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 674,
+            "url": "https://github.com/driftingly/rector-laravel/pull/674",
+            "title": "Add PaginationBootstrap3ViewNameRector to rename default pagination views for Laravel 13",
+            "state": "merged",
+            "created_at": "2026-12-06T21:18:22Z",
+            "merged_at": "2026-12-06T21:23:39Z",
+            "additions": 510,
+            "deletions": 0,
+            "changed_files": 18,
+            "rules": [
+                "PaginationBootstrap3ViewNameRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 9,
+                "param": 3,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 673,
+            "url": "https://github.com/driftingly/rector-laravel/pull/673",
+            "title": "Add RateLimitDecayMinutesToSecondsRector and LimitDecayMinutesPropertyToSecondsRector for Laravel 11 per-second rate limiting",
+            "state": "closed",
+            "created_at": "2026-12-06T21:17:08Z",
+            "merged_at": null,
+            "additions": 695,
+            "deletions": 0,
+            "changed_files": 21,
+            "rules": [
+                "RateLimitDecayMinutesToSecondsRector",
+                "LimitDecayMinutesPropertyToSecondsRector",
+                "MinutesToSecondsInCacheRector"
+            ]
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 672,
+            "url": "https://github.com/driftingly/rector-laravel/pull/672",
+            "title": "Rename QueueBusy::$connection and replace JobAttempted::$exceptionOccurred in Laravel 13 set",
+            "state": "merged",
+            "created_at": "2026-12-06T21:11:39Z",
+            "merged_at": "2026-12-06T21:28:40Z",
+            "additions": 324,
+            "deletions": 0,
+            "changed_files": 11,
+            "rules": [
+                "RenamePropertyRector",
+                "JobAttemptedExceptionOccurredToExceptionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 6,
+                "param": 4,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 671,
+            "url": "https://github.com/driftingly/rector-laravel/pull/671",
+            "title": "Add UnsignedDecimalDoubleFloatToUnsignedRector",
+            "state": "merged",
+            "created_at": "2026-12-06T21:10:45Z",
+            "merged_at": "2026-12-06T22:46:23Z",
+            "additions": 199,
+            "deletions": 0,
+            "changed_files": 9,
+            "rules": [
+                "UnsignedDecimalDoubleFloatToUnsignedRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 8,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 670,
+            "url": "https://github.com/driftingly/rector-laravel/pull/670",
+            "title": "Skip first-class callables when changing call args",
+            "state": "merged",
+            "created_at": "2026-12-06T18:52:03Z",
+            "merged_at": "2026-12-06T19:12:06Z",
+            "additions": 138,
+            "deletions": 13,
+            "changed_files": 21,
+            "rules": [
+                "JsonCallToExplicitJsonCallRector",
+                "LumenRoutesStringActionToUsesArrayRector",
+                "RefactorBlueprintGeometryColumnsRector",
+                "ReplaceAssertTimesSendWithAssertSentTimesRector",
+                "RedirectBackToBackHelperRector",
+                "RedirectRouteToToRouteHelperRector",
+                "AppEnvironmentComparisonToParameterRector",
+                "ThrowIfAndThrowUnlessExceptionsToUseClassStringRector",
+                "DateWhereClauseToShorthandRector",
+                "EloquentOrderByToLatestOrOldestRector",
+                "EloquentWhereIdToWhereKeyRector",
+                "WhereToWhereLikeRector",
+                "MinutesToSecondsInCacheRector",
+                "Redirect301ToPermanentRedirectRector",
+                "ArrayToArrGetRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 668,
+            "url": "https://github.com/driftingly/rector-laravel/pull/668",
+            "title": "Skip Tests namespace in ServerVariableToRequestFacadeRector",
+            "state": "merged",
+            "created_at": "2026-12-06T00:19:02Z",
+            "merged_at": "2026-12-06T19:13:15Z",
+            "additions": 35,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [
+                "ServerVariableToRequestFacadeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 667,
+            "url": "https://github.com/driftingly/rector-laravel/pull/667",
+            "title": "[fix] Only change standalone dispatch() of provably non-ShouldQueue jobs in DispatchNonShouldQueueToDispatchSyncRector",
+            "state": "merged",
+            "created_at": "2026-12-06T00:06:48Z",
+            "merged_at": "2026-12-06T19:21:20Z",
+            "additions": 140,
+            "deletions": 115,
+            "changed_files": 8,
+            "rules": [
+                "DispatchNonShouldQueueToDispatchSyncRector",
+                "DispatchToHelperFunctionsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 666,
+            "url": "https://github.com/driftingly/rector-laravel/pull/666",
+            "title": "[fix] Drop unsafe config() and env() defaults from ApplyDefaultInsteadOfNullCoalesceRector",
+            "state": "closed",
+            "created_at": "2026-12-06T00:05:37Z",
+            "merged_at": null,
+            "additions": 27,
+            "deletions": 39,
+            "changed_files": 6,
+            "rules": [
+                "ApplyDefaultInsteadOfNullCoalesceRector"
+            ]
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 665,
+            "url": "https://github.com/driftingly/rector-laravel/pull/665",
+            "title": "[tests] Cover $this->validate() with rules inside FormRequest in ValidateToValidateResolvedRector",
+            "state": "merged",
+            "created_at": "2026-12-06T00:03:27Z",
+            "merged_at": "2026-12-06T19:14:07Z",
+            "additions": 13,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [
+                "ValidateToValidateResolvedRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 664,
+            "url": "https://github.com/driftingly/rector-laravel/pull/664",
+            "title": "Note null value caveat in ApplyDefaultInsteadOfNullCoalesceRector",
+            "state": "closed",
+            "created_at": "2026-12-05T22:45:19Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [
+                "ApplyDefaultInsteadOfNullCoalesceRector"
+            ]
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 663,
+            "url": "https://github.com/driftingly/rector-laravel/pull/663",
+            "title": "Keep dispatch() for ShouldQueue jobs via new static() and chained calls in DispatchNonShouldQueueToDispatchSyncRector",
+            "state": "merged",
+            "created_at": "2026-12-05T22:42:12Z",
+            "merged_at": "2026-12-05T23:16:33Z",
+            "additions": 125,
+            "deletions": 4,
+            "changed_files": 7,
+            "rules": [
+                "DispatchNonShouldQueueToDispatchSyncRector",
+                "DispatchToHelperFunctionsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 662,
+            "url": "https://github.com/driftingly/rector-laravel/pull/662",
+            "title": "Skip Request::validate() calls with arguments in Laravel 5.6 validateResolved rename",
+            "state": "merged",
+            "created_at": "2026-12-05T22:39:47Z",
+            "merged_at": "2026-12-05T23:15:24Z",
+            "additions": 254,
+            "deletions": 18,
+            "changed_files": 13,
+            "rules": [
+                "ValidateToValidateResolvedRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 8,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 661,
+            "url": "https://github.com/driftingly/rector-laravel/pull/661",
+            "title": "[tests] Add failing fixtures from coolify E2E run",
+            "state": "closed",
+            "created_at": "2026-12-05T21:11:21Z",
+            "merged_at": null,
+            "additions": 42,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [
+                "ModelCastsPropertyToCastsMethodRector",
+                "ScopeNamedClassMethodToScopeAttributedClassMethodRector"
+            ]
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 660,
+            "url": "https://github.com/driftingly/rector-laravel/pull/660",
+            "title": "Note partial mocks caveat in ModelCastsPropertyToCastsMethodRector",
+            "state": "merged",
+            "created_at": "2026-12-05T19:03:07Z",
+            "merged_at": "2026-12-05T22:10:04Z",
+            "additions": 2,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [
+                "ModelCastsPropertyToCastsMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 659,
+            "url": "https://github.com/driftingly/rector-laravel/pull/659",
+            "title": "[fix] Skip UnlinkFuncCallToFileFacadeDeleteRector in tests",
+            "state": "merged",
+            "created_at": "2026-12-05T19:02:06Z",
+            "merged_at": "2026-12-05T19:06:11Z",
+            "additions": 71,
+            "deletions": 0,
+            "changed_files": 3,
+            "rules": [
+                "UnlinkFuncCallToFileFacadeDeleteRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 1,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 658,
+            "url": "https://github.com/driftingly/rector-laravel/pull/658",
+            "title": "[fix] Skip test files in ServerVariableToRequestFacadeRector",
+            "state": "merged",
+            "created_at": "2026-12-05T19:01:58Z",
+            "merged_at": "2026-12-05T19:03:33Z",
+            "additions": 17,
+            "deletions": 1,
+            "changed_files": 2,
+            "rules": [
+                "ServerVariableToRequestFacadeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 657,
+            "url": "https://github.com/driftingly/rector-laravel/pull/657",
+            "title": "[fix] Wrap non-closure values in ContainerArrayAccessToMethodCallRector assignments",
+            "state": "merged",
+            "created_at": "2026-12-05T18:45:27Z",
+            "merged_at": "2026-12-05T18:53:59Z",
+            "additions": 35,
+            "deletions": 5,
+            "changed_files": 4,
+            "rules": [
+                "ContainerArrayAccessToMethodCallRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 656,
+            "url": "https://github.com/driftingly/rector-laravel/pull/656",
+            "title": "[dx] dd dead-code-detector and class-leak checks + remove unused code",
+            "state": "merged",
+            "created_at": "2026-12-05T15:17:56Z",
+            "merged_at": "2026-12-05T18:15:09Z",
+            "additions": 61,
+            "deletions": 778,
+            "changed_files": 19,
+            "rules": [
+                "ApplyDefaultInsteadOfNullCoalesceRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 655,
+            "url": "https://github.com/driftingly/rector-laravel/pull/655",
+            "title": "Treat PHPDoc types as certain",
+            "state": "closed",
+            "created_at": "2026-12-05T15:17:08Z",
+            "merged_at": null,
+            "additions": 9,
+            "deletions": 100,
+            "changed_files": 22,
+            "rules": [
+                "UnifyModelDatesWithCastsRector"
+            ]
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 654,
+            "url": "https://github.com/driftingly/rector-laravel/pull/654",
+            "title": "[phpstan] Raise type coverage to 100 % on all items",
+            "state": "merged",
+            "created_at": "2026-12-05T15:16:49Z",
+            "merged_at": "2026-12-05T18:27:12Z",
+            "additions": 13,
+            "deletions": 25,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 8,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 653,
+            "url": "https://github.com/driftingly/rector-laravel/pull/653",
+            "title": "[tests] Add E2E run of Laravel sets on koel and Coolify",
+            "state": "open",
+            "created_at": "2026-12-05T15:16:37Z",
+            "merged_at": null,
+            "additions": 220,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [
+                "ContainerBindConcreteWithClosureOnlyRector",
+                "ContainerArrayAccessToMethodCallRector",
+                "DispatchNonShouldQueueToDispatchSyncRector",
+                "ServerVariableToRequestFacadeRector",
+                "ScopeNamedClassMethodToScopeAttributedClassMethodRector",
+                "EloquentWhereIdToWhereKeyRector",
+                "ApplyDefaultInsteadOfNullCoalesceRector"
+            ]
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 652,
+            "url": "https://github.com/driftingly/rector-laravel/pull/652",
+            "title": "Narrow PHPStan ignored errors",
+            "state": "merged",
+            "created_at": "2026-12-05T15:16:14Z",
+            "merged_at": "2026-12-05T18:17:30Z",
+            "additions": 21,
+            "deletions": 7,
+            "changed_files": 2,
+            "rules": [
+                "RouteActionCallableRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 651,
+            "url": "https://github.com/driftingly/rector-laravel/pull/651",
+            "title": "[phpstan] Enable type-perfect rules",
+            "state": "merged",
+            "created_at": "2026-12-05T15:15:14Z",
+            "merged_at": "2026-12-05T18:19:34Z",
+            "additions": 17,
+            "deletions": 16,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 650,
+            "url": "https://github.com/driftingly/rector-laravel/pull/650",
+            "title": "Add phpstan-phpunit extension",
+            "state": "merged",
+            "created_at": "2026-12-05T15:13:47Z",
+            "merged_at": "2026-12-05T18:19:50Z",
+            "additions": 2,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 649,
+            "url": "https://github.com/driftingly/rector-laravel/pull/649",
+            "title": "[phpstan] Add type-coverage PHPStan extension with 99 % on all items",
+            "state": "merged",
+            "created_at": "2026-12-05T15:10:27Z",
+            "merged_at": "2026-12-05T18:22:20Z",
+            "additions": 25,
+            "deletions": 17,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 648,
+            "url": "https://github.com/driftingly/rector-laravel/pull/648",
+            "title": "Skip ContainerBindConcreteWithClosureOnlyRector when closure can return null",
+            "state": "merged",
+            "created_at": "2026-12-05T15:10:20Z",
+            "merged_at": "2026-12-05T15:13:40Z",
+            "additions": 22,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [
+                "ContainerBindConcreteWithClosureOnlyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 647,
+            "url": "https://github.com/driftingly/rector-laravel/pull/647",
+            "title": "[dx] Move attribute decoration out of rules into node visitors",
+            "state": "merged",
+            "created_at": "2026-12-05T14:57:05Z",
+            "merged_at": "2026-12-05T15:03:46Z",
+            "additions": 162,
+            "deletions": 113,
+            "changed_files": 7,
+            "rules": [
+                "ArrayToArrGetRector",
+                "RouteActionCallableRector",
+                "FactoryDefinitionRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 646,
+            "url": "https://github.com/driftingly/rector-laravel/pull/646",
+            "title": "Bump Rector to 2.9.3, replace naming set with type declarations set",
+            "state": "merged",
+            "created_at": "2026-12-05T14:56:31Z",
+            "merged_at": "2026-12-05T15:12:00Z",
+            "additions": 23,
+            "deletions": 22,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 27
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 645,
+            "url": "https://github.com/driftingly/rector-laravel/pull/645",
+            "title": "Use static reflection in ModelAnalyzer",
+            "state": "merged",
+            "created_at": "2026-12-05T14:56:03Z",
+            "merged_at": "2026-12-05T15:05:11Z",
+            "additions": 9,
+            "deletions": 27,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 644,
+            "url": "https://github.com/driftingly/rector-laravel/pull/644",
+            "title": "Enable symplify ctor and mocks rules",
+            "state": "merged",
+            "created_at": "2026-12-05T14:55:07Z",
+            "merged_at": "2026-12-05T15:00:55Z",
+            "additions": 4,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 643,
+            "url": "https://github.com/driftingly/rector-laravel/pull/643",
+            "title": "Use withPreparedSets() for Laravel sets in README",
+            "state": "merged",
+            "created_at": "2026-12-05T14:51:41Z",
+            "merged_at": "2026-12-05T14:54:10Z",
+            "additions": 19,
+            "deletions": 3,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 642,
+            "url": "https://github.com/driftingly/rector-laravel/pull/642",
+            "title": "[dx] Add rector preset set and apply it",
+            "state": "merged",
+            "created_at": "2026-12-05T14:47:10Z",
+            "merged_at": "2026-12-05T14:58:17Z",
+            "additions": 73,
+            "deletions": 41,
+            "changed_files": 23,
+            "rules": [
+                "AddSeeTestAnnotationRector",
+                "AddParamTypeToRefactorMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 641,
+            "url": "https://github.com/driftingly/rector-laravel/pull/641",
+            "title": "[dx] Add symplify/phpstan-rules and apply Rector rules best practices",
+            "state": "merged",
+            "created_at": "2026-12-05T14:47:07Z",
+            "merged_at": "2026-12-05T14:50:43Z",
+            "additions": 120,
+            "deletions": 46,
+            "changed_files": 22,
+            "rules": [
+                "ApplyDefaultInsteadOfNullCoalesceRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 640,
+            "url": "https://github.com/driftingly/rector-laravel/pull/640",
+            "title": "Add HasFactory only to models with an existing factory",
+            "state": "merged",
+            "created_at": "2026-12-05T14:02:24Z",
+            "merged_at": "2026-12-05T14:12:34Z",
+            "additions": 292,
+            "deletions": 80,
+            "changed_files": 9,
+            "rules": [
+                "AddHasFactoryToModelsRector",
+                "AddUseAnnotationToHasFactoryTraitRector"
+            ],
+            "added_types": {
+                "property": 3,
+                "return": 6,
+                "param": 2,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 639,
+            "url": "https://github.com/driftingly/rector-laravel/pull/639",
+            "title": "Keep final modifier in ScopeNamedClassMethodToScopeAttributedClassMethodRector",
+            "state": "merged",
+            "created_at": "2026-12-05T11:38:53Z",
+            "merged_at": "2026-12-05T13:50:08Z",
+            "additions": 37,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [
+                "ScopeNamedClassMethodToScopeAttributedClassMethodRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 638,
+            "url": "https://github.com/driftingly/rector-laravel/pull/638",
+            "title": "Add namespace option to FactoryDefinitionRector",
+            "state": "merged",
+            "created_at": "2026-12-05T11:38:33Z",
+            "merged_at": "2026-12-05T13:37:40Z",
+            "additions": 267,
+            "deletions": 9,
+            "changed_files": 5,
+            "rules": [
+                "FactoryDefinitionRector"
+            ],
+            "added_types": {
+                "property": 1,
+                "return": 5,
+                "param": 4,
+                "closure": 3
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 637,
+            "url": "https://github.com/driftingly/rector-laravel/pull/637",
+            "title": "Skip test cases in RequestStaticValidateToInjectRector",
+            "state": "merged",
+            "created_at": "2026-12-05T11:15:44Z",
+            "merged_at": "2026-12-05T11:34:29Z",
+            "additions": 27,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [
+                "RequestStaticValidateToInjectRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 636,
+            "url": "https://github.com/driftingly/rector-laravel/pull/636",
+            "title": "Fix MigrateToSimplifiedAttributeRector on conditional mutators and stale docblocks",
+            "state": "merged",
+            "created_at": "2026-12-05T10:53:33Z",
+            "merged_at": "2026-12-05T11:07:13Z",
+            "additions": 165,
+            "deletions": 2,
+            "changed_files": 4,
+            "rules": [
+                "MigrateToSimplifiedAttributeRector"
+            ],
+            "added_types": {
+                "property": 2,
+                "return": 1,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 635,
+            "url": "https://github.com/driftingly/rector-laravel/pull/635",
+            "title": "Skip AddMockConsoleOutputFalseToConsoleTestsRector when tests rely on PendingCommand",
+            "state": "merged",
+            "created_at": "2026-12-05T09:49:57Z",
+            "merged_at": "2026-12-05T10:51:48Z",
+            "additions": 147,
+            "deletions": 0,
+            "changed_files": 5,
+            "rules": [
+                "AddMockConsoleOutputFalseToConsoleTestsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 3,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 634,
+            "url": "https://github.com/driftingly/rector-laravel/pull/634",
+            "title": "Keep Blade::component() out of the composer-based set",
+            "state": "merged",
+            "created_at": "2026-12-05T07:21:52Z",
+            "merged_at": "2026-12-05T07:46:50Z",
+            "additions": 15,
+            "deletions": 1,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 633,
+            "url": "https://github.com/driftingly/rector-laravel/pull/633",
+            "title": "[config] Use RectorConfig::configure() fluent syntax in set and test configs",
+            "state": "merged",
+            "created_at": "2026-12-04T23:29:49Z",
+            "merged_at": "2026-12-04T23:31:37Z",
+            "additions": 1668,
+            "deletions": 2141,
+            "changed_files": 231,
+            "rules": [
+                "JsonCallToExplicitJsonCallRector",
+                "AssertStatusToAssertMethodRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 632,
+            "url": "https://github.com/driftingly/rector-laravel/pull/632",
+            "title": "Use Eloquent builder contract for where/whereHas closures on relations and Eloquent builders",
+            "state": "merged",
+            "created_at": "2026-12-04T20:38:03Z",
+            "merged_at": "2026-12-04T20:51:33Z",
+            "additions": 81,
+            "deletions": 15,
+            "changed_files": 9,
+            "rules": [
+                "EloquentWhereTypeHintClosureParameterRector",
+                "EloquentWhereRelationTypeHintingParameterRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 631,
+            "url": "https://github.com/driftingly/rector-laravel/pull/631",
+            "title": "Convert whereIn('id', ...) to whereKey() in EloquentWhereIdToWhereKeyRector",
+            "state": "merged",
+            "created_at": "2026-12-04T17:09:42Z",
+            "merged_at": "2026-12-04T20:10:58Z",
+            "additions": 148,
+            "deletions": 1,
+            "changed_files": 5,
+            "rules": [
+                "EloquentWhereIdToWhereKeyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 5,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 630,
+            "url": "https://github.com/driftingly/rector-laravel/pull/630",
+            "title": "Match scope methods with /^scope[A-Z]/ regex",
+            "state": "closed",
+            "created_at": "2026-12-04T17:09:38Z",
+            "merged_at": null,
+            "additions": 27,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "driftingly/rector-laravel",
+            "number": 628,
+            "url": "https://github.com/driftingly/rector-laravel/pull/628",
+            "title": "Always add void to generated setUp() in AddMockConsoleOutputFalseToConsoleTestsRector",
+            "state": "closed",
+            "created_at": "2026-12-03T18:05:27Z",
+            "merged_at": null,
+            "additions": 4,
+            "deletions": 5,
+            "changed_files": 3,
+            "rules": [
+                "AddMockConsoleOutputFalseToConsoleTestsRector"
+            ]
+        }
+    ]
+}

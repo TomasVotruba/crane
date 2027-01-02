@@ -1,0 +1,239 @@
+{
+    "repository": "flarum/framework",
+    "stars": 6775,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "95c7087428a7ec444c6fa81edb2abce10a9b13a6",
+            "typed": 25822,
+            "total": 33919
+        },
+        "now": {
+            "commit": "b211c00b22ebed343cdeb7f5aca41c9791873e9f",
+            "typed": 32755,
+            "total": 38483
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.4",
+            "in_ci": true,
+            "level": "6",
+            "baseline": {
+                "errors": 18,
+                "fixable": 1,
+                "fixability": 5,
+                "fixes": [
+                    {
+                        "identifier": "missingType.iterableValue",
+                        "errors": 1,
+                        "rules": [
+                            "DocblockReturnArrayFromDirectArrayInstanceRector",
+                            "AddParamArrayDocblockBasedOnCallableNativeFuncCallRector",
+                            "AddReturnDocblockForScalarArrayFromAssignsRector"
+                        ]
+                    }
+                ]
+            },
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "flarum/framework",
+            "number": 6059,
+            "url": "https://github.com/flarum/framework/pull/6059",
+            "title": "[2.x] chore: add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-27T21:58:01Z",
+            "merged_at": null,
+            "additions": 126,
+            "deletions": 120,
+            "changed_files": 70,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector"
+            ]
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 6058,
+            "url": "https://github.com/flarum/framework/pull/6058",
+            "title": "[2.x] chore: make private properties readonly",
+            "state": "open",
+            "created_at": "2026-12-27T21:57:56Z",
+            "merged_at": null,
+            "additions": 74,
+            "deletions": 74,
+            "changed_files": 57,
+            "rules": []
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 6057,
+            "url": "https://github.com/flarum/framework/pull/6057",
+            "title": "[2.x] chore: add native types to private class constants",
+            "state": "open",
+            "created_at": "2026-12-27T21:57:51Z",
+            "merged_at": null,
+            "additions": 165,
+            "deletions": 165,
+            "changed_files": 80,
+            "rules": []
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5959,
+            "url": "https://github.com/flarum/framework/pull/5959",
+            "title": "[2.x] chore: add void return type to closures",
+            "state": "merged",
+            "created_at": "2026-12-23T20:38:29Z",
+            "merged_at": "2026-12-27T15:08:08Z",
+            "additions": 1198,
+            "deletions": 1198,
+            "changed_files": 453,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1198
+            }
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5945,
+            "url": "https://github.com/flarum/framework/pull/5945",
+            "title": "[2.x] chore: remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-23T07:39:39Z",
+            "merged_at": "2026-12-27T15:08:01Z",
+            "additions": 22,
+            "deletions": 41,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5944,
+            "url": "https://github.com/flarum/framework/pull/5944",
+            "title": "[2.x] chore: use ::class for class name strings",
+            "state": "merged",
+            "created_at": "2026-12-23T07:39:36Z",
+            "merged_at": "2026-12-27T15:07:55Z",
+            "additions": 31,
+            "deletions": 21,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5943,
+            "url": "https://github.com/flarum/framework/pull/5943",
+            "title": "[2.x] chore: compare arrays explicitly to []",
+            "state": "merged",
+            "created_at": "2026-12-23T07:39:33Z",
+            "merged_at": "2026-12-27T15:38:15Z",
+            "additions": 97,
+            "deletions": 97,
+            "changed_files": 65,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5942,
+            "url": "https://github.com/flarum/framework/pull/5942",
+            "title": "[2.x] chore: replace compact() with explicit arrays",
+            "state": "merged",
+            "created_at": "2026-12-23T07:39:31Z",
+            "merged_at": "2026-12-27T15:07:48Z",
+            "additions": 69,
+            "deletions": 69,
+            "changed_files": 48,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5941,
+            "url": "https://github.com/flarum/framework/pull/5941",
+            "title": "[2.x] chore: make test case classes final",
+            "state": "merged",
+            "created_at": "2026-12-23T07:39:28Z",
+            "merged_at": "2026-12-27T15:07:42Z",
+            "additions": 122,
+            "deletions": 122,
+            "changed_files": 122,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5940,
+            "url": "https://github.com/flarum/framework/pull/5940",
+            "title": "[2.x] chore: add native types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-23T07:35:55Z",
+            "merged_at": "2026-12-27T00:40:53Z",
+            "additions": 1789,
+            "deletions": 1770,
+            "changed_files": 595,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1851
+            }
+        },
+        {
+            "repository": "flarum/framework",
+            "number": 5864,
+            "url": "https://github.com/flarum/framework/pull/5864",
+            "title": "[2.x] chore: remove docblock tags that duplicate native types",
+            "state": "merged",
+            "created_at": "2026-12-19T00:23:55Z",
+            "merged_at": "2026-12-22T12:08:17Z",
+            "additions": 0,
+            "deletions": 125,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

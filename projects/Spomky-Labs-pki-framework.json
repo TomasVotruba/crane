@@ -1,0 +1,59 @@
+{
+    "repository": "Spomky-Labs/pki-framework",
+    "stars": 33,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Spomky-Labs/pki-framework",
+            "number": 243,
+            "url": "https://github.com/Spomky-Labs/pki-framework/pull/243",
+            "title": "chore(phpstan): add generic types to iterators",
+            "state": "open",
+            "created_at": "2026-12-29T14:37:37Z",
+            "merged_at": null,
+            "additions": 92,
+            "deletions": 284,
+            "changed_files": 24,
+            "rules": []
+        },
+        {
+            "repository": "Spomky-Labs/pki-framework",
+            "number": 242,
+            "url": "https://github.com/Spomky-Labs/pki-framework/pull/242",
+            "title": "test: add param types to test methods from the tests they depend on",
+            "state": "open",
+            "created_at": "2026-12-29T14:21:07Z",
+            "merged_at": null,
+            "additions": 71,
+            "deletions": 284,
+            "changed_files": 62,
+            "rules": []
+        },
+        {
+            "repository": "Spomky-Labs/pki-framework",
+            "number": 241,
+            "url": "https://github.com/Spomky-Labs/pki-framework/pull/241",
+            "title": "refactor: add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T14:20:59Z",
+            "merged_at": null,
+            "additions": 268,
+            "deletions": 251,
+            "changed_files": 66,
+            "rules": []
+        },
+        {
+            "repository": "Spomky-Labs/pki-framework",
+            "number": 240,
+            "url": "https://github.com/Spomky-Labs/pki-framework/pull/240",
+            "title": "test: add void return type to test methods without return",
+            "state": "open",
+            "created_at": "2026-12-29T14:20:51Z",
+            "merged_at": null,
+            "additions": 1594,
+            "deletions": 1592,
+            "changed_files": 320,
+            "rules": []
+        }
+    ]
+}

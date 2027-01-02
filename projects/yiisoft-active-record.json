@@ -1,0 +1,49 @@
+{
+    "repository": "yiisoft/active-record",
+    "stars": 117,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "yiisoft/active-record",
+            "number": 611,
+            "url": "https://github.com/yiisoft/active-record/pull/611",
+            "title": "[rector] Apply changes reported by Rector 2.9.8",
+            "state": "open",
+            "created_at": "2026-12-31T11:35:19Z",
+            "merged_at": null,
+            "additions": 23,
+            "deletions": 22,
+            "changed_files": 12,
+            "rules": [
+                "WrapVariableVariableNameInCurlyBracesRector",
+                "StringClassNameToClassConstantRector"
+            ]
+        },
+        {
+            "repository": "yiisoft/active-record",
+            "number": 609,
+            "url": "https://github.com/yiisoft/active-record/pull/609",
+            "title": "[types] Add return types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-31T11:20:00Z",
+            "merged_at": null,
+            "additions": 104,
+            "deletions": 97,
+            "changed_files": 22,
+            "rules": []
+        },
+        {
+            "repository": "yiisoft/active-record",
+            "number": 610,
+            "url": "https://github.com/yiisoft/active-record/pull/610",
+            "title": "[docs] Remove docblocks that repeat native types and names",
+            "state": "open",
+            "created_at": "2026-12-31T11:20:00Z",
+            "merged_at": null,
+            "additions": 25,
+            "deletions": 104,
+            "changed_files": 46,
+            "rules": []
+        }
+    ]
+}

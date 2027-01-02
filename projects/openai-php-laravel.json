@@ -1,0 +1,214 @@
+{
+    "repository": "openai-php/laravel",
+    "stars": 3766,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "ba6d7618b108bab505ebd336bcef5c8584c83b44",
+            "typed": 68,
+            "total": 107
+        },
+        "now": {
+            "commit": "ec904f8af8b628e872bf4e9518b837259a23784d",
+            "typed": 160,
+            "total": 204
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.1",
+            "in_ci": true,
+            "level": "max"
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 11,
+        "median_age_days": 11,
+        "bumps": [
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.2",
+                "to": "8.9.1",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 4,
+            "median_age_days": 6
+        },
+        "dev": {
+            "total": 7,
+            "median_age_days": 18
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "openai-php/laravel",
+            "number": 232,
+            "url": "https://github.com/openai-php/laravel/pull/232",
+            "title": "feat: support Guzzle 8",
+            "state": "merged",
+            "created_at": "2027-01-01T23:04:19Z",
+            "merged_at": "2027-01-02T11:35:32Z",
+            "additions": 21,
+            "deletions": 2,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 1
+            }
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 231,
+            "url": "https://github.com/openai-php/laravel/pull/231",
+            "title": "test: raise PHPStan to level 2 on tests",
+            "state": "open",
+            "created_at": "2027-01-01T23:04:14Z",
+            "merged_at": null,
+            "additions": 25,
+            "deletions": 10,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 229,
+            "url": "https://github.com/openai-php/laravel/pull/229",
+            "title": "refactor: add return types to closures",
+            "state": "merged",
+            "created_at": "2027-01-01T12:36:16Z",
+            "merged_at": "2027-01-01T14:39:54Z",
+            "additions": 18,
+            "deletions": 17,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 17
+            }
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 228,
+            "url": "https://github.com/openai-php/laravel/pull/228",
+            "title": "test: run PHPStan on view components",
+            "state": "merged",
+            "created_at": "2027-01-01T12:36:09Z",
+            "merged_at": "2027-01-01T13:09:28Z",
+            "additions": 8,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 227,
+            "url": "https://github.com/openai-php/laravel/pull/227",
+            "title": "test: run PHPStan on tests",
+            "state": "merged",
+            "created_at": "2027-01-01T12:35:59Z",
+            "merged_at": "2027-01-01T13:09:05Z",
+            "additions": 9,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 226,
+            "url": "https://github.com/openai-php/laravel/pull/226",
+            "title": "fix: close output buffer after rendering a view",
+            "state": "merged",
+            "created_at": "2027-01-01T12:35:16Z",
+            "merged_at": "2027-01-01T13:13:50Z",
+            "additions": 108,
+            "deletions": 5,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 8,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 221,
+            "url": "https://github.com/openai-php/laravel/pull/221",
+            "title": "test: run PHPStan on routes",
+            "state": "merged",
+            "created_at": "2026-12-31T22:11:53Z",
+            "merged_at": "2026-12-31T22:19:42Z",
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 222,
+            "url": "https://github.com/openai-php/laravel/pull/222",
+            "title": "docs: add fake methods to the facade",
+            "state": "merged",
+            "created_at": "2026-12-31T22:11:53Z",
+            "merged_at": "2026-12-31T22:19:54Z",
+            "additions": 4,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openai-php/laravel",
+            "number": 220,
+            "url": "https://github.com/openai-php/laravel/pull/220",
+            "title": "refactor: use strict comparison and ::class constants",
+            "state": "merged",
+            "created_at": "2026-12-31T21:44:32Z",
+            "merged_at": "2026-12-31T22:03:05Z",
+            "additions": 31,
+            "deletions": 17,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

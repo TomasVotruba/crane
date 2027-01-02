@@ -1,0 +1,123 @@
+{
+    "repository": "MukurtuCMS/Mukurtu-CMS",
+    "stars": 38,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "eacf9e811af19e61612929e4d1e376bd93bc8316",
+            "typed": 12125,
+            "total": 17043
+        },
+        "now": {
+            "commit": "d89b6ca1682dc9442551f3f8881c6aff11748513",
+            "typed": 12125,
+            "total": 17043
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": true,
+            "level": "1",
+            "baseline": {
+                "errors": 137,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 16,
+        "median_age_days": 175,
+        "bumps": [
+            {
+                "name": "drupal/coder",
+                "from": "8.3.31",
+                "to": "9.0.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "drupal/core",
+                "from": "11.4.15",
+                "to": "11.5.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "drupal/core-composer-scaffold",
+                "from": "11.4.15",
+                "to": "12.0.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "drupal/core-dev",
+                "from": "11.4.4",
+                "to": "12.0.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "drupal/core-project-message",
+                "from": "11.4.15",
+                "to": "12.0.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "drupal/core-recommended",
+                "from": "11.4.15",
+                "to": "12.0.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "drush/drush",
+                "from": "13.7.6",
+                "to": "15.0.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "twig/html-extra",
+                "from": "3.31.1",
+                "to": "3.32.0",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 12,
+            "median_age_days": 175
+        },
+        "dev": {
+            "total": 4,
+            "median_age_days": 239
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "MukurtuCMS/Mukurtu-CMS",
+            "number": 3070,
+            "url": "https://github.com/MukurtuCMS/Mukurtu-CMS/pull/3070",
+            "title": "Disable unused Xdebug in CI tests",
+            "state": "merged",
+            "created_at": "2026-12-28T21:56:45Z",
+            "merged_at": "2026-12-30T22:51:44Z",
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

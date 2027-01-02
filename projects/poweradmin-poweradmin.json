@@ -1,0 +1,238 @@
+{
+    "repository": "poweradmin/poweradmin",
+    "stars": 941,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "4c646e52c7ca1fcf9ab9b3dc330c00d499438781",
+            "typed": 35493,
+            "total": 38264
+        },
+        "now": {
+            "commit": "548fd34fe661315ac1c26aec7ca886bd8d4fb406",
+            "typed": 35859,
+            "total": 38601
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.0",
+            "in_ci": true,
+            "level": "4",
+            "baseline": {
+                "errors": 0,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            },
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "spaze/phpstan-disallowed-calls",
+                "tomasvotruba/cognitive-complexity"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 32,
+        "median_age_days": 27,
+        "bumps": [
+            {
+                "name": "league/oauth2-client",
+                "from": "2.10.0",
+                "to": "2.10.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpseclib/phpseclib",
+                "from": "3.0.60",
+                "to": "4.0.5",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.4.0",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "squizlabs/php_codesniffer",
+                "from": "4.0.4",
+                "to": "4.0.5",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "symfony/config",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/console",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/filesystem",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/http-foundation",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/mailer",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/property-access",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/routing",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/security-bundle",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/serializer",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/string",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/translation",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/twig-bridge",
+                "from": "7.4.26",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/validator",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "twig/intl-extra",
+                "from": "3.31.0",
+                "to": "3.32.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "vimeo/psalm",
+                "from": "6.21.5",
+                "to": "7.62.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "zircote/swagger-php",
+                "from": "6.20.4",
+                "to": "7.17.0",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 25,
+            "median_age_days": 16
+        },
+        "dev": {
+            "total": 7,
+            "median_age_days": 48
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "poweradmin/poweradmin",
+            "number": 2087,
+            "url": "https://github.com/poweradmin/poweradmin/pull/2087",
+            "title": "refactor: add return types to arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-29T11:36:15Z",
+            "merged_at": null,
+            "additions": 319,
+            "deletions": 307,
+            "changed_files": 148,
+            "rules": []
+        },
+        {
+            "repository": "poweradmin/poweradmin",
+            "number": 2086,
+            "url": "https://github.com/poweradmin/poweradmin/pull/2086",
+            "title": "test: add void return type to closures",
+            "state": "merged",
+            "created_at": "2026-12-29T11:36:08Z",
+            "merged_at": "2026-12-31T09:09:25Z",
+            "additions": 31,
+            "deletions": 31,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 31
+            }
+        },
+        {
+            "repository": "poweradmin/poweradmin",
+            "number": 2085,
+            "url": "https://github.com/poweradmin/poweradmin/pull/2085",
+            "title": "docs: remove docblock tags that only repeat the native type",
+            "state": "closed",
+            "created_at": "2026-12-29T11:20:41Z",
+            "merged_at": null,
+            "additions": 5,
+            "deletions": 369,
+            "changed_files": 82,
+            "rules": []
+        }
+    ]
+}

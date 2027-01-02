@@ -1,0 +1,46 @@
+{
+    "repository": "pkp/ojs",
+    "stars": 1063,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "pkp/ojs",
+            "number": 6342,
+            "url": "https://github.com/pkp/ojs/pull/6342",
+            "title": "Add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T12:04:41Z",
+            "merged_at": null,
+            "additions": 45,
+            "deletions": 45,
+            "changed_files": 26,
+            "rules": []
+        },
+        {
+            "repository": "pkp/ojs",
+            "number": 6341,
+            "url": "https://github.com/pkp/ojs/pull/6341",
+            "title": "Add void return type to closures",
+            "state": "open",
+            "created_at": "2026-12-29T12:04:19Z",
+            "merged_at": null,
+            "additions": 186,
+            "deletions": 186,
+            "changed_files": 40,
+            "rules": []
+        },
+        {
+            "repository": "pkp/ojs",
+            "number": 6333,
+            "url": "https://github.com/pkp/ojs/pull/6333",
+            "title": "Remove useless comments that only repeat the method name",
+            "state": "open",
+            "created_at": "2026-12-26T00:04:17Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 426,
+            "changed_files": 108,
+            "rules": []
+        }
+    ]
+}

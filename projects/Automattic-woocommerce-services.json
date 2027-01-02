@@ -1,0 +1,20 @@
+{
+    "repository": "Automattic/woocommerce-services",
+    "stars": 112,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Automattic/woocommerce-services",
+            "number": 3160,
+            "url": "https://github.com/Automattic/woocommerce-services/pull/3160",
+            "title": "Dev - Disable unused Xdebug in PHP tests",
+            "state": "open",
+            "created_at": "2026-12-28T19:21:35Z",
+            "merged_at": null,
+            "additions": 3,
+            "deletions": 0,
+            "changed_files": 3,
+            "rules": []
+        }
+    ]
+}

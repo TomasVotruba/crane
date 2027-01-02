@@ -1,0 +1,339 @@
+{
+    "repository": "PHPOffice/PhpSpreadsheet",
+    "stars": 14012,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "def352a2654012f85e79c0a77fef1a76d5988a16",
+            "typed": 24284,
+            "total": 24763
+        },
+        "now": {
+            "commit": "93171eccaccf33e4c103b470ea62f94f64d460d0",
+            "typed": 24736,
+            "total": 25215
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "10",
+            "baseline": {
+                "errors": 1,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            },
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-phpunit"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 20,
+        "median_age_days": 207,
+        "bumps": [
+            {
+                "name": "friendsofphp/php-cs-fixer",
+                "from": "3.95.33",
+                "to": "3.96.2",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "mpdf/mpdf",
+                "from": "8.3.2",
+                "to": "8.4.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "11.5.55",
+                "to": "11.5.58",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "squizlabs/php_codesniffer",
+                "from": "3.13.6",
+                "to": "4.0.5",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "tecnickcom/tcpdf",
+                "from": "7.0.31",
+                "to": "7.0.35",
+                "major": false,
+                "dev": true
+            }
+        ],
+        "src": {
+            "total": 6,
+            "median_age_days": 1487
+        },
+        "dev": {
+            "total": 14,
+            "median_age_days": 149
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5332,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5332",
+            "title": "[php] Use combined assign operators",
+            "state": "open",
+            "created_at": "2026-12-26T21:43:53Z",
+            "merged_at": null,
+            "additions": 28,
+            "deletions": 28,
+            "changed_files": 19,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5330,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5330",
+            "title": "[docs] Remove comments that only repeat the name of the element",
+            "state": "open",
+            "created_at": "2026-12-26T18:59:09Z",
+            "merged_at": null,
+            "additions": 36,
+            "deletions": 2729,
+            "changed_files": 186,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5331,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5331",
+            "title": "[php] Return values directly",
+            "state": "open",
+            "created_at": "2026-12-26T18:59:09Z",
+            "merged_at": null,
+            "additions": 24,
+            "deletions": 60,
+            "changed_files": 21,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5329,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5329",
+            "title": "[tests] Make test classes final",
+            "state": "closed",
+            "created_at": "2026-12-26T18:58:47Z",
+            "merged_at": null,
+            "additions": 1302,
+            "deletions": 1302,
+            "changed_files": 1302,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5328,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5328",
+            "title": "[php] Use strict comparison where both sides have the same type",
+            "state": "open",
+            "created_at": "2026-12-26T18:58:46Z",
+            "merged_at": null,
+            "additions": 356,
+            "deletions": 356,
+            "changed_files": 112,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5325,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5325",
+            "title": "[php] Use self::class instead of __CLASS__",
+            "state": "open",
+            "created_at": "2026-12-26T18:58:45Z",
+            "merged_at": null,
+            "additions": 22,
+            "deletions": 22,
+            "changed_files": 22,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5326,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5326",
+            "title": "[php] Compare arrays with [] instead of empty()",
+            "state": "open",
+            "created_at": "2026-12-26T18:58:45Z",
+            "merged_at": null,
+            "additions": 71,
+            "deletions": 71,
+            "changed_files": 38,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5327,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5327",
+            "title": "[php] Remove needless comparison of bool values with true",
+            "state": "closed",
+            "created_at": "2026-12-26T18:58:45Z",
+            "merged_at": null,
+            "additions": 51,
+            "deletions": 51,
+            "changed_files": 29,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5324,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5324",
+            "title": "[ci] Generate only the locales used in tests",
+            "state": "merged",
+            "created_at": "2026-12-26T18:49:30Z",
+            "merged_at": "2026-12-27T15:58:53Z",
+            "additions": 10,
+            "deletions": 10,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5323,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5323",
+            "title": "[ci] Run samples first to speed up the coverage job",
+            "state": "merged",
+            "created_at": "2026-12-26T18:49:28Z",
+            "merged_at": "2026-12-27T15:52:20Z",
+            "additions": 6,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5321,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5321",
+            "title": "[ci] Cache parsed source files in the coverage job",
+            "state": "merged",
+            "created_at": "2026-12-26T13:59:36Z",
+            "merged_at": "2026-12-26T16:59:55Z",
+            "additions": 2,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5247,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5247",
+            "title": "[tests] Use assertSame() instead of assertEquals() where types match",
+            "state": "open",
+            "created_at": "2026-12-18T11:11:09Z",
+            "merged_at": null,
+            "additions": 1882,
+            "deletions": 1882,
+            "changed_files": 304,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5245,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5245",
+            "title": "[tests] Use more specific PHPUnit asserts, put expected value first",
+            "state": "open",
+            "created_at": "2026-12-17T23:51:17Z",
+            "merged_at": null,
+            "additions": 414,
+            "deletions": 414,
+            "changed_files": 84,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5244,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5244",
+            "title": "[dead-code] Remove casts of values that already have the type",
+            "state": "open",
+            "created_at": "2026-12-17T23:51:11Z",
+            "merged_at": null,
+            "additions": 66,
+            "deletions": 66,
+            "changed_files": 42,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5243,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5243",
+            "title": "[php] Use null coalescing assign operator",
+            "state": "open",
+            "created_at": "2026-12-17T23:51:05Z",
+            "merged_at": null,
+            "additions": 110,
+            "deletions": 219,
+            "changed_files": 51,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5242,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5242",
+            "title": "[php] Use constructor property promotion",
+            "state": "open",
+            "created_at": "2026-12-17T23:51:00Z",
+            "merged_at": null,
+            "additions": 168,
+            "deletions": 299,
+            "changed_files": 31,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5241,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5241",
+            "title": "[php] Use first-class callable syntax instead of array and string callables",
+            "state": "open",
+            "created_at": "2026-12-17T23:50:54Z",
+            "merged_at": null,
+            "additions": 145,
+            "deletions": 235,
+            "changed_files": 54,
+            "rules": []
+        },
+        {
+            "repository": "PHPOffice/PhpSpreadsheet",
+            "number": 5240,
+            "url": "https://github.com/PHPOffice/PhpSpreadsheet/pull/5240",
+            "title": "[php] Mark private properties set only in constructor as readonly",
+            "state": "open",
+            "created_at": "2026-12-17T23:50:49Z",
+            "merged_at": null,
+            "additions": 139,
+            "deletions": 139,
+            "changed_files": 67,
+            "rules": []
+        }
+    ]
+}

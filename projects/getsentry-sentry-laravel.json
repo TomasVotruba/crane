@@ -1,0 +1,33 @@
+{
+    "repository": "getsentry/sentry-laravel",
+    "stars": 1346,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "getsentry/sentry-laravel",
+            "number": 1371,
+            "url": "https://github.com/getsentry/sentry-laravel/pull/1371",
+            "title": "ref: Remove @param and @return tags that duplicate native types",
+            "state": "open",
+            "created_at": "2026-12-26T22:22:13Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 121,
+            "changed_files": 14,
+            "rules": []
+        },
+        {
+            "repository": "getsentry/sentry-laravel",
+            "number": 1370,
+            "url": "https://github.com/getsentry/sentry-laravel/pull/1370",
+            "title": "ref: Add void return type to closures that return nothing",
+            "state": "open",
+            "created_at": "2026-12-26T22:19:21Z",
+            "merged_at": null,
+            "additions": 98,
+            "deletions": 98,
+            "changed_files": 31,
+            "rules": []
+        }
+    ]
+}

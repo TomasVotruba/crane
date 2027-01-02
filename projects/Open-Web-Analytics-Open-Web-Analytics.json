@@ -1,0 +1,20 @@
+{
+    "repository": "Open-Web-Analytics/Open-Web-Analytics",
+    "stars": 2695,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "Open-Web-Analytics/Open-Web-Analytics",
+            "number": 1773,
+            "url": "https://github.com/Open-Web-Analytics/Open-Web-Analytics/pull/1773",
+            "title": "[docs] Remove docblock tags that duplicate native types",
+            "state": "closed",
+            "created_at": "2026-12-19T00:23:58Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 49,
+            "changed_files": 24,
+            "rules": []
+        }
+    ]
+}

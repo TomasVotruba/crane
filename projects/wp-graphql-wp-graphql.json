@@ -1,0 +1,189 @@
+{
+    "repository": "wp-graphql/wp-graphql",
+    "stars": 3798,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "5e42e8149d0604971ca5430c449ad4c57c967c00",
+            "typed": 4746,
+            "total": 14079
+        },
+        "now": {
+            "commit": "4de061a2044782282bd259e944e4d07b359cfbc0",
+            "typed": 7250,
+            "total": 14094
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "pull_requests": [
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4905,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4905",
+            "title": "test: remove setUp() and tearDown() that only call parent",
+            "state": "open",
+            "created_at": "2026-12-30T23:42:59Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 446,
+            "changed_files": 54,
+            "rules": []
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4906,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4906",
+            "title": "test: use assertCount(), assertSame() and other specific assertions",
+            "state": "open",
+            "created_at": "2026-12-30T23:42:59Z",
+            "merged_at": null,
+            "additions": 96,
+            "deletions": 95,
+            "changed_files": 33,
+            "rules": []
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4907,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4907",
+            "title": "test: add return types to test helpers",
+            "state": "open",
+            "created_at": "2026-12-30T23:42:59Z",
+            "merged_at": null,
+            "additions": 290,
+            "deletions": 290,
+            "changed_files": 100,
+            "rules": []
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4904,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4904",
+            "title": "refactor: use null coalescing operator",
+            "state": "open",
+            "created_at": "2026-12-30T23:42:58Z",
+            "merged_at": null,
+            "additions": 99,
+            "deletions": 107,
+            "changed_files": 37,
+            "rules": []
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4898,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4898",
+            "title": "refactor: add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-29T22:05:47Z",
+            "merged_at": "2026-12-30T17:57:37Z",
+            "additions": 570,
+            "deletions": 569,
+            "changed_files": 223,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 569
+            }
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4899,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4899",
+            "title": "test: add void return type to test methods",
+            "state": "merged",
+            "created_at": "2026-12-29T22:05:47Z",
+            "merged_at": "2026-12-30T17:34:14Z",
+            "additions": 1705,
+            "deletions": 1705,
+            "changed_files": 166,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1705,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4897,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4897",
+            "title": "test: use specific PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-29T22:05:46Z",
+            "merged_at": "2026-12-30T17:33:56Z",
+            "additions": 332,
+            "deletions": 335,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4896,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4896",
+            "title": "refactor: add return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-29T11:29:37Z",
+            "merged_at": "2026-12-29T21:27:53Z",
+            "additions": 31,
+            "deletions": 31,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 31
+            }
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4895,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4895",
+            "title": "refactor: add void return type to closures",
+            "state": "merged",
+            "created_at": "2026-12-29T11:29:34Z",
+            "merged_at": "2026-12-29T21:28:36Z",
+            "additions": 195,
+            "deletions": 195,
+            "changed_files": 56,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 195
+            }
+        },
+        {
+            "repository": "wp-graphql/wp-graphql",
+            "number": 4877,
+            "url": "https://github.com/wp-graphql/wp-graphql/pull/4877",
+            "title": "chore: remove docblock tags that only repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-25T11:32:21Z",
+            "merged_at": "2026-12-30T17:33:37Z",
+            "additions": 0,
+            "deletions": 618,
+            "changed_files": 86,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

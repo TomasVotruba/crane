@@ -1,0 +1,33 @@
+{
+    "repository": "MISP/MISP",
+    "stars": 6762,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "MISP/MISP",
+            "number": 11387,
+            "url": "https://github.com/MISP/MISP/pull/11387",
+            "title": "chg: [internal] Remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T10:17:18Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 75,
+            "changed_files": 26,
+            "rules": []
+        },
+        {
+            "repository": "MISP/MISP",
+            "number": 11386,
+            "url": "https://github.com/MISP/MISP/pull/11386",
+            "title": "chg: [internal] Remove @param and @return tags that repeat native types",
+            "state": "open",
+            "created_at": "2026-12-10T10:17:14Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 2674,
+            "changed_files": 357,
+            "rules": []
+        }
+    ]
+}

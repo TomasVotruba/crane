@@ -1,0 +1,223 @@
+{
+    "repository": "yiisoft/yii2",
+    "stars": 14274,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e35d84ca362cdccb7e3c555f7eec9b939102b538",
+            "typed": 4517,
+            "total": 17714
+        },
+        "now": {
+            "commit": "88f3dddc0f964ed896199b8f5a9bef3e9d333256",
+            "typed": 5028,
+            "total": 17714
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.8",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": false,
+            "level": "6",
+            "baseline": {
+                "errors": 254,
+                "fixable": 5,
+                "fixability": 1,
+                "fixes": [
+                    {
+                        "identifier": "deadCode.unreachable",
+                        "errors": 3,
+                        "rules": [
+                            "RemoveUnreachableStatementRector"
+                        ]
+                    },
+                    {
+                        "identifier": "if.alwaysTrue",
+                        "errors": 1,
+                        "rules": [
+                            "RemoveAlwaysTrueIfConditionRector"
+                        ]
+                    },
+                    {
+                        "identifier": "property.onlyWritten",
+                        "errors": 1,
+                        "rules": [
+                            "RemoveUnusedPrivatePropertyRector"
+                        ]
+                    }
+                ]
+            },
+            "extensions": [
+                "phpstan/phpstan-phpunit"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "7.4.0",
+        "total": 10,
+        "median_age_days": 330,
+        "bumps": [
+            {
+                "name": "cebe/indent",
+                "from": "1.0.2",
+                "to": "1.1.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "friendsofphp/php-cs-fixer",
+                "from": "3.95.27",
+                "to": "3.95.33",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-phpunit",
+                "from": "2.1.2",
+                "to": "2.1.11",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "9.6.37",
+                "to": "9.6.39",
+                "major": false,
+                "dev": true
+            }
+        ],
+        "src": {
+            "total": 3,
+            "median_age_days": 685
+        },
+        "dev": {
+            "total": 7,
+            "median_age_days": 100
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "yiisoft/yii2",
+            "number": 21278,
+            "url": "https://github.com/yiisoft/yii2/pull/21278",
+            "title": "[tests] Use more specific PHPUnit asserts",
+            "state": "open",
+            "created_at": "2026-12-31T00:07:42Z",
+            "merged_at": null,
+            "additions": 349,
+            "deletions": 299,
+            "changed_files": 66,
+            "rules": []
+        },
+        {
+            "repository": "yiisoft/yii2",
+            "number": 21277,
+            "url": "https://github.com/yiisoft/yii2/pull/21277",
+            "title": "[tests] Add param types based on data providers",
+            "state": "merged",
+            "created_at": "2026-12-31T00:07:36Z",
+            "merged_at": "2026-12-31T12:47:38Z",
+            "additions": 234,
+            "deletions": 606,
+            "changed_files": 73,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 511,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "yiisoft/yii2",
+            "number": 21276,
+            "url": "https://github.com/yiisoft/yii2/pull/21276",
+            "title": "[types] Add known return types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-31T00:07:30Z",
+            "merged_at": null,
+            "additions": 423,
+            "deletions": 411,
+            "changed_files": 146,
+            "rules": []
+        },
+        {
+            "repository": "yiisoft/yii2",
+            "number": 21275,
+            "url": "https://github.com/yiisoft/yii2/pull/21275",
+            "title": "[docs] Remove comments that only repeat class and method names",
+            "state": "merged",
+            "created_at": "2026-12-31T00:05:39Z",
+            "merged_at": "2026-12-31T11:40:44Z",
+            "additions": 2,
+            "deletions": 187,
+            "changed_files": 111,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "yiisoft/yii2",
+            "number": 21273,
+            "url": "https://github.com/yiisoft/yii2/pull/21273",
+            "title": "[docs] Remove docblock tags that only repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-30T11:17:13Z",
+            "merged_at": "2026-12-30T11:43:21Z",
+            "additions": 17,
+            "deletions": 190,
+            "changed_files": 58,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "yiisoft/yii2",
+            "number": 21272,
+            "url": "https://github.com/yiisoft/yii2/pull/21272",
+            "title": "[php] Use short array destructuring instead of list()",
+            "state": "merged",
+            "created_at": "2026-12-30T11:17:01Z",
+            "merged_at": "2026-12-30T13:34:29Z",
+            "additions": 233,
+            "deletions": 231,
+            "changed_files": 76,
+            "rules": [
+                "ListToArrayDestructRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "yiisoft/yii2",
+            "number": 21271,
+            "url": "https://github.com/yiisoft/yii2/pull/21271",
+            "title": "[php] Use null coalescing operator instead of ternaries",
+            "state": "open",
+            "created_at": "2026-12-30T11:16:55Z",
+            "merged_at": null,
+            "additions": 196,
+            "deletions": 193,
+            "changed_files": 83,
+            "rules": [
+                "TernaryToNullCoalescingRector"
+            ]
+        }
+    ]
+}

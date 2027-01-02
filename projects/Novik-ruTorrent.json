@@ -1,0 +1,46 @@
+{
+    "repository": "Novik/ruTorrent",
+    "stars": 2199,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "228e00f27742ee2081986e2fca7987fb84e344df",
+            "typed": 118,
+            "total": 12330
+        },
+        "now": {
+            "commit": "cc0de8addfb8f78042a0358c479bf06a63296a6b",
+            "typed": 620,
+            "total": 12550
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": false,
+            "level": "2"
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "Novik/ruTorrent",
+            "number": 3659,
+            "url": "https://github.com/Novik/ruTorrent/pull/3659",
+            "title": "[types] Add void return type to closures that return nothing",
+            "state": "merged",
+            "created_at": "2026-12-26T14:23:42Z",
+            "merged_at": "2026-12-27T09:29:33Z",
+            "additions": 502,
+            "deletions": 502,
+            "changed_files": 62,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 502
+            }
+        }
+    ]
+}

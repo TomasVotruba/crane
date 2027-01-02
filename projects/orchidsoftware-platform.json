@@ -1,0 +1,195 @@
+{
+    "repository": "orchidsoftware/platform",
+    "stars": 4795,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "dffffb9f9f251b23f1209dddc2bd2ec37114acd8",
+            "typed": 3348,
+            "total": 4460
+        },
+        "now": {
+            "commit": "2930e7bc7eae6853417cf177166ebf22e3f2f4b8",
+            "typed": 3492,
+            "total": 4339
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "^2.9",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "^2.4",
+            "in_ci": false,
+            "level": "7",
+            "extensions": [
+                "larastan/larastan",
+                "phpstan/phpstan-phpunit"
+            ]
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3310,
+            "url": "https://github.com/orchidsoftware/platform/pull/3310",
+            "title": "[tests] Use ??= in test cases",
+            "state": "merged",
+            "created_at": "2026-12-29T10:25:50Z",
+            "merged_at": "2026-12-29T11:56:38Z",
+            "additions": 6,
+            "deletions": 21,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 3,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3309,
+            "url": "https://github.com/orchidsoftware/platform/pull/3309",
+            "title": "[code-quality] Use HTTP status constants",
+            "state": "merged",
+            "created_at": "2026-12-29T10:25:44Z",
+            "merged_at": "2026-12-29T16:16:28Z",
+            "additions": 8,
+            "deletions": 4,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3308,
+            "url": "https://github.com/orchidsoftware/platform/pull/3308",
+            "title": "[tests] Add return types to test fixtures",
+            "state": "merged",
+            "created_at": "2026-12-29T10:25:39Z",
+            "merged_at": "2026-12-29T11:56:01Z",
+            "additions": 9,
+            "deletions": 12,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 9,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3307,
+            "url": "https://github.com/orchidsoftware/platform/pull/3307",
+            "title": "[types] Add closure return types in routes and stubs",
+            "state": "open",
+            "created_at": "2026-12-29T10:25:33Z",
+            "merged_at": null,
+            "additions": 27,
+            "deletions": 47,
+            "changed_files": 15,
+            "rules": []
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3306,
+            "url": "https://github.com/orchidsoftware/platform/pull/3306",
+            "title": "[types] Add types to private properties and params",
+            "state": "open",
+            "created_at": "2026-12-29T08:23:02Z",
+            "merged_at": null,
+            "additions": 26,
+            "deletions": 38,
+            "changed_files": 17,
+            "rules": []
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3305,
+            "url": "https://github.com/orchidsoftware/platform/pull/3305",
+            "title": "[tests] Use specific PHPUnit asserts",
+            "state": "merged",
+            "created_at": "2026-12-29T08:22:57Z",
+            "merged_at": "2026-12-29T11:51:21Z",
+            "additions": 64,
+            "deletions": 55,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3304,
+            "url": "https://github.com/orchidsoftware/platform/pull/3304",
+            "title": "[docs] Remove comments that repeat the class or method name",
+            "state": "merged",
+            "created_at": "2026-12-29T08:22:52Z",
+            "merged_at": "2026-12-29T08:55:12Z",
+            "additions": 0,
+            "deletions": 310,
+            "changed_files": 94,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3300,
+            "url": "https://github.com/orchidsoftware/platform/pull/3300",
+            "title": "[types] Add closure return types",
+            "state": "merged",
+            "created_at": "2026-12-24T14:11:41Z",
+            "merged_at": "2026-12-29T08:05:31Z",
+            "additions": 255,
+            "deletions": 237,
+            "changed_files": 104,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 237
+            }
+        },
+        {
+            "repository": "orchidsoftware/platform",
+            "number": 3299,
+            "url": "https://github.com/orchidsoftware/platform/pull/3299",
+            "title": "[code-quality] Enable codeQuality prepared set",
+            "state": "merged",
+            "created_at": "2026-12-24T14:09:58Z",
+            "merged_at": "2026-12-29T08:01:33Z",
+            "additions": 39,
+            "deletions": 33,
+            "changed_files": 22,
+            "rules": [
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

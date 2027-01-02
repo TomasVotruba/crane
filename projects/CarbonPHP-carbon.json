@@ -1,0 +1,33 @@
+{
+    "repository": "CarbonPHP/carbon",
+    "stars": 217,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "CarbonPHP/carbon",
+            "number": 260,
+            "url": "https://github.com/CarbonPHP/carbon/pull/260",
+            "title": "[tests] Add void return type to test methods and closures",
+            "state": "open",
+            "created_at": "2026-12-27T00:41:54Z",
+            "merged_at": null,
+            "additions": 3298,
+            "deletions": 3298,
+            "changed_files": 177,
+            "rules": []
+        },
+        {
+            "repository": "CarbonPHP/carbon",
+            "number": 259,
+            "url": "https://github.com/CarbonPHP/carbon/pull/259",
+            "title": "[docs] Remove docblock tags that only repeat the native type",
+            "state": "open",
+            "created_at": "2026-12-27T00:41:51Z",
+            "merged_at": null,
+            "additions": 42,
+            "deletions": 757,
+            "changed_files": 39,
+            "rules": []
+        }
+    ]
+}

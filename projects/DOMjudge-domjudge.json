@@ -1,0 +1,418 @@
+{
+    "repository": "DOMjudge/domjudge",
+    "stars": 927,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "ba522676eccf829c9a491f1421fc83c6775fb19a",
+            "typed": 10647,
+            "total": 11034
+        },
+        "now": {
+            "commit": "be935bfd3b95b2a81d09949d5affae4f9f73985b",
+            "typed": 10647,
+            "total": 11034
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.7.0",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.3.2",
+            "in_ci": true,
+            "level": "6",
+            "extensions": [
+                "phpstan/phpstan-doctrine"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 61,
+        "median_age_days": 87,
+        "bumps": [
+            {
+                "name": "dama/doctrine-test-bundle",
+                "from": "8.4.1",
+                "to": "8.8.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "doctrine/doctrine-bundle",
+                "from": "2.19.2",
+                "to": "2.19.4",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "doctrine/orm",
+                "from": "3.7.5",
+                "to": "3.8.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "jms/serializer-bundle",
+                "from": "5.5.2",
+                "to": "5.5.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "knplabs/knp-paginator-bundle",
+                "from": "6.11.0",
+                "to": "6.13.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/commonmark",
+                "from": "2.10.4",
+                "to": "2.13.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "nelmio/api-doc-bundle",
+                "from": "5.13.1",
+                "to": "5.14.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpdocumentor/reflection-docblock",
+                "from": "5.6.7",
+                "to": "6.0.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpdoc-parser",
+                "from": "2.3.6",
+                "to": "2.6.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.3.2",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-doctrine",
+                "from": "2.0.28",
+                "to": "2.1.10",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "ramsey/uuid",
+                "from": "4.9.4",
+                "to": "4.10.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.7.0",
+                "to": "2.9.8",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "riverline/multipart-parser",
+                "from": "2.2.2",
+                "to": "2.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "sentry/sentry-symfony",
+                "from": "5.14.0",
+                "to": "6.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "squizlabs/php_codesniffer",
+                "from": "4.0.4",
+                "to": "4.0.5",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "symfony/asset",
+                "from": "7.4.8",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/browser-kit",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/console",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/css-selector",
+                "from": "7.4.22",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/debug-bundle",
+                "from": "7.4.8",
+                "to": "7.4.25",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "symfony/dotenv",
+                "from": "7.4.18",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/expression-language",
+                "from": "7.4.21",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/form",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/framework-bundle",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/html-sanitizer",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/intl",
+                "from": "7.4.22",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/mime",
+                "from": "7.4.22",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/monolog-bundle",
+                "from": "3.11.2",
+                "to": "4.1.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/phpunit-bridge",
+                "from": "7.4.22",
+                "to": "8.2.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/property-access",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/property-info",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/runtime",
+                "from": "7.4.23",
+                "to": "7.4.26",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/security-bundle",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/security-csrf",
+                "from": "7.4.8",
+                "to": "7.4.25",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/serializer",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/stopwatch",
+                "from": "7.4.8",
+                "to": "7.4.25",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/translation",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/twig-bundle",
+                "from": "7.4.21",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/validator",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/var-dumper",
+                "from": "7.4.22",
+                "to": "7.4.28",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "symfony/web-profiler-bundle",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/yaml",
+                "from": "7.4.23",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "twig/extra-bundle",
+                "from": "3.29.0",
+                "to": "3.32.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "twig/markdown-extra",
+                "from": "3.29.0",
+                "to": "3.31.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "twig/twig",
+                "from": "3.30.0",
+                "to": "3.32.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "vrana/adminer",
+                "from": "5.5.1",
+                "to": "6.3.4",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 49,
+            "median_age_days": 84
+        },
+        "dev": {
+            "total": 12,
+            "median_age_days": 110
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "DOMjudge/domjudge",
+            "number": 4069,
+            "url": "https://github.com/DOMjudge/domjudge/pull/4069",
+            "title": "Upgrade to PHPUnit 11",
+            "state": "merged",
+            "created_at": "2026-12-31T14:56:08Z",
+            "merged_at": "2027-01-01T12:45:44Z",
+            "additions": 456,
+            "deletions": 309,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "DOMjudge/domjudge",
+            "number": 4068,
+            "url": "https://github.com/DOMjudge/domjudge/pull/4068",
+            "title": "Add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T11:21:46Z",
+            "merged_at": null,
+            "additions": 133,
+            "deletions": 129,
+            "changed_files": 75,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector"
+            ]
+        }
+    ]
+}

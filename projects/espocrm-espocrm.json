@@ -1,0 +1,321 @@
+{
+    "repository": "espocrm/espocrm",
+    "stars": 3761,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "dd3204e5ac92c72082ccae02ff1af2f3317eb9c3",
+            "typed": 32444,
+            "total": 36024
+        },
+        "now": {
+            "commit": "ec584ec67a3de8a8f7af54f5102518c56586c8eb",
+            "typed": 33054,
+            "total": 36652
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.1.33",
+            "in_ci": true,
+            "level": "8"
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 46,
+        "median_age_days": 165,
+        "bumps": [
+            {
+                "name": "chillerlan/php-qrcode",
+                "from": "5.0.5",
+                "to": "6.0.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "composer/semver",
+                "from": "3.5.2",
+                "to": "3.6.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "devtheorem/php-handlebars",
+                "from": "1.2.3",
+                "to": "2.2.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "directorytree/imapengine",
+                "from": "1.29.3",
+                "to": "1.29.4",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "doctrine/dbal",
+                "from": "4.4.4",
+                "to": "4.6.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.1",
+                "to": "8.9.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/psr7",
+                "from": "2.13.8",
+                "to": "3.8.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "johngrogg/ics-parser",
+                "from": "3.6.0",
+                "to": "3.7.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/html-to-markdown",
+                "from": "5.2.3",
+                "to": "5.3.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/oauth2-client",
+                "from": "2.9.1",
+                "to": "2.10.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/oauth2-server",
+                "from": "9.4.1",
+                "to": "9.5.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "michelf/php-markdown",
+                "from": "1.9.1",
+                "to": "2.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "monolog/monolog",
+                "from": "3.10.0",
+                "to": "3.14.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "openspout/openspout",
+                "from": "5.3.0",
+                "to": "5.21.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "php-amqplib/php-amqplib",
+                "from": "3.7.5",
+                "to": "3.8.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpoffice/phpspreadsheet",
+                "from": "5.10.0",
+                "to": "5.14.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpseclib/phpseclib",
+                "from": "3.0.60",
+                "to": "4.0.5",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.1.33",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "picqer/php-barcode-generator",
+                "from": "3.3.0",
+                "to": "3.4.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "predis/predis",
+                "from": "3.8.2",
+                "to": "3.9.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "psr/container",
+                "from": "1.1.2",
+                "to": "2.0.2",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "robthree/twofactorauth",
+                "from": "1.8.2",
+                "to": "3.0.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/http-foundation",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/mailer",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/process",
+                "from": "7.4.21",
+                "to": "8.0.13",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/routing",
+                "from": "7.4.27",
+                "to": "8.0.15",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "tholu/php-cidr-match",
+                "from": "0.5",
+                "to": "0.6",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "zbateson/mail-mime-parser",
+                "from": "3.0.10",
+                "to": "4.0.9",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 44,
+            "median_age_days": 165
+        },
+        "dev": {
+            "total": 2,
+            "median_age_days": 392
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "espocrm/espocrm",
+            "number": 3963,
+            "url": "https://github.com/espocrm/espocrm/pull/3963",
+            "title": "[docs] Remove docblock tags duplicated by native types",
+            "state": "open",
+            "created_at": "2027-01-01T12:22:02Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 194,
+            "changed_files": 73,
+            "rules": []
+        },
+        {
+            "repository": "espocrm/espocrm",
+            "number": 3962,
+            "url": "https://github.com/espocrm/espocrm/pull/3962",
+            "title": "[php] Add types to private constants",
+            "state": "open",
+            "created_at": "2027-01-01T12:21:59Z",
+            "merged_at": null,
+            "additions": 313,
+            "deletions": 313,
+            "changed_files": 160,
+            "rules": []
+        },
+        {
+            "repository": "espocrm/espocrm",
+            "number": 3961,
+            "url": "https://github.com/espocrm/espocrm/pull/3961",
+            "title": "[tests] Remove deprecated any() from mocks",
+            "state": "merged",
+            "created_at": "2027-01-01T12:21:56Z",
+            "merged_at": "2027-01-01T12:40:14Z",
+            "additions": 15,
+            "deletions": 294,
+            "changed_files": 63,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "espocrm/espocrm",
+            "number": 3959,
+            "url": "https://github.com/espocrm/espocrm/pull/3959",
+            "title": "[tests] Bump PHPUnit to 12",
+            "state": "merged",
+            "created_at": "2026-12-31T13:19:54Z",
+            "merged_at": "2027-01-01T11:31:13Z",
+            "additions": 337,
+            "deletions": 434,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "espocrm/espocrm",
+            "number": 3954,
+            "url": "https://github.com/espocrm/espocrm/pull/3954",
+            "title": "CI: Disable unused Xdebug in integration tests",
+            "state": "merged",
+            "created_at": "2026-12-28T19:21:27Z",
+            "merged_at": "2026-12-28T20:44:13Z",
+            "additions": 2,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

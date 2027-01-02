@@ -1,0 +1,517 @@
+{
+    "repository": "PrestaShop/PrestaShop",
+    "stars": 9272,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e00b31e0bd436ac39519a754e7bfb51e144e7adf",
+            "typed": 50561,
+            "total": 84005
+        },
+        "now": {
+            "commit": "a34e9b38671dd65857c003f0fe724d4dde2308c3",
+            "typed": 50737,
+            "total": 84185
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.6.1",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "2.3.5",
+            "in_ci": true,
+            "level": "5",
+            "baseline": {
+                "errors": 651,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            },
+            "extensions": [
+                "phpstan/phpstan-doctrine",
+                "phpstan/phpstan-symfony",
+                "spaze/phpstan-disallowed-calls"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.1.0",
+        "total": 179,
+        "median_age_days": 260,
+        "bumps": [
+            {
+                "name": "beberlei/doctrineextensions",
+                "from": "1.3.0",
+                "to": "1.5.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "behat/behat",
+                "from": "3.26.0",
+                "to": "3.29.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "bjeavons/zxcvbn-php",
+                "from": "1.4.1",
+                "to": "1.4.5",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "composer/ca-bundle",
+                "from": "1.5.9",
+                "to": "1.6.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "curl/curl",
+                "from": "2.3.3",
+                "to": "2.5.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "doctrine/doctrine-bundle",
+                "from": "2.6.4",
+                "to": "2.19.4",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "doctrine/orm",
+                "from": "2.20.0",
+                "to": "3.8.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "ergebnis/composer-normalize",
+                "from": "2.45.0",
+                "to": "2.59.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "ezyang/htmlpurifier",
+                "from": "4.16.0",
+                "to": "4.19.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "friendsofphp/php-cs-fixer",
+                "from": "3.54.0",
+                "to": "3.95.33",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "friendsofsymfony/jsrouting-bundle",
+                "from": "3.5.2",
+                "to": "3.6.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "geoip2/geoip2",
+                "from": "3.3.0",
+                "to": "3.5.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "jakeasmith/http_build_url",
+                "from": "1.0.1",
+                "to": "1.0.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/oauth2-server",
+                "from": "8.5.5",
+                "to": "9.3.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "mikey179/vfsstream",
+                "from": "1.6.12",
+                "to": "1.6.13",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "mobiledetect/mobiledetectlib",
+                "from": "3.74.3",
+                "to": "4.9.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "monolog/monolog",
+                "from": "2.10.0",
+                "to": "3.14.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "mrclay/minify",
+                "from": "3.0.14",
+                "to": "4.0.2",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "nikic/php-parser",
+                "from": "4.19.5",
+                "to": "5.10.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "nyholm/psr7",
+                "from": "1.8.2",
+                "to": "1.8.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "pelago/emogrifier",
+                "from": "7.2.0",
+                "to": "8.3.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpdocumentor/type-resolver",
+                "from": "2.1.0",
+                "to": "2.1.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpoffice/phpspreadsheet",
+                "from": "1.30.7",
+                "to": "5.8.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpstan/extension-installer",
+                "from": "1.4.3",
+                "to": "1.4.4",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpdoc-parser",
+                "from": "2.3.6",
+                "to": "2.6.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.3.5",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-doctrine",
+                "from": "2.0.28",
+                "to": "2.1.10",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-symfony",
+                "from": "2.0.20",
+                "to": "2.1.3",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "10.5.63",
+                "to": "10.5.67",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "prestashop/ps_onepagecheckout",
+                "from": "0.6.7",
+                "to": "0.6.8",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "prestashop/psgdpr",
+                "from": "1.4.6",
+                "to": "2.0.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.6.1",
+                "to": "2.9.8",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "smarty/smarty",
+                "from": "4.6.5",
+                "to": "5.9.5",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "spaze/phpstan-disallowed-calls",
+                "from": "4.14.0",
+                "to": "4.15.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "symfony/monolog-bundle",
+                "from": "3.11.2",
+                "to": "3.11.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/phpunit-bridge",
+                "from": "6.4.51",
+                "to": "8.2.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/uid",
+                "from": "6.4.32",
+                "to": "6.4.48",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "tijsverkoyen/css-to-inline-styles",
+                "from": "2.2.7",
+                "to": "2.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "twig/extra-bundle",
+                "from": "3.24.0",
+                "to": "3.32.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "vincentlanglet/twig-cs-fixer",
+                "from": "3.14.0",
+                "to": "4.2.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "wikimedia/cssjanus",
+                "from": "2.3.0",
+                "to": "2.3.1",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 162,
+            "median_age_days": 260
+        },
+        "dev": {
+            "total": 17,
+            "median_age_days": 311
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44125,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44125",
+            "title": "Tests: Use createMock() and simpler mock expectations",
+            "state": "open",
+            "created_at": "2026-12-27T21:53:23Z",
+            "merged_at": null,
+            "additions": 280,
+            "deletions": 565,
+            "changed_files": 77,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44126,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44126",
+            "title": "Tests: Use specific PHPUnit asserts",
+            "state": "open",
+            "created_at": "2026-12-27T21:53:23Z",
+            "merged_at": null,
+            "additions": 814,
+            "deletions": 912,
+            "changed_files": 160,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44127,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44127",
+            "title": "Tests: Use static data providers and PHPUnit attributes in remaining tests",
+            "state": "open",
+            "created_at": "2026-12-27T21:53:23Z",
+            "merged_at": null,
+            "additions": 239,
+            "deletions": 329,
+            "changed_files": 98,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44116,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44116",
+            "title": "Docs: Remove @param and @return tags that duplicate native types",
+            "state": "open",
+            "created_at": "2026-12-27T12:51:47Z",
+            "merged_at": null,
+            "additions": 13,
+            "deletions": 28956,
+            "changed_files": 3130,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44114,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44114",
+            "title": "Docs: Remove comments that only repeat the class or method name",
+            "state": "open",
+            "created_at": "2026-12-27T12:51:45Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 1629,
+            "changed_files": 486,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44115,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44115",
+            "title": "Types: Add return types to closures",
+            "state": "open",
+            "created_at": "2026-12-27T12:51:45Z",
+            "merged_at": null,
+            "additions": 348,
+            "deletions": 346,
+            "changed_files": 217,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44111,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44111",
+            "title": "PHP: Use str_contains(), str_starts_with() and str_ends_with()",
+            "state": "open",
+            "created_at": "2026-12-27T12:51:44Z",
+            "merged_at": null,
+            "additions": 118,
+            "deletions": 118,
+            "changed_files": 55,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44112,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44112",
+            "title": "PHP: Use first-class callable syntax instead of string callables",
+            "state": "open",
+            "created_at": "2026-12-27T12:51:44Z",
+            "merged_at": null,
+            "additions": 221,
+            "deletions": 221,
+            "changed_files": 135,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44113,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44113",
+            "title": "Types: Add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-27T12:51:44Z",
+            "merged_at": null,
+            "additions": 144,
+            "deletions": 142,
+            "changed_files": 74,
+            "rules": []
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 44110,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/44110",
+            "title": "CI: Disable Xdebug in integration tests to make them faster",
+            "state": "merged",
+            "created_at": "2026-12-27T11:16:39Z",
+            "merged_at": "2026-12-27T12:22:02Z",
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 43772,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/43772",
+            "title": "Tests: Make PHPUnit data providers static",
+            "state": "merged",
+            "created_at": "2026-12-05T13:49:12Z",
+            "merged_at": "2026-12-24T08:25:58Z",
+            "additions": 330,
+            "deletions": 330,
+            "changed_files": 181,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "PrestaShop/PrestaShop",
+            "number": 43761,
+            "url": "https://github.com/PrestaShop/PrestaShop/pull/43761",
+            "title": "[php 8.x] Use PHPUnit DataProvider and Depends attributes",
+            "state": "merged",
+            "created_at": "2026-12-04T10:37:22Z",
+            "merged_at": "2026-12-27T12:46:06Z",
+            "additions": 1196,
+            "deletions": 1967,
+            "changed_files": 380,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

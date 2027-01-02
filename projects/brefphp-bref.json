@@ -1,0 +1,171 @@
+{
+    "repository": "brefphp/bref",
+    "stars": 3414,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "c32b40c0e35b5ff4a0b6c37473f950d6d37fff30",
+            "typed": 1224,
+            "total": 1414
+        },
+        "now": {
+            "commit": "7745391f1261efbc7c92b5b9f007301b6a1f4382",
+            "typed": 1245,
+            "total": 1440
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2",
+            "in_ci": true,
+            "level": "5"
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 14,
+        "median_age_days": 35,
+        "bumps": [
+            {
+                "name": "doctrine/coding-standard",
+                "from": "8.2.1",
+                "to": "14.0.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.2",
+                "to": "8.9.1",
+                "major": true,
+                "dev": true
+            }
+        ],
+        "src": {
+            "total": 8,
+            "median_age_days": 1358
+        },
+        "dev": {
+            "total": 6,
+            "median_age_days": 9
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "brefphp/bref",
+            "number": 2414,
+            "url": "https://github.com/brefphp/bref/pull/2414",
+            "title": "[php] Use object::class and catch without a variable",
+            "state": "merged",
+            "created_at": "2026-12-27T21:57:55Z",
+            "merged_at": "2026-12-27T22:37:29Z",
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "brefphp/bref",
+            "number": 2413,
+            "url": "https://github.com/brefphp/bref/pull/2413",
+            "title": "[tests] Use assertSame() in Psr7BridgeTest",
+            "state": "merged",
+            "created_at": "2026-12-27T21:57:53Z",
+            "merged_at": "2026-12-27T22:49:06Z",
+            "additions": 5,
+            "deletions": 5,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "brefphp/bref",
+            "number": 2412,
+            "url": "https://github.com/brefphp/bref/pull/2412",
+            "title": "[types] Add return types to closures and arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-27T21:57:51Z",
+            "merged_at": null,
+            "additions": 85,
+            "deletions": 85,
+            "changed_files": 18,
+            "rules": []
+        },
+        {
+            "repository": "brefphp/bref",
+            "number": 2411,
+            "url": "https://github.com/brefphp/bref/pull/2411",
+            "title": "[tests] Add void return type to test methods",
+            "state": "closed",
+            "created_at": "2026-12-27T21:57:48Z",
+            "merged_at": null,
+            "additions": 333,
+            "deletions": 333,
+            "changed_files": 31,
+            "rules": []
+        },
+        {
+            "repository": "brefphp/bref",
+            "number": 2405,
+            "url": "https://github.com/brefphp/bref/pull/2405",
+            "title": "[php] Add types to class constants",
+            "state": "closed",
+            "created_at": "2026-12-26T23:21:24Z",
+            "merged_at": null,
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "brefphp/bref",
+            "number": 2406,
+            "url": "https://github.com/brefphp/bref/pull/2406",
+            "title": "[tests] Use assertSame() to compare scalar values",
+            "state": "merged",
+            "created_at": "2026-12-26T23:21:24Z",
+            "merged_at": "2026-12-27T16:51:44Z",
+            "additions": 30,
+            "deletions": 30,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "brefphp/bref",
+            "number": 2407,
+            "url": "https://github.com/brefphp/bref/pull/2407",
+            "title": "[php] Use readonly private properties and constructor promotion",
+            "state": "merged",
+            "created_at": "2026-12-26T23:21:24Z",
+            "merged_at": "2026-12-27T16:51:26Z",
+            "additions": 43,
+            "deletions": 54,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

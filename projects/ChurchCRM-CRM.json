@@ -1,0 +1,689 @@
+{
+    "repository": "ChurchCRM/CRM",
+    "stars": 1009,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "35ce76e9394bf686448510ce07ae459a7b9ead08",
+            "typed": 17713,
+            "total": 19076
+        },
+        "now": {
+            "commit": "6200500035c82ea0eb1d9c88ca3ddcb5054e174a",
+            "typed": 19761,
+            "total": 21114
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "1"
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 28,
+        "median_age_days": 74,
+        "bumps": [
+            {
+                "name": "knplabs/github-api",
+                "from": "3.16.1",
+                "to": "3.17.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "mpdf/mpdf",
+                "from": "8.3.2",
+                "to": "8.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "php-http/message",
+                "from": "1.16.2",
+                "to": "1.17.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpmailer/phpmailer",
+                "from": "7.5.0",
+                "to": "7.5.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/finder",
+                "from": "6.4.49",
+                "to": "8.0.14",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "zircote/swagger-php",
+                "from": "7.3.0",
+                "to": "7.17.0",
+                "major": false,
+                "dev": true
+            }
+        ],
+        "src": {
+            "total": 23,
+            "median_age_days": 108
+        },
+        "dev": {
+            "total": 5,
+            "median_age_days": 57
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 15086,
+            "url": "https://github.com/ChurchCRM/CRM/pull/15086",
+            "title": "[phpstan] Raise PHPStan to level 1",
+            "state": "merged",
+            "created_at": "2027-01-01T23:03:00Z",
+            "merged_at": "2027-01-02T06:36:15Z",
+            "additions": 49,
+            "deletions": 24,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 15085,
+            "url": "https://github.com/ChurchCRM/CRM/pull/15085",
+            "title": "[docs] Add array types to more @param tags",
+            "state": "merged",
+            "created_at": "2027-01-01T22:57:41Z",
+            "merged_at": "2027-01-01T23:05:54Z",
+            "additions": 53,
+            "deletions": 13,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 15084,
+            "url": "https://github.com/ChurchCRM/CRM/pull/15084",
+            "title": "[php] Use first-class callables in the last array_map() calls",
+            "state": "merged",
+            "created_at": "2027-01-01T22:51:10Z",
+            "merged_at": "2027-01-02T00:56:03Z",
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14998,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14998",
+            "title": "[php] Remove else after return",
+            "state": "merged",
+            "created_at": "2026-12-31T22:18:36Z",
+            "merged_at": "2027-01-01T15:51:55Z",
+            "additions": 92,
+            "deletions": 101,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14997,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14997",
+            "title": "[php] Clean up small syntax and type leftovers",
+            "state": "merged",
+            "created_at": "2026-12-31T22:18:30Z",
+            "merged_at": "2027-01-01T15:50:27Z",
+            "additions": 15,
+            "deletions": 21,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 4,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14996,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14996",
+            "title": "[phpstan] Run PHPStan level 0 in CI and fix what it found",
+            "state": "merged",
+            "created_at": "2026-12-31T22:18:22Z",
+            "merged_at": "2027-01-01T15:49:22Z",
+            "additions": 78,
+            "deletions": 9,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14901,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14901",
+            "title": "[php] Use self to refer to the current class",
+            "state": "merged",
+            "created_at": "2026-12-31T01:24:56Z",
+            "merged_at": "2027-01-01T15:50:00Z",
+            "additions": 15,
+            "deletions": 15,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14900,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14900",
+            "title": "[php] Add constant types and remove unused catch variables",
+            "state": "merged",
+            "created_at": "2026-12-31T01:24:51Z",
+            "merged_at": "2026-12-31T01:59:08Z",
+            "additions": 33,
+            "deletions": 33,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14899,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14899",
+            "title": "[php] Use first-class callables in more places",
+            "state": "merged",
+            "created_at": "2026-12-31T01:24:46Z",
+            "merged_at": "2027-01-01T15:49:49Z",
+            "additions": 27,
+            "deletions": 27,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14898,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14898",
+            "title": "[types] Add types to more closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-31T01:24:41Z",
+            "merged_at": "2026-12-31T20:56:06Z",
+            "additions": 63,
+            "deletions": 57,
+            "changed_files": 30,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 57
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14872,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14872",
+            "title": "[php] Use the other quotes instead of escaping them",
+            "state": "merged",
+            "created_at": "2026-12-30T13:07:10Z",
+            "merged_at": "2026-12-30T16:00:28Z",
+            "additions": 67,
+            "deletions": 67,
+            "changed_files": 43,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14871,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14871",
+            "title": "[php] Remove unused code",
+            "state": "merged",
+            "created_at": "2026-12-30T13:07:04Z",
+            "merged_at": "2026-12-30T16:01:18Z",
+            "additions": 12,
+            "deletions": 73,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14870,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14870",
+            "title": "[php] Simplify small conditions and assignments",
+            "state": "merged",
+            "created_at": "2026-12-30T13:06:59Z",
+            "merged_at": "2026-12-30T16:02:05Z",
+            "additions": 44,
+            "deletions": 56,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14869,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14869",
+            "title": "[php] Remove unused imports",
+            "state": "merged",
+            "created_at": "2026-12-30T13:01:58Z",
+            "merged_at": "2026-12-30T16:02:43Z",
+            "additions": 0,
+            "deletions": 82,
+            "changed_files": 55,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14629,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14629",
+            "title": "Fix schema parity test after the 7.10.0 release start",
+            "state": "closed",
+            "created_at": "2026-12-27T22:16:37Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14628,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14628",
+            "title": "[docs] Remove comments that repeat the class or method name",
+            "state": "merged",
+            "created_at": "2026-12-27T22:01:55Z",
+            "merged_at": "2026-12-27T23:04:11Z",
+            "additions": 0,
+            "deletions": 31,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14627,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14627",
+            "title": "[php] Keep the original exception as previous",
+            "state": "merged",
+            "created_at": "2026-12-27T22:01:49Z",
+            "merged_at": "2026-12-27T23:05:01Z",
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14626,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14626",
+            "title": "[php] Use strict comparison on values of the same type",
+            "state": "merged",
+            "created_at": "2026-12-27T22:01:44Z",
+            "merged_at": "2026-12-27T23:05:52Z",
+            "additions": 27,
+            "deletions": 27,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14625,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14625",
+            "title": "[php] Remove casts of values that already have the type",
+            "state": "merged",
+            "created_at": "2026-12-27T22:01:39Z",
+            "merged_at": "2026-12-27T23:06:39Z",
+            "additions": 28,
+            "deletions": 28,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14624,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14624",
+            "title": "[php] Use === [] instead of empty() on arrays",
+            "state": "merged",
+            "created_at": "2026-12-27T22:01:34Z",
+            "merged_at": "2026-12-27T23:08:03Z",
+            "additions": 84,
+            "deletions": 84,
+            "changed_files": 37,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14512,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14512",
+            "title": "[php] Use readonly properties and classes",
+            "state": "merged",
+            "created_at": "2026-12-26T18:33:36Z",
+            "merged_at": "2026-12-26T21:20:48Z",
+            "additions": 202,
+            "deletions": 202,
+            "changed_files": 74,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14509,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14509",
+            "title": "[php] Use array_any(), array_all() and array_find()",
+            "state": "merged",
+            "created_at": "2026-12-26T18:26:06Z",
+            "merged_at": "2026-12-26T21:21:13Z",
+            "additions": 13,
+            "deletions": 91,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 26
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14508,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14508",
+            "title": "[php] Use str_starts_with() and str_contains()",
+            "state": "merged",
+            "created_at": "2026-12-26T18:26:03Z",
+            "merged_at": "2026-12-26T21:21:27Z",
+            "additions": 14,
+            "deletions": 14,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14506,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14506",
+            "title": "[php] Use constructor property promotion",
+            "state": "merged",
+            "created_at": "2026-12-26T18:17:37Z",
+            "merged_at": "2026-12-26T21:19:27Z",
+            "additions": 71,
+            "deletions": 193,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14505,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14505",
+            "title": "[php] Use first-class callables",
+            "state": "merged",
+            "created_at": "2026-12-26T18:17:34Z",
+            "merged_at": "2026-12-27T06:02:01Z",
+            "additions": 210,
+            "deletions": 210,
+            "changed_files": 108,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14504,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14504",
+            "title": "[php] Remove unused variables in catch",
+            "state": "merged",
+            "created_at": "2026-12-26T18:16:50Z",
+            "merged_at": "2026-12-27T01:50:15Z",
+            "additions": 53,
+            "deletions": 53,
+            "changed_files": 33,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14503,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14503",
+            "title": "[types] Add types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-26T18:12:14Z",
+            "merged_at": "2026-12-27T03:26:35Z",
+            "additions": 119,
+            "deletions": 110,
+            "changed_files": 65,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 130
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14502,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14502",
+            "title": "[docs] Add array types to @param and @return",
+            "state": "merged",
+            "created_at": "2026-12-26T18:12:08Z",
+            "merged_at": "2026-12-27T01:34:16Z",
+            "additions": 385,
+            "deletions": 31,
+            "changed_files": 75,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14501,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14501",
+            "title": "[php] Use PHP 8.4 syntax",
+            "state": "merged",
+            "created_at": "2026-12-26T18:12:02Z",
+            "merged_at": "2026-12-26T21:24:38Z",
+            "additions": 33,
+            "deletions": 39,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14500,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14500",
+            "title": "[php] Use ??= and ?? for default values",
+            "state": "merged",
+            "created_at": "2026-12-26T18:11:56Z",
+            "merged_at": "2026-12-26T21:24:56Z",
+            "additions": 93,
+            "deletions": 152,
+            "changed_files": 50,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14499,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14499",
+            "title": "[php] Add native types to class constants",
+            "state": "merged",
+            "created_at": "2026-12-26T18:11:50Z",
+            "merged_at": "2026-12-27T05:57:00Z",
+            "additions": 567,
+            "deletions": 567,
+            "changed_files": 186,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ChurchCRM/CRM",
+            "number": 14394,
+            "url": "https://github.com/ChurchCRM/CRM/pull/14394",
+            "title": "[docs] Remove useless @param and @return tags",
+            "state": "merged",
+            "created_at": "2026-12-25T19:04:11Z",
+            "merged_at": "2026-12-26T17:11:05Z",
+            "additions": 0,
+            "deletions": 275,
+            "changed_files": 71,
+            "rules": [
+                "RemoveUselessReturnTagRector",
+                "RemoveUselessParamTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

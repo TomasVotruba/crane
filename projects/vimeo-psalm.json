@@ -1,0 +1,709 @@
+{
+    "repository": "vimeo/psalm",
+    "stars": 5941,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "04851168ab26adc41b9a4d573ac8994373755998",
+            "typed": 139837,
+            "total": 150711
+        },
+        "now": {
+            "commit": "e48e321a7abdc0c089524706ab70e16f069e3ea5",
+            "typed": 158288,
+            "total": 170618
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "pull_requests": [
+        {
+            "repository": "vimeo/psalm",
+            "number": 19403,
+            "url": "https://github.com/vimeo/psalm/pull/19403",
+            "title": "[code-quality] Run PHPStan on level 1 in CI",
+            "state": "open",
+            "created_at": "2027-01-02T10:59:07Z",
+            "merged_at": null,
+            "additions": 141,
+            "deletions": 20,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 19323,
+            "url": "https://github.com/vimeo/psalm/pull/19323",
+            "title": "[code-style] Use ECS with the PSR-12 set instead of PHP_CodeSniffer",
+            "state": "open",
+            "created_at": "2027-01-02T00:22:18Z",
+            "merged_at": null,
+            "additions": 97,
+            "deletions": 379,
+            "changed_files": 55,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 19285,
+            "url": "https://github.com/vimeo/psalm/pull/19285",
+            "title": "[tests] Use regular expression asserts and native types in test plugins and callbacks",
+            "state": "merged",
+            "created_at": "2027-01-01T23:11:29Z",
+            "merged_at": "2027-01-01T23:58:07Z",
+            "additions": 19,
+            "deletions": 40,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 7,
+                "param": 0,
+                "closure": 7
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 19284,
+            "url": "https://github.com/vimeo/psalm/pull/19284",
+            "title": "[code-quality] Compare nullable arrays and strpos() results explicitly",
+            "state": "merged",
+            "created_at": "2027-01-01T23:11:23Z",
+            "merged_at": "2027-01-02T08:42:53Z",
+            "additions": 115,
+            "deletions": 219,
+            "changed_files": 40,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 19283,
+            "url": "https://github.com/vimeo/psalm/pull/19283",
+            "title": "[code-quality] Use operands of the same type in arithmetic",
+            "state": "open",
+            "created_at": "2027-01-01T23:11:17Z",
+            "merged_at": null,
+            "additions": 11,
+            "deletions": 33,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 19282,
+            "url": "https://github.com/vimeo/psalm/pull/19282",
+            "title": "[code-quality] Read only the offsets that exist",
+            "state": "open",
+            "created_at": "2027-01-01T23:11:12Z",
+            "merged_at": null,
+            "additions": 18,
+            "deletions": 30,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 19281,
+            "url": "https://github.com/vimeo/psalm/pull/19281",
+            "title": "[code-quality] Cast objects to string explicitly in messages",
+            "state": "merged",
+            "created_at": "2027-01-01T23:11:06Z",
+            "merged_at": "2027-01-01T23:57:50Z",
+            "additions": 84,
+            "deletions": 228,
+            "changed_files": 35,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18966,
+            "url": "https://github.com/vimeo/psalm/pull/18966",
+            "title": "[tests] Keep the CallMap of every PHP version loaded so far",
+            "state": "merged",
+            "created_at": "2026-12-30T23:08:00Z",
+            "merged_at": "2027-01-01T12:39:39Z",
+            "additions": 31,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 1,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18944,
+            "url": "https://github.com/vimeo/psalm/pull/18944",
+            "title": "[tests] Share the scanned stubs between the test processes of a CI run",
+            "state": "closed",
+            "created_at": "2026-12-30T20:21:30Z",
+            "merged_at": null,
+            "additions": 223,
+            "deletions": 9,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18898,
+            "url": "https://github.com/vimeo/psalm/pull/18898",
+            "title": "[code-quality] Split chained assignments to one per line",
+            "state": "merged",
+            "created_at": "2026-12-30T16:20:42Z",
+            "merged_at": "2026-12-30T18:37:28Z",
+            "additions": 133,
+            "deletions": 62,
+            "changed_files": 36,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18897,
+            "url": "https://github.com/vimeo/psalm/pull/18897",
+            "title": "[dead-code] Remove null defaults, a fallback of an array that is always set and a @return null tag",
+            "state": "merged",
+            "created_at": "2026-12-30T16:20:34Z",
+            "merged_at": "2026-12-30T18:37:10Z",
+            "additions": 6,
+            "deletions": 8,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18896,
+            "url": "https://github.com/vimeo/psalm/pull/18896",
+            "title": "[code-quality] Remove else after return, continue or exit",
+            "state": "merged",
+            "created_at": "2026-12-30T16:20:21Z",
+            "merged_at": "2026-12-30T18:36:53Z",
+            "additions": 62,
+            "deletions": 22,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18895,
+            "url": "https://github.com/vimeo/psalm/pull/18895",
+            "title": "[code-quality] Write call maps with the short array syntax",
+            "state": "closed",
+            "created_at": "2026-12-30T16:20:03Z",
+            "merged_at": null,
+            "additions": 853047,
+            "deletions": 1279395,
+            "changed_files": 56,
+            "rules": []
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18894,
+            "url": "https://github.com/vimeo/psalm/pull/18894",
+            "title": "[tests] Use ::class instead of class names in strings",
+            "state": "merged",
+            "created_at": "2026-12-30T16:19:57Z",
+            "merged_at": "2026-12-30T18:09:27Z",
+            "additions": 54,
+            "deletions": 77,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18893,
+            "url": "https://github.com/vimeo/psalm/pull/18893",
+            "title": "[tests] Copy the scanned stubs for each test case instead of unserializing them",
+            "state": "merged",
+            "created_at": "2026-12-30T16:15:44Z",
+            "merged_at": "2027-01-01T12:39:25Z",
+            "additions": 432,
+            "deletions": 8,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 8,
+                "return": 19,
+                "param": 15,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18882,
+            "url": "https://github.com/vimeo/psalm/pull/18882",
+            "title": "[dead-code] Return directly instead of through a variable",
+            "state": "merged",
+            "created_at": "2026-12-30T13:56:05Z",
+            "merged_at": "2026-12-30T14:32:01Z",
+            "additions": 6,
+            "deletions": 16,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18881,
+            "url": "https://github.com/vimeo/psalm/pull/18881",
+            "title": "[dead-code] Remove final from constants of final classes",
+            "state": "merged",
+            "created_at": "2026-12-30T13:50:23Z",
+            "merged_at": "2026-12-30T14:31:51Z",
+            "additions": 15,
+            "deletions": 15,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18880,
+            "url": "https://github.com/vimeo/psalm/pull/18880",
+            "title": "[code-quality] Use new self() instead of new static() in final classes",
+            "state": "merged",
+            "created_at": "2026-12-30T13:50:17Z",
+            "merged_at": "2026-12-30T14:31:39Z",
+            "additions": 19,
+            "deletions": 19,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18879,
+            "url": "https://github.com/vimeo/psalm/pull/18879",
+            "title": "[types] Remove null from return types that never return it",
+            "state": "merged",
+            "created_at": "2026-12-30T13:50:09Z",
+            "merged_at": "2026-12-30T14:31:29Z",
+            "additions": 29,
+            "deletions": 29,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18878,
+            "url": "https://github.com/vimeo/psalm/pull/18878",
+            "title": "[tests] Use assertInstanceOf() instead of assertNotNull() on objects",
+            "state": "merged",
+            "created_at": "2026-12-30T13:50:02Z",
+            "merged_at": "2026-12-30T14:26:39Z",
+            "additions": 88,
+            "deletions": 77,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18725,
+            "url": "https://github.com/vimeo/psalm/pull/18725",
+            "title": "[code-quality] Use in_array() instead of repeated comparisons",
+            "state": "merged",
+            "created_at": "2026-12-27T22:16:03Z",
+            "merged_at": "2026-12-28T06:46:45Z",
+            "additions": 57,
+            "deletions": 65,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18724,
+            "url": "https://github.com/vimeo/psalm/pull/18724",
+            "title": "[types] Narrow return types to the returned object",
+            "state": "merged",
+            "created_at": "2026-12-27T22:15:57Z",
+            "merged_at": "2026-12-28T22:55:33Z",
+            "additions": 34,
+            "deletions": 35,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18723,
+            "url": "https://github.com/vimeo/psalm/pull/18723",
+            "title": "[code-quality] Use array_any() and array_all() instead of foreach with an early return",
+            "state": "merged",
+            "created_at": "2026-12-27T22:15:51Z",
+            "merged_at": "2026-12-28T06:47:01Z",
+            "additions": 253,
+            "deletions": 388,
+            "changed_files": 43,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 108
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18627,
+            "url": "https://github.com/vimeo/psalm/pull/18627",
+            "title": "[php] Use str_starts_with() and str_ends_with()",
+            "state": "merged",
+            "created_at": "2026-12-26T19:13:22Z",
+            "merged_at": "2026-12-27T16:16:02Z",
+            "additions": 13,
+            "deletions": 13,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18626,
+            "url": "https://github.com/vimeo/psalm/pull/18626",
+            "title": "[code-quality] Wrap dynamic property names in curly braces",
+            "state": "merged",
+            "created_at": "2026-12-26T19:11:52Z",
+            "merged_at": "2026-12-27T16:16:27Z",
+            "additions": 27,
+            "deletions": 27,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18625,
+            "url": "https://github.com/vimeo/psalm/pull/18625",
+            "title": "[php] Use readonly classes, nullsafe operator and other PHP 7.0-8.2 syntax",
+            "state": "merged",
+            "created_at": "2026-12-26T19:11:47Z",
+            "merged_at": "2026-12-28T22:55:50Z",
+            "additions": 21,
+            "deletions": 21,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18624,
+            "url": "https://github.com/vimeo/psalm/pull/18624",
+            "title": "[php] Use first-class callables and ::class on objects",
+            "state": "merged",
+            "created_at": "2026-12-26T19:11:44Z",
+            "merged_at": "2026-12-27T16:17:45Z",
+            "additions": 75,
+            "deletions": 71,
+            "changed_files": 30,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18623,
+            "url": "https://github.com/vimeo/psalm/pull/18623",
+            "title": "[code-quality] Add closure types and pass previous exceptions in bin scripts",
+            "state": "merged",
+            "created_at": "2026-12-26T18:54:15Z",
+            "merged_at": "2026-12-27T20:11:26Z",
+            "additions": 7,
+            "deletions": 9,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18622,
+            "url": "https://github.com/vimeo/psalm/pull/18622",
+            "title": "[privatization] Make protected members of final classes private",
+            "state": "merged",
+            "created_at": "2026-12-26T18:54:12Z",
+            "merged_at": "2026-12-27T16:18:52Z",
+            "additions": 27,
+            "deletions": 28,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18621,
+            "url": "https://github.com/vimeo/psalm/pull/18621",
+            "title": "[code-quality] Use short array syntax and ??=",
+            "state": "merged",
+            "created_at": "2026-12-26T18:54:10Z",
+            "merged_at": "2026-12-27T16:19:56Z",
+            "additions": 187,
+            "deletions": 267,
+            "changed_files": 29,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18619,
+            "url": "https://github.com/vimeo/psalm/pull/18619",
+            "title": "[tests] Use specific PHPUnit asserts",
+            "state": "merged",
+            "created_at": "2026-12-26T18:34:31Z",
+            "merged_at": "2026-12-27T20:11:09Z",
+            "additions": 35,
+            "deletions": 42,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18618,
+            "url": "https://github.com/vimeo/psalm/pull/18618",
+            "title": "[code-quality] Compare more arrays explicitly to []",
+            "state": "merged",
+            "created_at": "2026-12-26T18:34:28Z",
+            "merged_at": "2026-12-27T19:28:14Z",
+            "additions": 25,
+            "deletions": 25,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18387,
+            "url": "https://github.com/vimeo/psalm/pull/18387",
+            "title": "[types] Use native static return type instead of @return static with self",
+            "state": "merged",
+            "created_at": "2026-12-24T18:43:44Z",
+            "merged_at": "2026-12-27T22:49:23Z",
+            "additions": 33,
+            "deletions": 110,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18370,
+            "url": "https://github.com/vimeo/psalm/pull/18370",
+            "title": "[php] Make final classes readonly, readonly private properties and str_contains()",
+            "state": "merged",
+            "created_at": "2026-12-24T13:54:36Z",
+            "merged_at": "2026-12-24T15:12:39Z",
+            "additions": 379,
+            "deletions": 371,
+            "changed_files": 94,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18369,
+            "url": "https://github.com/vimeo/psalm/pull/18369",
+            "title": "[code-quality] Compare arrays explicitly to []",
+            "state": "merged",
+            "created_at": "2026-12-24T13:54:33Z",
+            "merged_at": "2026-12-25T11:45:01Z",
+            "additions": 325,
+            "deletions": 323,
+            "changed_files": 121,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18368,
+            "url": "https://github.com/vimeo/psalm/pull/18368",
+            "title": "[dead-code] Remove @return and @param tags that repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-24T13:54:30Z",
+            "merged_at": "2026-12-27T17:38:42Z",
+            "additions": 0,
+            "deletions": 4,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18315,
+            "url": "https://github.com/vimeo/psalm/pull/18315",
+            "title": "[dead-code] Remove unused params, default arguments, a duplicated case and docblocks that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-24T00:45:00Z",
+            "merged_at": "2026-12-24T12:05:09Z",
+            "additions": 3,
+            "deletions": 14,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "vimeo/psalm",
+            "number": 18314,
+            "url": "https://github.com/vimeo/psalm/pull/18314",
+            "title": "[types] Add return and param types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-24T00:44:57Z",
+            "merged_at": "2026-12-24T12:04:55Z",
+            "additions": 25,
+            "deletions": 21,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 22
+            }
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+{
+    "repository": "fruitcake/laravel-debugbar",
+    "stars": 19286,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "7ca98e73b171983984e345fd54e554c28f9a5785",
+            "typed": 1130,
+            "total": 1566
+        },
+        "now": {
+            "commit": "1084bd3af309f84962258418ddd243369ee673cb",
+            "typed": 1279,
+            "total": 1571
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": true,
+            "level": "5",
+            "extensions": [
+                "larastan/larastan",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules",
+                "shipmonk/phpstan-rules"
+            ]
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "fruitcake/laravel-debugbar",
+            "number": 2152,
+            "url": "https://github.com/fruitcake/laravel-debugbar/pull/2152",
+            "title": "Add void return types to tests and closures",
+            "state": "merged",
+            "created_at": "2026-12-29T07:56:00Z",
+            "merged_at": "2026-12-29T08:36:24Z",
+            "additions": 144,
+            "deletions": 144,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 91,
+                "param": 0,
+                "closure": 53
+            }
+        }
+    ]
+}

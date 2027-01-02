@@ -1,0 +1,20 @@
+{
+    "repository": "OpenMage/magento-lts",
+    "stars": 939,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "OpenMage/magento-lts",
+            "number": 5944,
+            "url": "https://github.com/OpenMage/magento-lts/pull/5944",
+            "title": "[docs] Remove redundant @param tags in lib",
+            "state": "open",
+            "created_at": "2026-12-07T00:19:15Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 29,
+            "changed_files": 11,
+            "rules": []
+        }
+    ]
+}

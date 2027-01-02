@@ -1,0 +1,1461 @@
+{
+    "repository": "Kunena/Kunena-Forum",
+    "stars": 1732,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "176940795f46125cfe677b0fc3dcb0604c4a209e",
+            "typed": 24584,
+            "total": 30815
+        },
+        "now": {
+            "commit": "7a4f2d013305d470e16308accbb443725e18a26d",
+            "typed": 26996,
+            "total": 31945
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.8",
+            "in_ci": true
+        },
+        "phpstan": null
+    },
+    "pull_requests": [
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10716,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10716",
+            "title": "[AI] [K8.0] Psalm: fix types of properties used as objects",
+            "state": "closed",
+            "created_at": "2027-01-01T23:06:34Z",
+            "merged_at": null,
+            "additions": 32,
+            "deletions": 30,
+            "changed_files": 20,
+            "rules": []
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10715,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10715",
+            "title": "[AI] [K8.0] Psalm: fix wrong argument types",
+            "state": "merged",
+            "created_at": "2027-01-01T23:06:29Z",
+            "merged_at": "2027-01-01T23:45:51Z",
+            "additions": 195,
+            "deletions": 157,
+            "changed_files": 63,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10714,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10714",
+            "title": "[AI] [K8.0] Psalm: fix wrong types of properties",
+            "state": "merged",
+            "created_at": "2027-01-01T23:06:23Z",
+            "merged_at": "2027-01-02T00:07:48Z",
+            "additions": 107,
+            "deletions": 90,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10713,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10713",
+            "title": "[AI] [K8.0] Psalm: fix wrong return types",
+            "state": "merged",
+            "created_at": "2027-01-01T23:06:17Z",
+            "merged_at": "2027-01-01T23:45:42Z",
+            "additions": 76,
+            "deletions": 70,
+            "changed_files": 35,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10707,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10707",
+            "title": "[AI] [K8.0] Fix wrong types in two tests",
+            "state": "merged",
+            "created_at": "2027-01-01T13:01:20Z",
+            "merged_at": "2027-01-01T19:36:47Z",
+            "additions": 7,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10706,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10706",
+            "title": "[AI] [K8.0] Use stdClass instead of StdClass",
+            "state": "merged",
+            "created_at": "2027-01-01T12:50:29Z",
+            "merged_at": "2027-01-01T19:37:17Z",
+            "additions": 66,
+            "deletions": 66,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10705,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10705",
+            "title": "[AI] [K8.0] Raise Psalm to level 6",
+            "state": "merged",
+            "created_at": "2027-01-01T12:33:35Z",
+            "merged_at": "2027-01-01T19:53:14Z",
+            "additions": 110,
+            "deletions": 23,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 12,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10704,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10704",
+            "title": "[AI] [K8.0] Add strict types to tests",
+            "state": "merged",
+            "created_at": "2027-01-01T12:33:33Z",
+            "merged_at": "2027-01-01T19:53:26Z",
+            "additions": 2292,
+            "deletions": 0,
+            "changed_files": 1146,
+            "rules": [
+                "DeclareStrictTypesTestsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10703,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10703",
+            "title": "[AI] [K8.0] Make test classes final",
+            "state": "merged",
+            "created_at": "2027-01-01T12:33:31Z",
+            "merged_at": "2027-01-01T19:38:05Z",
+            "additions": 1144,
+            "deletions": 1142,
+            "changed_files": 1142,
+            "rules": [
+                "FinalizeTestCaseClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10702,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10702",
+            "title": "[AI] [K8.1] Remove compat classes that nothing uses",
+            "state": "open",
+            "created_at": "2027-01-01T11:16:40Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 48,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10700,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10700",
+            "title": "[AI] [K8.0] Remove empty helper classes of the administration",
+            "state": "merged",
+            "created_at": "2027-01-01T01:03:52Z",
+            "merged_at": "2027-01-01T01:56:20Z",
+            "additions": 0,
+            "deletions": 330,
+            "changed_files": 15,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10691,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10691",
+            "title": "[AI] [K8.0] Fix the last code style exceptions, to skip less in ecs.php",
+            "state": "merged",
+            "created_at": "2026-12-30T20:41:37Z",
+            "merged_at": "2026-12-30T23:12:49Z",
+            "additions": 1503,
+            "deletions": 1254,
+            "changed_files": 89,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10690,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10690",
+            "title": "[K8.0] Switch PHP_CodeSniffer and PHP-CS-Fixer to ECS",
+            "state": "merged",
+            "created_at": "2026-12-30T20:32:44Z",
+            "merged_at": "2026-12-30T21:34:46Z",
+            "additions": 984,
+            "deletions": 2730,
+            "changed_files": 72,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10689,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10689",
+            "title": "[K8.0] Tests: remove unused imports",
+            "state": "closed",
+            "created_at": "2026-12-30T20:12:47Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 0,
+            "changed_files": 0,
+            "rules": []
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10687,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10687",
+            "title": "[AI] [K8.0] Remove unused imports and extra blank lines",
+            "state": "merged",
+            "created_at": "2026-12-30T17:21:29Z",
+            "merged_at": "2026-12-30T17:33:18Z",
+            "additions": 0,
+            "deletions": 16,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10686,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10686",
+            "title": "[AI] [K8.0] Add a trailing comma to multiline arguments and parameters",
+            "state": "merged",
+            "created_at": "2026-12-30T16:10:44Z",
+            "merged_at": "2026-12-30T16:37:24Z",
+            "additions": 955,
+            "deletions": 955,
+            "changed_files": 428,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10685,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10685",
+            "title": "[AI] [K8.0] Tests: add native types to helper methods",
+            "state": "merged",
+            "created_at": "2026-12-30T13:46:49Z",
+            "merged_at": "2026-12-30T14:08:27Z",
+            "additions": 33,
+            "deletions": 35,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 30,
+                "param": 3,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10683,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10683",
+            "title": "[AI] [K8.0] Add array item types to docblocks",
+            "state": "merged",
+            "created_at": "2026-12-30T13:46:48Z",
+            "merged_at": "2026-12-30T14:08:01Z",
+            "additions": 44,
+            "deletions": 1,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10684,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10684",
+            "title": "[AI] [K8.0] Small cleanups, one commit per change",
+            "state": "merged",
+            "created_at": "2026-12-30T13:46:48Z",
+            "merged_at": "2026-12-30T14:08:13Z",
+            "additions": 7,
+            "deletions": 12,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10681,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10681",
+            "title": "[AI] [K8.0] Add array types to docblocks",
+            "state": "merged",
+            "created_at": "2026-12-30T13:05:38Z",
+            "merged_at": "2026-12-30T13:17:19Z",
+            "additions": 233,
+            "deletions": 121,
+            "changed_files": 36,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10680,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10680",
+            "title": "[AI] [K8.0] Tests: add array types to @param",
+            "state": "merged",
+            "created_at": "2026-12-30T13:00:17Z",
+            "merged_at": "2026-12-30T13:17:08Z",
+            "additions": 88,
+            "deletions": 1,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10676,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10676",
+            "title": "[AI] [K8.0] Compare properties with null instead of isset()",
+            "state": "merged",
+            "created_at": "2026-12-30T12:50:45Z",
+            "merged_at": "2026-12-30T14:07:49Z",
+            "additions": 17,
+            "deletions": 13,
+            "changed_files": 8,
+            "rules": [
+                "IssetOnPropertyObjectToPropertyExistsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10677,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10677",
+            "title": "[AI] [K8.0] Write negated conditions without the outer negation",
+            "state": "merged",
+            "created_at": "2026-12-30T12:50:45Z",
+            "merged_at": "2026-12-30T13:16:37Z",
+            "additions": 12,
+            "deletions": 8,
+            "changed_files": 9,
+            "rules": [
+                "NegatedAndsToPositiveOrsRector",
+                "SimplifyDeMorganBinaryRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10678,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10678",
+            "title": "[AI] [K8.0] Add return types to protected methods",
+            "state": "merged",
+            "created_at": "2026-12-30T12:50:45Z",
+            "merged_at": "2026-12-30T13:16:48Z",
+            "additions": 77,
+            "deletions": 158,
+            "changed_files": 22,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 74,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10679,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10679",
+            "title": "[AI] [K8.0] Use the quotes which need no escape",
+            "state": "merged",
+            "created_at": "2026-12-30T12:50:45Z",
+            "merged_at": "2026-12-30T13:16:58Z",
+            "additions": 39,
+            "deletions": 37,
+            "changed_files": 24,
+            "rules": [
+                "SimplifyQuoteEscapeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10675,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10675",
+            "title": "[AI] [K8.0] Apply small rules of Rector, one commit per rule",
+            "state": "closed",
+            "created_at": "2026-12-30T00:06:13Z",
+            "merged_at": null,
+            "additions": 85,
+            "deletions": 95,
+            "changed_files": 30,
+            "rules": []
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10674,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10674",
+            "title": "[AI] [K8.0] Compare with [] and ===, and use ??",
+            "state": "merged",
+            "created_at": "2026-12-30T00:06:12Z",
+            "merged_at": "2026-12-30T00:25:26Z",
+            "additions": 38,
+            "deletions": 42,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10672,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10672",
+            "title": "[AI] [K8.0] Remove useless casts",
+            "state": "merged",
+            "created_at": "2026-12-30T00:06:08Z",
+            "merged_at": "2026-12-30T00:25:05Z",
+            "additions": 27,
+            "deletions": 21,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10673,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10673",
+            "title": "[AI] [K8.0] Remove useless @var tags",
+            "state": "merged",
+            "created_at": "2026-12-30T00:06:08Z",
+            "merged_at": "2026-12-30T00:25:15Z",
+            "additions": 0,
+            "deletions": 41,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10671,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10671",
+            "title": "[AI] [K8.0] Add types to arrow functions and to callbacks of array functions",
+            "state": "merged",
+            "created_at": "2026-12-30T00:06:07Z",
+            "merged_at": "2026-12-30T00:24:53Z",
+            "additions": 106,
+            "deletions": 80,
+            "changed_files": 51,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 80
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10669,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10669",
+            "title": "[AI] [K8.0] Check the rules of rector.php in the CI",
+            "state": "merged",
+            "created_at": "2026-12-29T23:02:33Z",
+            "merged_at": "2026-12-30T00:42:32Z",
+            "additions": 117,
+            "deletions": 129,
+            "changed_files": 47,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 12
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10670,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10670",
+            "title": "[AI] [K8.0] Return early instead of assigning a variable",
+            "state": "merged",
+            "created_at": "2026-12-29T23:02:33Z",
+            "merged_at": "2026-12-30T00:16:49Z",
+            "additions": 63,
+            "deletions": 84,
+            "changed_files": 16,
+            "rules": [
+                "ChangeIfElseValueAssignToEarlyReturnRector",
+                "InlineArrayReturnAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10666,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10666",
+            "title": "[AI] [K8.0] Psalm: raise the level to 7",
+            "state": "merged",
+            "created_at": "2026-12-29T23:02:32Z",
+            "merged_at": "2026-12-30T00:16:37Z",
+            "additions": 10,
+            "deletions": 24,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10667,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10667",
+            "title": "[AI] [K8.0] Add the array return type to the functions of the database updates",
+            "state": "merged",
+            "created_at": "2026-12-29T23:02:32Z",
+            "merged_at": "2026-12-29T23:58:36Z",
+            "additions": 18,
+            "deletions": 43,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 18,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10668,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10668",
+            "title": "[AI] [K8.0] Compare strictly in in_array() and array_search()",
+            "state": "merged",
+            "created_at": "2026-12-29T23:02:32Z",
+            "merged_at": "2026-12-29T23:58:46Z",
+            "additions": 16,
+            "deletions": 10,
+            "changed_files": 6,
+            "rules": [
+                "StrictInArrayRector",
+                "StrictArraySearchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10663,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10663",
+            "title": "[AI] [K8.0] Remove else after a return, and return conditions directly",
+            "state": "merged",
+            "created_at": "2026-12-29T21:51:44Z",
+            "merged_at": "2026-12-29T23:58:55Z",
+            "additions": 95,
+            "deletions": 111,
+            "changed_files": 29,
+            "rules": [
+                "RemoveAlwaysElseRector",
+                "SimplifyIfReturnBoolRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10662,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10662",
+            "title": "[AI] [K8.0] Tests: assert regular expressions and add the array type to callbacks",
+            "state": "merged",
+            "created_at": "2026-12-29T21:51:37Z",
+            "merged_at": "2026-12-29T22:13:23Z",
+            "additions": 56,
+            "deletions": 52,
+            "changed_files": 33,
+            "rules": [
+                "AssertRegExpRector",
+                "AddArrowFunctionParamArrayWhereDimFetchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 25
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10661,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10661",
+            "title": "[AI] [K8.0] Assign one variable per statement",
+            "state": "merged",
+            "created_at": "2026-12-29T21:51:31Z",
+            "merged_at": "2026-12-29T22:10:44Z",
+            "additions": 129,
+            "deletions": 59,
+            "changed_files": 33,
+            "rules": [
+                "SplitDoubleAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10660,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10660",
+            "title": "[AI] [K8.0] Compare arrays with [] instead of using empty()",
+            "state": "merged",
+            "created_at": "2026-12-29T21:51:23Z",
+            "merged_at": "2026-12-29T22:28:13Z",
+            "additions": 105,
+            "deletions": 103,
+            "changed_files": 53,
+            "rules": [
+                "SimplifyEmptyCheckOnEmptyArrayRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10659,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10659",
+            "title": "[AI] [K8.0] Use === when both sides have the same type",
+            "state": "merged",
+            "created_at": "2026-12-29T21:51:17Z",
+            "merged_at": "2026-12-29T22:10:39Z",
+            "additions": 102,
+            "deletions": 100,
+            "changed_files": 59,
+            "rules": [
+                "UseIdenticalOverEqualWithSameTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10652,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10652",
+            "title": "[AI] [K8.0] Use array_any() and array_all() instead of loops",
+            "state": "merged",
+            "created_at": "2026-12-28T23:34:32Z",
+            "merged_at": "2026-12-29T21:00:35Z",
+            "additions": 10,
+            "deletions": 67,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 15
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10651,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10651",
+            "title": "[AI] [K8.0] Use match instead of switch",
+            "state": "merged",
+            "created_at": "2026-12-28T23:34:30Z",
+            "merged_at": "2026-12-29T21:00:56Z",
+            "additions": 82,
+            "deletions": 155,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10650,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10650",
+            "title": "[AI] [K8.0] Use instanceof instead of a null check on objects",
+            "state": "merged",
+            "created_at": "2026-12-28T23:21:05Z",
+            "merged_at": "2026-12-29T21:01:07Z",
+            "additions": 175,
+            "deletions": 156,
+            "changed_files": 69,
+            "rules": [
+                "ExplicitNullableObjectInstanceRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10649,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10649",
+            "title": "[AI] [K8.0] Compare arrays with [] instead of using them as conditions",
+            "state": "merged",
+            "created_at": "2026-12-28T23:20:59Z",
+            "merged_at": "2026-12-29T21:35:02Z",
+            "additions": 280,
+            "deletions": 278,
+            "changed_files": 165,
+            "rules": [
+                "ArrayExplicitBoolCompareRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10648,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10648",
+            "title": "[AI] [K8.0] Add the void return type to protected methods",
+            "state": "merged",
+            "created_at": "2026-12-28T23:20:54Z",
+            "merged_at": "2026-12-29T21:01:17Z",
+            "additions": 137,
+            "deletions": 269,
+            "changed_files": 85,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 133,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10647,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10647",
+            "title": "[AI] [K8.0] Rector: enable the dead code set",
+            "state": "merged",
+            "created_at": "2026-12-28T23:20:48Z",
+            "merged_at": "2026-12-29T21:41:23Z",
+            "additions": 142,
+            "deletions": 173,
+            "changed_files": 75,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10646,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10646",
+            "title": "[AI] [K8.0] Rector: enable the PHP 8.4 sets",
+            "state": "merged",
+            "created_at": "2026-12-28T23:20:42Z",
+            "merged_at": "2026-12-29T21:05:52Z",
+            "additions": 61,
+            "deletions": 97,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10645,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10645",
+            "title": "[AI] [K8.0] Rector: add the missing rules of the merged pull requests",
+            "state": "merged",
+            "created_at": "2026-12-28T22:33:15Z",
+            "merged_at": "2026-12-28T22:43:16Z",
+            "additions": 39,
+            "deletions": 87,
+            "changed_files": 37,
+            "rules": [
+                "RemoveUselessReturnTagRector",
+                "AddArrayFunctionClosureParamTypeRector",
+                "AssertCompareOnCountableWithMethodToAssertCountRector",
+                "AssertEmptyNullableObjectToAssertInstanceofRector",
+                "ExplicitMockExpectsCallRector",
+                "OwnClassNameToSelfRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 25
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10643,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10643",
+            "title": "[AI] [K8.0] Use ::class instead of class names in strings",
+            "state": "merged",
+            "created_at": "2026-12-28T21:38:21Z",
+            "merged_at": "2026-12-28T21:58:36Z",
+            "additions": 19,
+            "deletions": 16,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10642,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10642",
+            "title": "[AI] [K8.0] Add types to private constants",
+            "state": "merged",
+            "created_at": "2026-12-28T21:38:15Z",
+            "merged_at": "2026-12-28T22:00:51Z",
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10641,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10641",
+            "title": "[AI] [K8.0] Wrap variable property and method names in curly braces",
+            "state": "merged",
+            "created_at": "2026-12-28T21:38:10Z",
+            "merged_at": "2026-12-28T21:59:43Z",
+            "additions": 174,
+            "deletions": 174,
+            "changed_files": 76,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10640,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10640",
+            "title": "[AI] [K8.0] Use self::class instead of __CLASS__",
+            "state": "merged",
+            "created_at": "2026-12-28T21:38:04Z",
+            "merged_at": "2026-12-28T22:11:10Z",
+            "additions": 133,
+            "deletions": 133,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10639,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10639",
+            "title": "[AI] [K8.0] Add Rector with the rules the code follows",
+            "state": "merged",
+            "created_at": "2026-12-28T21:32:06Z",
+            "merged_at": "2026-12-28T22:12:16Z",
+            "additions": 231,
+            "deletions": 1,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10638,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10638",
+            "title": "[AI] [K8.0] Small cleanups, one commit per rule",
+            "state": "merged",
+            "created_at": "2026-12-28T21:32:01Z",
+            "merged_at": "2026-12-28T22:34:11Z",
+            "additions": 205,
+            "deletions": 204,
+            "changed_files": 96,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10637,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10637",
+            "title": "[AI] [K8.0] Return values directly instead of through a variable",
+            "state": "merged",
+            "created_at": "2026-12-28T21:31:55Z",
+            "merged_at": "2026-12-28T21:43:30Z",
+            "additions": 38,
+            "deletions": 78,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10636,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10636",
+            "title": "[AI] [K8.0] Tests: make promoted properties that never change readonly",
+            "state": "merged",
+            "created_at": "2026-12-28T21:31:49Z",
+            "merged_at": "2026-12-28T21:56:26Z",
+            "additions": 23,
+            "deletions": 23,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10635,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10635",
+            "title": "[AI] [K8.0] Use self instead of the name of the own class",
+            "state": "merged",
+            "created_at": "2026-12-28T21:31:44Z",
+            "merged_at": "2026-12-28T22:01:59Z",
+            "additions": 116,
+            "deletions": 116,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10634,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10634",
+            "title": "[AI] [K8.0] Use the short syntax instead of list()",
+            "state": "merged",
+            "created_at": "2026-12-28T21:31:39Z",
+            "merged_at": "2026-12-28T21:43:20Z",
+            "additions": 35,
+            "deletions": 35,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10633,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10633",
+            "title": "[AI] [K8.0] Tests: add return types to arrow functions and closures",
+            "state": "merged",
+            "created_at": "2026-12-28T21:31:33Z",
+            "merged_at": "2026-12-28T21:43:10Z",
+            "additions": 712,
+            "deletions": 560,
+            "changed_files": 219,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 556
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10632,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10632",
+            "title": "[AI] [K8.0] Tests: use str_starts_with() instead of strpos() === 0",
+            "state": "merged",
+            "created_at": "2026-12-28T21:31:27Z",
+            "merged_at": "2026-12-28T21:42:59Z",
+            "additions": 41,
+            "deletions": 41,
+            "changed_files": 41,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10631,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10631",
+            "title": "[AI] [K8.0] Keep the previous exception when a new one is thrown",
+            "state": "merged",
+            "created_at": "2026-12-28T21:31:22Z",
+            "merged_at": "2026-12-28T21:42:49Z",
+            "additions": 92,
+            "deletions": 92,
+            "changed_files": 40,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10630,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10630",
+            "title": "[AI] [K8.0] Tests: expect the calls of mocked methods and more specific asserts",
+            "state": "merged",
+            "created_at": "2026-12-28T18:45:45Z",
+            "merged_at": "2026-12-28T20:02:57Z",
+            "additions": 22,
+            "deletions": 17,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10629,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10629",
+            "title": "[AI] [K8.0] Tests: add void return type to closures",
+            "state": "merged",
+            "created_at": "2026-12-28T18:45:39Z",
+            "merged_at": "2026-12-28T20:02:46Z",
+            "additions": 70,
+            "deletions": 70,
+            "changed_files": 53,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 70
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10628,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10628",
+            "title": "[AI] [K8.0] Tests: use first-class callables instead of function names in strings",
+            "state": "merged",
+            "created_at": "2026-12-28T18:45:32Z",
+            "merged_at": "2026-12-28T20:02:35Z",
+            "additions": 169,
+            "deletions": 169,
+            "changed_files": 101,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10627,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10627",
+            "title": "[AI] [K8.0] Tests: add types to constants",
+            "state": "merged",
+            "created_at": "2026-12-28T18:45:26Z",
+            "merged_at": "2026-12-28T20:02:24Z",
+            "additions": 417,
+            "deletions": 417,
+            "changed_files": 216,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10626,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10626",
+            "title": "[AI] [K8.0] Add types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-28T16:00:58Z",
+            "merged_at": "2026-12-28T20:02:13Z",
+            "additions": 252,
+            "deletions": 251,
+            "changed_files": 142,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 342
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10625,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10625",
+            "title": "[AI] [K8.0] Use first-class callables instead of function names in strings",
+            "state": "merged",
+            "created_at": "2026-12-28T16:00:55Z",
+            "merged_at": "2026-12-28T18:20:01Z",
+            "additions": 293,
+            "deletions": 293,
+            "changed_files": 142,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10624,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10624",
+            "title": "[AI] [K8.0] Use ??, ??= and ?: for default values",
+            "state": "merged",
+            "created_at": "2026-12-28T16:00:52Z",
+            "merged_at": "2026-12-28T18:19:51Z",
+            "additions": 124,
+            "deletions": 187,
+            "changed_files": 69,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10623,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10623",
+            "title": "[AI] [K8.0] Use str_contains(), str_starts_with() and str_ends_with()",
+            "state": "merged",
+            "created_at": "2026-12-28T16:00:49Z",
+            "merged_at": "2026-12-28T16:13:15Z",
+            "additions": 37,
+            "deletions": 37,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10622,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10622",
+            "title": "[AI] [K8.0] Remove comments that only repeat the class or method name",
+            "state": "merged",
+            "created_at": "2026-12-28T16:00:46Z",
+            "merged_at": "2026-12-28T16:13:04Z",
+            "additions": 0,
+            "deletions": 483,
+            "changed_files": 156,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10621,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10621",
+            "title": "[AI] [K7.1] Fix the greeting of a first pull request",
+            "state": "merged",
+            "created_at": "2026-12-28T15:11:02Z",
+            "merged_at": "2026-12-28T16:02:01Z",
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10620,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10620",
+            "title": "[AI] [K8.0] Remove @var docblock tags that only repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-28T15:05:22Z",
+            "merged_at": "2026-12-28T15:40:42Z",
+            "additions": 0,
+            "deletions": 217,
+            "changed_files": 101,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10619,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10619",
+            "title": "[AI] [K8.0] Remove @param docblock tags that only repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-28T15:05:19Z",
+            "merged_at": "2026-12-28T15:40:33Z",
+            "additions": 0,
+            "deletions": 47,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10618,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10618",
+            "title": "[AI] [K8.0] Remove @return docblock tags that only repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-28T15:05:17Z",
+            "merged_at": "2026-12-28T15:35:52Z",
+            "additions": 9,
+            "deletions": 3948,
+            "changed_files": 375,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Kunena/Kunena-Forum",
+            "number": 10606,
+            "url": "https://github.com/Kunena/Kunena-Forum/pull/10606",
+            "title": "[AI] [K7.1] Remove docblock tags that only repeat the native type",
+            "state": "closed",
+            "created_at": "2026-12-25T21:13:41Z",
+            "merged_at": null,
+            "additions": 177,
+            "deletions": 2987,
+            "changed_files": 292,
+            "rules": []
+        }
+    ]
+}

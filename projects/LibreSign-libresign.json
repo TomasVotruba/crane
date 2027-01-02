@@ -1,0 +1,1452 @@
+{
+    "repository": "LibreSign/libresign",
+    "stars": 851,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "dd69a6182327c02db5f17da5c9c55110c96d72f0",
+            "typed": 22506,
+            "total": 23312
+        },
+        "now": {
+            "commit": "e05196b11f1404a5c6dd2f957ecc2853eec8cf1e",
+            "typed": 25895,
+            "total": 26201
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "4"
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 3,
+        "median_age_days": 133,
+        "bumps": [],
+        "src": {
+            "total": 0,
+            "median_age_days": 0
+        },
+        "dev": {
+            "total": 3,
+            "median_age_days": 133
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10310,
+            "url": "https://github.com/LibreSign/libresign/pull/10310",
+            "title": "chore(phpstan): raise level to 6",
+            "state": "closed",
+            "created_at": "2027-01-01T23:02:57Z",
+            "merged_at": null,
+            "additions": 109,
+            "deletions": 23,
+            "changed_files": 32,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10309,
+            "url": "https://github.com/LibreSign/libresign/pull/10309",
+            "title": "test: expect the calls of mocked methods with configured arguments",
+            "state": "open",
+            "created_at": "2027-01-01T22:56:01Z",
+            "merged_at": null,
+            "additions": 602,
+            "deletions": 602,
+            "changed_files": 98,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10308,
+            "url": "https://github.com/LibreSign/libresign/pull/10308",
+            "title": "refactor: use #[AsCommand] and Command return constants in commands",
+            "state": "open",
+            "created_at": "2027-01-01T22:48:31Z",
+            "merged_at": null,
+            "additions": 56,
+            "deletions": 46,
+            "changed_files": 14,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10306,
+            "url": "https://github.com/LibreSign/libresign/pull/10306",
+            "title": "refactor: declare certificate methods in the PKCS#12 engine contract",
+            "state": "merged",
+            "created_at": "2027-01-01T14:38:25Z",
+            "merged_at": "2027-01-01T15:37:26Z",
+            "additions": 17,
+            "deletions": 5,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 5,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10305,
+            "url": "https://github.com/LibreSign/libresign/pull/10305",
+            "title": "fix: use exception code as HTTP status only when it is one",
+            "state": "merged",
+            "created_at": "2027-01-01T14:38:23Z",
+            "merged_at": "2027-01-01T15:37:53Z",
+            "additions": 87,
+            "deletions": 12,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10303,
+            "url": "https://github.com/LibreSign/libresign/pull/10303",
+            "title": "refactor: sort named arguments by their parameters",
+            "state": "merged",
+            "created_at": "2027-01-01T13:19:24Z",
+            "merged_at": "2027-01-01T14:15:33Z",
+            "additions": 184,
+            "deletions": 181,
+            "changed_files": 41,
+            "rules": [
+                "SortCallLikeNamedArgsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10302,
+            "url": "https://github.com/LibreSign/libresign/pull/10302",
+            "title": "docs: add variable names to @var and use short scalar types",
+            "state": "merged",
+            "created_at": "2027-01-01T12:39:05Z",
+            "merged_at": "2027-01-01T14:11:35Z",
+            "additions": 74,
+            "deletions": 74,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10301,
+            "url": "https://github.com/LibreSign/libresign/pull/10301",
+            "title": "chore(rector): use codeQuality prepared set instead of single rules",
+            "state": "merged",
+            "created_at": "2027-01-01T12:39:02Z",
+            "merged_at": "2027-01-01T14:19:36Z",
+            "additions": 18,
+            "deletions": 34,
+            "changed_files": 9,
+            "rules": [
+                "SortCallLikeNamedArgsRector",
+                "ThrowWithPreviousExceptionRector",
+                "InlineArrayReturnAssignRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10300,
+            "url": "https://github.com/LibreSign/libresign/pull/10300",
+            "title": "chore(phpstan): raise level to 5",
+            "state": "open",
+            "created_at": "2027-01-01T12:38:59Z",
+            "merged_at": null,
+            "additions": 19,
+            "deletions": 11,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10299,
+            "url": "https://github.com/LibreSign/libresign/pull/10299",
+            "title": "refactor: add types to class constants",
+            "state": "merged",
+            "created_at": "2027-01-01T12:38:56Z",
+            "merged_at": "2027-01-01T14:12:15Z",
+            "additions": 106,
+            "deletions": 106,
+            "changed_files": 50,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10298,
+            "url": "https://github.com/LibreSign/libresign/pull/10298",
+            "title": "refactor: use ColumnType enum for entity and migration columns",
+            "state": "merged",
+            "created_at": "2027-01-01T12:38:53Z",
+            "merged_at": "2027-01-01T14:13:24Z",
+            "additions": 357,
+            "deletions": 357,
+            "changed_files": 49,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10297,
+            "url": "https://github.com/LibreSign/libresign/pull/10297",
+            "title": "refactor: use SortDirection enum in query builder",
+            "state": "merged",
+            "created_at": "2027-01-01T12:38:50Z",
+            "merged_at": "2027-01-01T14:14:27Z",
+            "additions": 28,
+            "deletions": 24,
+            "changed_files": 12,
+            "rules": [
+                "OrderBySortDirectionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10296,
+            "url": "https://github.com/LibreSign/libresign/pull/10296",
+            "title": "refactor: use fetchAssociative() and fetchAllAssociative() on database results",
+            "state": "merged",
+            "created_at": "2027-01-01T12:38:48Z",
+            "merged_at": "2027-01-01T14:35:35Z",
+            "additions": 57,
+            "deletions": 53,
+            "changed_files": 28,
+            "rules": [
+                "ReplaceFetchAllMethodCallRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10293,
+            "url": "https://github.com/LibreSign/libresign/pull/10293",
+            "title": "refactor: remove unused FileDataAssembler",
+            "state": "merged",
+            "created_at": "2027-01-01T01:03:52Z",
+            "merged_at": "2027-01-01T12:01:46Z",
+            "additions": 0,
+            "deletions": 114,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10282,
+            "url": "https://github.com/LibreSign/libresign/pull/10282",
+            "title": "chore(deps-dev): bump phpunit/phpunit to 12.5",
+            "state": "merged",
+            "created_at": "2026-12-31T14:56:08Z",
+            "merged_at": "2026-12-31T19:54:35Z",
+            "additions": 531,
+            "deletions": 499,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 3,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10253,
+            "url": "https://github.com/LibreSign/libresign/pull/10253",
+            "title": "refactor: use null coalescing and remove unused catch variables",
+            "state": "merged",
+            "created_at": "2026-12-31T01:16:58Z",
+            "merged_at": "2026-12-31T14:26:14Z",
+            "additions": 5,
+            "deletions": 18,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10252,
+            "url": "https://github.com/LibreSign/libresign/pull/10252",
+            "title": "test: use regular expression asserts",
+            "state": "merged",
+            "created_at": "2026-12-31T01:16:55Z",
+            "merged_at": "2026-12-31T14:22:36Z",
+            "additions": 5,
+            "deletions": 4,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10251,
+            "url": "https://github.com/LibreSign/libresign/pull/10251",
+            "title": "test: use PHPUnit attributes instead of annotations",
+            "state": "merged",
+            "created_at": "2026-12-31T01:16:52Z",
+            "merged_at": "2026-12-31T14:21:54Z",
+            "additions": 22,
+            "deletions": 18,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10210,
+            "url": "https://github.com/LibreSign/libresign/pull/10210",
+            "title": "test: use createStub() for test doubles without expectations",
+            "state": "merged",
+            "created_at": "2026-12-30T13:02:31Z",
+            "merged_at": "2026-12-30T19:23:06Z",
+            "additions": 156,
+            "deletions": 156,
+            "changed_files": 64,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10209,
+            "url": "https://github.com/LibreSign/libresign/pull/10209",
+            "title": "style: use curly braces in dynamic method and property names",
+            "state": "merged",
+            "created_at": "2026-12-30T13:01:45Z",
+            "merged_at": "2026-12-30T19:22:18Z",
+            "additions": 34,
+            "deletions": 34,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10208,
+            "url": "https://github.com/LibreSign/libresign/pull/10208",
+            "title": "docs: add more array types to docblocks",
+            "state": "merged",
+            "created_at": "2026-12-30T13:01:38Z",
+            "merged_at": "2026-12-30T19:21:26Z",
+            "additions": 50,
+            "deletions": 0,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10118,
+            "url": "https://github.com/LibreSign/libresign/pull/10118",
+            "title": "refactor: use in_array() and merge null coalescing",
+            "state": "merged",
+            "created_at": "2026-12-27T22:00:05Z",
+            "merged_at": "2026-12-27T23:06:34Z",
+            "additions": 8,
+            "deletions": 14,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10117,
+            "url": "https://github.com/LibreSign/libresign/pull/10117",
+            "title": "docs: remove comments that only repeat the name",
+            "state": "merged",
+            "created_at": "2026-12-27T21:59:59Z",
+            "merged_at": "2026-12-27T23:07:54Z",
+            "additions": 0,
+            "deletions": 18,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10116,
+            "url": "https://github.com/LibreSign/libresign/pull/10116",
+            "title": "test: add types to callbacks",
+            "state": "merged",
+            "created_at": "2026-12-27T21:59:54Z",
+            "merged_at": "2026-12-28T00:00:39Z",
+            "additions": 27,
+            "deletions": 23,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 23
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10115,
+            "url": "https://github.com/LibreSign/libresign/pull/10115",
+            "title": "refactor: keep the previous exception in more catch blocks",
+            "state": "merged",
+            "created_at": "2026-12-27T21:59:48Z",
+            "merged_at": "2026-12-27T23:58:46Z",
+            "additions": 94,
+            "deletions": 64,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10114,
+            "url": "https://github.com/LibreSign/libresign/pull/10114",
+            "title": "docs: add array types to @param, @return and @var",
+            "state": "merged",
+            "created_at": "2026-12-27T21:59:42Z",
+            "merged_at": "2026-12-27T23:09:01Z",
+            "additions": 384,
+            "deletions": 11,
+            "changed_files": 56,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10095,
+            "url": "https://github.com/LibreSign/libresign/pull/10095",
+            "title": "refactor: remove nullsafe calls on non-nullable IUserSession",
+            "state": "merged",
+            "created_at": "2026-12-27T12:18:27Z",
+            "merged_at": "2026-12-27T15:14:00Z",
+            "additions": 3,
+            "deletions": 3,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10094,
+            "url": "https://github.com/LibreSign/libresign/pull/10094",
+            "title": "refactor: remove method_exists() checks that are always true",
+            "state": "merged",
+            "created_at": "2026-12-27T12:14:41Z",
+            "merged_at": "2026-12-27T16:05:47Z",
+            "additions": 3,
+            "deletions": 15,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10093,
+            "url": "https://github.com/LibreSign/libresign/pull/10093",
+            "title": "refactor: remove unreachable MIME type fallback from MetadataLoader",
+            "state": "merged",
+            "created_at": "2026-12-27T12:09:11Z",
+            "merged_at": "2026-12-27T16:00:09Z",
+            "additions": 2,
+            "deletions": 21,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10084,
+            "url": "https://github.com/LibreSign/libresign/pull/10084",
+            "title": "chore(phpstan): raise level to 4",
+            "state": "merged",
+            "created_at": "2026-12-27T00:51:30Z",
+            "merged_at": "2026-12-27T16:47:38Z",
+            "additions": 52,
+            "deletions": 45,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10083,
+            "url": "https://github.com/LibreSign/libresign/pull/10083",
+            "title": "chore(phpstan): raise level to 3",
+            "state": "merged",
+            "created_at": "2026-12-27T00:51:26Z",
+            "merged_at": "2026-12-27T15:59:21Z",
+            "additions": 31,
+            "deletions": 32,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10082,
+            "url": "https://github.com/LibreSign/libresign/pull/10082",
+            "title": "test: use assertSame() and createStub(), remove #[Override] from setUp() and tearDown()",
+            "state": "merged",
+            "created_at": "2026-12-27T00:51:23Z",
+            "merged_at": "2026-12-27T14:47:10Z",
+            "additions": 46,
+            "deletions": 50,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10081,
+            "url": "https://github.com/LibreSign/libresign/pull/10081",
+            "title": "chore(rector): enable 5 code quality rules",
+            "state": "merged",
+            "created_at": "2026-12-27T00:45:36Z",
+            "merged_at": "2026-12-27T16:16:44Z",
+            "additions": 41,
+            "deletions": 26,
+            "changed_files": 13,
+            "rules": [
+                "FlipNegatedTernaryInstanceofRector",
+                "SingleInArrayToCompareRector",
+                "StrlenZeroToIdenticalEmptyStringRector",
+                "ConvertStaticToSelfRector",
+                "SafeDeclareStrictTypesRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10080,
+            "url": "https://github.com/LibreSign/libresign/pull/10080",
+            "title": "refactor: remove checks that are always true",
+            "state": "merged",
+            "created_at": "2026-12-27T00:45:30Z",
+            "merged_at": "2026-12-27T16:25:50Z",
+            "additions": 4,
+            "deletions": 7,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10079,
+            "url": "https://github.com/LibreSign/libresign/pull/10079",
+            "title": "refactor: enable 3 Rector rules and remove unused services",
+            "state": "merged",
+            "created_at": "2026-12-27T00:33:42Z",
+            "merged_at": "2026-12-27T15:55:02Z",
+            "additions": 153,
+            "deletions": 212,
+            "changed_files": 131,
+            "rules": [
+                "MakeInheritedMethodVisibilitySameAsParentRector",
+                "RemoveAlwaysElseRector",
+                "SimplifyIfReturnBoolRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10078,
+            "url": "https://github.com/LibreSign/libresign/pull/10078",
+            "title": "refactor: keep the previous exception on rethrow",
+            "state": "merged",
+            "created_at": "2026-12-27T00:33:35Z",
+            "merged_at": "2026-12-27T15:53:29Z",
+            "additions": 37,
+            "deletions": 20,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10077,
+            "url": "https://github.com/LibreSign/libresign/pull/10077",
+            "title": "fix: keep an uploaded PNG background that already fits",
+            "state": "merged",
+            "created_at": "2026-12-27T00:33:25Z",
+            "merged_at": "2026-12-27T15:47:27Z",
+            "additions": 37,
+            "deletions": 1,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 5,
+                "param": 3,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10076,
+            "url": "https://github.com/LibreSign/libresign/pull/10076",
+            "title": "chore(phpstan): raise level to 2",
+            "state": "merged",
+            "created_at": "2026-12-27T00:33:20Z",
+            "merged_at": "2026-12-27T15:23:26Z",
+            "additions": 16,
+            "deletions": 32,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10058,
+            "url": "https://github.com/LibreSign/libresign/pull/10058",
+            "title": "docs: fix array shape types",
+            "state": "merged",
+            "created_at": "2026-12-25T23:04:29Z",
+            "merged_at": "2026-12-26T15:16:41Z",
+            "additions": 1,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10057,
+            "url": "https://github.com/LibreSign/libresign/pull/10057",
+            "title": "fix: avoid possibly undefined variables",
+            "state": "merged",
+            "created_at": "2026-12-25T23:04:26Z",
+            "merged_at": "2026-12-25T23:33:32Z",
+            "additions": 26,
+            "deletions": 19,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10056,
+            "url": "https://github.com/LibreSign/libresign/pull/10056",
+            "title": "refactor: remove unused constructor parameters",
+            "state": "merged",
+            "created_at": "2026-12-25T23:04:24Z",
+            "merged_at": "2026-12-25T23:31:14Z",
+            "additions": 1,
+            "deletions": 153,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10055,
+            "url": "https://github.com/LibreSign/libresign/pull/10055",
+            "title": "refactor: fix PHPStan level 1 errors",
+            "state": "closed",
+            "created_at": "2026-12-25T22:50:15Z",
+            "merged_at": null,
+            "additions": 50,
+            "deletions": 174,
+            "changed_files": 25,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10047,
+            "url": "https://github.com/LibreSign/libresign/pull/10047",
+            "title": "test: make test case classes final",
+            "state": "merged",
+            "created_at": "2026-12-24T19:01:29Z",
+            "merged_at": "2026-12-25T13:45:54Z",
+            "additions": 93,
+            "deletions": 90,
+            "changed_files": 86,
+            "rules": [
+                "FinalizeTestCaseClassRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10046,
+            "url": "https://github.com/LibreSign/libresign/pull/10046",
+            "title": "test: use createStub() for mocks passed only as arguments",
+            "state": "merged",
+            "created_at": "2026-12-24T18:53:26Z",
+            "merged_at": "2026-12-24T19:57:27Z",
+            "additions": 287,
+            "deletions": 287,
+            "changed_files": 73,
+            "rules": [
+                "CreateStubOverCreateMockArgRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10045,
+            "url": "https://github.com/LibreSign/libresign/pull/10045",
+            "title": "test: enable PHPUnit code quality set in Rector",
+            "state": "merged",
+            "created_at": "2026-12-24T18:26:48Z",
+            "merged_at": "2026-12-25T13:46:34Z",
+            "additions": 75,
+            "deletions": 97,
+            "changed_files": 13,
+            "rules": [
+                "PreferPHPUnitThisCallRector",
+                "YieldDataProviderRector",
+                "DataProviderArrayItemsNewLinedRector",
+                "BareCreateMockAssignToDirectUseRector",
+                "StringCastAssertStringContainsStringRector",
+                "FinalizeTestCaseClassRector",
+                "TypedPropertyFromCreateMockAssignRector",
+                "ReturnTypeFromMockObjectRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 6
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10044,
+            "url": "https://github.com/LibreSign/libresign/pull/10044",
+            "title": "test: use PHPUnit attributes over annotations",
+            "state": "merged",
+            "created_at": "2026-12-24T18:25:50Z",
+            "merged_at": "2026-12-25T13:46:08Z",
+            "additions": 212,
+            "deletions": 395,
+            "changed_files": 52,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 2,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10043,
+            "url": "https://github.com/LibreSign/libresign/pull/10043",
+            "title": "chore(rector): enable type declarations set",
+            "state": "merged",
+            "created_at": "2026-12-24T18:25:39Z",
+            "merged_at": "2026-12-25T13:46:21Z",
+            "additions": 33,
+            "deletions": 50,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 10,
+                "param": 6,
+                "closure": 9
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10042,
+            "url": "https://github.com/LibreSign/libresign/pull/10042",
+            "title": "refactor: check nullable objects with instanceof",
+            "state": "merged",
+            "created_at": "2026-12-24T18:25:20Z",
+            "merged_at": "2026-12-25T14:19:46Z",
+            "additions": 263,
+            "deletions": 234,
+            "changed_files": 93,
+            "rules": [
+                "ExplicitNullableObjectInstanceRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10041,
+            "url": "https://github.com/LibreSign/libresign/pull/10041",
+            "title": "chore(rector): enable dead code and privatization sets",
+            "state": "merged",
+            "created_at": "2026-12-24T18:24:30Z",
+            "merged_at": "2026-12-25T13:30:15Z",
+            "additions": 92,
+            "deletions": 115,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10030,
+            "url": "https://github.com/LibreSign/libresign/pull/10030",
+            "title": "test: add types to willReturnCallback() arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-24T14:11:37Z",
+            "merged_at": "2026-12-24T16:03:02Z",
+            "additions": 41,
+            "deletions": 31,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 38
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10029,
+            "url": "https://github.com/LibreSign/libresign/pull/10029",
+            "title": "test: remove setUp() overrides that only call parent",
+            "state": "merged",
+            "created_at": "2026-12-24T14:11:33Z",
+            "merged_at": "2026-12-24T16:02:50Z",
+            "additions": 3,
+            "deletions": 25,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10028,
+            "url": "https://github.com/LibreSign/libresign/pull/10028",
+            "title": "test: turn identical withCallback() checks into asserts",
+            "state": "merged",
+            "created_at": "2026-12-24T13:51:01Z",
+            "merged_at": "2026-12-24T15:43:11Z",
+            "additions": 274,
+            "deletions": 110,
+            "changed_files": 24,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10027,
+            "url": "https://github.com/LibreSign/libresign/pull/10027",
+            "title": "test: use createMock() directly instead of a bare assign",
+            "state": "closed",
+            "created_at": "2026-12-24T13:50:59Z",
+            "merged_at": null,
+            "additions": 61,
+            "deletions": 119,
+            "changed_files": 29,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10026,
+            "url": "https://github.com/LibreSign/libresign/pull/10026",
+            "title": "test: narrow setUp() properties used in one test to local variables",
+            "state": "merged",
+            "created_at": "2026-12-24T13:50:56Z",
+            "merged_at": "2026-12-24T16:03:16Z",
+            "additions": 281,
+            "deletions": 399,
+            "changed_files": 56,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10010,
+            "url": "https://github.com/LibreSign/libresign/pull/10010",
+            "title": "test: use createStub() for doubles without expectations",
+            "state": "merged",
+            "created_at": "2026-12-23T07:35:13Z",
+            "merged_at": "2026-12-24T13:55:08Z",
+            "additions": 329,
+            "deletions": 281,
+            "changed_files": 61,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10009,
+            "url": "https://github.com/LibreSign/libresign/pull/10009",
+            "title": "test: use assertSame() over assertEquals() for scalars",
+            "state": "merged",
+            "created_at": "2026-12-23T07:35:11Z",
+            "merged_at": "2026-12-24T00:42:58Z",
+            "additions": 68,
+            "deletions": 65,
+            "changed_files": 28,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10008,
+            "url": "https://github.com/LibreSign/libresign/pull/10008",
+            "title": "chore(composer): declare PHP 8.3 as minimum version",
+            "state": "closed",
+            "created_at": "2026-12-23T07:27:48Z",
+            "merged_at": null,
+            "additions": 7,
+            "deletions": 2,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10007,
+            "url": "https://github.com/LibreSign/libresign/pull/10007",
+            "title": "refactor: remove dead code and simplify string quotes",
+            "state": "merged",
+            "created_at": "2026-12-23T07:21:23Z",
+            "merged_at": "2026-12-24T15:43:04Z",
+            "additions": 35,
+            "deletions": 34,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10006,
+            "url": "https://github.com/LibreSign/libresign/pull/10006",
+            "title": "refactor: add param and never return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-23T07:21:16Z",
+            "merged_at": "2026-12-24T00:44:30Z",
+            "additions": 64,
+            "deletions": 53,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 34
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10005,
+            "url": "https://github.com/LibreSign/libresign/pull/10005",
+            "title": "refactor: compare arrays to [] explicitly",
+            "state": "merged",
+            "created_at": "2026-12-23T07:21:10Z",
+            "merged_at": "2026-12-24T15:45:22Z",
+            "additions": 119,
+            "deletions": 117,
+            "changed_files": 67,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10004,
+            "url": "https://github.com/LibreSign/libresign/pull/10004",
+            "title": "test: apply PHPUnit code quality rules",
+            "state": "merged",
+            "created_at": "2026-12-23T07:21:03Z",
+            "merged_at": "2026-12-24T16:03:29Z",
+            "additions": 97,
+            "deletions": 90,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 10003,
+            "url": "https://github.com/LibreSign/libresign/pull/10003",
+            "title": "refactor: apply remaining hits of the enabled Rector rules",
+            "state": "merged",
+            "created_at": "2026-12-23T07:20:55Z",
+            "merged_at": "2026-12-24T15:10:14Z",
+            "additions": 50,
+            "deletions": 86,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 5,
+                "closure": 23
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9944,
+            "url": "https://github.com/LibreSign/libresign/pull/9944",
+            "title": "refactor: remove dead and duplicated statements",
+            "state": "merged",
+            "created_at": "2026-12-19T14:56:49Z",
+            "merged_at": "2026-12-19T20:00:34Z",
+            "additions": 7,
+            "deletions": 15,
+            "changed_files": 8,
+            "rules": [
+                "RemoveUnreachableStatementRector",
+                "RemoveDeadCatchRector",
+                "RemoveDoubleAssignRector",
+                "RemoveDuplicatedCaseInSwitchRector",
+                "RemoveNextSameValueConditionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9943,
+            "url": "https://github.com/LibreSign/libresign/pull/9943",
+            "title": "refactor: remove unused variables",
+            "state": "merged",
+            "created_at": "2026-12-19T14:56:36Z",
+            "merged_at": "2026-12-19T20:00:58Z",
+            "additions": 21,
+            "deletions": 17,
+            "changed_files": 15,
+            "rules": [
+                "RemoveUnusedVariableAssignRector",
+                "RemoveUnusedForeachKeyRector",
+                "RemoveUnusedClosureVariableUseRector",
+                "RemoveUnusedVariableInCatchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9942,
+            "url": "https://github.com/LibreSign/libresign/pull/9942",
+            "title": "refactor: remove unused private methods and properties",
+            "state": "merged",
+            "created_at": "2026-12-19T14:56:22Z",
+            "merged_at": "2026-12-19T20:14:18Z",
+            "additions": 8,
+            "deletions": 183,
+            "changed_files": 9,
+            "rules": [
+                "RemoveUnusedPrivateMethodRector",
+                "RemoveUnusedPrivatePropertyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9941,
+            "url": "https://github.com/LibreSign/libresign/pull/9941",
+            "title": "refactor: remove dead code in constructors",
+            "state": "merged",
+            "created_at": "2026-12-19T14:56:09Z",
+            "merged_at": "2026-12-19T19:40:37Z",
+            "additions": 25,
+            "deletions": 27,
+            "changed_files": 16,
+            "rules": [
+                "RemoveUnusedPromotedPropertyRector",
+                "RemoveUselessAssignFromPropertyPromotionRector",
+                "RemoveNonExistingVarAnnotationRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 18,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9852,
+            "url": "https://github.com/LibreSign/libresign/pull/9852",
+            "title": "refactor: apply PHP 8.3 set rules and direct returns",
+            "state": "merged",
+            "created_at": "2026-12-11T09:09:11Z",
+            "merged_at": "2026-12-19T14:37:02Z",
+            "additions": 115,
+            "deletions": 189,
+            "changed_files": 56,
+            "rules": [
+                "SimplifyUselessVariableRector",
+                "IfToNullCoalescingAssignRector",
+                "NullCoalescingOperatorRector",
+                "FunctionFirstClassCallableRector",
+                "ReadOnlyClassRector",
+                "ClassPropertyAssignToConstructorPromotionRector",
+                "ClassOnObjectRector",
+                "MultiExceptionCatchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9851,
+            "url": "https://github.com/LibreSign/libresign/pull/9851",
+            "title": "refactor: remove dead code",
+            "state": "closed",
+            "created_at": "2026-12-11T09:09:08Z",
+            "merged_at": null,
+            "additions": 66,
+            "deletions": 171,
+            "changed_files": 43,
+            "rules": [
+                "RemoveUnusedPromotedPropertyRector",
+                "RemoveUselessAssignFromPropertyPromotionRector",
+                "RemoveUnusedPrivateMethodRector",
+                "RemoveUnusedPrivateMethodParameterRector",
+                "RemoveUnusedVariableAssignRector",
+                "RemoveUnusedForeachKeyRector",
+                "RemoveUnreachableStatementRector",
+                "RemoveUnusedClosureVariableUseRector",
+                "RemoveUnusedVariableInCatchRector",
+                "RemoveDeadCatchRector",
+                "RemoveDoubleAssignRector",
+                "RemoveUnusedPrivatePropertyRector",
+                "RemoveDuplicatedCaseInSwitchRector",
+                "RemoveNextSameValueConditionRector",
+                "RemoveNonExistingVarAnnotationRector"
+            ]
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9850,
+            "url": "https://github.com/LibreSign/libresign/pull/9850",
+            "title": "refactor: add native types to constants, properties and methods",
+            "state": "merged",
+            "created_at": "2026-12-11T09:09:06Z",
+            "merged_at": "2026-12-24T16:13:49Z",
+            "additions": 195,
+            "deletions": 188,
+            "changed_files": 89,
+            "rules": [
+                "AddTypeToConstRector",
+                "TypedPropertyFromAssignsRector",
+                "ReturnTypeFromReturnNewRector",
+                "ReturnTypeFromStrictNativeCallRector",
+                "AddVoidReturnTypeWhereNoReturnRector",
+                "BoolReturnTypeFromBooleanConstReturnsRector",
+                "ReturnTypeFromReturnDirectArrayRector",
+                "ReturnTypeFromStrictNewArrayRector",
+                "BoolReturnTypeFromBooleanStrictReturnsRector",
+                "AddParamTypeBasedOnPHPUnitDataProviderRector"
+            ],
+            "added_types": {
+                "property": 4,
+                "return": 16,
+                "param": 1,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9849,
+            "url": "https://github.com/LibreSign/libresign/pull/9849",
+            "title": "refactor: add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-11T09:09:03Z",
+            "merged_at": "2026-12-19T20:12:23Z",
+            "additions": 501,
+            "deletions": 591,
+            "changed_files": 98,
+            "rules": [
+                "ClosureToArrowFunctionRector",
+                "AddArrowFunctionReturnTypeRector",
+                "ClosureReturnTypeRector",
+                "NarrowWideUnionReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 191
+            }
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9845,
+            "url": "https://github.com/LibreSign/libresign/pull/9845",
+            "title": "refactor: remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T00:09:55Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 55,
+            "changed_files": 44,
+            "rules": []
+        },
+        {
+            "repository": "LibreSign/libresign",
+            "number": 9846,
+            "url": "https://github.com/LibreSign/libresign/pull/9846",
+            "title": "refactor: remove @param and @return tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-10T00:09:55Z",
+            "merged_at": "2026-12-10T13:24:38Z",
+            "additions": 0,
+            "deletions": 190,
+            "changed_files": 60,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

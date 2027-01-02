@@ -1,0 +1,20 @@
+{
+    "repository": "googleapis/google-api-php-client-services",
+    "stars": 1279,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "googleapis/google-api-php-client-services",
+            "number": 10175,
+            "url": "https://github.com/googleapis/google-api-php-client-services/pull/10175",
+            "title": "chore(deps): update PHPUnit to 10.5",
+            "state": "open",
+            "created_at": "2026-12-31T14:56:08Z",
+            "merged_at": null,
+            "additions": 3,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": []
+        }
+    ]
+}

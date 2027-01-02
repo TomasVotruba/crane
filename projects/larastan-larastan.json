@@ -1,0 +1,396 @@
+{
+    "repository": "larastan/larastan",
+    "stars": 6573,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "ae23476ed03ebf15137203432ca3d89cb2a9298e",
+            "typed": 5269,
+            "total": 6681
+        },
+        "now": {
+            "commit": "1e3f74ec94cd4501b61a80982704a95cd6c96ce9",
+            "typed": 5509,
+            "total": 6892
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "^2.9.3",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "^2.4.1",
+            "in_ci": true,
+            "level": "8",
+            "baseline": {
+                "errors": 20,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            },
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 11,
+        "median_age_days": 32,
+        "bumps": [],
+        "src": {
+            "total": 2,
+            "median_age_days": 32
+        },
+        "dev": {
+            "total": 9,
+            "median_age_days": 34
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "larastan/larastan",
+            "number": 2738,
+            "url": "https://github.com/larastan/larastan/pull/2738",
+            "title": "[phpstan] Run PHPStan on tests",
+            "state": "open",
+            "created_at": "2026-12-31T22:16:21Z",
+            "merged_at": null,
+            "additions": 56,
+            "deletions": 11,
+            "changed_files": 14,
+            "rules": []
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2737,
+            "url": "https://github.com/larastan/larastan/pull/2737",
+            "title": "[phpstan] Check template types in higher order collection proxy extensions",
+            "state": "merged",
+            "created_at": "2026-12-31T22:16:19Z",
+            "merged_at": "2027-01-01T22:16:20Z",
+            "additions": 12,
+            "deletions": 32,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2736,
+            "url": "https://github.com/larastan/larastan/pull/2736",
+            "title": "[phpstan] Merge application definition of console commands in one place",
+            "state": "merged",
+            "created_at": "2026-12-31T22:16:16Z",
+            "merged_at": "2027-01-01T22:54:09Z",
+            "additions": 17,
+            "deletions": 47,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2735,
+            "url": "https://github.com/larastan/larastan/pull/2735",
+            "title": "[phpstan] Check config types when loading auth models",
+            "state": "merged",
+            "created_at": "2026-12-31T22:16:14Z",
+            "merged_at": "2027-01-01T22:15:35Z",
+            "additions": 18,
+            "deletions": 18,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2734,
+            "url": "https://github.com/larastan/larastan/pull/2734",
+            "title": "[ci] Cancel outdated E2E runs on new pushes",
+            "state": "merged",
+            "created_at": "2026-12-31T22:15:16Z",
+            "merged_at": "2027-01-01T22:15:26Z",
+            "additions": 4,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2733,
+            "url": "https://github.com/larastan/larastan/pull/2733",
+            "title": "[types] Narrow getRule() return type in rule tests",
+            "state": "open",
+            "created_at": "2026-12-31T20:56:28Z",
+            "merged_at": null,
+            "additions": 24,
+            "deletions": 36,
+            "changed_files": 19,
+            "rules": []
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2732,
+            "url": "https://github.com/larastan/larastan/pull/2732",
+            "title": "[code-quality] Use null coalescing assignment, in_array() and other small cleanups",
+            "state": "open",
+            "created_at": "2026-12-31T20:56:25Z",
+            "merged_at": null,
+            "additions": 15,
+            "deletions": 14,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2731,
+            "url": "https://github.com/larastan/larastan/pull/2731",
+            "title": "[tests] Use assertTrue() and assertFalse(), and other small cleanups",
+            "state": "merged",
+            "created_at": "2026-12-31T20:56:22Z",
+            "merged_at": "2027-01-01T22:14:42Z",
+            "additions": 30,
+            "deletions": 30,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2717,
+            "url": "https://github.com/larastan/larastan/pull/2717",
+            "title": "[dead-code] Remove unused ReflectionTypeContainer",
+            "state": "merged",
+            "created_at": "2026-12-29T09:13:09Z",
+            "merged_at": "2026-12-29T09:33:18Z",
+            "additions": 0,
+            "deletions": 35,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2718,
+            "url": "https://github.com/larastan/larastan/pull/2718",
+            "title": "[phpstan] Use error identifiers in ignore comments",
+            "state": "merged",
+            "created_at": "2026-12-29T09:13:09Z",
+            "merged_at": "2026-12-29T09:34:59Z",
+            "additions": 13,
+            "deletions": 13,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2719,
+            "url": "https://github.com/larastan/larastan/pull/2719",
+            "title": "[phpstan] Remove stale baseline entries",
+            "state": "merged",
+            "created_at": "2026-12-29T09:13:09Z",
+            "merged_at": "2026-12-29T09:36:19Z",
+            "additions": 0,
+            "deletions": 54,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2720,
+            "url": "https://github.com/larastan/larastan/pull/2720",
+            "title": "[tests] Make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-29T09:13:09Z",
+            "merged_at": "2026-12-29T09:36:34Z",
+            "additions": 73,
+            "deletions": 67,
+            "changed_files": 68,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2715,
+            "url": "https://github.com/larastan/larastan/pull/2715",
+            "title": "[rector] Add rector.php with the already applied rules",
+            "state": "merged",
+            "created_at": "2026-12-29T00:26:51Z",
+            "merged_at": "2026-12-29T01:04:40Z",
+            "additions": 73,
+            "deletions": 1,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2714,
+            "url": "https://github.com/larastan/larastan/pull/2714",
+            "title": "[php] Use ::class constants instead of class strings",
+            "state": "merged",
+            "created_at": "2026-12-29T00:15:38Z",
+            "merged_at": "2026-12-29T01:04:32Z",
+            "additions": 23,
+            "deletions": 12,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2711,
+            "url": "https://github.com/larastan/larastan/pull/2711",
+            "title": "[privatization] Make protected members of final classes private",
+            "state": "merged",
+            "created_at": "2026-12-29T00:15:37Z",
+            "merged_at": "2026-12-29T00:58:38Z",
+            "additions": 12,
+            "deletions": 12,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2712,
+            "url": "https://github.com/larastan/larastan/pull/2712",
+            "title": "[code-quality] Use first-class callables, ::class on objects and other small cleanups",
+            "state": "merged",
+            "created_at": "2026-12-29T00:15:37Z",
+            "merged_at": "2026-12-29T00:58:43Z",
+            "additions": 19,
+            "deletions": 34,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2713,
+            "url": "https://github.com/larastan/larastan/pull/2713",
+            "title": "[php] Make final classes with only readonly properties readonly",
+            "state": "merged",
+            "created_at": "2026-12-29T00:15:37Z",
+            "merged_at": "2026-12-29T01:01:59Z",
+            "additions": 109,
+            "deletions": 109,
+            "changed_files": 43,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2710,
+            "url": "https://github.com/larastan/larastan/pull/2710",
+            "title": "[types] Add native types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-28T15:30:50Z",
+            "merged_at": "2026-12-28T22:16:54Z",
+            "additions": 43,
+            "deletions": 42,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 43
+            }
+        },
+        {
+            "repository": "larastan/larastan",
+            "number": 2709,
+            "url": "https://github.com/larastan/larastan/pull/2709",
+            "title": "[php] Make private properties readonly",
+            "state": "merged",
+            "created_at": "2026-12-28T15:30:48Z",
+            "merged_at": "2026-12-28T22:17:19Z",
+            "additions": 168,
+            "deletions": 168,
+            "changed_files": 96,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

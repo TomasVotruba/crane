@@ -1,0 +1,20 @@
+{
+    "repository": "yiisoft/code-style",
+    "stars": 2,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "yiisoft/code-style",
+            "number": 18,
+            "url": "https://github.com/yiisoft/code-style/pull/18",
+            "title": "Add PHPUnit narrow asserts and mock to stub sets to `SetList::YII_CORE`",
+            "state": "open",
+            "created_at": "2027-01-01T21:00:49Z",
+            "merged_at": null,
+            "additions": 8,
+            "deletions": 1,
+            "changed_files": 2,
+            "rules": []
+        }
+    ]
+}

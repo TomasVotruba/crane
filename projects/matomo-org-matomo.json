@@ -1,0 +1,72 @@
+{
+    "repository": "matomo-org/matomo",
+    "stars": 22088,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26117,
+            "url": "https://github.com/matomo-org/matomo/pull/26117",
+            "title": "[types] Add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T11:22:04Z",
+            "merged_at": null,
+            "additions": 11,
+            "deletions": 11,
+            "changed_files": 9,
+            "rules": []
+        },
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26116,
+            "url": "https://github.com/matomo-org/matomo/pull/26116",
+            "title": "[types] Add void return type to closures",
+            "state": "open",
+            "created_at": "2026-12-29T11:22:01Z",
+            "merged_at": null,
+            "additions": 722,
+            "deletions": 722,
+            "changed_files": 281,
+            "rules": []
+        },
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26072,
+            "url": "https://github.com/matomo-org/matomo/pull/26072",
+            "title": "[tests] Add void return type to private test methods",
+            "state": "open",
+            "created_at": "2026-12-18T13:42:00Z",
+            "merged_at": null,
+            "additions": 595,
+            "deletions": 595,
+            "changed_files": 255,
+            "rules": []
+        },
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26071,
+            "url": "https://github.com/matomo-org/matomo/pull/26071",
+            "title": "[tests] Use specific PHPUnit assert methods",
+            "state": "open",
+            "created_at": "2026-12-18T13:38:10Z",
+            "merged_at": null,
+            "additions": 408,
+            "deletions": 399,
+            "changed_files": 101,
+            "rules": []
+        },
+        {
+            "repository": "matomo-org/matomo",
+            "number": 26070,
+            "url": "https://github.com/matomo-org/matomo/pull/26070",
+            "title": "[docs] Remove docblock tags already covered by native types",
+            "state": "open",
+            "created_at": "2026-12-18T13:27:36Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 591,
+            "changed_files": 195,
+            "rules": []
+        }
+    ]
+}

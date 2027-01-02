@@ -1,0 +1,266 @@
+{
+    "repository": "Submitty/Submitty",
+    "stars": 810,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "bb84edd02998af4fd5be1419ffcb8c7fdf448201",
+            "typed": 4925,
+            "total": 9611
+        },
+        "now": {
+            "commit": "559d306c4faa1bf653e4cc475f371626848f6e86",
+            "typed": 5166,
+            "total": 9635
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.3.7",
+            "in_ci": true,
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-doctrine",
+                "phpstan/phpstan-strict-rules"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 28,
+        "median_age_days": 164,
+        "bumps": [
+            {
+                "name": "doctrine/dbal",
+                "from": "3.8.3",
+                "to": "4.6.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "egulias/email-validator",
+                "from": "4.0.5",
+                "to": "4.0.7",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "lcobucci/jwt",
+                "from": "5.6.1",
+                "to": "5.6.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/commonmark",
+                "from": "2.10.10",
+                "to": "2.13.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "maennchen/zipstream-php",
+                "from": "3.1.1",
+                "to": "3.2.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "onelogin/php-saml",
+                "from": "4.3.2",
+                "to": "4.7.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "php-mock/php-mock-phpunit",
+                "from": "2.16.0",
+                "to": "2.17.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.3.7",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-deprecation-rules",
+                "from": "2.0.5",
+                "to": "2.0.7",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-doctrine",
+                "from": "2.1.2",
+                "to": "2.1.10",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpstan/phpstan-strict-rules",
+                "from": "2.1.2",
+                "to": "2.1.3",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "10.5.62",
+                "to": "12.5.52",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/cache",
+                "from": "6.4.40",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/config",
+                "from": "6.4.50",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/finder",
+                "from": "6.4.51",
+                "to": "7.4.28",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/http-foundation",
+                "from": "6.4.41",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/routing",
+                "from": "6.4.41",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/twig-bundle",
+                "from": "6.4.48",
+                "to": "7.4.28",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "twig/twig",
+                "from": "3.31.1",
+                "to": "3.32.1",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 18,
+            "median_age_days": 223
+        },
+        "dev": {
+            "total": 10,
+            "median_age_days": 92
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "Submitty/Submitty",
+            "number": 13924,
+            "url": "https://github.com/Submitty/Submitty/pull/13924",
+            "title": "[Refactor:Developer] Remove unused catch variables",
+            "state": "open",
+            "created_at": "2026-12-29T09:33:06Z",
+            "merged_at": null,
+            "additions": 64,
+            "deletions": 64,
+            "changed_files": 32,
+            "rules": []
+        },
+        {
+            "repository": "Submitty/Submitty",
+            "number": 13923,
+            "url": "https://github.com/Submitty/Submitty/pull/13923",
+            "title": "[Refactor:Developer] Add return types to closures",
+            "state": "open",
+            "created_at": "2026-12-29T09:33:03Z",
+            "merged_at": null,
+            "additions": 159,
+            "deletions": 159,
+            "changed_files": 55,
+            "rules": []
+        },
+        {
+            "repository": "Submitty/Submitty",
+            "number": 13883,
+            "url": "https://github.com/Submitty/Submitty/pull/13883",
+            "title": "[Refactor:Developer] Add private property types",
+            "state": "merged",
+            "created_at": "2026-12-25T18:41:18Z",
+            "merged_at": "2026-12-28T19:05:22Z",
+            "additions": 151,
+            "deletions": 348,
+            "changed_files": 56,
+            "rules": [],
+            "added_types": {
+                "property": 140,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Submitty/Submitty",
+            "number": 13882,
+            "url": "https://github.com/Submitty/Submitty/pull/13882",
+            "title": "[Refactor:Developer] Add private void return types",
+            "state": "merged",
+            "created_at": "2026-12-25T18:41:12Z",
+            "merged_at": "2026-12-28T13:58:38Z",
+            "additions": 83,
+            "deletions": 479,
+            "changed_files": 34,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 83,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Submitty/Submitty",
+            "number": 13881,
+            "url": "https://github.com/Submitty/Submitty/pull/13881",
+            "title": "[Refactor:Developer] Remove dead PHPDoc",
+            "state": "merged",
+            "created_at": "2026-12-25T12:19:31Z",
+            "merged_at": "2026-12-25T18:11:15Z",
+            "additions": 0,
+            "deletions": 1191,
+            "changed_files": 125,
+            "rules": [
+                "RemoveUselessParamTagRector",
+                "RemoveUselessReturnTagRector",
+                "RemoveUselessVarTagRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

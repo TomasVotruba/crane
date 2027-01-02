@@ -1,0 +1,20 @@
+{
+    "repository": "jez500/pricebuddy",
+    "stars": 1866,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "jez500/pricebuddy",
+            "number": 363,
+            "url": "https://github.com/jez500/pricebuddy/pull/363",
+            "title": "refactor: add void return type to closures",
+            "state": "open",
+            "created_at": "2026-12-29T07:57:45Z",
+            "merged_at": null,
+            "additions": 169,
+            "deletions": 169,
+            "changed_files": 81,
+            "rules": []
+        }
+    ]
+}

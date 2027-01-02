@@ -1,0 +1,72 @@
+{
+    "repository": "web-token/jwt-framework",
+    "stars": 959,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "web-token/jwt-framework",
+            "number": 908,
+            "url": "https://github.com/web-token/jwt-framework/pull/908",
+            "title": "chore(ecs): use the fluent ECS config",
+            "state": "open",
+            "created_at": "2027-01-01T13:19:28Z",
+            "merged_at": null,
+            "additions": 55,
+            "deletions": 56,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "web-token/jwt-framework",
+            "number": 907,
+            "url": "https://github.com/web-token/jwt-framework/pull/907",
+            "title": "chore(phpstan): give the config tree nodes their array type",
+            "state": "open",
+            "created_at": "2026-12-29T14:37:30Z",
+            "merged_at": null,
+            "additions": 408,
+            "deletions": 3118,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "web-token/jwt-framework",
+            "number": 906,
+            "url": "https://github.com/web-token/jwt-framework/pull/906",
+            "title": "refactor: add types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T14:21:33Z",
+            "merged_at": null,
+            "additions": 72,
+            "deletions": 57,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "web-token/jwt-framework",
+            "number": 905,
+            "url": "https://github.com/web-token/jwt-framework/pull/905",
+            "title": "test: use readonly anonymous classes",
+            "state": "open",
+            "created_at": "2026-12-29T14:21:25Z",
+            "merged_at": null,
+            "additions": 15,
+            "deletions": 13,
+            "changed_files": 7,
+            "rules": []
+        },
+        {
+            "repository": "web-token/jwt-framework",
+            "number": 904,
+            "url": "https://github.com/web-token/jwt-framework/pull/904",
+            "title": "refactor: add types to class constants",
+            "state": "open",
+            "created_at": "2026-12-29T14:21:16Z",
+            "merged_at": null,
+            "additions": 230,
+            "deletions": 228,
+            "changed_files": 92,
+            "rules": []
+        }
+    ]
+}

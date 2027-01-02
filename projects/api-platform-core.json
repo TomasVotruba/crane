@@ -1,0 +1,205 @@
+{
+    "repository": "api-platform/core",
+    "stars": 2583,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f3cf7fbcc694f0f07fd2ccb489e9a452599baea8",
+            "typed": 27124,
+            "total": 30071
+        },
+        "now": {
+            "commit": "7d5598bc760e3900d2f55d23ed1640e8fbf8729e",
+            "typed": 27124,
+            "total": 30071
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.1",
+            "in_ci": true,
+            "level": "6",
+            "extensions": [
+                "jangregor/phpstan-prophecy",
+                "phpstan/phpstan-doctrine",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-symfony"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 74,
+        "median_age_days": 9,
+        "bumps": [
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.2",
+                "to": "8.9.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "mcp/sdk",
+                "from": "0.9.0",
+                "to": "0.10.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "soyuka/pmu",
+                "from": "0.2.0",
+                "to": "0.3.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/mercure-bundle",
+                "from": "0.5.0",
+                "to": "0.7.0",
+                "major": true,
+                "dev": true
+            }
+        ],
+        "src": {
+            "total": 16,
+            "median_age_days": 7
+        },
+        "dev": {
+            "total": 58,
+            "median_age_days": 9
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "api-platform/core",
+            "number": 9106,
+            "url": "https://github.com/api-platform/core/pull/9106",
+            "title": "test(serializer): stub isWritable() in post-denormalize security tests",
+            "state": "closed",
+            "created_at": "2026-12-28T12:30:23Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9105,
+            "url": "https://github.com/api-platform/core/pull/9105",
+            "title": "test: pass expected value first in assertions",
+            "state": "open",
+            "created_at": "2026-12-28T12:22:43Z",
+            "merged_at": null,
+            "additions": 109,
+            "deletions": 109,
+            "changed_files": 37,
+            "rules": []
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9104,
+            "url": "https://github.com/api-platform/core/pull/9104",
+            "title": "test: use createStub() for mocks without expectations",
+            "state": "open",
+            "created_at": "2026-12-28T12:22:40Z",
+            "merged_at": null,
+            "additions": 132,
+            "deletions": 132,
+            "changed_files": 31,
+            "rules": []
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9100,
+            "url": "https://github.com/api-platform/core/pull/9100",
+            "title": "fix(doctrine): avoid deprecated array access on ORM association mappings",
+            "state": "merged",
+            "created_at": "2026-12-26T12:43:55Z",
+            "merged_at": "2026-12-31T08:07:27Z",
+            "additions": 24,
+            "deletions": 7,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9099,
+            "url": "https://github.com/api-platform/core/pull/9099",
+            "title": "chore: bump phpstan to 2.4.1 and remove unmatched ignores",
+            "state": "merged",
+            "created_at": "2026-12-26T12:19:06Z",
+            "merged_at": "2026-12-31T08:07:33Z",
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9098,
+            "url": "https://github.com/api-platform/core/pull/9098",
+            "title": "test: add types to mock callbacks",
+            "state": "open",
+            "created_at": "2026-12-26T11:03:57Z",
+            "merged_at": null,
+            "additions": 23,
+            "deletions": 20,
+            "changed_files": 11,
+            "rules": []
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9097,
+            "url": "https://github.com/api-platform/core/pull/9097",
+            "title": "test: use more specific assertions",
+            "state": "open",
+            "created_at": "2026-12-26T10:55:27Z",
+            "merged_at": null,
+            "additions": 91,
+            "deletions": 61,
+            "changed_files": 16,
+            "rules": []
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9096,
+            "url": "https://github.com/api-platform/core/pull/9096",
+            "title": "test: simplify mocks and boolean assertions",
+            "state": "open",
+            "created_at": "2026-12-26T10:54:58Z",
+            "merged_at": null,
+            "additions": 17,
+            "deletions": 23,
+            "changed_files": 7,
+            "rules": []
+        },
+        {
+            "repository": "api-platform/core",
+            "number": 9093,
+            "url": "https://github.com/api-platform/core/pull/9093",
+            "title": "refactor: remove comments that only repeat the method name",
+            "state": "open",
+            "created_at": "2026-12-26T00:02:52Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 9,
+            "changed_files": 3,
+            "rules": []
+        }
+    ]
+}

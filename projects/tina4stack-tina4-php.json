@@ -1,0 +1,20 @@
+{
+    "repository": "tina4stack/tina4-php",
+    "stars": 28,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "tina4stack/tina4-php",
+            "number": 503,
+            "url": "https://github.com/tina4stack/tina4-php/pull/503",
+            "title": "ci: disable unused Xdebug in the test jobs",
+            "state": "open",
+            "created_at": "2026-12-28T21:56:45Z",
+            "merged_at": null,
+            "additions": 4,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "repository": "dompdf/dompdf",
+    "stars": 11223,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "dompdf/dompdf",
+            "number": 3894,
+            "url": "https://github.com/dompdf/dompdf/pull/3894",
+            "title": "[docblocks] Remove @param and @return tags that repeat native types",
+            "state": "open",
+            "created_at": "2026-12-27T12:15:13Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 825,
+            "changed_files": 59,
+            "rules": []
+        }
+    ]
+}

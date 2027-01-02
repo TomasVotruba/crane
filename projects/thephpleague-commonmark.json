@@ -1,0 +1,174 @@
+{
+    "repository": "thephpleague/commonmark",
+    "stars": 2988,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "ade36cba7f29efcbd4bf438a59aabb1f604cdedd",
+            "typed": 3710,
+            "total": 4266
+        },
+        "now": {
+            "commit": "aed92baf4b8bb293db2e9fd91a9ca46ac5a05650",
+            "typed": 4283,
+            "total": 4913
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.0.0",
+            "in_ci": true,
+            "level": "8"
+        }
+    },
+    "dependencies": {
+        "php": "7.4.0",
+        "total": 18,
+        "median_age_days": 828,
+        "bumps": [],
+        "src": {
+            "total": 4,
+            "median_age_days": 1482
+        },
+        "dev": {
+            "total": 14,
+            "median_age_days": 825
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "thephpleague/commonmark",
+            "number": 1285,
+            "url": "https://github.com/thephpleague/commonmark/pull/1285",
+            "title": "[code-quality] Use self for the own class in types of final classes",
+            "state": "merged",
+            "created_at": "2026-12-29T09:11:16Z",
+            "merged_at": "2026-12-29T20:15:29Z",
+            "additions": 12,
+            "deletions": 9,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/commonmark",
+            "number": 1268,
+            "url": "https://github.com/thephpleague/commonmark/pull/1268",
+            "title": "[types] Add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-27T21:57:41Z",
+            "merged_at": "2026-12-28T02:28:18Z",
+            "additions": 24,
+            "deletions": 24,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 24
+            }
+        },
+        {
+            "repository": "thephpleague/commonmark",
+            "number": 1267,
+            "url": "https://github.com/thephpleague/commonmark/pull/1267",
+            "title": "[tests] Use assertSame() where both sides have the same type",
+            "state": "merged",
+            "created_at": "2026-12-27T21:57:36Z",
+            "merged_at": "2026-12-28T02:36:01Z",
+            "additions": 61,
+            "deletions": 61,
+            "changed_files": 16,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/commonmark",
+            "number": 1266,
+            "url": "https://github.com/thephpleague/commonmark/pull/1266",
+            "title": "[tests] Use assertInstanceOf() to check the class of a result",
+            "state": "merged",
+            "created_at": "2026-12-27T21:57:30Z",
+            "merged_at": "2026-12-28T02:28:07Z",
+            "additions": 42,
+            "deletions": 42,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/commonmark",
+            "number": 1264,
+            "url": "https://github.com/thephpleague/commonmark/pull/1264",
+            "title": "[code-quality] Use null coalescing assignment operator",
+            "state": "merged",
+            "created_at": "2026-12-27T12:01:18Z",
+            "merged_at": "2026-12-27T13:00:03Z",
+            "additions": 11,
+            "deletions": 35,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/commonmark",
+            "number": 1262,
+            "url": "https://github.com/thephpleague/commonmark/pull/1262",
+            "title": "[tests] Use createStub() for test doubles without expectations",
+            "state": "merged",
+            "created_at": "2026-12-27T12:01:17Z",
+            "merged_at": "2026-12-27T13:03:09Z",
+            "additions": 76,
+            "deletions": 76,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/commonmark",
+            "number": 1263,
+            "url": "https://github.com/thephpleague/commonmark/pull/1263",
+            "title": "[tests] Use assertSame() to compare strings",
+            "state": "merged",
+            "created_at": "2026-12-27T12:01:17Z",
+            "merged_at": "2026-12-27T12:52:41Z",
+            "additions": 44,
+            "deletions": 44,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,61 @@
+{
+    "repository": "danog/MadelineProto",
+    "stars": 3571,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f946fd9914eb9a314f6e4762e4d91154a9dada25",
+            "typed": 22443,
+            "total": 23352
+        },
+        "now": {
+            "commit": "04c7ec8c95fda783f7291bc7b1d725b8e951af79",
+            "typed": 22991,
+            "total": 23725
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "pull_requests": [
+        {
+            "repository": "danog/MadelineProto",
+            "number": 2108,
+            "url": "https://github.com/danog/MadelineProto/pull/2108",
+            "title": "Add return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-29T11:34:04Z",
+            "merged_at": "2026-12-29T19:35:40Z",
+            "additions": 180,
+            "deletions": 176,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 176
+            }
+        },
+        {
+            "repository": "danog/MadelineProto",
+            "number": 2101,
+            "url": "https://github.com/danog/MadelineProto/pull/2101",
+            "title": "[docs] Remove useless comments that only repeat the element name",
+            "state": "merged",
+            "created_at": "2026-12-26T14:39:04Z",
+            "merged_at": "2026-12-29T19:36:06Z",
+            "additions": 1,
+            "deletions": 337,
+            "changed_files": 56,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

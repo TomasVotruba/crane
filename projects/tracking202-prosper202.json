@@ -1,0 +1,108 @@
+{
+    "repository": "tracking202/prosper202",
+    "stars": 29,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "9d6fa81d3dff47da5c9d0ab89a38b2e885c2eb3f",
+            "typed": 85207,
+            "total": 90271
+        },
+        "now": {
+            "commit": "cf26c34576d3cb19742d55fb2d56eda489b3e63f",
+            "typed": 85263,
+            "total": 90311
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.2.14",
+            "in_ci": true,
+            "level": "0",
+            "baseline": {
+                "errors": 448,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 8,
+        "median_age_days": 167,
+        "bumps": [
+            {
+                "name": "geoip2/geoip2",
+                "from": "3.4.0",
+                "to": "3.5.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpstan",
+                "from": "2.2.14",
+                "to": "2.4.1",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "9.6.36",
+                "to": "12.5.52",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/console",
+                "from": "6.4.46",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 3,
+            "median_age_days": 167
+        },
+        "dev": {
+            "total": 5,
+            "median_age_days": 142
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "tracking202/prosper202",
+            "number": 864,
+            "url": "https://github.com/tracking202/prosper202/pull/864",
+            "title": "[tests] Update PHPUnit from 9.6 to 10.5",
+            "state": "open",
+            "created_at": "2026-12-31T21:50:40Z",
+            "merged_at": null,
+            "additions": 475,
+            "deletions": 565,
+            "changed_files": 44,
+            "rules": []
+        },
+        {
+            "repository": "tracking202/prosper202",
+            "number": 849,
+            "url": "https://github.com/tracking202/prosper202/pull/849",
+            "title": "[CI] Disable unused Xdebug in integration tests",
+            "state": "merged",
+            "created_at": "2026-12-28T21:56:53Z",
+            "merged_at": "2026-12-29T10:15:26Z",
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,92 @@
+{
+    "repository": "cakephp/cakephp-api-docs",
+    "stars": 29,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "362593e4819a4e08dbb910fcc06833257d0926e5",
+            "typed": 261,
+            "total": 304
+        },
+        "now": {
+            "commit": "a3b1444c95c6c838518a8c46729d8e21d6b5a967",
+            "typed": 273,
+            "total": 318
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 9,
+        "median_age_days": 37,
+        "bumps": [
+            {
+                "name": "cakephp/collection",
+                "from": "5.4.5",
+                "to": "5.4.6",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "cakephp/console",
+                "from": "5.4.5",
+                "to": "5.4.6",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "composer/composer",
+                "from": "2.11.3",
+                "to": "2.11.4",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpstan/phpdoc-parser",
+                "from": "2.5.1",
+                "to": "2.6.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "twig/twig",
+                "from": "3.31.1",
+                "to": "3.32.1",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 8,
+            "median_age_days": 37
+        },
+        "dev": {
+            "total": 1,
+            "median_age_days": 139
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "cakephp/cakephp-api-docs",
+            "number": 353,
+            "url": "https://github.com/cakephp/cakephp-api-docs/pull/353",
+            "title": "[types] Resolve class names in native types",
+            "state": "merged",
+            "created_at": "2026-12-26T15:09:18Z",
+            "merged_at": "2026-12-26T15:51:51Z",
+            "additions": 73,
+            "deletions": 3,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 2,
+                "return": 3,
+                "param": 7,
+                "closure": 0
+            }
+        }
+    ]
+}

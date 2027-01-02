@@ -1,0 +1,46 @@
+{
+    "repository": "ILIAS-eLearning/ILIAS",
+    "stars": 513,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "ILIAS-eLearning/ILIAS",
+            "number": 12664,
+            "url": "https://github.com/ILIAS-eLearning/ILIAS/pull/12664",
+            "title": "[types] Add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T11:26:55Z",
+            "merged_at": null,
+            "additions": 1473,
+            "deletions": 1455,
+            "changed_files": 484,
+            "rules": []
+        },
+        {
+            "repository": "ILIAS-eLearning/ILIAS",
+            "number": 12663,
+            "url": "https://github.com/ILIAS-eLearning/ILIAS/pull/12663",
+            "title": "WIP - [types] Add void return type to closures",
+            "state": "open",
+            "created_at": "2026-12-29T11:26:53Z",
+            "merged_at": null,
+            "additions": 147,
+            "deletions": 147,
+            "changed_files": 86,
+            "rules": []
+        },
+        {
+            "repository": "ILIAS-eLearning/ILIAS",
+            "number": 12661,
+            "url": "https://github.com/ILIAS-eLearning/ILIAS/pull/12661",
+            "title": "[docs] Remove @param, @return and @var tags that repeat the native type",
+            "state": "open",
+            "created_at": "2026-12-26T22:38:51Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 5659,
+            "changed_files": 1001,
+            "rules": []
+        }
+    ]
+}

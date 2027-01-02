@@ -1,0 +1,98 @@
+{
+    "repository": "livewire/livewire",
+    "stars": 23581,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "livewire/livewire",
+            "number": 10999,
+            "url": "https://github.com/livewire/livewire/pull/10999",
+            "title": "[code-quality] Remove null default from untyped properties",
+            "state": "open",
+            "created_at": "2026-12-28T12:08:39Z",
+            "merged_at": null,
+            "additions": 17,
+            "deletions": 17,
+            "changed_files": 7,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10998,
+            "url": "https://github.com/livewire/livewire/pull/10998",
+            "title": "[code-quality] Return expressions directly",
+            "state": "open",
+            "created_at": "2026-12-28T12:06:33Z",
+            "merged_at": null,
+            "additions": 21,
+            "deletions": 57,
+            "changed_files": 11,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10997,
+            "url": "https://github.com/livewire/livewire/pull/10997",
+            "title": "[dead-code] Remove unused closure uses",
+            "state": "open",
+            "created_at": "2026-12-28T11:59:29Z",
+            "merged_at": null,
+            "additions": 6,
+            "deletions": 8,
+            "changed_files": 6,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10979,
+            "url": "https://github.com/livewire/livewire/pull/10979",
+            "title": "[types] Add native types to closures, arrow functions and private members",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:08Z",
+            "merged_at": null,
+            "additions": 715,
+            "deletions": 715,
+            "changed_files": 204,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10976,
+            "url": "https://github.com/livewire/livewire/pull/10976",
+            "title": "[tests] Use specific PHPUnit asserts and strict types in tests",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:07Z",
+            "merged_at": null,
+            "additions": 596,
+            "deletions": 96,
+            "changed_files": 253,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10977,
+            "url": "https://github.com/livewire/livewire/pull/10977",
+            "title": "[dead-code] Remove unused variables",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:07Z",
+            "merged_at": null,
+            "additions": 22,
+            "deletions": 31,
+            "changed_files": 21,
+            "rules": []
+        },
+        {
+            "repository": "livewire/livewire",
+            "number": 10978,
+            "url": "https://github.com/livewire/livewire/pull/10978",
+            "title": "[php] Use PHP 8.1 features",
+            "state": "open",
+            "created_at": "2026-12-17T22:58:07Z",
+            "merged_at": null,
+            "additions": 1181,
+            "deletions": 1231,
+            "changed_files": 194,
+            "rules": []
+        }
+    ]
+}

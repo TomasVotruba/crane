@@ -1,0 +1,757 @@
+{
+    "repository": "MahoCommerce/maho",
+    "stars": 166,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e00ca3e9013080a57c09faf3e82a0387054adb69",
+            "typed": 87649,
+            "total": 97726
+        },
+        "now": {
+            "commit": "6f1d5c413dbc7d1fb8a62b6def859dc8290f1569",
+            "typed": 97113,
+            "total": 98537
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.8",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "extensions": [
+                "mahocommerce/maho-phpstan-plugin",
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-strict-rules",
+                "tomasvotruba/type-coverage"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.5.1",
+        "total": 69,
+        "median_age_days": 29,
+        "bumps": [
+            {
+                "name": "friendsofphp/php-cs-fixer",
+                "from": "3.95.33",
+                "to": "3.96.3",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "intervention/image",
+                "from": "4.4.4",
+                "to": "4.4.5",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "lcobucci/jwt",
+                "from": "5.7.0",
+                "to": "5.7.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/html-to-markdown",
+                "from": "5.2.4",
+                "to": "5.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "mahocommerce/directory-data",
+                "from": "1.0.20261120",
+                "to": "1.0.20261227",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "mahocommerce/icons",
+                "from": "3.61.0",
+                "to": "3.65.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "spomky-labs/otphp",
+                "from": "11.6.1",
+                "to": "11.6.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/cache",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/expression-language",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/filesystem",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/framework-bundle",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/html-sanitizer",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/http-foundation",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/mailer",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/messenger",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/mime",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/object-mapper",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/routing",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/security-bundle",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/validator",
+                "from": "8.2.2",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/var-dumper",
+                "from": "8.2.1",
+                "to": "8.2.3",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 47,
+            "median_age_days": 26
+        },
+        "dev": {
+            "total": 22,
+            "median_age_days": 29
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2340,
+            "url": "https://github.com/MahoCommerce/maho/pull/2340",
+            "title": "Added return types to more arrow functions in the tests",
+            "state": "merged",
+            "created_at": "2026-12-29T09:12:04Z",
+            "merged_at": "2026-12-29T09:31:57Z",
+            "additions": 16,
+            "deletions": 15,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 15
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2339,
+            "url": "https://github.com/MahoCommerce/maho/pull/2339",
+            "title": "Fixed the swatches of a configurable product mixing up labels such as 8 and 08",
+            "state": "merged",
+            "created_at": "2026-12-29T09:12:01Z",
+            "merged_at": "2026-12-29T10:06:24Z",
+            "additions": 8,
+            "deletions": 6,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2310,
+            "url": "https://github.com/MahoCommerce/maho/pull/2310",
+            "title": "Updated Rector to 2.9.8",
+            "state": "closed",
+            "created_at": "2026-12-28T15:32:22Z",
+            "merged_at": null,
+            "additions": 8,
+            "deletions": 8,
+            "changed_files": 1,
+            "rules": [
+                "WrapVariableVariableNameInCurlyBracesRector",
+                "StringClassNameToClassConstantRector",
+                "ThrowWithPreviousExceptionRector"
+            ]
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2307,
+            "url": "https://github.com/MahoCommerce/maho/pull/2307",
+            "title": "Added the templates to the Rector checks",
+            "state": "merged",
+            "created_at": "2026-12-28T11:12:21Z",
+            "merged_at": "2026-12-28T11:54:42Z",
+            "additions": 148,
+            "deletions": 152,
+            "changed_files": 92,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2306,
+            "url": "https://github.com/MahoCommerce/maho/pull/2306",
+            "title": "Removed Rector skips that the tests do not need",
+            "state": "merged",
+            "created_at": "2026-12-28T11:12:18Z",
+            "merged_at": "2026-12-28T14:46:51Z",
+            "additions": 29,
+            "deletions": 29,
+            "changed_files": 14,
+            "rules": [
+                "SecureUnserializeRector",
+                "StringClassNameToClassConstantRector",
+                "RemoveExtraParametersRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2305,
+            "url": "https://github.com/MahoCommerce/maho/pull/2305",
+            "title": "Removed try/catch blocks that only throw the same exception again",
+            "state": "merged",
+            "created_at": "2026-12-27T22:37:32Z",
+            "merged_at": "2026-12-28T09:19:26Z",
+            "additions": 176,
+            "deletions": 211,
+            "changed_files": 8,
+            "rules": [
+                "RemoveDeadTryCatchRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2304,
+            "url": "https://github.com/MahoCommerce/maho/pull/2304",
+            "title": "Kept the original exception when the API throws a new one",
+            "state": "merged",
+            "created_at": "2026-12-27T21:59:17Z",
+            "merged_at": "2026-12-28T11:18:12Z",
+            "additions": 30,
+            "deletions": 30,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2303,
+            "url": "https://github.com/MahoCommerce/maho/pull/2303",
+            "title": "Added the types of array keys and values to docblocks",
+            "state": "merged",
+            "created_at": "2026-12-27T21:59:12Z",
+            "merged_at": "2026-12-28T09:54:57Z",
+            "additions": 169,
+            "deletions": 5,
+            "changed_files": 48,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2302,
+            "url": "https://github.com/MahoCommerce/maho/pull/2302",
+            "title": "Removed unused variables",
+            "state": "merged",
+            "created_at": "2026-12-27T21:59:06Z",
+            "merged_at": "2026-12-28T09:29:23Z",
+            "additions": 0,
+            "deletions": 8,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2301,
+            "url": "https://github.com/MahoCommerce/maho/pull/2301",
+            "title": "Made final classes and their private properties readonly",
+            "state": "merged",
+            "created_at": "2026-12-27T21:14:10Z",
+            "merged_at": "2026-12-28T09:26:49Z",
+            "additions": 248,
+            "deletions": 250,
+            "changed_files": 62,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2298,
+            "url": "https://github.com/MahoCommerce/maho/pull/2298",
+            "title": "Compared arrays with [] in conditions",
+            "state": "merged",
+            "created_at": "2026-12-27T19:48:43Z",
+            "merged_at": "2026-12-28T09:19:46Z",
+            "additions": 324,
+            "deletions": 323,
+            "changed_files": 196,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2299,
+            "url": "https://github.com/MahoCommerce/maho/pull/2299",
+            "title": "Compared arrays with [] instead of empty()",
+            "state": "merged",
+            "created_at": "2026-12-27T19:48:43Z",
+            "merged_at": "2026-12-27T21:21:55Z",
+            "additions": 576,
+            "deletions": 575,
+            "changed_files": 312,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2293,
+            "url": "https://github.com/MahoCommerce/maho/pull/2293",
+            "title": "Used self instead of the name of the same class",
+            "state": "merged",
+            "created_at": "2026-12-27T19:48:42Z",
+            "merged_at": "2026-12-28T15:48:18Z",
+            "additions": 237,
+            "deletions": 228,
+            "changed_files": 82,
+            "rules": [
+                "OwnClassTypeToSelfRector",
+                "OwnClassNameToSelfRector",
+                "WrapVariableVariableNameInCurlyBracesRector",
+                "StringClassNameToClassConstantRector",
+                "ThrowWithPreviousExceptionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2294,
+            "url": "https://github.com/MahoCommerce/maho/pull/2294",
+            "title": "Sorted named arguments of attributes by the constructor",
+            "state": "merged",
+            "created_at": "2026-12-27T19:48:42Z",
+            "merged_at": "2026-12-28T16:12:51Z",
+            "additions": 519,
+            "deletions": 515,
+            "changed_files": 102,
+            "rules": [
+                "SortAttributeNamedArgsRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2295,
+            "url": "https://github.com/MahoCommerce/maho/pull/2295",
+            "title": "Returned conditions directly instead of true and false",
+            "state": "closed",
+            "created_at": "2026-12-27T19:48:42Z",
+            "merged_at": null,
+            "additions": 140,
+            "deletions": 549,
+            "changed_files": 92,
+            "rules": []
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2296,
+            "url": "https://github.com/MahoCommerce/maho/pull/2296",
+            "title": "Added parameter and return types to closures in the tests",
+            "state": "merged",
+            "created_at": "2026-12-27T19:48:42Z",
+            "merged_at": "2026-12-28T16:28:33Z",
+            "additions": 117,
+            "deletions": 108,
+            "changed_files": 61,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 109
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2297,
+            "url": "https://github.com/MahoCommerce/maho/pull/2297",
+            "title": "Returned values directly, without a variable in between",
+            "state": "closed",
+            "created_at": "2026-12-27T19:48:42Z",
+            "merged_at": null,
+            "additions": 144,
+            "deletions": 334,
+            "changed_files": 105,
+            "rules": []
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2288,
+            "url": "https://github.com/MahoCommerce/maho/pull/2288",
+            "title": "Updated Rector to 2.9.7",
+            "state": "merged",
+            "created_at": "2026-12-27T14:00:31Z",
+            "merged_at": "2026-12-27T14:04:48Z",
+            "additions": 8,
+            "deletions": 7,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2287,
+            "url": "https://github.com/MahoCommerce/maho/pull/2287",
+            "title": "Used specific Pest matchers and strict comparison in the tests",
+            "state": "merged",
+            "created_at": "2026-12-27T13:48:12Z",
+            "merged_at": "2026-12-27T15:01:05Z",
+            "additions": 164,
+            "deletions": 164,
+            "changed_files": 73,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2286,
+            "url": "https://github.com/MahoCommerce/maho/pull/2286",
+            "title": "Used the null coalescing assignment operator in the tests",
+            "state": "merged",
+            "created_at": "2026-12-27T12:20:24Z",
+            "merged_at": "2026-12-27T14:39:09Z",
+            "additions": 14,
+            "deletions": 24,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2285,
+            "url": "https://github.com/MahoCommerce/maho/pull/2285",
+            "title": "Removed casts of values that already have the right type",
+            "state": "merged",
+            "created_at": "2026-12-27T12:20:18Z",
+            "merged_at": "2026-12-27T17:12:27Z",
+            "additions": 892,
+            "deletions": 937,
+            "changed_files": 497,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2284,
+            "url": "https://github.com/MahoCommerce/maho/pull/2284",
+            "title": "Used strict comparison where both sides have the same type",
+            "state": "merged",
+            "created_at": "2026-12-27T12:20:11Z",
+            "merged_at": "2026-12-27T16:16:27Z",
+            "additions": 661,
+            "deletions": 660,
+            "changed_files": 302,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2283,
+            "url": "https://github.com/MahoCommerce/maho/pull/2283",
+            "title": "Kept the original exception in the log when the code throws a new one",
+            "state": "merged",
+            "created_at": "2026-12-27T12:20:05Z",
+            "merged_at": "2026-12-27T14:46:43Z",
+            "additions": 119,
+            "deletions": 110,
+            "changed_files": 49,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2282,
+            "url": "https://github.com/MahoCommerce/maho/pull/2282",
+            "title": "Used str_contains(), str_starts_with() and str_ends_with() instead of strpos() and substr() checks",
+            "state": "merged",
+            "created_at": "2026-12-27T12:20:00Z",
+            "merged_at": "2026-12-27T14:07:59Z",
+            "additions": 22,
+            "deletions": 22,
+            "changed_files": 17,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2281,
+            "url": "https://github.com/MahoCommerce/maho/pull/2281",
+            "title": "Used first-class callables instead of function and method names in strings",
+            "state": "merged",
+            "created_at": "2026-12-27T12:19:55Z",
+            "merged_at": "2026-12-27T14:55:12Z",
+            "additions": 61,
+            "deletions": 61,
+            "changed_files": 35,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2280,
+            "url": "https://github.com/MahoCommerce/maho/pull/2280",
+            "title": "Used the new PHP array functions in the tests",
+            "state": "merged",
+            "created_at": "2026-12-27T12:19:50Z",
+            "merged_at": "2026-12-27T14:05:31Z",
+            "additions": 29,
+            "deletions": 100,
+            "changed_files": 20,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2278,
+            "url": "https://github.com/MahoCommerce/maho/pull/2278",
+            "title": "Added return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-27T11:38:05Z",
+            "merged_at": "2026-12-27T12:19:52Z",
+            "additions": 585,
+            "deletions": 541,
+            "changed_files": 226,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 541
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2277,
+            "url": "https://github.com/MahoCommerce/maho/pull/2277",
+            "title": "Removed comments that only repeat the name of a class, method or property",
+            "state": "merged",
+            "created_at": "2026-12-27T11:37:55Z",
+            "merged_at": "2026-12-27T11:44:39Z",
+            "additions": 0,
+            "deletions": 930,
+            "changed_files": 270,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "MahoCommerce/maho",
+            "number": 2276,
+            "url": "https://github.com/MahoCommerce/maho/pull/2276",
+            "title": "Added the void return type to test closures",
+            "state": "merged",
+            "created_at": "2026-12-27T11:37:46Z",
+            "merged_at": "2026-12-27T11:48:07Z",
+            "additions": 8019,
+            "deletions": 8019,
+            "changed_files": 912,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 8017
+            }
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "repository": "trypostit/trypost",
+    "stars": 1615,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "trypostit/trypost",
+            "number": 655,
+            "url": "https://github.com/trypostit/trypost/pull/655",
+            "title": "Declare the void return type on closures that return nothing",
+            "state": "open",
+            "created_at": "2026-12-26T23:01:19Z",
+            "merged_at": null,
+            "additions": 13461,
+            "deletions": 13461,
+            "changed_files": 1126,
+            "rules": [
+                "AddClosureVoidReturnTypeWhereNoReturnRector"
+            ]
+        }
+    ]
+}

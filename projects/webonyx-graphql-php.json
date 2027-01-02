@@ -1,0 +1,20 @@
+{
+    "repository": "webonyx/graphql-php",
+    "stars": 4704,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "webonyx/graphql-php",
+            "number": 2100,
+            "url": "https://github.com/webonyx/graphql-php/pull/2100",
+            "title": "[types] Add return types to closures and arrow functions",
+            "state": "open",
+            "created_at": "2026-12-19T15:03:42Z",
+            "merged_at": null,
+            "additions": 29,
+            "deletions": 22,
+            "changed_files": 14,
+            "rules": []
+        }
+    ]
+}

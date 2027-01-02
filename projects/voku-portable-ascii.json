@@ -1,0 +1,79 @@
+{
+    "repository": "voku/portable-ascii",
+    "stars": 580,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "4a9461d70717925e7b374f7a50dd0398afdac64a",
+            "typed": 327,
+            "total": 528
+        },
+        "now": {
+            "commit": "332193b3397d78fe3af045c4cd7c66bdc8be8a12",
+            "typed": 502,
+            "total": 527
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": true,
+            "level": "8"
+        }
+    },
+    "dependencies": {
+        "php": "7.1.0",
+        "total": 2,
+        "median_age_days": 2549,
+        "bumps": [],
+        "src": {
+            "total": 1,
+            "median_age_days": 7
+        },
+        "dev": {
+            "total": 1,
+            "median_age_days": 2549
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "voku/portable-ascii",
+            "number": 252,
+            "url": "https://github.com/voku/portable-ascii/pull/252",
+            "title": "[dead-code] Remove unused parameter, useless casts and duplicated key",
+            "state": "merged",
+            "created_at": "2026-12-27T12:49:18Z",
+            "merged_at": "2026-12-27T14:32:21Z",
+            "additions": 3,
+            "deletions": 12,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "voku/portable-ascii",
+            "number": 251,
+            "url": "https://github.com/voku/portable-ascii/pull/251",
+            "title": "[tests] Add void return types, use more specific assert and short list",
+            "state": "merged",
+            "created_at": "2026-12-27T12:49:15Z",
+            "merged_at": "2026-12-27T14:32:02Z",
+            "additions": 180,
+            "deletions": 248,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 173,
+                "param": 3,
+                "closure": 0
+            }
+        }
+    ]
+}

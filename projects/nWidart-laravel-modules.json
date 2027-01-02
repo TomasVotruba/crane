@@ -1,0 +1,199 @@
+{
+    "repository": "nWidart/laravel-modules",
+    "stars": 6244,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "aa8f3d01226f23def88229a001a08bc1fcad7b0a",
+            "typed": 2665,
+            "total": 4951
+        },
+        "now": {
+            "commit": "bb070659cf9eceac49246bc77dc3c30a5088f202",
+            "typed": 2823,
+            "total": 4945
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": true,
+            "level": "6",
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 9,
+        "median_age_days": 27,
+        "bumps": [],
+        "src": {
+            "total": 1,
+            "median_age_days": 1355
+        },
+        "dev": {
+            "total": 8,
+            "median_age_days": 27
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2349,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2349",
+            "title": "refactor: use first-class callables instead of function names in strings",
+            "state": "open",
+            "created_at": "2026-12-26T14:41:08Z",
+            "merged_at": null,
+            "additions": 11,
+            "deletions": 11,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2350,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2350",
+            "title": "test: use more specific asserts",
+            "state": "open",
+            "created_at": "2026-12-26T14:41:08Z",
+            "merged_at": null,
+            "additions": 40,
+            "deletions": 40,
+            "changed_files": 12,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2348,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2348",
+            "title": "test: add types to private properties",
+            "state": "open",
+            "created_at": "2026-12-26T14:41:07Z",
+            "merged_at": null,
+            "additions": 22,
+            "deletions": 76,
+            "changed_files": 14,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2346,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2346",
+            "title": "refactor(types): add types to private constants",
+            "state": "open",
+            "created_at": "2026-12-26T14:41:02Z",
+            "merged_at": null,
+            "additions": 31,
+            "deletions": 31,
+            "changed_files": 19,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2347,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2347",
+            "title": "refactor(types): add return types to private getFileName() methods",
+            "state": "open",
+            "created_at": "2026-12-26T14:41:02Z",
+            "merged_at": null,
+            "additions": 12,
+            "deletions": 48,
+            "changed_files": 12,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2345,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2345",
+            "title": "refactor: remove comments that repeat the name of the code below",
+            "state": "open",
+            "created_at": "2026-12-26T14:41:01Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 154,
+            "changed_files": 23,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2342,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2342",
+            "title": "refactor(types): add types to remaining closures",
+            "state": "open",
+            "created_at": "2026-12-26T14:40:55Z",
+            "merged_at": null,
+            "additions": 37,
+            "deletions": 37,
+            "changed_files": 7,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2343,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2343",
+            "title": "test: make test classes final",
+            "state": "open",
+            "created_at": "2026-12-26T14:40:55Z",
+            "merged_at": null,
+            "additions": 116,
+            "deletions": 116,
+            "changed_files": 114,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2344,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2344",
+            "title": "test: add void return types to test methods",
+            "state": "open",
+            "created_at": "2026-12-26T14:40:55Z",
+            "merged_at": null,
+            "additions": 1199,
+            "deletions": 1199,
+            "changed_files": 112,
+            "rules": []
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2339,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2339",
+            "title": "refactor(types): add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-24T14:12:19Z",
+            "merged_at": "2026-12-25T08:44:10Z",
+            "additions": 169,
+            "deletions": 156,
+            "changed_files": 70,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 158
+            }
+        },
+        {
+            "repository": "nWidart/laravel-modules",
+            "number": 2338,
+            "url": "https://github.com/nWidart/laravel-modules/pull/2338",
+            "title": "refactor: remove unused private properties and variables",
+            "state": "merged",
+            "created_at": "2026-12-24T14:12:16Z",
+            "merged_at": "2026-12-25T08:39:52Z",
+            "additions": 4,
+            "deletions": 52,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

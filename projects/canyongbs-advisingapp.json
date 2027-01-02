@@ -1,0 +1,568 @@
+{
+    "repository": "canyongbs/advisingapp",
+    "stars": 337,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "7a9916164dc37e2d01fa3bb366ce7c5a7af4ec98",
+            "typed": 30716,
+            "total": 33705
+        },
+        "now": {
+            "commit": "04d65bee8aa1aa1fee1cfe79aa301a2c051d2f7d",
+            "typed": 32899,
+            "total": 35051
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.7",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "6",
+            "baseline": {
+                "errors": 1027,
+                "fixable": 165,
+                "fixability": 16,
+                "fixes": [
+                    {
+                        "identifier": "missingType.iterableValue",
+                        "errors": 116,
+                        "rules": [
+                            "DocblockReturnArrayFromDirectArrayInstanceRector",
+                            "AddParamArrayDocblockBasedOnCallableNativeFuncCallRector",
+                            "AddReturnDocblockForScalarArrayFromAssignsRector"
+                        ]
+                    },
+                    {
+                        "identifier": "missingType.return",
+                        "errors": 25,
+                        "rules": [
+                            "AddVoidReturnTypeWhereNoReturnRector",
+                            "ReturnTypeFromStrictNativeCallRector",
+                            "ReturnTypeFromReturnNewRector",
+                            "ReturnTypeFromStrictTypedPropertyRector",
+                            "ReturnNeverTypeRector"
+                        ]
+                    },
+                    {
+                        "identifier": "missingType.property",
+                        "errors": 12,
+                        "rules": [
+                            "TypedPropertyFromAssignsRector",
+                            "TypedPropertyFromStrictConstructorRector"
+                        ]
+                    },
+                    {
+                        "identifier": "missingType.parameter",
+                        "errors": 6,
+                        "rules": [
+                            "AddMethodCallBasedStrictParamTypeRector",
+                            "AddParamTypeFromPropertyTypeRector"
+                        ]
+                    },
+                    {
+                        "identifier": "deadCode.unreachable",
+                        "errors": 2,
+                        "rules": [
+                            "RemoveUnreachableStatementRector"
+                        ]
+                    },
+                    {
+                        "identifier": "instanceof.alwaysTrue",
+                        "errors": 2,
+                        "rules": [
+                            "RemoveDeadInstanceOfRector"
+                        ]
+                    },
+                    {
+                        "identifier": "if.alwaysTrue",
+                        "errors": 2,
+                        "rules": [
+                            "RemoveAlwaysTrueIfConditionRector"
+                        ]
+                    }
+                ]
+            },
+            "extensions": [
+                "larastan/larastan",
+                "orrison/meliorstan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 81,
+        "median_age_days": 46,
+        "bumps": [
+            {
+                "name": "ably/ably-php",
+                "from": "1.1.13",
+                "to": "2.0.2",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "aws/aws-sdk-php",
+                "from": "3.415.6",
+                "to": "3.416.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "barryvdh/laravel-debugbar",
+                "from": "4.4.5",
+                "to": "4.4.6",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "barryvdh/laravel-ide-helper",
+                "from": "3.8.0",
+                "to": "3.9.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "brianium/paratest",
+                "from": "7.29.0",
+                "to": "7.31.0",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "canyongbs/common",
+                "from": "2.59.0",
+                "to": "2.60.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "filament/filament",
+                "from": "5.12.6",
+                "to": "5.12.7",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "filament/spatie-laravel-media-library-plugin",
+                "from": "5.12.6",
+                "to": "5.12.7",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "filament/spatie-laravel-settings-plugin",
+                "from": "5.12.6",
+                "to": "5.12.7",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "filament/support",
+                "from": "5.12.6",
+                "to": "5.12.7",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.2",
+                "to": "8.9.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "laravel/boost",
+                "from": "2.11.2",
+                "to": "2.11.3",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "league/commonmark",
+                "from": "2.13.1",
+                "to": "2.13.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/html-to-markdown",
+                "from": "5.2.4",
+                "to": "5.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/oauth2-client",
+                "from": "2.9.1",
+                "to": "2.10.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "maatwebsite/excel",
+                "from": "3.1.70",
+                "to": "4.0.8",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "microsoft/microsoft-graph",
+                "from": "1.110.0",
+                "to": "3.13.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "orrison/meliorstan",
+                "from": "0.6.0",
+                "to": "1.0.17",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "php-mime-mail-parser/php-mime-mail-parser",
+                "from": "9.0.1",
+                "to": "11.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpoffice/phpspreadsheet",
+                "from": "1.30.9",
+                "to": "5.14.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "rector/rector",
+                "from": "2.9.7",
+                "to": "2.9.8",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "spatie/laravel-health",
+                "from": "1.43.0",
+                "to": "1.44.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "spatie/laravel-medialibrary",
+                "from": "11.25.2",
+                "to": "11.25.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "spatie/laravel-query-builder",
+                "from": "6.4.4",
+                "to": "7.3.12",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "spatie/laravel-settings",
+                "from": "3.10.4",
+                "to": "3.10.6",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "sqids/sqids",
+                "from": "0.5.0",
+                "to": "0.6.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "squirephp/countries-en",
+                "from": "3.12.4",
+                "to": "3.13.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "stechstudio/filament-impersonate",
+                "from": "5.8.0",
+                "to": "5.9.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "telnyx/telnyx-php",
+                "from": "3.0.1",
+                "to": "7.113.0",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 65,
+            "median_age_days": 46
+        },
+        "dev": {
+            "total": 16,
+            "median_age_days": 48
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3305,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3305",
+            "title": "[rector] Use fluent RectorConfig::configure()",
+            "state": "merged",
+            "created_at": "2027-01-01T13:09:26Z",
+            "merged_at": "2027-01-01T16:46:29Z",
+            "additions": 11,
+            "deletions": 18,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3283,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3283",
+            "title": "[tests] Use specific matchers and never return types",
+            "state": "open",
+            "created_at": "2026-12-29T00:25:33Z",
+            "merged_at": null,
+            "additions": 12,
+            "deletions": 10,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3282,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3282",
+            "title": "[php] Make private properties that never change readonly",
+            "state": "merged",
+            "created_at": "2026-12-29T00:25:31Z",
+            "merged_at": "2027-01-01T16:37:10Z",
+            "additions": 39,
+            "deletions": 37,
+            "changed_files": 20,
+            "rules": [
+                "ReadOnlyPropertyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3281,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3281",
+            "title": "[code-quality] Compare known arrays with [] instead of empty()",
+            "state": "merged",
+            "created_at": "2026-12-29T00:25:28Z",
+            "merged_at": "2026-12-29T16:52:24Z",
+            "additions": 40,
+            "deletions": 38,
+            "changed_files": 25,
+            "rules": [
+                "SimplifyEmptyCheckOnEmptyArrayRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3248,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3248",
+            "title": "[tests] Use closures instead of global helper functions in landlord tests",
+            "state": "closed",
+            "created_at": "2026-12-17T11:00:24Z",
+            "merged_at": null,
+            "additions": 197,
+            "deletions": 221,
+            "changed_files": 13,
+            "rules": [
+                "ScopePestTestHelpersRector"
+            ]
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3247,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3247",
+            "title": "[types] Run Rector on tenant and shared tests, add closure return types",
+            "state": "merged",
+            "created_at": "2026-12-17T09:57:34Z",
+            "merged_at": "2026-12-18T00:46:27Z",
+            "additions": 332,
+            "deletions": 333,
+            "changed_files": 55,
+            "rules": [
+                "ScopePestTestHelpersRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 300
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3246,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3246",
+            "title": "[types] Run Rector on landlord tests, add closure return types",
+            "state": "merged",
+            "created_at": "2026-12-17T09:57:31Z",
+            "merged_at": "2026-12-18T00:39:06Z",
+            "additions": 280,
+            "deletions": 274,
+            "changed_files": 42,
+            "rules": [
+                "ScopePestTestHelpersRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 274
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3245,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3245",
+            "title": "[types] Run Rector on database and routes, add closure return types",
+            "state": "merged",
+            "created_at": "2026-12-17T09:57:28Z",
+            "merged_at": "2026-12-18T00:34:38Z",
+            "additions": 352,
+            "deletions": 350,
+            "changed_files": 188,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 337
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3190,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3190",
+            "title": "[dead-code] Return directly instead of a useless variable",
+            "state": "merged",
+            "created_at": "2026-12-12T20:41:58Z",
+            "merged_at": "2026-12-17T02:58:01Z",
+            "additions": 14,
+            "deletions": 29,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3189,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3189",
+            "title": "[dead-code] Remove unused catch variables",
+            "state": "merged",
+            "created_at": "2026-12-12T20:41:53Z",
+            "merged_at": "2026-12-17T02:56:05Z",
+            "additions": 144,
+            "deletions": 141,
+            "changed_files": 51,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3188,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3188",
+            "title": "[types] Run Rector on database, routes and tests, add closure return types",
+            "state": "closed",
+            "created_at": "2026-12-12T20:37:55Z",
+            "merged_at": null,
+            "additions": 1103,
+            "deletions": 1144,
+            "changed_files": 283,
+            "rules": []
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3187,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3187",
+            "title": "[dead-code] Remove unused variables, useless ternaries and dead try-catch",
+            "state": "merged",
+            "created_at": "2026-12-12T19:48:32Z",
+            "merged_at": "2026-12-18T14:34:42Z",
+            "additions": 60,
+            "deletions": 54,
+            "changed_files": 26,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3175,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3175",
+            "title": "[docblock] Remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T00:09:55Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 31,
+            "changed_files": 13,
+            "rules": []
+        },
+        {
+            "repository": "canyongbs/advisingapp",
+            "number": 3176,
+            "url": "https://github.com/canyongbs/advisingapp/pull/3176",
+            "title": "[docblock] Remove @param and @return tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-10T00:09:55Z",
+            "merged_at": "2026-12-11T21:57:25Z",
+            "additions": 0,
+            "deletions": 76,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 1,
+                "closure": 0
+            }
+        }
+    ]
+}

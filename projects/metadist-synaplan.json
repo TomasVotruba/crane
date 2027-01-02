@@ -1,0 +1,33 @@
+{
+    "repository": "metadist/synaplan",
+    "stars": 1487,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "metadist/synaplan",
+            "number": 4293,
+            "url": "https://github.com/metadist/synaplan/pull/4293",
+            "title": "refactor(types): add return types to arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-29T11:34:02Z",
+            "merged_at": null,
+            "additions": 425,
+            "deletions": 414,
+            "changed_files": 121,
+            "rules": []
+        },
+        {
+            "repository": "metadist/synaplan",
+            "number": 4292,
+            "url": "https://github.com/metadist/synaplan/pull/4292",
+            "title": "refactor(types): add void return type to closures that return nothing",
+            "state": "closed",
+            "created_at": "2026-12-29T11:33:59Z",
+            "merged_at": null,
+            "additions": 27,
+            "deletions": 27,
+            "changed_files": 13,
+            "rules": []
+        }
+    ]
+}

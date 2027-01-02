@@ -1,0 +1,20 @@
+{
+    "repository": "php-amqp/php-amqp",
+    "stars": 585,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "php-amqp/php-amqp",
+            "number": 843,
+            "url": "https://github.com/php-amqp/php-amqp/pull/843",
+            "title": "build(deps): update dependency phpunit/phpunit to v12 in rector/",
+            "state": "open",
+            "created_at": "2026-12-31T14:56:07Z",
+            "merged_at": null,
+            "additions": 310,
+            "deletions": 430,
+            "changed_files": 2,
+            "rules": []
+        }
+    ]
+}

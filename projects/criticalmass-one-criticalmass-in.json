@@ -1,0 +1,33 @@
+{
+    "repository": "criticalmass-one/criticalmass-in",
+    "stars": 37,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "criticalmass-one/criticalmass-in",
+            "number": 1775,
+            "url": "https://github.com/criticalmass-one/criticalmass-in/pull/1775",
+            "title": "Update PHPUnit to 12.5",
+            "state": "open",
+            "created_at": "2026-12-31T14:56:08Z",
+            "merged_at": null,
+            "additions": 330,
+            "deletions": 424,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "criticalmass-one/criticalmass-in",
+            "number": 1744,
+            "url": "https://github.com/criticalmass-one/criticalmass-in/pull/1744",
+            "title": "Disable unused Xdebug in CI tests",
+            "state": "open",
+            "created_at": "2026-12-28T21:56:45Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        }
+    ]
+}

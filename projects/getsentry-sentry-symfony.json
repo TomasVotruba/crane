@@ -1,0 +1,33 @@
+{
+    "repository": "getsentry/sentry-symfony",
+    "stars": 736,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "getsentry/sentry-symfony",
+            "number": 1261,
+            "url": "https://github.com/getsentry/sentry-symfony/pull/1261",
+            "title": "ref(tests): Make data providers static",
+            "state": "open",
+            "created_at": "2026-12-26T23:31:30Z",
+            "merged_at": null,
+            "additions": 81,
+            "deletions": 81,
+            "changed_files": 28,
+            "rules": []
+        },
+        {
+            "repository": "getsentry/sentry-symfony",
+            "number": 1260,
+            "url": "https://github.com/getsentry/sentry-symfony/pull/1260",
+            "title": "ref: Remove docblocks that duplicate native types",
+            "state": "open",
+            "created_at": "2026-12-26T23:31:27Z",
+            "merged_at": null,
+            "additions": 5,
+            "deletions": 115,
+            "changed_files": 31,
+            "rules": []
+        }
+    ]
+}

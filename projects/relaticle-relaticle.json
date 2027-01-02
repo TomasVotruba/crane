@@ -1,0 +1,167 @@
+{
+    "repository": "relaticle/relaticle",
+    "stars": 1954,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "a178e0b3efcf536d1f5b15cc4a3d69256c83453f",
+            "typed": 56819,
+            "total": 59057
+        },
+        "now": {
+            "commit": "53ad140d591c09eba04fcf56680734d454a6e798",
+            "typed": 57935,
+            "total": 59268
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.8",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "7",
+            "baseline": {
+                "errors": 206,
+                "fixable": 90,
+                "fixability": 43,
+                "fixes": [
+                    {
+                        "identifier": "missingType.iterableValue",
+                        "errors": 87,
+                        "rules": [
+                            "DocblockReturnArrayFromDirectArrayInstanceRector",
+                            "AddParamArrayDocblockBasedOnCallableNativeFuncCallRector",
+                            "AddReturnDocblockForScalarArrayFromAssignsRector"
+                        ]
+                    },
+                    {
+                        "identifier": "instanceof.alwaysTrue",
+                        "errors": 3,
+                        "rules": [
+                            "RemoveDeadInstanceOfRector"
+                        ]
+                    }
+                ]
+            },
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.5.0",
+        "total": 81,
+        "median_age_days": 24,
+        "bumps": [],
+        "src": {
+            "total": 63,
+            "median_age_days": 20
+        },
+        "dev": {
+            "total": 18,
+            "median_age_days": 29
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "relaticle/relaticle",
+            "number": 1523,
+            "url": "https://github.com/relaticle/relaticle/pull/1523",
+            "title": "refactor: use first-class callables, readonly test classes and previous exceptions",
+            "state": "merged",
+            "created_at": "2026-12-27T22:00:53Z",
+            "merged_at": "2026-12-29T17:27:50Z",
+            "additions": 20,
+            "deletions": 27,
+            "changed_files": 11,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "relaticle/relaticle",
+            "number": 1522,
+            "url": "https://github.com/relaticle/relaticle/pull/1522",
+            "title": "docs(tests): add array types to test helpers",
+            "state": "merged",
+            "created_at": "2026-12-27T22:00:47Z",
+            "merged_at": "2026-12-29T17:27:42Z",
+            "additions": 45,
+            "deletions": 3,
+            "changed_files": 23,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "relaticle/relaticle",
+            "number": 1521,
+            "url": "https://github.com/relaticle/relaticle/pull/1521",
+            "title": "refactor(tests): add return types to arrow functions and closures",
+            "state": "merged",
+            "created_at": "2026-12-27T22:00:41Z",
+            "merged_at": "2026-12-29T17:27:34Z",
+            "additions": 224,
+            "deletions": 217,
+            "changed_files": 51,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 213
+            }
+        },
+        {
+            "repository": "relaticle/relaticle",
+            "number": 1509,
+            "url": "https://github.com/relaticle/relaticle/pull/1509",
+            "title": "test: add void return type to closures",
+            "state": "merged",
+            "created_at": "2026-12-26T14:35:04Z",
+            "merged_at": "2026-12-27T11:35:58Z",
+            "additions": 703,
+            "deletions": 701,
+            "changed_files": 77,
+            "rules": [
+                "AddClosureVoidReturnTypeWhereNoReturnRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 701
+            }
+        },
+        {
+            "repository": "relaticle/relaticle",
+            "number": 1508,
+            "url": "https://github.com/relaticle/relaticle/pull/1508",
+            "title": "refactor(custom-attributes): add missing types, drop 21 errors from PHPStan baseline",
+            "state": "merged",
+            "created_at": "2026-12-26T14:30:07Z",
+            "merged_at": "2026-12-27T16:08:01Z",
+            "additions": 25,
+            "deletions": 128,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 2,
+                "param": 2,
+                "closure": 0
+            }
+        }
+    ]
+}

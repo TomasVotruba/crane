@@ -1,0 +1,249 @@
+{
+    "repository": "thephpleague/csv",
+    "stars": 3484,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "167699b20581f8f8903470d5aeb6987e829b4e9f",
+            "typed": 3890,
+            "total": 4014
+        },
+        "now": {
+            "commit": "d4bcc5da1bac3982f4df8d9c2ea44177c0c20d45",
+            "typed": 3985,
+            "total": 4064
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "^2.9.8",
+            "in_ci": false
+        },
+        "phpstan": {
+            "version": "^2.4.1",
+            "in_ci": true,
+            "level": "9",
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 9,
+        "median_age_days": 21,
+        "bumps": [],
+        "src": {
+            "total": 0,
+            "median_age_days": 0
+        },
+        "dev": {
+            "total": 9,
+            "median_age_days": 21
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "thephpleague/csv",
+            "number": 719,
+            "url": "https://github.com/thephpleague/csv/pull/719",
+            "title": "Prefer self:: assertions and direct paths in Rector config",
+            "state": "merged",
+            "created_at": "2026-12-29T11:49:54Z",
+            "merged_at": "2026-12-29T12:08:55Z",
+            "additions": 24,
+            "deletions": 24,
+            "changed_files": 11,
+            "rules": [
+                "PreferPHPUnitSelfCallRector",
+                "DirnameDirConcatStringToDirectStringPathRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 718,
+            "url": "https://github.com/thephpleague/csv/pull/718",
+            "title": "Add array types to $record parameters and variables",
+            "state": "merged",
+            "created_at": "2026-12-29T11:17:22Z",
+            "merged_at": "2026-12-29T11:41:50Z",
+            "additions": 40,
+            "deletions": 1,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 717,
+            "url": "https://github.com/thephpleague/csv/pull/717",
+            "title": "Add array types to $header parameters",
+            "state": "merged",
+            "created_at": "2026-12-29T11:17:19Z",
+            "merged_at": "2026-12-29T11:41:15Z",
+            "additions": 105,
+            "deletions": 0,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 716,
+            "url": "https://github.com/thephpleague/csv/pull/716",
+            "title": "Raise PHPStan to level 10",
+            "state": "closed",
+            "created_at": "2026-12-29T11:08:16Z",
+            "merged_at": null,
+            "additions": 181,
+            "deletions": 68,
+            "changed_files": 40,
+            "rules": []
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 715,
+            "url": "https://github.com/thephpleague/csv/pull/715",
+            "title": "Use prepared sets in Rector config",
+            "state": "merged",
+            "created_at": "2026-12-29T11:04:18Z",
+            "merged_at": "2026-12-29T11:40:41Z",
+            "additions": 52,
+            "deletions": 38,
+            "changed_files": 19,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 2
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 714,
+            "url": "https://github.com/thephpleague/csv/pull/714",
+            "title": "Enable PHPUnit sets in Rector config and apply them to tests",
+            "state": "merged",
+            "created_at": "2026-12-29T10:31:02Z",
+            "merged_at": "2026-12-29T10:49:45Z",
+            "additions": 15,
+            "deletions": 11,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 713,
+            "url": "https://github.com/thephpleague/csv/pull/713",
+            "title": "Keep the previous exception in AbstractCsv::output()",
+            "state": "merged",
+            "created_at": "2026-12-29T10:25:58Z",
+            "merged_at": "2026-12-29T10:47:57Z",
+            "additions": 13,
+            "deletions": 1,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 712,
+            "url": "https://github.com/thephpleague/csv/pull/712",
+            "title": "Use more specific assertions in tests",
+            "state": "closed",
+            "created_at": "2026-12-29T10:25:56Z",
+            "merged_at": null,
+            "additions": 9,
+            "deletions": 11,
+            "changed_files": 4,
+            "rules": []
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 711,
+            "url": "https://github.com/thephpleague/csv/pull/711",
+            "title": "Simplify negated ternaries and null checks",
+            "state": "merged",
+            "created_at": "2026-12-29T10:25:53Z",
+            "merged_at": "2026-12-29T10:33:43Z",
+            "additions": 13,
+            "deletions": 8,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 710,
+            "url": "https://github.com/thephpleague/csv/pull/710",
+            "title": "Use self for references to the own class",
+            "state": "merged",
+            "created_at": "2026-12-29T10:25:50Z",
+            "merged_at": "2026-12-29T10:33:15Z",
+            "additions": 9,
+            "deletions": 5,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "thephpleague/csv",
+            "number": 709,
+            "url": "https://github.com/thephpleague/csv/pull/709",
+            "title": "Add return types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-29T07:55:34Z",
+            "merged_at": "2026-12-29T09:24:33Z",
+            "additions": 44,
+            "deletions": 44,
+            "changed_files": 21,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 44
+            }
+        }
+    ]
+}

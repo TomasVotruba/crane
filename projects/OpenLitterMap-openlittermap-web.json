@@ -1,0 +1,281 @@
+{
+    "repository": "OpenLitterMap/openlittermap-web",
+    "stars": 136,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "efa8be8670633a94d95492ff464d4f526bce8cd6",
+            "typed": 5906,
+            "total": 9450
+        },
+        "now": {
+            "commit": "52f39d89ba9e1dbca41547df8d46a788d2e740a8",
+            "typed": 6733,
+            "total": 9441
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.5.0",
+        "total": 35,
+        "median_age_days": 51,
+        "bumps": [
+            {
+                "name": "abraham/twitteroauth",
+                "from": "3.3.0",
+                "to": "9.2.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "doctrine/dbal",
+                "from": "3.10.7",
+                "to": "4.6.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.19.1",
+                "to": "8.9.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "intervention/image",
+                "from": "2.7.2",
+                "to": "4.4.4",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "laravel/boost",
+                "from": "2.11.2",
+                "to": "2.11.3",
+                "major": false,
+                "dev": true
+            },
+            {
+                "name": "laravel/framework",
+                "from": "13.49.0",
+                "to": "13.50.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "openai-php/client",
+                "from": "0.22.0",
+                "to": "1.1.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "spatie/browsershot",
+                "from": "5.5.5",
+                "to": "5.6.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "spatie/laravel-permission",
+                "from": "6.25.0",
+                "to": "8.6.7",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "17.6.1",
+                "to": "24.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/expression-language",
+                "from": "6.4.53",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 29,
+            "median_age_days": 51
+        },
+        "dev": {
+            "total": 6,
+            "median_age_days": 56
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 743,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/743",
+            "title": "[code-quality] Compare arrays to [] instead of using empty()",
+            "state": "open",
+            "created_at": "2027-01-01T22:48:52Z",
+            "merged_at": null,
+            "additions": 65,
+            "deletions": 65,
+            "changed_files": 35,
+            "rules": []
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 742,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/742",
+            "title": "[tests] Add void return type to test methods",
+            "state": "open",
+            "created_at": "2027-01-01T22:48:49Z",
+            "merged_at": null,
+            "additions": 471,
+            "deletions": 471,
+            "changed_files": 50,
+            "rules": []
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 741,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/741",
+            "title": "[php] Pass the escape argument to CSV functions",
+            "state": "open",
+            "created_at": "2027-01-01T22:48:46Z",
+            "merged_at": null,
+            "additions": 18,
+            "deletions": 18,
+            "changed_files": 6,
+            "rules": []
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 740,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/740",
+            "title": "[ci] Add PHPStan level 0 and check closure return types",
+            "state": "open",
+            "created_at": "2027-01-01T22:06:39Z",
+            "merged_at": null,
+            "additions": 176,
+            "deletions": 341,
+            "changed_files": 33,
+            "rules": []
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 739,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/739",
+            "title": "[types] Add void return type to closures",
+            "state": "merged",
+            "created_at": "2027-01-01T12:21:58Z",
+            "merged_at": "2027-01-01T21:21:44Z",
+            "additions": 832,
+            "deletions": 832,
+            "changed_files": 416,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 831
+            }
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 738,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/738",
+            "title": "[types] Add types to class constants",
+            "state": "merged",
+            "created_at": "2027-01-01T12:21:55Z",
+            "merged_at": "2027-01-01T18:46:10Z",
+            "additions": 69,
+            "deletions": 69,
+            "changed_files": 40,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 737,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/737",
+            "title": "[tests] Use more exact asserts",
+            "state": "merged",
+            "created_at": "2027-01-01T12:21:53Z",
+            "merged_at": "2027-01-01T18:45:54Z",
+            "additions": 271,
+            "deletions": 276,
+            "changed_files": 31,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 736,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/736",
+            "title": "[docs] Remove docblock tags that repeat native types",
+            "state": "merged",
+            "created_at": "2027-01-01T12:21:50Z",
+            "merged_at": "2027-01-01T18:45:40Z",
+            "additions": 0,
+            "deletions": 253,
+            "changed_files": 63,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 734,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/734",
+            "title": "[tests] Bump PHPUnit to 13, use attributes",
+            "state": "merged",
+            "created_at": "2026-12-31T13:20:01Z",
+            "merged_at": "2026-12-31T14:55:29Z",
+            "additions": 976,
+            "deletions": 827,
+            "changed_files": 39,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "OpenLitterMap/openlittermap-web",
+            "number": 732,
+            "url": "https://github.com/OpenLitterMap/openlittermap-web/pull/732",
+            "title": "CI: disable unused Xdebug in tests",
+            "state": "merged",
+            "created_at": "2026-12-28T19:16:58Z",
+            "merged_at": "2026-12-28T21:07:17Z",
+            "additions": 6,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,604 @@
+{
+    "repository": "kimai/kimai",
+    "stars": 5226,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "7b9be9260f948e0f8c7fad585b08519e1f4847b8",
+            "typed": 18500,
+            "total": 19364
+        },
+        "now": {
+            "commit": "87926f2877fdfcbf11e291e426f592e2157d3525",
+            "typed": 18966,
+            "total": 19367
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "2.9.8",
+            "in_ci": true
+        },
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "9",
+            "extensions": [
+                "phpstan/phpstan-deprecation-rules",
+                "phpstan/phpstan-doctrine",
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules",
+                "phpstan/phpstan-symfony"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.5.0",
+        "total": 81,
+        "median_age_days": 21,
+        "bumps": [
+            {
+                "name": "doctrine/doctrine-bundle",
+                "from": "2.19.4",
+                "to": "3.4.2",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "doctrine/doctrine-fixtures-bundle",
+                "from": "3.7.3",
+                "to": "4.3.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "doctrine/doctrine-migrations-bundle",
+                "from": "3.7.1",
+                "to": "4.0.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "endroid/qr-code",
+                "from": "6.4.0",
+                "to": "6.4.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "mpdf/mpdf",
+                "from": "8.3.2",
+                "to": "8.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "onelogin/php-saml",
+                "from": "4.6.0",
+                "to": "4.7.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "openspout/openspout",
+                "from": "4.33.1",
+                "to": "5.21.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "11.5.58",
+                "to": "13.5.7",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "scheb/2fa-backup-code",
+                "from": "7.18.0",
+                "to": "8.11.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "scheb/2fa-bundle",
+                "from": "7.18.0",
+                "to": "8.11.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "scheb/2fa-totp",
+                "from": "7.18.0",
+                "to": "8.11.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/asset",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/browser-kit",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/console",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/css-selector",
+                "from": "7.4.26",
+                "to": "8.2.3",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/debug-bundle",
+                "from": "7.4.25",
+                "to": "8.2.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/dependency-injection",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/doctrine-messenger",
+                "from": "7.4.24",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/dom-crawler",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/dotenv",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/expression-language",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/form",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/framework-bundle",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/intl",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/mailer",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/messenger",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/mime",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/monolog-bundle",
+                "from": "3.11.3",
+                "to": "4.1.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/phpunit-bridge",
+                "from": "7.4.26",
+                "to": "8.2.1",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/process",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/rate-limiter",
+                "from": "7.4.26",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/runtime",
+                "from": "7.4.26",
+                "to": "8.2.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/security-bundle",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/security-csrf",
+                "from": "7.4.25",
+                "to": "8.2.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/serializer",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/stopwatch",
+                "from": "7.4.25",
+                "to": "8.2.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/translation",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/twig-bundle",
+                "from": "7.4.26",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/uid",
+                "from": "7.4.26",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/validator",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/var-dumper",
+                "from": "7.4.26",
+                "to": "8.2.3",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/web-profiler-bundle",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/webhook",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/yaml",
+                "from": "7.4.27",
+                "to": "8.2.3",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 60,
+            "median_age_days": 19
+        },
+        "dev": {
+            "total": 21,
+            "median_age_days": 27
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "kimai/kimai",
+            "number": 6470,
+            "url": "https://github.com/kimai/kimai/pull/6470",
+            "title": "[deps] Bump PHPUnit to 13",
+            "state": "open",
+            "created_at": "2026-12-31T12:09:59Z",
+            "merged_at": null,
+            "additions": 794,
+            "deletions": 672,
+            "changed_files": 111,
+            "rules": []
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6469,
+            "url": "https://github.com/kimai/kimai/pull/6469",
+            "title": "[deps] Bump OpenSpout to 5",
+            "state": "open",
+            "created_at": "2026-12-31T12:09:56Z",
+            "merged_at": null,
+            "additions": 160,
+            "deletions": 148,
+            "changed_files": 10,
+            "rules": []
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6468,
+            "url": "https://github.com/kimai/kimai/pull/6468",
+            "title": "[deps] Bump Doctrine bundles to the next major",
+            "state": "open",
+            "created_at": "2026-12-31T12:09:53Z",
+            "merged_at": null,
+            "additions": 111,
+            "deletions": 117,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6457,
+            "url": "https://github.com/kimai/kimai/pull/6457",
+            "title": "[rector] Add rector.php to dev",
+            "state": "merged",
+            "created_at": "2026-12-28T21:08:17Z",
+            "merged_at": "2026-12-28T21:44:12Z",
+            "additions": 141,
+            "deletions": 5,
+            "changed_files": 10,
+            "rules": [
+                "AddVoidReturnTypeWhereNoReturnRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6430,
+            "url": "https://github.com/kimai/kimai/pull/6430",
+            "title": "[tests] Remove expects($this->any()), deprecated in PHPUnit 12.5",
+            "state": "merged",
+            "created_at": "2026-12-22T23:21:17Z",
+            "merged_at": "2026-12-28T22:02:14Z",
+            "additions": 35,
+            "deletions": 49,
+            "changed_files": 24,
+            "rules": [
+                "RemoveExpectAnyFromMockRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6429,
+            "url": "https://github.com/kimai/kimai/pull/6429",
+            "title": "[rector] Enable the mock rules applied in #6428",
+            "state": "merged",
+            "created_at": "2026-12-22T23:16:58Z",
+            "merged_at": "2026-12-28T22:30:09Z",
+            "additions": 13,
+            "deletions": 13,
+            "changed_files": 11,
+            "rules": [
+                "CreateStubOverCreateMockArgRector",
+                "ExpressionCreateMockToCreateStubRector",
+                "GetMockBuilderGetMockToCreateMockRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6428,
+            "url": "https://github.com/kimai/kimai/pull/6428",
+            "title": "[tests] Use stubs for mocks without expectations",
+            "state": "merged",
+            "created_at": "2026-12-22T23:13:38Z",
+            "merged_at": "2026-12-28T21:37:23Z",
+            "additions": 206,
+            "deletions": 206,
+            "changed_files": 82,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6427,
+            "url": "https://github.com/kimai/kimai/pull/6427",
+            "title": "[types] Add self, private and test types",
+            "state": "merged",
+            "created_at": "2026-12-22T23:13:32Z",
+            "merged_at": "2026-12-29T12:25:15Z",
+            "additions": 441,
+            "deletions": 1139,
+            "changed_files": 138,
+            "rules": [],
+            "added_types": {
+                "property": 11,
+                "return": 38,
+                "param": 104,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6426,
+            "url": "https://github.com/kimai/kimai/pull/6426",
+            "title": "[types] Add closure and arrow function types",
+            "state": "merged",
+            "created_at": "2026-12-22T23:13:26Z",
+            "merged_at": "2026-12-28T23:57:20Z",
+            "additions": 292,
+            "deletions": 280,
+            "changed_files": 118,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 309
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6425,
+            "url": "https://github.com/kimai/kimai/pull/6425",
+            "title": "[code-quality] Replace empty() on arrays with === []",
+            "state": "merged",
+            "created_at": "2026-12-22T23:13:21Z",
+            "merged_at": "2026-12-23T07:35:10Z",
+            "additions": 49,
+            "deletions": 49,
+            "changed_files": 36,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6424,
+            "url": "https://github.com/kimai/kimai/pull/6424",
+            "title": "[tests] Use more precise asserts",
+            "state": "merged",
+            "created_at": "2026-12-22T23:13:15Z",
+            "merged_at": "2026-12-28T22:55:02Z",
+            "additions": 1790,
+            "deletions": 1775,
+            "changed_files": 321,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6423,
+            "url": "https://github.com/kimai/kimai/pull/6423",
+            "title": "[docblocks] Remove @param, @return and @var tags that repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-22T23:13:09Z",
+            "merged_at": "2026-12-28T22:44:13Z",
+            "additions": 9,
+            "deletions": 366,
+            "changed_files": 128,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "kimai/kimai",
+            "number": 6410,
+            "url": "https://github.com/kimai/kimai/pull/6410",
+            "title": "Upgrade tests to PHPUnit 11",
+            "state": "merged",
+            "created_at": "2026-12-20T00:24:34Z",
+            "merged_at": "2026-12-20T01:27:34Z",
+            "additions": 415,
+            "deletions": 315,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

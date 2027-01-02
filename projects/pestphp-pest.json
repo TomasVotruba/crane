@@ -1,0 +1,20 @@
+{
+    "repository": "pestphp/pest",
+    "stars": 11802,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "pestphp/pest",
+            "number": 2108,
+            "url": "https://github.com/pestphp/pest/pull/2108",
+            "title": "[types] Add array return docblocks in tests",
+            "state": "open",
+            "created_at": "2026-12-09T11:30:19Z",
+            "merged_at": null,
+            "additions": 15,
+            "deletions": 0,
+            "changed_files": 5,
+            "rules": []
+        }
+    ]
+}

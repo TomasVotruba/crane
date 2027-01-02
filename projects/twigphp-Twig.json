@@ -1,0 +1,20 @@
+{
+    "repository": "twigphp/Twig",
+    "stars": 8385,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "twigphp/Twig",
+            "number": 5106,
+            "url": "https://github.com/twigphp/Twig/pull/5106",
+            "title": "Add return types to closures",
+            "state": "closed",
+            "created_at": "2026-12-19T22:31:37Z",
+            "merged_at": null,
+            "additions": 155,
+            "deletions": 155,
+            "changed_files": 48,
+            "rules": []
+        }
+    ]
+}

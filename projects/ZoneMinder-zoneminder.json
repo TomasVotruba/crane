@@ -1,0 +1,238 @@
+{
+    "repository": "ZoneMinder/zoneminder",
+    "stars": 6007,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f47395b70d9301694da5e79db83dd20bf41e779b",
+            "typed": 552,
+            "total": 40659
+        },
+        "now": {
+            "commit": "e56548d9705d3e981f1512423d55d1667ee27443",
+            "typed": 748,
+            "total": 41919
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": false
+        }
+    },
+    "dependencies": {
+        "php": "8.0.0",
+        "total": 1,
+        "median_age_days": 95,
+        "bumps": [
+            {
+                "name": "firebase/php-jwt",
+                "from": "7.2.1",
+                "to": "7.3.1",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 1,
+            "median_age_days": 95
+        },
+        "dev": {
+            "total": 0,
+            "median_age_days": 0
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9335,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9335",
+            "title": "refactor: remove comments that only repeat the name in web/api",
+            "state": "merged",
+            "created_at": "2026-12-29T11:55:49Z",
+            "merged_at": "2026-12-29T18:32:05Z",
+            "additions": 0,
+            "deletions": 128,
+            "changed_files": 45,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9330,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9330",
+            "title": "refactor: add types to private properties",
+            "state": "merged",
+            "created_at": "2026-12-29T09:13:08Z",
+            "merged_at": "2026-12-29T18:31:20Z",
+            "additions": 36,
+            "deletions": 36,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 36,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9329,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9329",
+            "title": "test: use short array destructuring instead of list()",
+            "state": "merged",
+            "created_at": "2026-12-29T09:13:05Z",
+            "merged_at": "2026-12-29T18:28:58Z",
+            "additions": 467,
+            "deletions": 467,
+            "changed_files": 133,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9299,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9299",
+            "title": "refactor: use short array destructuring instead of list()",
+            "state": "merged",
+            "created_at": "2026-12-28T12:59:25Z",
+            "merged_at": "2026-12-28T18:52:08Z",
+            "additions": 17,
+            "deletions": 17,
+            "changed_files": 12,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9298,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9298",
+            "title": "refactor: use null coalescing assignment instead of isset() conditions",
+            "state": "merged",
+            "created_at": "2026-12-28T12:59:15Z",
+            "merged_at": "2026-12-28T18:52:36Z",
+            "additions": 82,
+            "deletions": 134,
+            "changed_files": 13,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9297,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9297",
+            "title": "refactor: use short ternary operator where the condition is the value",
+            "state": "merged",
+            "created_at": "2026-12-28T12:59:06Z",
+            "merged_at": "2026-12-28T18:52:50Z",
+            "additions": 21,
+            "deletions": 21,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9296,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9296",
+            "title": "refactor: use str_contains() and str_starts_with() instead of strpos()",
+            "state": "merged",
+            "created_at": "2026-12-28T12:49:24Z",
+            "merged_at": "2026-12-28T17:40:43Z",
+            "additions": 50,
+            "deletions": 50,
+            "changed_files": 27,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9295,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9295",
+            "title": "refactor: use null coalescing operator instead of isset() ternaries",
+            "state": "merged",
+            "created_at": "2026-12-28T12:49:15Z",
+            "merged_at": "2026-12-28T17:38:46Z",
+            "additions": 139,
+            "deletions": 141,
+            "changed_files": 46,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9210,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9210",
+            "title": "refactor: remove unused keys from foreach loops",
+            "state": "merged",
+            "created_at": "2026-12-24T00:44:05Z",
+            "merged_at": "2026-12-24T18:59:29Z",
+            "additions": 5,
+            "deletions": 5,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "ZoneMinder/zoneminder",
+            "number": 9209,
+            "url": "https://github.com/ZoneMinder/zoneminder/pull/9209",
+            "title": "refactor: add return and param types to closures",
+            "state": "merged",
+            "created_at": "2026-12-24T00:44:02Z",
+            "merged_at": "2026-12-25T14:58:26Z",
+            "additions": 126,
+            "deletions": 75,
+            "changed_files": 38,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 83
+            }
+        }
+    ]
+}

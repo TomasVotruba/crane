@@ -1,0 +1,33 @@
+{
+    "repository": "computablefacts/cywise",
+    "stars": 20,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "computablefacts/cywise",
+            "number": 198,
+            "url": "https://github.com/computablefacts/cywise/pull/198",
+            "title": "refactor: Add void return type to closures",
+            "state": "open",
+            "created_at": "2027-01-02T10:51:19Z",
+            "merged_at": null,
+            "additions": 629,
+            "deletions": 629,
+            "changed_files": 243,
+            "rules": []
+        },
+        {
+            "repository": "computablefacts/cywise",
+            "number": 197,
+            "url": "https://github.com/computablefacts/cywise/pull/197",
+            "title": "ci: Disable unused Xdebug in tests",
+            "state": "open",
+            "created_at": "2026-12-28T21:56:52Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        }
+    ]
+}

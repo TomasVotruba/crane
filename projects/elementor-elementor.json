@@ -1,0 +1,72 @@
+{
+    "repository": "elementor/elementor",
+    "stars": 7105,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "elementor/elementor",
+            "number": 39061,
+            "url": "https://github.com/elementor/elementor/pull/39061",
+            "title": "Internal: Remove @param tags that repeat the native type",
+            "state": "open",
+            "created_at": "2026-12-29T11:18:57Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 593,
+            "changed_files": 144,
+            "rules": []
+        },
+        {
+            "repository": "elementor/elementor",
+            "number": 39060,
+            "url": "https://github.com/elementor/elementor/pull/39060",
+            "title": "Internal: Remove @return tags that repeat the native return type",
+            "state": "open",
+            "created_at": "2026-12-29T11:16:16Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 359,
+            "changed_files": 84,
+            "rules": []
+        },
+        {
+            "repository": "elementor/elementor",
+            "number": 39059,
+            "url": "https://github.com/elementor/elementor/pull/39059",
+            "title": "Internal: Remove @var tags that repeat the native property type",
+            "state": "open",
+            "created_at": "2026-12-29T11:15:43Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 22,
+            "changed_files": 5,
+            "rules": []
+        },
+        {
+            "repository": "elementor/elementor",
+            "number": 38948,
+            "url": "https://github.com/elementor/elementor/pull/38948",
+            "title": "Internal: Add void return type to closures without return",
+            "state": "open",
+            "created_at": "2026-12-23T23:48:02Z",
+            "merged_at": null,
+            "additions": 187,
+            "deletions": 187,
+            "changed_files": 92,
+            "rules": []
+        },
+        {
+            "repository": "elementor/elementor",
+            "number": 38947,
+            "url": "https://github.com/elementor/elementor/pull/38947",
+            "title": "Internal: Use specific PHPUnit assertions in tests",
+            "state": "open",
+            "created_at": "2026-12-23T23:47:59Z",
+            "merged_at": null,
+            "additions": 76,
+            "deletions": 75,
+            "changed_files": 33,
+            "rules": []
+        }
+    ]
+}

@@ -1,0 +1,252 @@
+{
+    "repository": "nextcloud/richdocuments",
+    "stars": 460,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "1f7accac531826731ebd116020b1d7e8c0f318c9",
+            "typed": 2087,
+            "total": 2725
+        },
+        "now": {
+            "commit": "621728c072a8c73ddda79539b4e3449483e932d0",
+            "typed": 2486,
+            "total": 2926
+        }
+    },
+    "tools": {
+        "rector": {
+            "version": "",
+            "in_ci": false
+        },
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 9,
+        "median_age_days": 49,
+        "bumps": [
+            {
+                "name": "league/commonmark",
+                "from": "2.10.11",
+                "to": "2.13.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpunit/phpunit",
+                "from": "11.5.58",
+                "to": "12.5.52",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "psalm/phar",
+                "from": "7.48.2",
+                "to": "7.63.0",
+                "major": false,
+                "dev": true
+            }
+        ],
+        "src": {
+            "total": 3,
+            "median_age_days": 31
+        },
+        "dev": {
+            "total": 6,
+            "median_age_days": 227
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6592,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6592",
+            "title": "chore(deps): bump phpunit to ^12.5",
+            "state": "open",
+            "created_at": "2026-12-31T14:56:09Z",
+            "merged_at": null,
+            "additions": 429,
+            "deletions": 577,
+            "changed_files": 30,
+            "rules": []
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6573,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6573",
+            "title": "test: inline properties used only in setUp()",
+            "state": "merged",
+            "created_at": "2026-12-28T12:08:54Z",
+            "merged_at": "2026-12-28T20:46:27Z",
+            "additions": 86,
+            "deletions": 153,
+            "changed_files": 18,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6572,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6572",
+            "title": "test: use stubs instead of mocks without expectations",
+            "state": "merged",
+            "created_at": "2026-12-28T12:02:55Z",
+            "merged_at": "2026-12-28T22:08:40Z",
+            "additions": 141,
+            "deletions": 136,
+            "changed_files": 23,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6498,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6498",
+            "title": "refactor: add return types and use newer PHP features",
+            "state": "merged",
+            "created_at": "2026-12-11T22:37:50Z",
+            "merged_at": "2026-12-28T16:39:02Z",
+            "additions": 90,
+            "deletions": 120,
+            "changed_files": 27,
+            "rules": [
+                "ClosureToArrowFunctionRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 24,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6497,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6497",
+            "title": "refactor: remove dead code and simplify conditions",
+            "state": "closed",
+            "created_at": "2026-12-11T22:37:47Z",
+            "merged_at": null,
+            "additions": 32,
+            "deletions": 60,
+            "changed_files": 21,
+            "rules": []
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6496,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6496",
+            "title": "test: improve PHPUnit test quality",
+            "state": "closed",
+            "created_at": "2026-12-11T22:37:45Z",
+            "merged_at": null,
+            "additions": 59,
+            "deletions": 21,
+            "changed_files": 13,
+            "rules": []
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6491,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6491",
+            "title": "refactor: remove dead code",
+            "state": "merged",
+            "created_at": "2026-12-11T09:07:22Z",
+            "merged_at": "2026-12-11T18:24:28Z",
+            "additions": 40,
+            "deletions": 48,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6490,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6490",
+            "title": "refactor: add native types to closures, private methods, constants and properties",
+            "state": "merged",
+            "created_at": "2026-12-11T09:07:19Z",
+            "merged_at": "2026-12-11T20:31:09Z",
+            "additions": 221,
+            "deletions": 204,
+            "changed_files": 50,
+            "rules": [],
+            "added_types": {
+                "property": 6,
+                "return": 144,
+                "param": 8,
+                "closure": 30
+            }
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6489,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6489",
+            "title": "refactor: make private properties and classes readonly",
+            "state": "merged",
+            "created_at": "2026-12-11T09:07:15Z",
+            "merged_at": "2026-12-11T20:37:49Z",
+            "additions": 324,
+            "deletions": 321,
+            "changed_files": 87,
+            "rules": [
+                "ReadOnlyClassRector",
+                "ReadOnlyPropertyRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6478,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6478",
+            "title": "refactor: remove @param and @return tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-10T00:09:55Z",
+            "merged_at": "2026-12-11T01:37:59Z",
+            "additions": 0,
+            "deletions": 171,
+            "changed_files": 31,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "nextcloud/richdocuments",
+            "number": 6479,
+            "url": "https://github.com/nextcloud/richdocuments/pull/6479",
+            "title": "refactor: remove @return tags that repeat native types",
+            "state": "closed",
+            "created_at": "2026-12-10T00:09:55Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 57,
+            "changed_files": 16,
+            "rules": []
+        }
+    ]
+}

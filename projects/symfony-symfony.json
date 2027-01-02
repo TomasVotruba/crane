@@ -1,0 +1,110 @@
+{
+    "repository": "symfony/symfony",
+    "stars": 31526,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "f83c06e1ac7667e27393418b32ae95ce1bcf5021",
+            "typed": 100233,
+            "total": 157466
+        },
+        "now": {
+            "commit": "ceef123bfbfd6618665995f242ecb99c7957bb1b",
+            "typed": 100344,
+            "total": 157645
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "",
+            "in_ci": true
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "symfony/symfony",
+            "number": 69681,
+            "url": "https://github.com/symfony/symfony/pull/69681",
+            "title": "[types] Add bool return type to closures and arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-17T23:54:54Z",
+            "merged_at": null,
+            "additions": 659,
+            "deletions": 659,
+            "changed_files": 317,
+            "rules": []
+        },
+        {
+            "repository": "symfony/symfony",
+            "number": 69678,
+            "url": "https://github.com/symfony/symfony/pull/69678",
+            "title": "[tests] Use more precise assert methods",
+            "state": "merged",
+            "created_at": "2026-12-17T23:39:23Z",
+            "merged_at": "2026-12-18T09:19:18Z",
+            "additions": 136,
+            "deletions": 136,
+            "changed_files": 58,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "symfony/symfony",
+            "number": 69671,
+            "url": "https://github.com/symfony/symfony/pull/69671",
+            "title": "[types] Make private properties readonly",
+            "state": "closed",
+            "created_at": "2026-12-17T22:46:52Z",
+            "merged_at": null,
+            "additions": 2520,
+            "deletions": 2527,
+            "changed_files": 1232,
+            "rules": []
+        },
+        {
+            "repository": "symfony/symfony",
+            "number": 69670,
+            "url": "https://github.com/symfony/symfony/pull/69670",
+            "title": "[types] Add return types to closures",
+            "state": "closed",
+            "created_at": "2026-12-17T22:46:49Z",
+            "merged_at": null,
+            "additions": 691,
+            "deletions": 694,
+            "changed_files": 277,
+            "rules": []
+        },
+        {
+            "repository": "symfony/symfony",
+            "number": 69669,
+            "url": "https://github.com/symfony/symfony/pull/69669",
+            "title": "[types] Add void return type to closures",
+            "state": "closed",
+            "created_at": "2026-12-17T22:46:46Z",
+            "merged_at": null,
+            "additions": 2192,
+            "deletions": 2201,
+            "changed_files": 523,
+            "rules": []
+        },
+        {
+            "repository": "symfony/symfony",
+            "number": 69668,
+            "url": "https://github.com/symfony/symfony/pull/69668",
+            "title": "[types] Add return types to arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-17T22:46:44Z",
+            "merged_at": null,
+            "additions": 2372,
+            "deletions": 2371,
+            "changed_files": 834,
+            "rules": []
+        }
+    ]
+}

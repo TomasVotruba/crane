@@ -1,0 +1,109 @@
+{
+    "repository": "getsentry/sentry-php",
+    "stars": 1916,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "bb267bc5906b76f57f276c7c431838bfa6632fbf",
+            "typed": 5025,
+            "total": 5854
+        },
+        "now": {
+            "commit": "f2ab5dd4db687b7355f3f976ae36202bb2ffdb5e",
+            "typed": 5059,
+            "total": 5858
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.2",
+            "in_ci": true,
+            "level": "9",
+            "baseline": {
+                "errors": 59,
+                "fixable": 0,
+                "fixability": 0,
+                "fixes": []
+            }
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "getsentry/sentry-php",
+            "number": 2562,
+            "url": "https://github.com/getsentry/sentry-php/pull/2562",
+            "title": "ref(tests): Use ::class instead of class names in strings",
+            "state": "merged",
+            "created_at": "2026-12-26T23:26:19Z",
+            "merged_at": "2026-12-30T13:51:18Z",
+            "additions": 19,
+            "deletions": 19,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "getsentry/sentry-php",
+            "number": 2561,
+            "url": "https://github.com/getsentry/sentry-php/pull/2561",
+            "title": "ref: Remove \"Constructor.\" comments from constructor docblocks",
+            "state": "merged",
+            "created_at": "2026-12-26T23:26:15Z",
+            "merged_at": "2026-12-28T17:39:46Z",
+            "additions": 0,
+            "deletions": 59,
+            "changed_files": 29,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "getsentry/sentry-php",
+            "number": 2528,
+            "url": "https://github.com/getsentry/sentry-php/pull/2528",
+            "title": "ref: Add return types to closures",
+            "state": "merged",
+            "created_at": "2026-12-18T22:06:26Z",
+            "merged_at": "2026-12-28T13:04:24Z",
+            "additions": 31,
+            "deletions": 31,
+            "changed_files": 14,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 31
+            }
+        },
+        {
+            "repository": "getsentry/sentry-php",
+            "number": 2527,
+            "url": "https://github.com/getsentry/sentry-php/pull/2527",
+            "title": "ref(tests): Use stricter PHPUnit assertions",
+            "state": "merged",
+            "created_at": "2026-12-18T22:06:23Z",
+            "merged_at": "2026-12-28T12:52:49Z",
+            "additions": 28,
+            "deletions": 28,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

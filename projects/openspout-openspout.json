@@ -1,0 +1,206 @@
+{
+    "repository": "openspout/openspout",
+    "stars": 1307,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "74067a7505fbb1b57680dc68007c5de122929e4e",
+            "typed": 3867,
+            "total": 3932
+        },
+        "now": {
+            "commit": "702253aa500c1c05dbc2370c387322940f19c505",
+            "typed": 4139,
+            "total": 4210
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "^2.4.1",
+            "in_ci": true,
+            "level": "7",
+            "baseline": {
+                "errors": 29,
+                "fixable": 6,
+                "fixability": 20,
+                "fixes": [
+                    {
+                        "identifier": "missingType.iterableValue",
+                        "errors": 4,
+                        "rules": [
+                            "DocblockReturnArrayFromDirectArrayInstanceRector",
+                            "AddParamArrayDocblockBasedOnCallableNativeFuncCallRector",
+                            "AddReturnDocblockForScalarArrayFromAssignsRector"
+                        ]
+                    },
+                    {
+                        "identifier": "instanceof.alwaysTrue",
+                        "errors": 2,
+                        "rules": [
+                            "RemoveDeadInstanceOfRector"
+                        ]
+                    }
+                ]
+            },
+            "extensions": [
+                "phpstan/phpstan-phpunit",
+                "phpstan/phpstan-strict-rules"
+            ]
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "openspout/openspout",
+            "number": 523,
+            "url": "https://github.com/openspout/openspout/pull/523",
+            "title": "[php] Use array_find() and array_all()",
+            "state": "merged",
+            "created_at": "2026-12-27T21:58:16Z",
+            "merged_at": "2026-12-28T06:45:21Z",
+            "additions": 8,
+            "deletions": 18,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 5
+            }
+        },
+        {
+            "repository": "openspout/openspout",
+            "number": 522,
+            "url": "https://github.com/openspout/openspout/pull/522",
+            "title": "[code-quality] Return early instead of storing the value in a variable",
+            "state": "merged",
+            "created_at": "2026-12-27T21:58:13Z",
+            "merged_at": "2026-12-28T06:42:59Z",
+            "additions": 25,
+            "deletions": 32,
+            "changed_files": 7,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openspout/openspout",
+            "number": 521,
+            "url": "https://github.com/openspout/openspout/pull/521",
+            "title": "[php] Use readonly on properties set only in the constructor",
+            "state": "merged",
+            "created_at": "2026-12-27T21:58:11Z",
+            "merged_at": "2026-12-28T06:40:11Z",
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openspout/openspout",
+            "number": 520,
+            "url": "https://github.com/openspout/openspout/pull/520",
+            "title": "[code-quality] Pass the caught exception as previous",
+            "state": "merged",
+            "created_at": "2026-12-27T21:58:09Z",
+            "merged_at": "2026-12-28T06:41:23Z",
+            "additions": 4,
+            "deletions": 2,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openspout/openspout",
+            "number": 519,
+            "url": "https://github.com/openspout/openspout/pull/519",
+            "title": "[docs] Remove docblocks that add nothing to the code",
+            "state": "merged",
+            "created_at": "2026-12-27T12:21:05Z",
+            "merged_at": "2026-12-27T16:26:07Z",
+            "additions": 0,
+            "deletions": 11,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openspout/openspout",
+            "number": 518,
+            "url": "https://github.com/openspout/openspout/pull/518",
+            "title": "[tests] Remove unused foreach keys and a needless string cast",
+            "state": "merged",
+            "created_at": "2026-12-27T12:21:03Z",
+            "merged_at": "2026-12-27T16:27:22Z",
+            "additions": 6,
+            "deletions": 6,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openspout/openspout",
+            "number": 517,
+            "url": "https://github.com/openspout/openspout/pull/517",
+            "title": "[php] Use constructor property promotion",
+            "state": "merged",
+            "created_at": "2026-12-27T12:21:00Z",
+            "merged_at": "2026-12-27T16:23:10Z",
+            "additions": 99,
+            "deletions": 234,
+            "changed_files": 25,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "openspout/openspout",
+            "number": 516,
+            "url": "https://github.com/openspout/openspout/pull/516",
+            "title": "[types] Add native types to class constants",
+            "state": "merged",
+            "created_at": "2026-12-27T12:20:58Z",
+            "merged_at": "2026-12-27T16:21:31Z",
+            "additions": 193,
+            "deletions": 193,
+            "changed_files": 30,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

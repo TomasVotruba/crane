@@ -1,0 +1,20 @@
+{
+    "repository": "senatroxx/OpenKos",
+    "stars": 134,
+    "since": "2026-12-03",
+    "pull_requests": [
+        {
+            "repository": "senatroxx/OpenKos",
+            "number": 223,
+            "url": "https://github.com/senatroxx/OpenKos/pull/223",
+            "title": "chore: disable unused Xdebug in CI tests",
+            "state": "open",
+            "created_at": "2026-12-28T19:17:13Z",
+            "merged_at": null,
+            "additions": 1,
+            "deletions": 1,
+            "changed_files": 1,
+            "rules": []
+        }
+    ]
+}

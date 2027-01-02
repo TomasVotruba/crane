@@ -1,0 +1,678 @@
+{
+    "repository": "Leantime/leantime",
+    "stars": 12193,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "e999add417387a9aec079681008a8cf7d4694079",
+            "typed": 20936,
+            "total": 29047
+        },
+        "now": {
+            "commit": "953c139b43dc0fdcd847ede891fcc561d49a4492",
+            "typed": 32868,
+            "total": 38426
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": false,
+            "level": "0"
+        }
+    },
+    "dependencies": {
+        "php": "8.2.0",
+        "total": 72,
+        "median_age_days": 599,
+        "bumps": [
+            {
+                "name": "aws/aws-sdk-php",
+                "from": "3.382.2",
+                "to": "3.416.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "carbon-cli/carbon-cli",
+                "from": "1.3.0",
+                "to": "1.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "composer/semver",
+                "from": "3.5.1",
+                "to": "3.6.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "crispchat/php-crisp-api",
+                "from": "1.7.5",
+                "to": "1.8.2",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "doctrine/dbal",
+                "from": "3.9.5",
+                "to": "4.6.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "endroid/qr-code",
+                "from": "6.0.8",
+                "to": "6.0.9",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "7.16.0",
+                "to": "8.9.1",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/oauth-subscriber",
+                "from": "0.8.1",
+                "to": "1.0.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "hkulekci/qdrant",
+                "from": "0.5.8",
+                "to": "1.19.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "inspector-apm/neuron-ai",
+                "from": "1.12.8",
+                "to": "4.1.39",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "johngrogg/ics-parser",
+                "from": "3.4.1",
+                "to": "3.7.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "laravel/framework",
+                "from": "12.70.0",
+                "to": "12.78.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "laravel/mcp",
+                "from": "1.1.0",
+                "to": "1.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "laravel/passport",
+                "from": "13.7.6",
+                "to": "13.15.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "laravel/sanctum",
+                "from": "4.1.2",
+                "to": "4.5.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "laravel/socialite",
+                "from": "5.21.0",
+                "to": "5.33.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "lasserafn/php-initial-avatar-generator",
+                "from": "4.4",
+                "to": "4.5",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/csv",
+                "from": "9.24.1",
+                "to": "9.29.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/flysystem-aws-s3-v3",
+                "from": "3.29.0",
+                "to": "3.35.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/flysystem-path-prefixing",
+                "from": "3.28.0",
+                "to": "3.31.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/html-to-markdown",
+                "from": "5.1.1",
+                "to": "5.4.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpmailer/phpmailer",
+                "from": "6.10.0",
+                "to": "7.5.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "phpseclib/phpseclib",
+                "from": "3.0.52",
+                "to": "4.0.5",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "ramsey/uuid",
+                "from": "4.9.4",
+                "to": "4.10.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "robthree/twofactorauth",
+                "from": "1.8.2",
+                "to": "3.0.3",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "sabre/dav",
+                "from": "4.7.0",
+                "to": "4.7.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "sentry/sentry-laravel",
+                "from": "4.15.1",
+                "to": "4.32.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "shuchkin/simplexlsx",
+                "from": "1.1.19",
+                "to": "1.1.20",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "socialiteproviders/authentik",
+                "from": "5.2.0",
+                "to": "5.3.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "socialiteproviders/microsoft",
+                "from": "4.7.0",
+                "to": "5.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "socialiteproviders/microsoft-azure",
+                "from": "5.2.0",
+                "to": "5.3.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "socialiteproviders/okta",
+                "from": "4.5.0",
+                "to": "4.6.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "socialiteproviders/saml2",
+                "from": "4.7.2",
+                "to": "4.10.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "spatie/icalendar-generator",
+                "from": "2.9.2",
+                "to": "3.3.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "squizlabs/php_codesniffer",
+                "from": "3.13.7",
+                "to": "4.0.5",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "stripe/stripe-php",
+                "from": "17.4.0",
+                "to": "24.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/cache",
+                "from": "7.4.13",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/dotenv",
+                "from": "7.3.0",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/yaml",
+                "from": "7.4.13",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 54,
+            "median_age_days": 751
+        },
+        "dev": {
+            "total": 18,
+            "median_age_days": 135
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "Leantime/leantime",
+            "number": 4711,
+            "url": "https://github.com/Leantime/leantime/pull/4711",
+            "title": "refactor: use Response::HTTP_* constants instead of numbers",
+            "state": "open",
+            "created_at": "2027-01-01T22:53:59Z",
+            "merged_at": null,
+            "additions": 126,
+            "deletions": 116,
+            "changed_files": 41,
+            "rules": []
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4710,
+            "url": "https://github.com/Leantime/leantime/pull/4710",
+            "title": "refactor: use === on values of the same type",
+            "state": "open",
+            "created_at": "2027-01-01T22:53:53Z",
+            "merged_at": null,
+            "additions": 92,
+            "deletions": 92,
+            "changed_files": 34,
+            "rules": []
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4709,
+            "url": "https://github.com/Leantime/leantime/pull/4709",
+            "title": "refactor: remove casts of values that already have the type",
+            "state": "open",
+            "created_at": "2027-01-01T22:53:47Z",
+            "merged_at": null,
+            "additions": 97,
+            "deletions": 97,
+            "changed_files": 41,
+            "rules": []
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4708,
+            "url": "https://github.com/Leantime/leantime/pull/4708",
+            "title": "refactor: use ::class on objects and first-class callables",
+            "state": "open",
+            "created_at": "2027-01-01T22:53:41Z",
+            "merged_at": null,
+            "additions": 110,
+            "deletions": 110,
+            "changed_files": 55,
+            "rules": []
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4707,
+            "url": "https://github.com/Leantime/leantime/pull/4707",
+            "title": "refactor: make final classes with only readonly properties readonly",
+            "state": "open",
+            "created_at": "2027-01-01T22:53:35Z",
+            "merged_at": null,
+            "additions": 379,
+            "deletions": 379,
+            "changed_files": 132,
+            "rules": []
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4706,
+            "url": "https://github.com/Leantime/leantime/pull/4706",
+            "title": "refactor: add return types to more closures and arrow functions",
+            "state": "open",
+            "created_at": "2027-01-01T22:53:29Z",
+            "merged_at": null,
+            "additions": 474,
+            "deletions": 472,
+            "changed_files": 146,
+            "rules": []
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4688,
+            "url": "https://github.com/Leantime/leantime/pull/4688",
+            "title": "chore(deps): update Pint to 1.30",
+            "state": "merged",
+            "created_at": "2027-01-01T01:19:44Z",
+            "merged_at": "2027-01-01T16:53:53Z",
+            "additions": 19,
+            "deletions": 16,
+            "changed_files": 2,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4687,
+            "url": "https://github.com/Leantime/leantime/pull/4687",
+            "title": "chore(deps): update PHPStan to 2.4",
+            "state": "merged",
+            "created_at": "2027-01-01T01:19:36Z",
+            "merged_at": "2027-01-01T16:53:48Z",
+            "additions": 26,
+            "deletions": 11,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4686,
+            "url": "https://github.com/Leantime/leantime/pull/4686",
+            "title": "chore(deps): update dev dependencies, with PHPUnit 11.5",
+            "state": "merged",
+            "created_at": "2027-01-01T01:08:34Z",
+            "merged_at": "2027-01-01T16:53:43Z",
+            "additions": 758,
+            "deletions": 671,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 1,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4625,
+            "url": "https://github.com/Leantime/leantime/pull/4625",
+            "title": "refactor: keep the previous exception when throwing a new one",
+            "state": "merged",
+            "created_at": "2026-12-29T09:17:32Z",
+            "merged_at": "2027-01-01T16:53:33Z",
+            "additions": 25,
+            "deletions": 25,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4624,
+            "url": "https://github.com/Leantime/leantime/pull/4624",
+            "title": "refactor: remove docblock lines that only repeat the class or method name",
+            "state": "merged",
+            "created_at": "2026-12-29T09:17:27Z",
+            "merged_at": "2027-01-01T16:53:28Z",
+            "additions": 0,
+            "deletions": 60,
+            "changed_files": 29,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4491,
+            "url": "https://github.com/Leantime/leantime/pull/4491",
+            "title": "refactor: compare arrays to [] instead of empty()",
+            "state": "merged",
+            "created_at": "2026-12-23T08:09:32Z",
+            "merged_at": "2026-12-23T18:59:12Z",
+            "additions": 81,
+            "deletions": 81,
+            "changed_files": 48,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4490,
+            "url": "https://github.com/Leantime/leantime/pull/4490",
+            "title": "refactor: add native types to private methods and properties",
+            "state": "merged",
+            "created_at": "2026-12-23T08:09:29Z",
+            "merged_at": "2026-12-23T18:59:02Z",
+            "additions": 22,
+            "deletions": 28,
+            "changed_files": 9,
+            "rules": [],
+            "added_types": {
+                "property": 3,
+                "return": 4,
+                "param": 8,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4489,
+            "url": "https://github.com/Leantime/leantime/pull/4489",
+            "title": "refactor: make private properties assigned only in the constructor readonly",
+            "state": "merged",
+            "created_at": "2026-12-23T08:09:26Z",
+            "merged_at": "2026-12-24T18:57:40Z",
+            "additions": 503,
+            "deletions": 503,
+            "changed_files": 267,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4488,
+            "url": "https://github.com/Leantime/leantime/pull/4488",
+            "title": "refactor: make test classes final",
+            "state": "merged",
+            "created_at": "2026-12-23T08:09:23Z",
+            "merged_at": "2026-12-24T18:57:35Z",
+            "additions": 516,
+            "deletions": 516,
+            "changed_files": 516,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4487,
+            "url": "https://github.com/Leantime/leantime/pull/4487",
+            "title": "refactor: use specific PHPUnit asserts in tests",
+            "state": "merged",
+            "created_at": "2026-12-23T08:09:21Z",
+            "merged_at": "2026-12-23T18:58:56Z",
+            "additions": 59,
+            "deletions": 100,
+            "changed_files": 44,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4486,
+            "url": "https://github.com/Leantime/leantime/pull/4486",
+            "title": "refactor: add types to closures and arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-23T08:09:17Z",
+            "merged_at": "2027-01-01T16:53:58Z",
+            "additions": 3460,
+            "deletions": 3444,
+            "changed_files": 469,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 3473
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4332,
+            "url": "https://github.com/Leantime/leantime/pull/4332",
+            "title": "refactor: remove === true from bool expressions",
+            "state": "merged",
+            "created_at": "2026-12-20T21:41:18Z",
+            "merged_at": "2026-12-22T19:58:30Z",
+            "additions": 73,
+            "deletions": 73,
+            "changed_files": 30,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4331,
+            "url": "https://github.com/Leantime/leantime/pull/4331",
+            "title": "refactor: remove docblock tags that repeat native types",
+            "state": "merged",
+            "created_at": "2026-12-20T21:41:16Z",
+            "merged_at": "2026-12-22T19:29:48Z",
+            "additions": 0,
+            "deletions": 38,
+            "changed_files": 23,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4323,
+            "url": "https://github.com/Leantime/leantime/pull/4323",
+            "title": "refactor: add void return type to closures",
+            "state": "merged",
+            "created_at": "2026-12-19T22:31:15Z",
+            "merged_at": "2026-12-22T19:52:28Z",
+            "additions": 667,
+            "deletions": 667,
+            "changed_files": 166,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 667
+            }
+        },
+        {
+            "repository": "Leantime/leantime",
+            "number": 4322,
+            "url": "https://github.com/Leantime/leantime/pull/4322",
+            "title": "refactor: use PHP 8 syntax for callables, catch and null checks",
+            "state": "merged",
+            "created_at": "2026-12-19T22:31:08Z",
+            "merged_at": "2026-12-22T20:29:02Z",
+            "additions": 285,
+            "deletions": 361,
+            "changed_files": 113,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}

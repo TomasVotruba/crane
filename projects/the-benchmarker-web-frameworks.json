@@ -1,0 +1,55 @@
+{
+    "repository": "the-benchmarker/web-frameworks",
+    "stars": 7099,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "fd9e1f2bb96dbafedfb63e7554e576697ccc7a2e",
+            "typed": 665,
+            "total": 1080
+        },
+        "now": {
+            "commit": "2d5704b9ff77aeaac2a9ed74f01e253a754680d1",
+            "typed": 681,
+            "total": 1080
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "pull_requests": [
+        {
+            "repository": "the-benchmarker/web-frameworks",
+            "number": 11145,
+            "url": "https://github.com/the-benchmarker/web-frameworks/pull/11145",
+            "title": "[PHP] add return types to arrow functions",
+            "state": "merged",
+            "created_at": "2026-12-29T11:27:23Z",
+            "merged_at": "2026-12-29T12:11:47Z",
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 6,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 16
+            }
+        },
+        {
+            "repository": "the-benchmarker/web-frameworks",
+            "number": 11144,
+            "url": "https://github.com/the-benchmarker/web-frameworks/pull/11144",
+            "title": "[PHP] add void return type to closures",
+            "state": "open",
+            "created_at": "2026-12-29T11:27:16Z",
+            "merged_at": null,
+            "additions": 26,
+            "deletions": 26,
+            "changed_files": 12,
+            "rules": []
+        }
+    ]
+}

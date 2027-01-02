@@ -1,0 +1,103 @@
+{
+    "repository": "getkirby/kirby",
+    "stars": 1545,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "b3effb71d58e2e4fb8bfa151b2c22cd483c7a3db",
+            "typed": 22473,
+            "total": 25633
+        },
+        "now": {
+            "commit": "120616380090b448c096f8d18da33c0174430e25",
+            "typed": 22842,
+            "total": 25746
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 14,
+        "median_age_days": 100,
+        "bumps": [
+            {
+                "name": "phpmailer/phpmailer",
+                "from": "7.5.0",
+                "to": "7.5.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/yaml",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 14,
+            "median_age_days": 100
+        },
+        "dev": {
+            "total": 0,
+            "median_age_days": 0
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "getkirby/kirby",
+            "number": 9357,
+            "url": "https://github.com/getkirby/kirby/pull/9357",
+            "title": "refact: Add return types to arrow functions",
+            "state": "open",
+            "created_at": "2026-12-29T09:28:32Z",
+            "merged_at": null,
+            "additions": 393,
+            "deletions": 393,
+            "changed_files": 145,
+            "rules": [
+                "AddArrowFunctionReturnTypeRector"
+            ]
+        },
+        {
+            "repository": "getkirby/kirby",
+            "number": 9356,
+            "url": "https://github.com/getkirby/kirby/pull/9356",
+            "title": "refact: Add return types to closures",
+            "state": "open",
+            "created_at": "2026-12-29T09:28:15Z",
+            "merged_at": null,
+            "additions": 131,
+            "deletions": 131,
+            "changed_files": 59,
+            "rules": [
+                "ClosureReturnTypeRector"
+            ]
+        },
+        {
+            "repository": "getkirby/kirby",
+            "number": 9350,
+            "url": "https://github.com/getkirby/kirby/pull/9350",
+            "title": "refact: Add void return type to closures",
+            "state": "merged",
+            "created_at": "2026-12-26T22:21:42Z",
+            "merged_at": "2026-12-28T17:04:32Z",
+            "additions": 261,
+            "deletions": 261,
+            "changed_files": 84,
+            "rules": [
+                "AddClosureVoidReturnTypeWhereNoReturnRector"
+            ],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 261
+            }
+        }
+    ]
+}

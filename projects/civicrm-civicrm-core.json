@@ -1,0 +1,532 @@
+{
+    "repository": "civicrm/civicrm-core",
+    "stars": 800,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "59ce5022274c9dfd11638fc455d772707274259e",
+            "typed": 22815,
+            "total": 63858
+        },
+        "now": {
+            "commit": "90ab326dc2135a03d112ff0f525fe0223b5293aa",
+            "typed": 23233,
+            "total": 64165
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": null
+    },
+    "dependencies": {
+        "php": "8.3.0",
+        "total": 49,
+        "median_age_days": 361,
+        "bumps": [
+            {
+                "name": "brick/money",
+                "from": "0.10.3",
+                "to": "0.15.2",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "cweagans/composer-patches",
+                "from": "1.7.3",
+                "to": "2.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "dmore/chrome-mink-driver",
+                "from": "2.11.1",
+                "to": "2.11.4",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "firebase/php-jwt",
+                "from": "7.0.0",
+                "to": "7.3.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/guzzle",
+                "from": "8.8.1",
+                "to": "8.9.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "guzzlehttp/psr7",
+                "from": "3.7.0",
+                "to": "3.8.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/csv",
+                "from": "9.29.1",
+                "to": "9.31.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/oauth2-client",
+                "from": "2.10.0",
+                "to": "2.10.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "league/oauth2-google",
+                "from": "4.0.1",
+                "to": "5.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "marcj/topsort",
+                "from": "1.1.0",
+                "to": "2.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "pear/log",
+                "from": "1.14.5",
+                "to": "1.14.6",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "pear/net_smtp",
+                "from": "1.12.2",
+                "to": "1.12.3",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "phpoffice/phpspreadsheet",
+                "from": "5.10.0",
+                "to": "5.14.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "pontedilana/php-weasyprint",
+                "from": "2.10.1",
+                "to": "3.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "psr/simple-cache",
+                "from": "1.0.1",
+                "to": "3.0.0",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/config",
+                "from": "6.4.51",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/dependency-injection",
+                "from": "6.4.38",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/event-dispatcher",
+                "from": "6.4.37",
+                "to": "7.4.17",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/filesystem",
+                "from": "6.4.50",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/finder",
+                "from": "6.4.34",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/mime",
+                "from": "7.4.27",
+                "to": "7.4.28",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/polyfill-iconv",
+                "from": "1.37.0",
+                "to": "1.43.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/polyfill-php84",
+                "from": "1.38.1",
+                "to": "1.43.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/polyfill-php85",
+                "from": "1.38.1",
+                "to": "1.44.0",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "symfony/process",
+                "from": "6.4.39",
+                "to": "7.4.28",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "tecnickcom/tcpdf",
+                "from": "6.9.3",
+                "to": "7.1.5",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "tplaner/when",
+                "from": "3.2.0",
+                "to": "3.2.1",
+                "major": false,
+                "dev": false
+            },
+            {
+                "name": "zetacomponents/mail",
+                "from": "1.9.7",
+                "to": "1.10.1",
+                "major": false,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 49,
+            "median_age_days": 361
+        },
+        "dev": {
+            "total": 0,
+            "median_age_days": 0
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38897,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38897",
+            "title": "[php] Fix missing classes",
+            "state": "merged",
+            "created_at": "2026-12-28T20:53:13Z",
+            "merged_at": "2026-12-28T21:57:41Z",
+            "additions": 8,
+            "deletions": 6,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38896,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38896",
+            "title": "[php] Fix duplicate array keys",
+            "state": "merged",
+            "created_at": "2026-12-28T20:43:45Z",
+            "merged_at": "2026-12-28T21:58:50Z",
+            "additions": 1,
+            "deletions": 4,
+            "changed_files": 3,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38895,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38895",
+            "title": "[php] Fix undefined variables",
+            "state": "closed",
+            "created_at": "2026-12-28T20:43:43Z",
+            "merged_at": null,
+            "additions": 21,
+            "deletions": 37,
+            "changed_files": 17,
+            "rules": []
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38894,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38894",
+            "title": "[php] Declare properties of CRM_Event_Badge",
+            "state": "merged",
+            "created_at": "2026-12-28T20:43:40Z",
+            "merged_at": "2026-12-29T00:51:41Z",
+            "additions": 66,
+            "deletions": 4,
+            "changed_files": 4,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38893,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38893",
+            "title": "[php] Fix return type deprecations in CRM_Utils_OptionBag",
+            "state": "closed",
+            "created_at": "2026-12-28T20:43:37Z",
+            "merged_at": null,
+            "additions": 6,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": []
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38892,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38892",
+            "title": "[tests] Fix missing return in test helpers",
+            "state": "closed",
+            "created_at": "2026-12-28T20:43:35Z",
+            "merged_at": null,
+            "additions": 2,
+            "deletions": 0,
+            "changed_files": 2,
+            "rules": []
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38891,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38891",
+            "title": "[php] Do not return result of void methods",
+            "state": "closed",
+            "created_at": "2026-12-28T20:43:33Z",
+            "merged_at": null,
+            "additions": 6,
+            "deletions": 3,
+            "changed_files": 3,
+            "rules": []
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38890,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38890",
+            "title": "[php] Remove arguments that are not used",
+            "state": "closed",
+            "created_at": "2026-12-28T20:43:31Z",
+            "merged_at": null,
+            "additions": 4,
+            "deletions": 4,
+            "changed_files": 4,
+            "rules": []
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38889,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38889",
+            "title": "[php] Fix case of class names",
+            "state": "merged",
+            "created_at": "2026-12-28T20:43:28Z",
+            "merged_at": "2026-12-28T23:24:54Z",
+            "additions": 16,
+            "deletions": 16,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38888,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38888",
+            "title": "Mark @method of API entity factories as static",
+            "state": "merged",
+            "created_at": "2026-12-28T20:43:25Z",
+            "merged_at": "2026-12-29T16:07:27Z",
+            "additions": 22,
+            "deletions": 3,
+            "changed_files": 10,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38886,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38886",
+            "title": "[tools] Add PHPStan on level 0",
+            "state": "closed",
+            "created_at": "2026-12-28T18:16:45Z",
+            "merged_at": null,
+            "additions": 2203,
+            "deletions": 4,
+            "changed_files": 8,
+            "rules": []
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38884,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38884",
+            "title": "Add TomasVotruba to contributor-key.yml",
+            "state": "merged",
+            "created_at": "2026-12-28T15:30:50Z",
+            "merged_at": "2026-12-28T16:34:45Z",
+            "additions": 3,
+            "deletions": 0,
+            "changed_files": 1,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38878,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38878",
+            "title": "[api] APIv4 - Read param types from native property types",
+            "state": "merged",
+            "created_at": "2026-12-26T12:04:09Z",
+            "merged_at": "2026-12-30T17:25:15Z",
+            "additions": 272,
+            "deletions": 8,
+            "changed_files": 8,
+            "rules": [],
+            "added_types": {
+                "property": 17,
+                "return": 11,
+                "param": 6,
+                "closure": 4
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38877,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38877",
+            "title": "[docs] Remove @param tags without a type and description",
+            "state": "merged",
+            "created_at": "2026-12-26T11:57:58Z",
+            "merged_at": "2026-12-28T15:26:12Z",
+            "additions": 0,
+            "deletions": 1338,
+            "changed_files": 308,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38876,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38876",
+            "title": "[docs] Remove @param tags that only repeat the native type",
+            "state": "merged",
+            "created_at": "2026-12-26T11:52:53Z",
+            "merged_at": "2026-12-28T15:29:13Z",
+            "additions": 0,
+            "deletions": 2705,
+            "changed_files": 517,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38875,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38875",
+            "title": "[docs] Remove @return tags that only repeat the native type",
+            "state": "open",
+            "created_at": "2026-12-26T11:50:46Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 3113,
+            "changed_files": 619,
+            "rules": []
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38872,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38872",
+            "title": "[types] Fix returned values that do not match the return type",
+            "state": "merged",
+            "created_at": "2026-12-26T00:05:33Z",
+            "merged_at": "2026-12-26T04:45:20Z",
+            "additions": 5,
+            "deletions": 5,
+            "changed_files": 5,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        },
+        {
+            "repository": "civicrm/civicrm-core",
+            "number": 38871,
+            "url": "https://github.com/civicrm/civicrm-core/pull/38871",
+            "title": "[docs] Remove @param, @return and @var tags that only repeat the native type",
+            "state": "closed",
+            "created_at": "2026-12-25T21:17:49Z",
+            "merged_at": null,
+            "additions": 0,
+            "deletions": 9757,
+            "changed_files": 1149,
+            "rules": [
+                "RemoveUselessParamTagRector",
+                "RemoveUselessReturnTagRector",
+                "RemoveUselessVarTagRector"
+            ]
+        }
+    ]
+}

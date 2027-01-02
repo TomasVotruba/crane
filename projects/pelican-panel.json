@@ -1,0 +1,139 @@
+{
+    "repository": "pelican/panel",
+    "stars": 2463,
+    "since": "2026-12-03",
+    "type_coverage": {
+        "start": {
+            "commit": "1ffcd3a8b61783a050fe098db5a1a9e2e5b83bc4",
+            "typed": 10858,
+            "total": 15615
+        },
+        "now": {
+            "commit": "93d738e6a5f6b860dd7fd4645c44792d8ebfe9f4",
+            "typed": 10935,
+            "total": 15743
+        }
+    },
+    "tools": {
+        "rector": null,
+        "phpstan": {
+            "version": "2.4.1",
+            "in_ci": true,
+            "level": "6",
+            "extensions": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "dependencies": {
+        "php": "8.4.0",
+        "total": 45,
+        "median_age_days": 23,
+        "bumps": [
+            {
+                "name": "pestphp/pest",
+                "from": "4.7.8",
+                "to": "5.5.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "pestphp/pest-plugin-faker",
+                "from": "4.0.0",
+                "to": "5.0.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "pestphp/pest-plugin-livewire",
+                "from": "4.1.0",
+                "to": "5.0.0",
+                "major": true,
+                "dev": true
+            },
+            {
+                "name": "symfony/http-client",
+                "from": "7.4.28",
+                "to": "8.0.16",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/mailgun-mailer",
+                "from": "7.4.28",
+                "to": "8.0.14",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/postmark-mailer",
+                "from": "7.4.28",
+                "to": "8.0.13",
+                "major": true,
+                "dev": false
+            },
+            {
+                "name": "symfony/yaml",
+                "from": "7.4.28",
+                "to": "8.0.15",
+                "major": true,
+                "dev": false
+            }
+        ],
+        "src": {
+            "total": 34,
+            "median_age_days": 14
+        },
+        "dev": {
+            "total": 11,
+            "median_age_days": 135
+        }
+    },
+    "pull_requests": [
+        {
+            "repository": "pelican/panel",
+            "number": 2945,
+            "url": "https://github.com/pelican/panel/pull/2945",
+            "title": "[types] Add return types to arrow functions",
+            "state": "closed",
+            "created_at": "2026-12-29T11:29:08Z",
+            "merged_at": null,
+            "additions": 888,
+            "deletions": 884,
+            "changed_files": 238,
+            "rules": []
+        },
+        {
+            "repository": "pelican/panel",
+            "number": 2944,
+            "url": "https://github.com/pelican/panel/pull/2944",
+            "title": "[types] Add void return type to closures that return nothing",
+            "state": "closed",
+            "created_at": "2026-12-29T11:29:05Z",
+            "merged_at": null,
+            "additions": 1131,
+            "deletions": 1131,
+            "changed_files": 219,
+            "rules": []
+        },
+        {
+            "repository": "pelican/panel",
+            "number": 2934,
+            "url": "https://github.com/pelican/panel/pull/2934",
+            "title": "[comments] Remove useless comments",
+            "state": "merged",
+            "created_at": "2026-12-26T00:08:20Z",
+            "merged_at": "2026-12-29T12:00:31Z",
+            "additions": 0,
+            "deletions": 218,
+            "changed_files": 73,
+            "rules": [],
+            "added_types": {
+                "property": 0,
+                "return": 0,
+                "param": 0,
+                "closure": 0
+            }
+        }
+    ]
+}
